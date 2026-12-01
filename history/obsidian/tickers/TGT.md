@@ -1,6 +1,6 @@
 ---
 ticker: TGT
-updated: 2026-11-28
+updated: 2026-12-01
 streak_days: 12
 score_now: 87.5
 velocity: 0

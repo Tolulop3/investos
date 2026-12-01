@@ -1,6 +1,6 @@
 ---
 ticker: HLT
-updated: 2026-11-28
+updated: 2026-12-01
 streak_days: 4
 score_now: 99.3
 velocity: 7.9
