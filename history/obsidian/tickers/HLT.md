@@ -1,9 +1,9 @@
 ---
 ticker: HLT
 updated: 2026-12-01
-streak_days: 4
-score_now: 99.3
-velocity: 7.9
+streak_days: 6
+score_now: 99.6
+velocity: 0
 pf_30d: 0.54
 picks_30d: 6
 tags: [investos, ticker, pattern]
@@ -12,13 +12,9 @@ tags: [investos, ticker, pattern]
 # HLT — Pattern Log
 
 ## Streak
-Appeared in picks **4 of last 7 days**.
-Avg score: 99.3
-Dates: 2026-11-27, 2026-11-27, 2026-11-28, 2026-11-28
-
-## Score Velocity
-📈 **RISING** at +7.9 pts/day
-Score: 79.9 → 95.7 (Δ +15.8 over 3 days)
+Appeared in picks **6 of last 7 days**.
+Avg score: 99.6
+Dates: 2026-11-27, 2026-11-27, 2026-11-28, 2026-11-28, 2026-12-01, 2026-12-01
 
 ## Recent Performance (last 30d)
 Profit Factor: **0.54** 🔴  |  n=6 picks
