@@ -8,7 +8,7 @@ tags: [investos, patterns, weekly]
 ## Regime Drift
 - ✅ Regime stable — no drift signals
 - Breadth (200MA): 66.7%  (+1.11%/day)
-- Sharpe: -0.318  (+0.042/day)
+- Sharpe: -0.316  (+0.042/day)
 
 ## Ticker Streaks (appeared 3+ days in picks)
 - **TGT** — 14d streak, avg score 86.2
