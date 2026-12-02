@@ -2,7 +2,7 @@
 ticker: TGT
 updated: 2026-12-02
 streak_days: 14
-score_now: 86.2
+score_now: 85.6
 velocity: 0
 pf_30d: 7.96
 picks_30d: 13
@@ -13,7 +13,7 @@ tags: [investos, ticker, pattern]
 
 ## Streak
 Appeared in picks **14 of last 7 days**.
-Avg score: 86.2
+Avg score: 85.6
 Dates: 2026-11-24, 2026-11-24, 2026-11-25, 2026-11-25, 2026-11-26, 2026-11-26, 2026-11-27, 2026-11-27, 2026-11-28, 2026-11-28, 2026-12-01, 2026-12-01, 2026-12-02, 2026-12-02
 
 ## Recent Performance (last 30d)

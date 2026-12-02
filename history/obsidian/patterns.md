@@ -7,15 +7,15 @@ tags: [investos, patterns, weekly]
 
 ## Regime Drift
 - ✅ Regime stable — no drift signals
-- Breadth (200MA): 66.7%  (+1.11%/day)
+- Breadth (200MA): 72.8%  (+1.99%/day)
 - Sharpe: -0.316  (+0.042/day)
 
 ## Ticker Streaks (appeared 3+ days in picks)
-- **TGT** — 14d streak, avg score 86.2
-- **HLT** — 8d streak, avg score 99.7
-- **L.TO** — 6d streak, avg score 100.0
+- **TGT** — 14d streak, avg score 85.6
+- **HLT** — 7d streak, avg score 99.6
 - **DOL.TO** — 4d streak, avg score 100.0
 - **ABBV** — 4d streak, avg score 100.0
+- **L.TO** — 4d streak, avg score 100.0
 - **V** — 4d streak, avg score 100.0
 - **BAM.TO** — 4d streak, avg score 100.0
 - **AEP** — 3d streak, avg score 70.3
@@ -23,15 +23,15 @@ tags: [investos, patterns, weekly]
 ## Score Velocity (rising/falling fast)
 - 📉 **MS** -19.8 pts/day  (100.0 → 60.5)
 - 📈 **BTSG** +19.6 pts/day  (50.0 → 89.3)
+- 📉 **LLY** -18.1 pts/day  (86.3 → 50.0)
 - 📉 **NMIH** -17.5 pts/day  (85.0 → 50.0)
 - 📈 **BKNG** +17.1 pts/day  (50.0 → 84.2)
 - 📉 **GE** -16.6 pts/day  (94.1 → 60.8)
 - 📉 **GS** -15.0 pts/day  (92.0 → 62.0)
 - 📉 **UNP** -15.0 pts/day  (76.9 → 46.9)
-- 📈 **RTX** +13.1 pts/day  (50.0 → 76.1)
 
 ## ⚠️ Sector Concentration Risk
-- **UNKNOWN**: 53.6% of recent picks (15 picks) — HIGH_CONCENTRATION
+- **UNKNOWN**: 57.7% of recent picks (15 picks) — HIGH_CONCENTRATION
 
 ## Signal Watchlist (top 10)
 | Ticker | Action | Streak | Velocity | PF |
@@ -39,13 +39,13 @@ tags: [investos, patterns, weekly]
 | TGT | 🟡 WATCH | 14d | — | 7.96 |
 | MS | 🟡 WATCH | 0d | -19.8 | — |
 | BTSG | 🟡 WATCH | 0d | +19.6 | — |
+| LLY | 🟡 WATCH | 0d | -18.1 | 1.18 |
 | NMIH | 🟡 WATCH | 0d | -17.5 | — |
 | BKNG | 🟡 WATCH | 0d | +17.1 | — |
 | GE | 🟡 WATCH | 0d | -16.6 | — |
-| HLT | 🟡 WATCH | 8d | — | 0.54 |
 | GS | 🟡 WATCH | 0d | -15.0 | — |
 | UNP | 🟡 WATCH | 0d | -15.0 | — |
-| RTX | 🟡 WATCH | 0d | +13.1 | — |
+| HLT | 🟡 WATCH | 7d | — | 0.54 |
 
 ## 📉 Alpha Half-Life Monitor (90–100 tier, monthly WR)
 - Status: **🚨 ALERT** (flag if 2 consecutive months < 45.0%)
