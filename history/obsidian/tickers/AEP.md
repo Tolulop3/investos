@@ -1,11 +1,11 @@
 ---
 ticker: AEP
-updated: 2026-12-01
+updated: 2026-12-02
 streak_days: 3
 score_now: 70.3
 velocity: 0
 pf_30d: None
-picks_30d: 2
+picks_30d: 3
 tags: [investos, ticker, pattern]
 ---
 
