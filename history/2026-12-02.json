@@ -11,14 +11,14 @@
     "full_exposure_pct": 100.0
   },
   "sharpe": {
-    "sharpe": -0.318,
+    "sharpe": -0.316,
     "avg_ret_pct": -0.18,
-    "std_ret_pct": 4.19,
-    "picks_used": 871,
+    "std_ret_pct": 4.18,
+    "picks_used": 880,
     "date_from": "2026-09-03",
-    "date_to": "2026-12-01",
+    "date_to": "2026-12-02",
     "source": "resolved_returns",
-    "note": "Sharpe from 871 resolved picks (2026-09-03 \u2192 2026-12-01) \u00b7 90d window \u00b7 weekly horizon \u00b7 capped at 4.0"
+    "note": "Sharpe from 880 resolved picks (2026-09-03 \u2192 2026-12-02) \u00b7 90d window \u00b7 weekly horizon \u00b7 capped at 4.0"
   },
   "win_rate_30d": 33.7,
   "win_rate_overall": null,
@@ -32,6 +32,16 @@
     "note": "Moderate breadth \u2014 majority above 200MA",
     "momentum_breadth": "NEUTRAL",
     "sector_breadth": {
+      "Financial Services": {
+        "pct_above_50": 45,
+        "pct_above_200": 58,
+        "count": 33
+      },
+      "Consumer Cyclical": {
+        "pct_above_50": 78,
+        "pct_above_200": 61,
+        "count": 18
+      },
       "Technology": {
         "pct_above_50": 44,
         "pct_above_200": 88,
@@ -42,59 +52,152 @@
         "pct_above_200": 12,
         "count": 8
       },
-      "Real Estate": {
-        "pct_above_50": 73,
-        "pct_above_200": 36,
-        "count": 11
-      },
       "": {
         "pct_above_50": 28,
         "pct_above_200": 57,
         "count": 47
-      },
-      "Financial Services": {
-        "pct_above_50": 45,
-        "pct_above_200": 58,
-        "count": 33
-      },
-      "Consumer Defensive": {
-        "pct_above_50": 83,
-        "pct_above_200": 83,
-        "count": 12
-      },
-      "Communication Services": {
-        "pct_above_50": 67,
-        "pct_above_200": 67,
-        "count": 6
-      },
-      "Utilities": {
-        "pct_above_50": 100,
-        "pct_above_200": 89,
-        "count": 9
       },
       "Healthcare": {
         "pct_above_50": 57,
         "pct_above_200": 83,
         "count": 23
       },
+      "Real Estate": {
+        "pct_above_50": 73,
+        "pct_above_200": 36,
+        "count": 11
+      },
       "Industrials": {
         "pct_above_50": 75,
         "pct_above_200": 75,
         "count": 8
       },
-      "Consumer Cyclical": {
-        "pct_above_50": 78,
-        "pct_above_200": 61,
-        "count": 18
+      "Utilities": {
+        "pct_above_50": 100,
+        "pct_above_200": 89,
+        "count": 9
+      },
+      "Consumer Defensive": {
+        "pct_above_50": 83,
+        "pct_above_200": 83,
+        "count": 12
       },
       "Energy": {
         "pct_above_50": 62,
         "pct_above_200": 85,
         "count": 13
+      },
+      "Communication Services": {
+        "pct_above_50": 67,
+        "pct_above_200": 67,
+        "count": 6
       }
     }
   },
   "sector_sentiment": {
+    "DEFENSE": {
+      "bullish_score": 336.0,
+      "bearish_score": 75.0,
+      "net_score": 262.0,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "russia_ukraine",
+          "direction": "bullish",
+          "confidence": 91
+        },
+        {
+          "name": "middle_east_tension",
+          "direction": "bullish",
+          "confidence": 100
+        },
+        {
+          "name": "peace_deal",
+          "direction": "bearish",
+          "confidence": 50
+        }
+      ]
+    },
+    "EUROPEAN_ENERGY": {
+      "bullish_score": 136.0,
+      "bearish_score": 0,
+      "net_score": 136.0,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "russia_ukraine",
+          "direction": "bullish",
+          "confidence": 91
+        }
+      ]
+    },
+    "GOLD": {
+      "bullish_score": 336.0,
+      "bearish_score": 188.0,
+      "net_score": 149.0,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "russia_ukraine",
+          "direction": "bullish",
+          "confidence": 91
+        },
+        {
+          "name": "middle_east_tension",
+          "direction": "bullish",
+          "confidence": 100
+        },
+        {
+          "name": "inflation_cooling",
+          "direction": "bearish",
+          "confidence": 75
+        },
+        {
+          "name": "peace_deal",
+          "direction": "bearish",
+          "confidence": 50
+        }
+      ]
+    },
+    "AGRICULTURE": {
+      "bullish_score": 136.0,
+      "bearish_score": 0,
+      "net_score": 136.0,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "russia_ukraine",
+          "direction": "bullish",
+          "confidence": 91
+        }
+      ]
+    },
+    "EUROPEAN_STOCKS": {
+      "bullish_score": 0,
+      "bearish_score": 136.0,
+      "net_score": -136.0,
+      "sentiment": "BEARISH",
+      "signals": [
+        {
+          "name": "russia_ukraine",
+          "direction": "bearish",
+          "confidence": 91
+        }
+      ]
+    },
+    "NATURAL_GAS": {
+      "bullish_score": 0,
+      "bearish_score": 136.0,
+      "net_score": -136.0,
+      "sentiment": "BEARISH",
+      "signals": [
+        {
+          "name": "russia_ukraine",
+          "direction": "bearish",
+          "confidence": 91
+        }
+      ]
+    },
     "OIL": {
       "bullish_score": 200,
       "bearish_score": 0,
@@ -126,57 +229,6 @@
         }
       ]
     },
-    "DEFENSE": {
-      "bullish_score": 323.0,
-      "bearish_score": 75.0,
-      "net_score": 248.0,
-      "sentiment": "BULLISH",
-      "signals": [
-        {
-          "name": "middle_east_tension",
-          "direction": "bullish",
-          "confidence": 100
-        },
-        {
-          "name": "russia_ukraine",
-          "direction": "bullish",
-          "confidence": 82
-        },
-        {
-          "name": "peace_deal",
-          "direction": "bearish",
-          "confidence": 50
-        }
-      ]
-    },
-    "GOLD": {
-      "bullish_score": 323.0,
-      "bearish_score": 188.0,
-      "net_score": 136.0,
-      "sentiment": "BULLISH",
-      "signals": [
-        {
-          "name": "middle_east_tension",
-          "direction": "bullish",
-          "confidence": 100
-        },
-        {
-          "name": "russia_ukraine",
-          "direction": "bullish",
-          "confidence": 82
-        },
-        {
-          "name": "inflation_cooling",
-          "direction": "bearish",
-          "confidence": 75
-        },
-        {
-          "name": "peace_deal",
-          "direction": "bearish",
-          "confidence": 50
-        }
-      ]
-    },
     "AIRLINES": {
       "bullish_score": 0,
       "bearish_score": 400,
@@ -205,58 +257,6 @@
           "name": "middle_east_tension",
           "direction": "bearish",
           "confidence": 100
-        }
-      ]
-    },
-    "EUROPEAN_ENERGY": {
-      "bullish_score": 123.0,
-      "bearish_score": 0,
-      "net_score": 123.0,
-      "sentiment": "BULLISH",
-      "signals": [
-        {
-          "name": "russia_ukraine",
-          "direction": "bullish",
-          "confidence": 82
-        }
-      ]
-    },
-    "AGRICULTURE": {
-      "bullish_score": 123.0,
-      "bearish_score": 0,
-      "net_score": 123.0,
-      "sentiment": "BULLISH",
-      "signals": [
-        {
-          "name": "russia_ukraine",
-          "direction": "bullish",
-          "confidence": 82
-        }
-      ]
-    },
-    "EUROPEAN_STOCKS": {
-      "bullish_score": 0,
-      "bearish_score": 123.0,
-      "net_score": -123.0,
-      "sentiment": "BEARISH",
-      "signals": [
-        {
-          "name": "russia_ukraine",
-          "direction": "bearish",
-          "confidence": 82
-        }
-      ]
-    },
-    "NATURAL_GAS": {
-      "bullish_score": 0,
-      "bearish_score": 123.0,
-      "net_score": -123.0,
-      "sentiment": "BEARISH",
-      "signals": [
-        {
-          "name": "russia_ukraine",
-          "direction": "bearish",
-          "confidence": 82
         }
       ]
     },
@@ -562,9 +562,9 @@
         "perf_30d": 11.73,
         "perf_90d": 7.21,
         "w52_high": 176.73,
-        "w52_low": 89.36,
+        "w52_low": 90.17,
         "drawdown_high": -3.08,
-        "recovery_pct": 91.67,
+        "recovery_pct": 89.95,
         "avg_volume": 4734925,
         "volatility": 1.35,
         "rsi_approx": 65.7,
@@ -680,26 +680,26 @@
         "scoring_source": "direction"
       },
       "sector_canonical": "CONSUMER",
-      "ml_prob": 0.8304,
+      "ml_prob": 0.8297,
       "ml_prob_raw": 0.8287599999999999,
       "ml_prob_xgb": 0.8287599999999999,
       "ml_prob_source": "rules_based",
       "scored_by_model_trained_at": null,
       "ml_signal": "\ud83d\udd25 STRONG BUY",
       "evidence": {
-        "count": 1003,
-        "regime_count": 903,
-        "win_rate": 49.3,
-        "regime_win_rate": 50.6,
-        "avg_return": 0.08,
+        "count": 1005,
+        "regime_count": 905,
+        "win_rate": 49.2,
+        "regime_win_rate": 50.5,
+        "avg_return": 0.07,
         "regime_avg_return": 0.18,
-        "median_return": 0.45,
+        "median_return": 0.44,
         "max_drawdown": -35.96,
         "regime_match_pct": 90.0,
         "expected_alpha": -6.18,
         "confidence": "HIGH",
         "score_band": "74-90",
-        "evidence_text": "1003 similar setups (903 in same regime) | WR: 50.6% | Avg: +0.2% | Expected alpha: -6.2% vs SPX",
+        "evidence_text": "1005 similar setups (905 in same regime) | WR: 50.5% | Avg: +0.2% | Expected alpha: -6.2% vs SPX",
         "rule_note": null
       },
       "rs_rating": 80,
@@ -752,7 +752,7 @@
         "div_rate": 0.62,
         "ex_div_date": "Dec 15, 2026",
         "days_to_ex_div": 12,
-        "pe_ratio": 31.5,
+        "pe_ratio": 31.8,
         "peg_ratio": 1.98,
         "profit_margin": 4.9,
         "rev_growth": 3.6,
@@ -854,15 +854,15 @@
         "\ud83d\udcc8 CONSUMER_STAPLES (BULLISH)"
       ],
       "sector_canonical": "CONSUMER",
-      "ml_prob": 0.6829,
-      "ml_prob_raw": 0.679425,
-      "ml_prob_xgb": 0.679425,
+      "ml_prob": 0.6815,
+      "ml_prob_raw": 0.679395,
+      "ml_prob_xgb": 0.679395,
       "ml_prob_source": "rules_based",
       "scored_by_model_trained_at": null,
       "ml_signal": "\u2705 BUY",
       "evidence": {
-        "count": 1361,
-        "regime_count": 1202,
+        "count": 1363,
+        "regime_count": 1204,
         "win_rate": 41.8,
         "regime_win_rate": 42.4,
         "avg_return": -0.39,
@@ -873,8 +873,8 @@
         "expected_alpha": -6.66,
         "confidence": "HIGH",
         "score_band": "92-100",
-        "evidence_text": "1361 similar setups (1202 in same regime) | WR: 42.4% | Avg: -0.3% | Expected alpha: -6.7% vs SPX",
-        "rule_note": "\u26a0\ufe0f  High Score Confirmation Rule: 1361 historical setups at this score level produced only 42.4% WR. ML confirmation required before BUY."
+        "evidence_text": "1363 similar setups (1204 in same regime) | WR: 42.4% | Avg: -0.3% | Expected alpha: -6.7% vs SPX",
+        "rule_note": "\u26a0\ufe0f  High Score Confirmation Rule: 1363 historical setups at this score level produced only 42.4% WR. ML confirmation required before BUY."
       },
       "rs_rating": 81,
       "rs_signal": "\u2705 STRONG",
@@ -1044,26 +1044,26 @@
         "atm_oi": 0
       },
       "sector_canonical": "TECH_INTERNET",
-      "ml_prob": 0.6156,
+      "ml_prob": 0.6093,
       "ml_prob_raw": 0.5998,
       "ml_prob_xgb": 0.5998,
       "ml_prob_source": "rules_based",
       "scored_by_model_trained_at": null,
       "ml_signal": "\u2705 BUY",
       "evidence": {
-        "count": 1003,
-        "regime_count": 903,
-        "win_rate": 48.9,
+        "count": 1004,
+        "regime_count": 904,
+        "win_rate": 48.8,
         "regime_win_rate": 49.9,
         "avg_return": 0.09,
         "regime_avg_return": 0.19,
-        "median_return": 0.43,
+        "median_return": 0.42,
         "max_drawdown": -35.96,
         "regime_match_pct": 90.0,
         "expected_alpha": -6.17,
         "confidence": "HIGH",
         "score_band": "72-88",
-        "evidence_text": "1003 similar setups (903 in same regime) | WR: 49.9% | Avg: +0.2% | Expected alpha: -6.2% vs SPX",
+        "evidence_text": "1004 similar setups (904 in same regime) | WR: 49.9% | Avg: +0.2% | Expected alpha: -6.2% vs SPX",
         "rule_note": null
       },
       "rs_rating": 82,
@@ -1074,7 +1074,7 @@
       "signal_age_note": "\ud83d\udd04 FRESH \u2014 score +6.8 pts over 7 days",
       "conviction_signals": [
         "\ud83d\udcaa RS 82 \u2014 Top Performer",
-        "\ud83e\udd16 ML Score 62%",
+        "\ud83e\udd16 ML Score 61%",
         "\ud83d\udcca Options: High Call Volume"
       ],
       "conviction_boost": 16,
@@ -1208,27 +1208,27 @@
       },
       "sector": "Consumer Cyclical",
       "sector_canonical": "CONSUMER",
-      "ml_prob": 0.719,
+      "ml_prob": 0.7189,
       "ml_prob_raw": 0.718695,
       "ml_prob_xgb": 0.718695,
       "ml_prob_source": "rules_based",
       "scored_by_model_trained_at": null,
       "ml_signal": "\ud83d\udd25 STRONG BUY",
       "evidence": {
-        "count": 1109,
-        "regime_count": 983,
+        "count": 1111,
+        "regime_count": 985,
         "win_rate": 47.5,
         "regime_win_rate": 49.2,
         "avg_return": -0.08,
         "regime_avg_return": 0.01,
         "median_return": 0.28,
         "max_drawdown": -35.96,
-        "regime_match_pct": 88.6,
+        "regime_match_pct": 88.7,
         "expected_alpha": -6.35,
         "confidence": "HIGH",
         "score_band": "83-99",
-        "evidence_text": "1109 similar setups (983 in same regime) | WR: 49.2% | Avg: +0.0% | Expected alpha: -6.3% vs SPX",
-        "rule_note": "\u26a0\ufe0f  High Score Confirmation Rule: 1109 historical setups at this score level produced only 49.2% WR. ML confirmation required before BUY."
+        "evidence_text": "1111 similar setups (985 in same regime) | WR: 49.2% | Avg: +0.0% | Expected alpha: -6.3% vs SPX",
+        "rule_note": "\u26a0\ufe0f  High Score Confirmation Rule: 1111 historical setups at this score level produced only 49.2% WR. ML confirmation required before BUY."
       },
       "rs_rating": 86,
       "rs_signal": "\u2705 STRONG",
@@ -1288,7 +1288,7 @@
         "debt_equity": 42.4,
         "roe": 42.3,
         "current_ratio": 0.92,
-        "target_price": 80.93,
+        "target_price": 80.87,
         "upside_target": 4.1,
         "analyst_rec": "none",
         "sector": "Financial Services",
@@ -1386,18 +1386,18 @@
         "scoring_source": "direction"
       },
       "sector_canonical": "INFRA",
-      "ml_prob": 0.682,
+      "ml_prob": 0.6833,
       "ml_prob_raw": 0.68516,
       "ml_prob_xgb": 0.68516,
       "ml_prob_source": "rules_based",
       "scored_by_model_trained_at": null,
       "ml_signal": "\u2705 BUY",
       "evidence": {
-        "count": 1525,
-        "regime_count": 1348,
+        "count": 1528,
+        "regime_count": 1351,
         "win_rate": 42.8,
-        "regime_win_rate": 43.5,
-        "avg_return": -0.33,
+        "regime_win_rate": 43.4,
+        "avg_return": -0.34,
         "regime_avg_return": -0.25,
         "median_return": -0.09,
         "max_drawdown": -38.42,
@@ -1405,8 +1405,8 @@
         "expected_alpha": -6.61,
         "confidence": "HIGH",
         "score_band": "90-100",
-        "evidence_text": "1525 similar setups (1348 in same regime) | WR: 43.5% | Avg: -0.2% | Expected alpha: -6.6% vs SPX",
-        "rule_note": "\u26a0\ufe0f  High Score Confirmation Rule: 1525 historical setups at this score level produced only 43.5% WR. ML confirmation required before BUY."
+        "evidence_text": "1528 similar setups (1351 in same regime) | WR: 43.4% | Avg: -0.2% | Expected alpha: -6.6% vs SPX",
+        "rule_note": "\u26a0\ufe0f  High Score Confirmation Rule: 1528 historical setups at this score level produced only 43.4% WR. ML confirmation required before BUY."
       },
       "rs_rating": 81,
       "rs_signal": "\u2705 STRONG",
