@@ -1,6 +1,6 @@
 ---
 ticker: V
-updated: 2026-12-02
+updated: 2026-12-03
 streak_days: 4
 score_now: 100.0
 velocity: 0
