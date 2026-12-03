@@ -7,16 +7,17 @@ tags: [investos, patterns, weekly]
 
 ## Regime Drift
 - ✅ Regime stable — no drift signals
-- Breadth (200MA): 70.4%  (+1.39%/day)
-- Sharpe: -0.298  (+0.036/day)
+- Breadth (200MA): 68.5%  (+1.11%/day)
+- Sharpe: -0.286  (+0.038/day)
 
 ## Ticker Streaks (appeared 3+ days in picks)
-- **TGT** — 14d streak, avg score 84.9
-- **HLT** — 8d streak, avg score 99.6
+- **TGT** — 13d streak, avg score 84.8
+- **HLT** — 8d streak, avg score 98.4
 - **BAM.TO** — 6d streak, avg score 100.0
 - **ABBV** — 4d streak, avg score 100.0
 - **L.TO** — 4d streak, avg score 100.0
 - **V** — 4d streak, avg score 100.0
+- **SU.TO** — 3d streak, avg score 68.1
 
 ## Score Velocity (rising/falling fast)
 - 📉 **MS** -19.8 pts/day  (100.0 → 60.5)
@@ -26,7 +27,7 @@ tags: [investos, patterns, weekly]
 - 📉 **NMIH** -17.5 pts/day  (85.0 → 50.0)
 - 📈 **BKNG** +17.1 pts/day  (50.0 → 84.2)
 - 📉 **GE** -16.6 pts/day  (94.1 → 60.8)
-- 📉 **ENB.TO** -16.6 pts/day  (92.0 → 58.8)
+- 📉 **GS** -15.0 pts/day  (92.0 → 62.0)
 
 ## ⚠️ Sector Concentration Risk
 - **UNKNOWN**: 59.1% of recent picks (13 picks) — HIGH_CONCENTRATION
@@ -34,7 +35,8 @@ tags: [investos, patterns, weekly]
 ## Signal Watchlist (top 10)
 | Ticker | Action | Streak | Velocity | PF |
 |--------|--------|--------|----------|----|
-| TGT | 🟡 WATCH | 14d | — | 8.47 |
+| TGT | 🟡 WATCH | 13d | — | 8.47 |
+| HLT | 🔴 AVOID | 8d | -5.0 | 0.54 |
 | MS | 🟡 WATCH | 0d | -19.8 | — |
 | BTSG | 🟡 WATCH | 0d | +19.6 | — |
 | LLY | 🟡 WATCH | 0d | -18.1 | 1.18 |
@@ -42,8 +44,7 @@ tags: [investos, patterns, weekly]
 | NMIH | 🟡 WATCH | 0d | -17.5 | — |
 | BKNG | 🟡 WATCH | 0d | +17.1 | — |
 | GE | 🟡 WATCH | 0d | -16.6 | — |
-| ENB.TO | 🟡 WATCH | 0d | -16.6 | — |
-| HLT | 🟡 WATCH | 8d | — | 0.54 |
+| UNP | 🟡 WATCH | 0d | -15.0 | — |
 
 ## 📉 Alpha Half-Life Monitor (90–100 tier, monthly WR)
 - Status: **🚨 ALERT** (flag if 2 consecutive months < 45.0%)
