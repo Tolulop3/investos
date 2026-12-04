@@ -9,7 +9,7 @@
   },
   "system_locked": false,
   "stress_test": {
-    "run_at": "2026-12-04T19:41:26.284664",
+    "run_at": "2026-12-04T22:51:36.798731",
     "scenarios": {
       "double_costs": {
         "name": "Double Transaction Costs",
@@ -22,9 +22,9 @@
       "execution_delay": {
         "name": "2-Day Execution Delay",
         "normal_count": 13,
-        "survived": 10,
-        "survival_pct": 76.9,
-        "verdict": "\u26a0\ufe0f FRAGILE",
+        "survived": 11,
+        "survival_pct": 84.6,
+        "verdict": "\u2705 ROBUST",
         "note": "~0.6% slippage from 2-day delay on avg"
       },
       "ml_noise": {
@@ -38,34 +38,34 @@
       },
       "remove_top5": {
         "name": "Remove Top 5 Stocks",
-        "normal_avg": 76.9,
-        "stressed_avg": 64.5,
-        "score_drop": 12.4,
+        "normal_avg": 77.3,
+        "stressed_avg": 65.1,
+        "score_drop": 12.2,
         "removed": [
           "BAM.TO",
           "AQN.TO",
-          "PPL.TO",
+          "ENB.TO",
           "EOG",
-          "ENB.TO"
+          "PPL.TO"
         ],
         "verdict": "\u274c CONCENTRATED",
-        "note": "Score drops 12.4 pts without top 5 \u2014 system depth check"
+        "note": "Score drops 12.2 pts without top 5 \u2014 system depth check"
       },
       "momentum_decay": {
         "name": "Momentum Factor -30%",
         "normal_count": 13,
         "survived": 10,
         "survival_pct": 76.9,
-        "avg_score_drop": 1.0,
+        "avg_score_drop": 1.1,
         "verdict": "\u2705 ROBUST",
-        "note": "If momentum stops working: avg score drops 1.0 pts"
+        "note": "If momentum stops working: avg score drops 1.1 pts"
       }
     },
     "summary": {
       "normal_picks": 13,
-      "normal_avg_score": 76.9,
-      "scenarios_robust": 2,
-      "scenarios_fragile": 2,
+      "normal_avg_score": 77.3,
+      "scenarios_robust": 3,
+      "scenarios_fragile": 1,
       "scenarios_broken": 1,
       "overall_verdict": "\u26a0\ufe0f MODERATE \u2014 Monitor closely"
     },
@@ -85,15 +85,15 @@
       "note": "Sharpe from 877 resolved picks (2026-09-07 \u2192 2026-12-04) \u00b7 90d window \u00b7 weekly horizon \u00b7 capped at 4.0"
     },
     "benchmark": {
-      "ret_7d": 1.77,
-      "ret_30d": -4.11,
-      "ret_90d": -1.71,
-      "ann_ret": -4.8,
+      "ret_7d": 1.59,
+      "ret_30d": -4.28,
+      "ret_90d": -1.89,
+      "ann_ret": -5.3,
       "ann_vol": 17.8,
-      "sharpe": -0.27,
+      "sharpe": -0.3,
       "symbol": "^GSPC"
     },
-    "alpha": 0.013,
+    "alpha": 0.043,
     "neg_alpha_days": 0,
     "momentum_health": {
       "verdict": "\u2705 HEALTHY \u2014 Momentum factor working",
