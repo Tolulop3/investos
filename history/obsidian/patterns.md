@@ -7,14 +7,14 @@ tags: [investos, patterns, weekly]
 
 ## Regime Drift
 - ✅ Regime stable — no drift signals
-- Breadth (200MA): 70.4%  (+1.11%/day)
-- Sharpe: -0.263  (+0.039/day)
+- Breadth (200MA): 69.0%  (+0.91%/day)
+- Sharpe: -0.257  (+0.040/day)
 
 ## Ticker Streaks (appeared 3+ days in picks)
 - **TGT** — 11d streak, avg score 86.4
 - **BAM.TO** — 8d streak, avg score 100.0
 - **HLT** — 7d streak, avg score 99.6
-- **SU.TO** — 4d streak, avg score 74.7
+- **SU.TO** — 4d streak, avg score 74.9
 - **ABBV** — 4d streak, avg score 100.0
 - **L.TO** — 4d streak, avg score 100.0
 - **V** — 4d streak, avg score 100.0
@@ -31,7 +31,7 @@ tags: [investos, patterns, weekly]
 - 📈 **RTX** +13.1 pts/day  (50.0 → 76.1)
 
 ## ⚠️ Sector Concentration Risk
-- **UNKNOWN**: 66.7% of recent picks (14 picks) — HIGH_CONCENTRATION
+- **UNKNOWN**: 65.2% of recent picks (15 picks) — HIGH_CONCENTRATION
 
 ## Signal Watchlist (top 10)
 | Ticker | Action | Streak | Velocity | PF |
