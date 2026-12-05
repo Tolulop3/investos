@@ -1,8 +1,8 @@
 ---
 ticker: CVX
-updated: 2026-12-04
-streak_days: 3
-score_now: 78.8
+updated: 2026-12-05
+streak_days: 4
+score_now: 77.8
 velocity: 0
 pf_30d: 0.08
 picks_30d: 6
@@ -12,9 +12,9 @@ tags: [investos, ticker, pattern]
 # CVX — Pattern Log
 
 ## Streak
-Appeared in picks **3 of last 7 days**.
-Avg score: 78.8
-Dates: 2026-12-02, 2026-12-03, 2026-12-04
+Appeared in picks **4 of last 7 days**.
+Avg score: 77.8
+Dates: 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-05
 
 ## Recent Performance (last 30d)
 Profit Factor: **0.08** 🔴  |  n=6 picks
