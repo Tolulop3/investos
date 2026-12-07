@@ -93,6 +93,62 @@ def _entry_hash(entry, prev_hash):
     return _sha256(payload)
 
 
+def _earnings_context(raw, signal_date_str):
+    """
+    Phase 0 / R13 logging helper: normalise the screener's next_earnings
+    value ("Aug 12, 2026" / "N/A" / epoch seconds) into
+    (ISO date string, days from signal date). Defensive by design — any
+    failure returns (None, None); a logging failure must never break a run.
+    (Same helper as outcome_tracker._earnings_context — the two durable
+    records must carry identical earnings context.)
+    """
+    try:
+        if raw is None:
+            return None, None
+        if isinstance(raw, (int, float)):
+            ed = datetime.fromtimestamp(raw).date()
+        else:
+            s = str(raw).strip()
+            if not s or s.upper() == "N/A":
+                return None, None
+            ed = None
+            for fmt in ("%b %d, %Y", "%B %d, %Y", "%Y-%m-%d"):
+                try:
+                    ed = datetime.strptime(s, fmt).date()
+                    break
+                except ValueError:
+                    continue
+            if ed is None:
+                ed = datetime.strptime(s[:10], "%Y-%m-%d").date()
+        sd = datetime.strptime(signal_date_str, "%Y-%m-%d").date()
+        return ed.isoformat(), (ed - sd).days
+    except Exception:
+        return None, None
+
+
+def _pattern_layer_flag(pick):
+    """
+    Phase 0 / R13 logging: did the intelligence (pattern) layer touch this
+    pick's score? (velocity_boost / decay_penalty, set by
+    intelligence_layers.py before logging.) None when neither field is
+    present — "not captured upstream" must not read as "no touch".
+    """
+    try:
+        if "velocity_boost" not in pick and "decay_penalty" not in pick:
+            return None
+        boosted   = (pick.get("velocity_boost") or 0) > 0
+        penalised = (pick.get("decay_penalty") or 0) > 0
+        if boosted and penalised:
+            return "boost+penalty"
+        if boosted:
+            return "boost"
+        if penalised:
+            return "penalty"
+        return "no_touch"
+    except Exception:
+        return None
+
+
 # ════════════════════════════════════════════════════════════════════════════
 # STEP 1 — Append signals
 # ════════════════════════════════════════════════════════════════════════════
@@ -141,6 +197,14 @@ def append_signals(picks, regime=None, news_signals=None, run_time=None):
         data      = pick.get("data", {})
         pick_meta = get_pick_data(pick)
 
+        # Phase 0 / R13: earnings context + pattern-layer flag at signal
+        # time (logging-only, context fields — not part of the entry hash;
+        # computed defensively, never raises).
+        _ne_iso, _ne_days = _earnings_context(
+            data.get("next_earnings") or pick_meta.get("next_earnings"),
+            date_str)
+        _pattern_layer = _pattern_layer_flag(pick)
+
         # Attribution: which signal layers contributed to this pick
         attribution = []
         ml_prob = pick.get("ml_prob", 0) or 0
@@ -182,6 +246,15 @@ def append_signals(picks, regime=None, news_signals=None, run_time=None):
             "regime_at_signal": regime_state,
             "news_active":      active_news,
             "attribution":      attribution,
+            # Phase 0 / R13: earnings context at signal time. The screener
+            # fetches next_earnings but this ledger never persisted it —
+            # the gap that made the Nov 2026 gate's earnings slice
+            # unexecutable. None/None when the screener had no date.
+            "next_earnings":    _ne_iso,
+            "days_to_earnings": _ne_days,
+            # Phase 0 / R13: pattern-layer flag (boost / penalty /
+            # boost+penalty / no_touch / None). See _pattern_layer_flag().
+            "pattern_layer":    _pattern_layer,
             "rs_rating":        rs,
             "sector":           data.get("sector", ""),
             "market":           "CA" if str(ticker).endswith(".TO") else "US",

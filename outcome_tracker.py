@@ -426,6 +426,61 @@ def save_outcomes(outcomes):
         json.dump(outcomes, f, indent=2, default=str)
 
 
+def _earnings_context(raw, signal_date_str):
+    """
+    Phase 0 / R13 logging helper: normalise the screener's next_earnings
+    value ("Aug 12, 2026" / "N/A" / epoch seconds) into
+    (ISO date string, days from signal date). Defensive by design — any
+    failure returns (None, None); a logging failure must never break a run.
+    """
+    try:
+        if raw is None:
+            return None, None
+        if isinstance(raw, (int, float)):
+            ed = datetime.fromtimestamp(raw).date()
+        else:
+            s = str(raw).strip()
+            if not s or s.upper() == "N/A":
+                return None, None
+            ed = None
+            for fmt in ("%b %d, %Y", "%B %d, %Y", "%Y-%m-%d"):
+                try:
+                    ed = datetime.strptime(s, fmt).date()
+                    break
+                except ValueError:
+                    continue
+            if ed is None:
+                ed = datetime.strptime(s[:10], "%Y-%m-%d").date()
+        sd = datetime.strptime(signal_date_str, "%Y-%m-%d").date()
+        return ed.isoformat(), (ed - sd).days
+    except Exception:
+        return None, None
+
+
+def _pattern_layer_flag(pick):
+    """
+    Phase 0 / R13 logging: did the intelligence (pattern) layer touch this
+    pick's score? Derived from fields intelligence_layers.py sets on the
+    pick before logging (velocity_boost / decay_penalty). Returns None
+    when neither field is present at all — "not captured upstream" must
+    not be misread as "no touch".
+    """
+    try:
+        if "velocity_boost" not in pick and "decay_penalty" not in pick:
+            return None
+        boosted   = (pick.get("velocity_boost") or 0) > 0
+        penalised = (pick.get("decay_penalty") or 0) > 0
+        if boosted and penalised:
+            return "boost+penalty"
+        if boosted:
+            return "boost"
+        if penalised:
+            return "penalty"
+        return "no_touch"
+    except Exception:
+        return None
+
+
 def log_picks(picks, run_time=None, regime=None, unified_regime=None,
               macro_regime=None, market_breadth_50ma=None,
               run_type=None, run_id=None):
@@ -482,6 +537,11 @@ def log_picks(picks, run_time=None, regime=None, unified_regime=None,
             continue
 
         d = pick.get("data", {})
+
+        # Phase 0 / R13: earnings context + pattern-layer flag at signal
+        # time (logging-only; computed defensively, never raises).
+        _ne_iso, _ne_days = _earnings_context(d.get("next_earnings"), date_str)
+        _pattern_layer = _pattern_layer_flag(pick)
 
         # ── ML feature snapshot — captured at signal time ─────────────────
         # These are the exact fields ml_retrainer.py needs.
@@ -549,6 +609,20 @@ def log_picks(picks, run_time=None, regime=None, unified_regime=None,
             "insider_adjustment":     float((pick.get("insider_signal") or {}).get("adjustment", 0) or 0),
             "insider_form4_count":    int((pick.get("insider_signal") or {}).get("form4_count", 0) or 0),
             "insider_scoring_source": (pick.get("insider_signal") or {}).get("scoring_source", ""),
+
+            # ── Earnings context at signal time (Phase 0 / R13) ──────────
+            # The screener fetches next_earnings into pick["data"] and
+            # signal_quality.py uses it transiently (earnings filter), but
+            # this snapshot never persisted it — which is why the Nov 2026
+            # gate's earnings slice was unexecutable. ISO date + days from
+            # signal date; both None when the screener had no date ("N/A").
+            "next_earnings":    _ne_iso,
+            "days_to_earnings": _ne_days,
+
+            # ── Pattern-layer attribution at signal time (Phase 0 / R13) ─
+            # boost / penalty / boost+penalty / no_touch / None (not
+            # captured upstream). See _pattern_layer_flag().
+            "pattern_layer":    _pattern_layer,
 
             # ── ML features: market context at signal time ─────────────────
             "regime":              regime_str,
