@@ -32,7 +32,7 @@ tags: [investos, weekly, performance]
 | 2026-12-03 | -0.286 | -0.431 | improving |
 | 2026-12-04 | -0.257 | -0.389 | improving |
 | 2026-12-05 | -0.257 | -0.349 | improving |
-| 2026-12-08 | -0.24 | -0.311 | improving |
+| 2026-12-08 | -0.212 | -0.307 | improving |
 
 ## Pick Quality by Macro Signal (min 5 picks)
 | Signal | n | WR | PF | Status |
