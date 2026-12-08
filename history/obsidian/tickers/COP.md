@@ -1,6 +1,6 @@
 ---
 ticker: COP
-updated: 2026-12-05
+updated: 2026-12-08
 streak_days: 3
 score_now: 68.9
 velocity: 0

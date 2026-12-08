@@ -1,6 +1,6 @@
 ---
 ticker: CVX
-updated: 2026-12-05
+updated: 2026-12-08
 streak_days: 4
 score_now: 77.8
 velocity: 0
