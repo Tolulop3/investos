@@ -44,8 +44,8 @@ tags: [investos, patterns, weekly]
 | BKNG | 🟡 WATCH | 0d | +17.1 | — |
 | GE | 🟡 WATCH | 0d | -16.6 | — |
 | TGT | 🟡 WATCH | 7d | — | 8.74 |
-| GS | 🟡 WATCH | 0d | -15.0 | — |
 | HLT | 🔴 AVOID | 5d | -5.0 | 0.54 |
+| GS | 🟡 WATCH | 0d | -15.0 | — |
 
 ## 📉 Alpha Half-Life Monitor (90–100 tier, monthly WR)
 - Status: **🚨 ALERT** (flag if 2 consecutive months < 45.0%)
