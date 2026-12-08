@@ -277,6 +277,12 @@ def fetch_ticker_full(ticker, retries=2):
 
             closes  = hist["Close"].dropna().tolist()
             volumes = hist["Volume"].dropna().tolist()
+            # Reporting only (universe publish): the date of the last bar
+            # the price came from. No scoring input changes.
+            try:
+                price_date = str(hist["Close"].dropna().index[-1].date())
+            except Exception:
+                price_date = None
 
             if len(closes) < 5:
                 time.sleep(0.5)
@@ -406,6 +412,7 @@ def fetch_ticker_full(ticker, retries=2):
             return {
                 "ticker":           ticker,
                 "price":            round(price, 2),
+                "price_date":       price_date,
                 "day_chg_pct":      round(day_chg_pct, 2),
                 "perf_30d":         round(perf_30d, 2),
                 "perf_90d":         round(perf_90d, 2),
@@ -1305,6 +1312,15 @@ def run_full_screen(max_tickers=None, verbose=True, strategy_profile=None):
         "failed_tickers":  failed,
         "dropped":         dropped,
         "drop_counts":     drop_counts,
+
+        # Reporting only (universe publish): the run's own fetched price
+        # for every name that returned data, scored or not — so the
+        # universe export can show a price for unscored names without a
+        # second data pull. No scoring input changes.
+        "universe_prices": {d["ticker"]: {"price":      d.get("price"),
+                                          "price_date": d.get("price_date"),
+                                          "day_chg_pct": d.get("day_chg_pct")}
+                            for d in raw_data if d.get("ticker")},
 
         # TOP 5 per bucket — these are YOUR independent picks
         "FHSA_top5":         fhsa_candidates[:5],

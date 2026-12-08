@@ -1,0 +1,674 @@
+"""
+Universe publish — full-universe daily exports for the two storefronts.
+
+Tolulope's ruling (2026-12-07): "the engine should be able to publish n
+score every one scored, n for the ones not scored, give live price etc
+but not a score."
+
+The daily brief only ever carried the day's surfaced picks, so the Vett
+landing lookup could only search the ~57 names in the brief's lists, and
+the Sabi board had to be assembled lane-side. This module makes the
+ENGINE publish the full universe it already works with, in the same run
+and from the same scoring pass:
+
+  universe_na.json   — every name in the NA screener universe (US + TSX).
+                       Vett is North America only: NGX names never appear.
+  universe_ngx.json  — every name in the NGX feed universe (the day's
+                       tradelines price list ∪ the engine's NGX_ALL).
+
+Per name: ticker, market, scored_today. Scored names carry score + band.
+Unscored names carry the run's own latest price + price date + a plain
+reason code — and NEVER a score or a band.
+
+Publishing only: nothing here feeds back into scoring, the brief, the
+signal ledger, or any gate. Written at repo root by run_daily.py; the
+daily workflow's existing `git add -A` commit publishes them to GitHub
+Pages alongside latest_brief.json.
+"""
+
+import json
+import re
+from datetime import datetime
+
+# Vett's published score bands (landing + extension card).
+def na_band(score):
+    if score is None:
+        return None
+    if score >= 75:
+        return "Investigate"
+    if score >= 50:
+        return "Watch"
+    return "Pass"
+
+
+# Sabi's conditions language (the live board's wording: 55/100 renders as
+# "Mixed conditions"). Same 75 / 50 cut points, conditions labels.
+def ngx_band(score):
+    if score is None:
+        return None
+    if score >= 75:
+        return "Strong conditions"
+    if score >= 50:
+        return "Mixed conditions"
+    return "Weak conditions"
+
+
+_NA_REASON_CODES = {
+    "fetch":        "no_price_data",
+    "below_floor":  "below_score_floor",
+    "hard_filter":  "filtered_out",
+    "sector_cap":   "sector_cap",
+    "unclassified": "no_score_today",
+}
+
+
+def _na_tier(score):
+    """all_scores.json's tier cut points."""
+    if score >= 90:
+        return "90-100"
+    if score >= 75:
+        return "75-89"
+    if score >= 60:
+        return "60-74"
+    return "below-60"
+
+
+def _sanitise_reason(text):
+    """Strip every numeral from a drop-reason detail before it is
+    published. The screener's reasons embed numbers — worst case the
+    sub-floor score itself ("FHSA score 38 < 45"), which would leak a
+    score onto a no-score card. Volumes, drawdowns and floors go too:
+    the public reason carries words, the reason_code carries the kind.
+    """
+    if not text:
+        return text
+    t = str(text)
+    t = re.sub(r"\d[\d,\.]*", "", t)            # every numeral out
+    t = t.replace("%", "")
+    t = re.sub(r"[<>]=?\s*(?=·|\||$)", "", t)   # dangling comparisons
+    t = re.sub(r":\s*(?=·|\||$)", "", t)        # dangling label colons
+    t = re.sub(r"\s+", " ", t)
+    t = re.sub(r"\s+([·|])", r"\1", t)
+    t = re.sub(r"([·|])\s*([·|])", r"\1", t)
+    return t.strip(" ·|:,")
+
+
+def _row(ticker, market, scored, score=None, band=None, sector=None,
+         price=None, price_date=None, reason_code=None, reason_detail=None,
+         tier=None, score_raw=None, score_public=None, layer_state=None,
+         engine_source=None):
+    row = {
+        "ticker":        ticker,
+        "market":        market,
+        "scored_today":  bool(scored),
+        "score":         score if scored else None,
+        "band":          band if scored else None,
+        "tier":          tier if scored else None,
+        "sector":        sector,
+        "price":         price,
+        "price_date":    price_date,
+        "reason_code":   None if scored else reason_code,
+        "reason_detail": None if scored else reason_detail,
+    }
+    if engine_source is not None:
+        # Hybrid Public Score v1 fields (NA rows only — the NGX export
+        # carries none of these; see the build note). Unscored rows get
+        # the keys with null scores: no score field ever carries a
+        # value on a no-score row.
+        row["score_raw"]    = score_raw if scored else None
+        row["score_public"] = score_public if scored else None
+        row["layer_state"]  = layer_state if scored else None
+        row["engine_source"] = engine_source
+    return row
+
+
+def build_universe_na(screener, scored_map=None, public_scores=None,
+                      etf_scored=None):
+    """Full NA universe export from the run's own screener results.
+
+    Scored set = all_scores.json's own map when the caller passes it
+    (run_daily passes the exact dict it just wrote to all_scores.json —
+    single source, no second scoring path); the bucket union is only a
+    fallback for callers without it. Unscored set = the same dropped
+    dict screen_drops.json serializes. Prices come from
+    screener["universe_prices"] — the prices this run already fetched —
+    never a second pull.
+    """
+    from pick_utils import get_pick_sector
+
+    prices = screener.get("universe_prices", {}) or {}
+
+    if scored_map is not None:
+        scored = {t: {"score":  round(float(v["score"]), 1),
+                      "sector": v.get("sector") or "Unknown",
+                      "tier":   v.get("tier") or _na_tier(float(v["score"]))}
+                  for t, v in scored_map.items()
+                  if isinstance(v, dict) and v.get("score") is not None}
+    else:
+        scored = {}
+        for bucket in ("FHSA_all", "TFSA_core_all", "TFSA_income_all",
+                       "TFSA_swing_all"):
+            for pick in screener.get(bucket, []) or []:
+                ticker = pick.get("ticker")
+                if not ticker:
+                    continue
+                try:
+                    score = float(pick.get("score", 0) or 0)
+                except (TypeError, ValueError):
+                    continue
+                if ticker not in scored or score > scored[ticker]["score"]:
+                    scored[ticker] = {
+                        "score":  round(score, 1),
+                        "sector": get_pick_sector(pick) or "Unknown",
+                        "tier":   _na_tier(score),
+                    }
+
+    dropped = screener.get("dropped", {}) or {}
+    failed  = set(screener.get("failed_tickers", []) or [])
+
+    tickers = set(scored) | set(dropped) | failed | set(prices)
+    rows = []
+    for ticker in sorted(tickers):
+        # Vett is North America only — the NA screener holds no NGX
+        # names by construction; this guard keeps it that way even if
+        # the universe source ever changes.
+        if ticker.upper().endswith(".LG"):
+            continue
+        market = "TSX" if ticker.upper().endswith(".TO") else "US"
+        pdata  = prices.get(ticker, {}) or {}
+        price  = pdata.get("price")
+        pdate  = pdata.get("price_date")
+        if ticker in scored:
+            s = scored[ticker]
+            ps = (public_scores or {}).get(ticker)
+            if ps:
+                # Hybrid Public Score v1: the headline score is the
+                # public (layer-adjusted) number; band follows it.
+                # tier stays the raw all_scores tier.
+                rows.append(_row(
+                    ticker, market, True, score=ps["score_public"],
+                    band=na_band(ps["score_public"]), sector=s["sector"],
+                    tier=s.get("tier"), price=price, price_date=pdate,
+                    score_raw=ps["score_raw"],
+                    score_public=ps["score_public"],
+                    layer_state=ps["layer_state"],
+                    engine_source=ps.get("engine_source", "screener")))
+            else:
+                rows.append(_row(
+                    ticker, market, True, score=s["score"],
+                    band=na_band(s["score"]), sector=s["sector"],
+                    tier=s.get("tier"), price=price, price_date=pdate,
+                    score_raw=s["score"], score_public=s["score"],
+                    layer_state=None, engine_source="screener"))
+        else:
+            drop = dropped.get(ticker, {}) or {}
+            stage = drop.get("stage") or ("fetch" if ticker in failed
+                                          else "unclassified")
+            rows.append(_row(
+                ticker, market, False, price=price, price_date=pdate,
+                reason_code=_NA_REASON_CODES.get(stage, "no_score_today"),
+                reason_detail=_sanitise_reason(drop.get("reason")),
+                engine_source="screener"))
+
+    # ETF union: etf_signals.scored is a separate engine whose names
+    # mostly never enter all_scores (42 of 47 on 2026-12-08). An ETF
+    # carries its ETF-engine score as its public score — the stock
+    # layers are never run on ETFs — marked engine_source="etf_engine"
+    # with layer_state "none_available". A name the screener scored
+    # keeps its screener row; a name the screener DROPPED but the ETF
+    # engine scored has its unscored row upgraded to the ETF row (it
+    # was scored today — by the other engine).
+    by_ticker = {r["ticker"]: r for r in rows}
+    for entry in etf_scored or []:
+        ticker = entry.get("ticker")
+        if not ticker or ticker.upper().endswith(".LG"):
+            continue
+        existing = by_ticker.get(ticker)
+        if existing is not None and existing["scored_today"]:
+            continue
+        try:
+            esc = round(float(entry.get("score")), 1)
+        except (TypeError, ValueError):
+            continue
+        market = "TSX" if ticker.upper().endswith(".TO") else "US"
+        etf_row = _row(
+            ticker, market, True, score=esc, band=na_band(esc),
+            sector=entry.get("sector_signal") or entry.get("sector"),
+            price=entry.get("price"), price_date=entry.get("price_date"),
+            tier=_na_tier(esc), score_raw=esc, score_public=esc,
+            layer_state="none_available", engine_source="etf_engine")
+        if existing is not None:
+            rows[rows.index(existing)] = etf_row
+        else:
+            rows.append(etf_row)
+        by_ticker[ticker] = etf_row
+
+    rows.sort(key=lambda r: (not r["scored_today"],
+                             -(r["score"] or 0), r["ticker"]))
+    return {
+        "market":        "NA",
+        "generated_at":  datetime.now().isoformat(),
+        "universe_size": len(rows),
+        "scored_count":  sum(1 for r in rows if r["scored_today"]),
+        "unscored_count": sum(1 for r in rows if not r["scored_today"]),
+        "names":         rows,
+    }
+
+
+# ════════════════════════════════════════════════════════════════════
+# Hybrid Public Score v1
+#
+# Tolulope's ruling (2026-12-07): one public number per ticker = the
+# raw screener score (all_scores) adjusted by the SAME layer effects
+# the brief pipeline applies to picks — news, insider, RS, velocity,
+# decay — with all account/portfolio machinery excluded. Mechanism and
+# per-layer feasibility: ~/workspace/investos/
+# Hybrid_PublicScore_Build_2026-12-07.md.
+#
+# The chain reuses the pipeline's own functions (apply_rs_to_picks,
+# apply_score_velocity_weight, apply_score_decay) on synthetic copies —
+# nothing here mutates a live pick object, and nothing feeds back
+# into scoring, the brief, or any gate.
+# ════════════════════════════════════════════════════════════════════
+
+# run_daily.apply_news_to_screener's yfinance-sector → macro-sector
+# map. The sector-headwind penalty is the one layer effect the
+# pipeline does not record as a numeric field (it goes straight into
+# the pick's score), so the builder re-derives it from the same map,
+# the same thresholds and the run's own sector_sentiment.
+_NEWS_SECTOR_MAP = {
+    "Communication Services": "TELECOM",
+    "Industrials":            "AIRLINES",
+    "Consumer Discretionary": "CONSUMER_DISCRETIONARY",
+    "Consumer Cyclical":      "CONSUMER_DISCRETIONARY",
+    "Materials":              "CANADIAN_MATERIALS",
+    "Energy":                 "OIL",
+    "Utilities":              "CANADIAN_UTILITIES",
+    "Financials":             "CANADIAN_BANKS",
+    "Real Estate":            "CANADIAN_REITS",
+}
+
+
+def _news_sector_penalty(yf_sector, sector_sentiment):
+    macro = _NEWS_SECTOR_MAP.get(yf_sector or "")
+    if not macro or not sector_sentiment:
+        return 0
+    net = (sector_sentiment.get(macro, {}) or {}).get("net_score", 0) or 0
+    if net <= -300:
+        return -12
+    if net <= -200:
+        return -8
+    if net <= -100:
+        return -5
+    return 0
+
+
+def _clamp100(x):
+    return max(0.0, min(100.0, x))
+
+
+def compute_public_scores(scored_map, canonical_picks=None, *,
+                          news_analysis=None, insider_scores=None,
+                          rs_ratings=None, score_history=None):
+    """Public Score v1 for every scored NA name.
+
+    scored_map: all_scores' own dict (ticker → {score, sector, tier});
+    meta entries are skipped. canonical_picks: ticker → the name's
+    pick object from the run's *_all buckets (sector, category and the
+    recorded news_adjustment are read from it via pick_utils — never
+    raw key access). Returns {ticker: {score_raw, score_public,
+    layer_state, engine_source, layer_deltas}}.
+    """
+    from pick_utils import get_pick_sector, get_pick_category
+    from intelligence_layers import apply_rs_to_picks, apply_score_decay
+    from risk_engine import apply_score_velocity_weight
+
+    canonical_picks = canonical_picks or {}
+    ticker_adj = (news_analysis or {}).get("ticker_adjustments", {}) or {}
+    sector_sent = (news_analysis or {}).get("sector_sentiment", {}) or {}
+
+    out = {}
+    for ticker, v in (scored_map or {}).items():
+        if not isinstance(v, dict) or v.get("score") is None:
+            continue  # all_scores meta entries (generated_at, ...)
+        raw = round(float(v["score"]), 1)
+        pick = canonical_picks.get(ticker) or {}
+        yf_sector = get_pick_sector(pick) if pick else v.get("sector")
+        category = get_pick_category(pick) if pick else ""
+
+        deltas = {}
+        had_data = {"news": False, "insider": False, "rs": False,
+                    "velocity": False, "decay": False}
+        running = raw
+
+        # ── Stage 1: news (ticker adjustment + sector headwind) ──
+        if news_analysis is not None:
+            had_data["news"] = True
+            adj = pick.get("news_adjustment")
+            if adj is None:
+                adj = (ticker_adj.get(ticker, {}) or {}).get(
+                    "adjustment", 0) or 0
+                adj = max(-15, min(15, adj))
+            d = adj + _news_sector_penalty(yf_sector, sector_sent)
+            if d:
+                deltas["news"] = d
+            running = _clamp100(running + d)
+
+        # ── Stage 2: insider (engine's own cap, ±10) ──
+        if insider_scores is not None and ticker in insider_scores:
+            had_data["insider"] = True
+            raw_adj = (insider_scores.get(ticker) or {}).get(
+                "adjustment", 0) or 0
+            d = max(-10, min(10, raw_adj))
+            if d:
+                deltas["insider"] = d
+            running = _clamp100(running + d)
+
+        # ── Stages 3–5 on a synthetic copy (live objects untouched) ──
+        # reasons / conviction_signals are copied from the real pick:
+        # apply_score_decay picks its half-life from their text, so an
+        # empty list would silently change the penalty.
+        copy_pick = {
+            "ticker": ticker,
+            "score": running,
+            "data": dict(pick.get("data") or {"sector": yf_sector}),
+            "pick": dict(pick.get("pick") or
+                         ({"category": category} if category else {})),
+            "reasons": list(pick.get("reasons") or []),
+            "flags": list(pick.get("flags") or []),
+            "conviction_signals": list(pick.get("conviction_signals")
+                                       or []),
+        }
+
+        # ── Stage 3: RS — the pipeline's own function ──
+        if rs_ratings is not None and ticker in rs_ratings:
+            had_data["rs"] = True
+            before = copy_pick["score"]
+            apply_rs_to_picks([copy_pick], rs_ratings)
+            d = round(copy_pick["score"] - before, 1)
+            if d:
+                deltas["rs"] = d
+            running = copy_pick["score"]
+
+        # ── Stages 4–5: velocity + decay (history-bound layers) ──
+        if score_history is not None:
+            recs = score_history.get(ticker, []) or []
+            if len(recs) >= 3:
+                had_data["velocity"] = True
+                before = copy_pick["score"]
+                apply_score_velocity_weight([copy_pick], score_history)
+                d = round(copy_pick["score"] - before, 1)
+                if d:
+                    deltas["velocity"] = d
+                running = copy_pick["score"]
+
+                had_data["decay"] = True
+                before = copy_pick["score"]
+                apply_score_decay([copy_pick], score_history)
+                d = round(copy_pick["score"] - before, 1)
+                if d:
+                    deltas["decay"] = d
+                running = copy_pick["score"]
+
+        public = round(_clamp100(running), 1)
+        pos = any(d > 0 for d in deltas.values())
+        neg = any(d < 0 for d in deltas.values())
+        if not any(had_data.values()):
+            state = "none_available"
+        elif pos and neg:
+            state = "boost+penalty"
+        elif pos:
+            state = "boost"
+        elif neg:
+            state = "penalty"
+        else:
+            state = "no_touch"
+
+        out[ticker] = {
+            "score_raw": raw,
+            "score_public": public,
+            "layer_state": state,
+            "engine_source": "screener",
+            "layer_deltas": deltas,
+        }
+    return out
+
+
+def append_public_score_log(payload, path="public_score_log.json"):
+    """Append one run's public scores to the durable grading log.
+
+    One block per run ({date, generated_at, scores: [{ticker,
+    score_raw, score_public, layer_state}]}), appended in run order;
+    a re-save of the same run (same generated_at) is not double
+    logged. Starts at go-live — no backfill. Graders resolve each
+    date from its blocks the same way outcomes grade picks.
+    """
+    scores = [{
+        "ticker":       r["ticker"],
+        "score_raw":    r.get("score_raw"),
+        "score_public": r.get("score_public"),
+        "layer_state":  r.get("layer_state"),
+    } for r in payload.get("names", []) if r.get("scored_today")]
+    block = {
+        "date":         (payload.get("generated_at") or "")[:10],
+        "generated_at": payload.get("generated_at"),
+        "scores":       scores,
+    }
+    try:
+        with open(path) as f:
+            log = json.load(f)
+        if not isinstance(log, dict) or "entries" not in log:
+            log = {"entries": []}
+    except Exception:
+        log = {"entries": []}
+    if any(e.get("generated_at") == block["generated_at"]
+           for e in log["entries"]):
+        return path
+    log["entries"].append(block)
+    with open(path, "w") as f:
+        json.dump(log, f, indent=2)
+    return path
+
+
+def build_demo_headlines(articles, scored_tickers, cap=25):
+    """Headlines for the Vett landing's live-news demo: from the run's
+    OWN fetched article set (news_articles.json, retained by
+    news_analyzer), the headlines that mention at least one
+    scored-universe ticker. Headlines only — title, source, date and
+    the tickers mentioned; no article bodies, source-attributed.
+
+    Mention rule (precision first — a wrong ticker on the demo is
+    worse than a missed one):
+      - $TICKER cashtags always count;
+      - bare symbols count only for tickers of length >= 3, matched
+        case-sensitively on word boundaries (headlines print tickers
+        uppercase); a .TO name also matches its base symbol, and a
+        base symbol shared by a US and a .TO listing attributes to
+        both (same company, both scored); the full .TO form itself
+        (SU.TO) always counts — the suffix makes it unambiguous;
+      - 1–2 letter tickers count ONLY as $cashtags (O, V, C, MA…
+        are ordinary words too often to match bare).
+    Feed order is preserved (fetch order), titles deduped, capped.
+    """
+    scored = {t for t in (scored_tickers or []) if t}
+    bare_ok = {}
+    for t in scored:
+        if t.upper().endswith(".TO"):
+            bare_ok.setdefault(t, []).append(t)   # full form is unambiguous
+            base = t[:-3]
+        else:
+            base = t
+        if len(base) >= 3:
+            bare_ok.setdefault(base, []).append(t)
+    bare_re = None
+    if bare_ok:
+        bare_re = re.compile(
+            r"\b(" + "|".join(sorted((re.escape(b) for b in bare_ok),
+                                     key=len, reverse=True)) + r")\b")
+    cash_re = re.compile(r"\$([A-Za-z]{1,5}(?:\.TO)?)\b")
+
+    out, seen = [], set()
+    for art in articles or []:
+        title = (art.get("title") or "").strip()
+        if not title or title in seen:
+            continue
+        found = set()
+        for m in cash_re.finditer(title):
+            sym = m.group(1).upper()
+            if sym in scored:
+                found.add(sym)
+            elif sym + ".TO" in scored:
+                found.add(sym + ".TO")
+        if bare_re is not None:
+            for m in bare_re.finditer(title):
+                found.update(bare_ok[m.group(1)])
+        if not found:
+            continue
+        seen.add(title)
+        out.append({
+            "title":   title,
+            "source":  art.get("source", ""),
+            "date":    art.get("date", ""),
+            "tickers": sorted(found),
+        })
+        if len(out) >= cap:
+            break
+    return {
+        "generated_at":      datetime.now().isoformat(),
+        "articles_scanned":  len(articles or []),
+        "count":             len(out),
+        "headlines":         out,
+    }
+
+
+def build_universe_ngx(ngx_result, full_table=None, history=None):
+    """Full NGX universe export from the run's own NGX pass + feed table.
+
+    Scored set, in order of authority:
+      1. The run's own all_scored list (brief.ngx) — verbatim scores,
+         post price-blend and breadth dampening.
+      2. Other names in the day's feed table with enough price history
+         for the price blend (>= 50 closes, so the MA50 read exists):
+         the read is computed with the engine's own score_ngx_macro +
+         blend_price_with_macro, the same construction the Sabi board
+         already renders lane-side. The day's breadth dampening is
+         applied in the same order run_ngx_screen applies it.
+    Everything else is unscored: price + date + plain reason, no score.
+    """
+    from ngx_screener import NGX_ALL, NGX_SECTOR_MAP, score_ngx_macro
+    from ngx_price_engine import blend_price_with_macro
+    from ngx_price_tradelines import _build_price_data
+
+    if full_table is None:
+        try:
+            from ngx_price_tradelines import last_full_table
+            full_table = last_full_table()
+        except Exception:
+            full_table = ({}, None)
+    table_rows, table_date = full_table or ({}, None)
+
+    if history is None:
+        try:
+            with open("ngx_history.json") as f:
+                history = json.load(f)
+        except Exception:
+            history = {}
+    history = history or {}
+
+    # The day's market snapshot (the run's own cache) drives the same
+    # breadth dampening run_ngx_screen applies to its scored list.
+    dampen = False
+    try:
+        with open("ngx_price_cache.json") as f:
+            market = json.load(f).get("prices", {}).get("__market__", {}) \
+                .get("data", {})
+        dampen = (market.get("adv_dec_ratio") or 0.5) < 0.30
+    except Exception:
+        market = {}
+
+    regime      = ngx_result.get("macro_regime", "NORMAL")
+    macro_score = ngx_result.get("macro_score", 0) or 0
+    fx_stress   = ngx_result.get("fx_stress", 0) or 0
+    price_mode  = ngx_result.get("data_mode") == "PRICE"
+
+    scored = {}
+    for entry in ngx_result.get("all_scored", []) or []:
+        ticker = entry.get("ticker")
+        if not ticker:
+            continue
+        pdata = entry.get("price_data") or {}
+        price = pdata.get("close")
+        pdate = table_date
+        if price is None:
+            series = history.get(ticker.replace(".LG", ""), [])
+            if series:
+                pdate, price = series[-1][0], series[-1][1]
+        scored[ticker] = _row(
+            ticker, "NGX", True, score=entry.get("score"),
+            band=ngx_band(entry.get("score")),
+            sector=entry.get("sector"), price=price, price_date=pdate)
+
+    universe = set(scored) | set(NGX_ALL)
+    for sym in table_rows:
+        universe.add(sym.upper() + ".LG")
+
+    rows = []
+    for ticker in sorted(universe):
+        if ticker in scored:
+            rows.append(scored[ticker])
+            continue
+        sym    = ticker.replace(".LG", "")
+        trow   = table_rows.get(sym)
+        series = history.get(sym, [])
+        price  = trow.get("close") if trow else None
+        pdate  = table_date if trow else None
+        if price is None and series:
+            pdate, price = series[-1][0], series[-1][1]
+
+        if price_mode and trow and len(series) >= 50:
+            pdata = _build_price_data(trow, table_date, series)
+            macro, _, _ = score_ngx_macro(ticker, 2, regime,
+                                          macro_score, fx_stress)
+            if dampen:
+                macro = max(0, round(macro * 0.90, 1))
+            blended, _ = blend_price_with_macro(macro, pdata, ticker)
+            rows.append(_row(
+                ticker, "NGX", True, score=blended,
+                band=ngx_band(blended),
+                sector=NGX_SECTOR_MAP.get(ticker, "unknown"),
+                price=pdata.get("close"), price_date=table_date))
+        elif not trow:
+            rows.append(_row(ticker, "NGX", False, price=price,
+                             price_date=pdate,
+                             reason_code="no_price_today",
+                             reason_detail="Not in today's NGX price list"))
+        elif not price_mode:
+            rows.append(_row(ticker, "NGX", False, price=price,
+                             price_date=pdate,
+                             reason_code="no_score_today",
+                             reason_detail="Price feed inactive in this run"))
+        else:
+            rows.append(_row(ticker, "NGX", False, price=price,
+                             price_date=pdate,
+                             reason_code="insufficient_history",
+                             reason_detail=f"Only {len(series)} sessions of "
+                                           "price history so far — a scored "
+                                           "read needs 50"))
+
+    rows.sort(key=lambda r: (not r["scored_today"],
+                             -(r["score"] or 0), r["ticker"]))
+    return {
+        "market":        "NGX",
+        "generated_at":  datetime.now().isoformat(),
+        "price_date":    table_date,
+        "universe_size": len(rows),
+        "scored_count":  sum(1 for r in rows if r["scored_today"]),
+        "unscored_count": sum(1 for r in rows if not r["scored_today"]),
+        "names":         rows,
+    }
+
+
+def write_universe_file(payload, path):
+    with open(path, "w") as f:
+        json.dump(payload, f, indent=2)
+    return path

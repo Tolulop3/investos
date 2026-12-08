@@ -1029,6 +1029,21 @@ def run_daily(test_mode=False, dry_run=False):
     except Exception as _ase:
         print(f"  ⚠️  all_scores.json write failed: {_ase}")
 
+    # ── universe_na.json — full NA universe export (Vett) ─────────────
+    # Every screener-universe name: score + band when scored, the run's
+    # own price + a plain reason when not. Publishing only (see
+    # universe_publish.py); the workflow's commit ships it with the brief.
+    try:
+        from universe_publish import build_universe_na, write_universe_file
+        _una = build_universe_na(
+            screener,
+            scored_map=_all_scored if "_all_scored" in locals() else None)
+        write_universe_file(_una, "universe_na.json")
+        print(f"  🌐 universe_na.json: {_una['universe_size']} names "
+              f"({_una['scored_count']} scored / {_una['unscored_count']} unscored)")
+    except Exception as _une:
+        print(f"  ⚠️  universe_na.json write failed: {_une}")
+
     # ── 3b. Earnings-Date Filter ──────────────────────────────
     # signal_quality.py's is_near_earnings()/apply_earnings_filter() were
     # fully built and tested (module docstring: "the biggest single source
@@ -2252,6 +2267,63 @@ def run_daily(test_mode=False, dry_run=False):
     with open("latest_brief.json","w") as f:
         json.dump(brief, f, indent=2, default=str)
 
+    # ── Hybrid Public Score v1 — universe_na enrichment + log ─────
+    # Parallel published read (universe_publish.compute_public_scores):
+    # the raw all_scores snapshot plus this run's own layer effects
+    # (news / insider / RS / velocity / decay), account machinery
+    # excluded. Rewrites universe_na.json with the public-score fields
+    # and appends the run's public scores to public_score_log.json so
+    # the hybrid record can be graded like picks. Publishing only —
+    # nothing here feeds back into scoring, the brief, or any gate.
+    try:
+        from universe_publish import (build_universe_na as _buna2,
+                                      write_universe_file as _wuf2,
+                                      compute_public_scores as _cps,
+                                      append_public_score_log as _apsl)
+        _canon = {}
+        for _bkt in ("FHSA_all", "TFSA_core_all", "TFSA_income_all",
+                     "TFSA_swing_all"):
+            for _p in screener.get(_bkt, []) or []:
+                _t = _p.get("ticker")
+                if _t and _t not in _canon:
+                    _canon[_t] = _p
+        _pub = _cps(_all_scored if "_all_scored" in locals() else {},
+                    _canon,
+                    news_analysis=news,
+                    insider_scores=screener.get("insider_scores"),
+                    rs_ratings=(intel or {}).get("rs_ratings"),
+                    score_history=(intel or {}).get("history"))
+        _una2 = _buna2(
+            screener,
+            scored_map=_all_scored if "_all_scored" in locals() else None,
+            public_scores=_pub,
+            etf_scored=(etf_signals or {}).get("scored"))
+        _wuf2(_una2, "universe_na.json")
+        _apsl(_una2)
+        print(f"  🌐 universe_na.json (public score): "
+              f"{_una2['universe_size']} names, "
+              f"{sum(1 for v in _pub.values() if v['score_public'] != v['score_raw'])}"
+              f" layer-adjusted")
+        # Demo headlines: from this run's retained article index
+        # (news_articles.json), the headlines mentioning a scored
+        # name — the Vett landing's live-news demo scans this instead
+        # of the brief's macro-only top_headlines.
+        try:
+            from universe_publish import build_demo_headlines as _bdh
+            with open("news_articles.json") as _naf:
+                _articles = json.load(_naf).get("articles", [])
+            _scored_t = [r["ticker"] for r in _una2["names"]
+                         if r["scored_today"]]
+            _demo = _bdh(_articles, _scored_t)
+            _wuf2(_demo, "demo_headlines.json")
+            print(f"  📰 demo_headlines.json: {_demo['count']} "
+                  f"ticker headlines from {_demo['articles_scanned']} "
+                  f"articles")
+        except Exception as _dhe:
+            print(f"  ⚠️  demo_headlines.json write failed: {_dhe}")
+    except Exception as _pse:
+        print(f"  ⚠️  Public score enrichment failed: {_pse}")
+
     # ── DAILY HISTORY ARCHIVE ─────────────────────────────────
     try:
         os.makedirs("history", exist_ok=True)
@@ -2783,6 +2855,19 @@ if __name__ == "__main__":
                     with open("latest_brief.json","w") as _f:
                         json.dump(brief, _f, indent=2, default=str)
                 except Exception: pass
+                # universe_ngx.json — full NGX universe export (Sabi):
+                # the run's scored reads + every other feed name with
+                # price + date + plain reason, never a score. Same
+                # publishing-only terms as universe_na.json.
+                try:
+                    from universe_publish import (build_universe_ngx,
+                                                  write_universe_file)
+                    _ungx = build_universe_ngx(ngx_result)
+                    write_universe_file(_ungx, "universe_ngx.json")
+                    print(f"  🌐 universe_ngx.json: {_ungx['universe_size']} names "
+                          f"({_ungx['scored_count']} scored / {_ungx['unscored_count']} unscored)")
+                except Exception as _unge:
+                    print(f"  ⚠️  universe_ngx.json write failed: {_unge}")
             except Exception as _ngx_e:
                 import traceback as _tb
                 print(f"  ⚠️  NGX engine error: {_ngx_e}")

@@ -635,6 +635,27 @@ def run_news_analysis(verbose=True):
     weight_adjustments = build_score_weight_adjustments(detected)
     headline_summary   = generate_headline_summary(detected, all_articles)
 
+    # ── Article retention (2026-12-07, publishing only) ─────────────
+    # The fetched set used to die with this function — only aggregates
+    # and 10 top headlines survived, so the Vett landing's live-news
+    # demo had nothing to scan but macro headlines. Retain a trimmed
+    # index (title / source / date / link — never bodies) for the
+    # universe publish step. Changes no computation and no field of
+    # the result below.
+    try:
+        with open("news_articles.json", "w") as _naf:
+            json.dump({
+                "timestamp": now.isoformat(),
+                "articles": [{"title":  a.get("title", ""),
+                              "source": a.get("source", ""),
+                              "date":   a.get("date", ""),
+                              "link":   a.get("link", "")}
+                             for a in all_articles],
+            }, _naf, indent=2)
+    except Exception as _nae:
+        if verbose:
+            print(f"   ⚠️  news_articles.json retention failed: {_nae}")
+
     result = {
         "timestamp":          now.isoformat(),
         "date":               now.strftime("%B %d, %Y"),

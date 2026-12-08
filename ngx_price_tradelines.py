@@ -398,6 +398,18 @@ def fetch_ngx_price_tradelines(ticker, verbose=False):
     return _build_price_data(row, meta.get("date"), hist.get(sym, []))
 
 
+# Reporting only (universe publish): the most recent full daily price
+# table this module fetched — every traded symbol, not just the engine's
+# requested tickers — so the universe export can publish the full NGX
+# board from the same fetch. No behaviour change.
+_LAST_FULL_TABLE = {"date": None, "rows": {}}
+
+
+def last_full_table():
+    """(rows, date) of the latest full tradelines table fetched this run."""
+    return _LAST_FULL_TABLE["rows"], _LAST_FULL_TABLE["date"]
+
+
 def fetch_all_ngx_prices_tradelines(tickers, verbose=False):
     """
     Drop-in replacement for ngx_price_engine.fetch_all_ngx_prices.
@@ -410,6 +422,8 @@ def fetch_all_ngx_prices_tradelines(tickers, verbose=False):
     if not rows:
         return {}
     date = meta.get("date")
+    _LAST_FULL_TABLE["rows"] = rows
+    _LAST_FULL_TABLE["date"] = date
 
     market = _snapshot(rows, meta, verbose=verbose)
     if market:
