@@ -257,6 +257,47 @@ PROFILE = {
 # DATA FETCHER (yfinance — works on GitHub Actions cloud IPs)
 # ============================================================
 
+def _parse_next_earnings(cal):
+    """
+    Phase 0.1: normalise yfinance's calendar into "%b %d, %Y" or "N/A".
+
+    yfinance >= ~0.2.66 returns Ticker.calendar as a DICT
+    ({"Earnings Date": [date, ...], ...}), not the DataFrame this fetcher
+    was written against. The old block called cal.empty / cal.columns,
+    which raises AttributeError on a dict; the bare except swallowed it,
+    so next_earnings was "N/A" for the whole universe and Phase 0 logged
+    nulls on every entry. This helper accepts both shapes and never
+    raises — any unparseable input returns "N/A".
+    """
+    try:
+        if cal is None:
+            return "N/A"
+        ed = None
+        if isinstance(cal, dict):
+            ev = cal.get("Earnings Date")
+            if isinstance(ev, (list, tuple)):
+                ed = ev[0] if ev else None
+            else:
+                ed = ev
+        else:
+            # Legacy DataFrame form (yfinance < ~0.2.66).
+            if not cal.empty:
+                for col in cal.columns:
+                    if "Earnings" in str(col):
+                        if len(cal[col]) > 0:
+                            ed = cal[col].iloc[0]
+                        break
+        if ed is None:
+            return "N/A"
+        if hasattr(ed, "strftime"):
+            return ed.strftime("%b %d, %Y")
+        if isinstance(ed, str) and ed.strip():
+            return ed.strip()
+        return "N/A"
+    except Exception:
+        return "N/A"
+
+
 def fetch_ticker_full(ticker, retries=2):
     """
     Pull everything needed to score a stock.
@@ -362,19 +403,11 @@ def fetch_ticker_full(ticker, retries=2):
                 days_to_ex_div = (ex_dt - datetime.now()).days
 
             # --- Earnings date ---
+            # Phase 0.1: see _parse_next_earnings — t.calendar is a dict
+            # in current yfinance, not a DataFrame.
             next_earnings = "N/A"
             try:
-                cal = t.calendar
-                if cal is not None and not cal.empty:
-                    earn_col = None
-                    for col in cal.columns:
-                        if "Earnings" in str(col):
-                            earn_col = col
-                            break
-                    if earn_col and len(cal[earn_col]) > 0:
-                        ed = cal[earn_col].iloc[0]
-                        if hasattr(ed, "strftime"):
-                            next_earnings = ed.strftime("%b %d, %Y")
+                next_earnings = _parse_next_earnings(t.calendar)
             except Exception:
                 pass
 

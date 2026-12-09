@@ -112,12 +112,13 @@ def _row(ticker, market, scored, score=None, band=None, sector=None,
     }
     if engine_source is not None:
         # Hybrid Public Score v1 fields (NA rows only — the NGX export
-        # carries none of these; see the build note). Unscored rows get
-        # the keys with null scores: no score field ever carries a
-        # value on a no-score row.
-        row["score_raw"]    = score_raw if scored else None
-        row["score_public"] = score_public if scored else None
-        row["layer_state"]  = layer_state if scored else None
+        # carries none of these; see the build note). Unscored rows omit
+        # the score keys entirely: no score field, key or value, ever
+        # appears on a no-score row (spec fix, Dec 8 live verify).
+        if scored:
+            row["score_raw"]    = score_raw
+            row["score_public"] = score_public
+            row["layer_state"]  = layer_state
         row["engine_source"] = engine_source
     return row
 
