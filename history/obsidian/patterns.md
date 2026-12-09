@@ -8,10 +8,10 @@ tags: [investos, patterns, weekly]
 ## Regime Drift
 - ✅ Regime stable — no drift signals
 - Breadth (200MA): 67.7%  (-0.11%/day)
-- Sharpe: -0.218  (+0.015/day)
+- Sharpe: -0.219  (+0.015/day)
 
 ## Ticker Streaks (appeared 3+ days in picks)
-- **BAM.TO** — 14d streak, avg score 99.4
+- **BAM.TO** — 12d streak, avg score 99.7
 - **SU.TO** — 6d streak, avg score 85.2
 - **TGT** — 5d streak, avg score 81.9
 - **PEY.TO** — 5d streak, avg score 89.0
@@ -32,12 +32,12 @@ tags: [investos, patterns, weekly]
 - 📈 **RTX** +13.1 pts/day  (50.0 → 76.1)
 
 ## ⚠️ Sector Concentration Risk
-- **UNKNOWN**: 75.0% of recent picks (18 picks) — HIGH_CONCENTRATION
+- **UNKNOWN**: 77.3% of recent picks (17 picks) — HIGH_CONCENTRATION
 
 ## Signal Watchlist (top 10)
 | Ticker | Action | Streak | Velocity | PF |
 |--------|--------|--------|----------|----|
-| BAM.TO | 🟡 WATCH | 14d | — | — |
+| BAM.TO | 🟡 WATCH | 12d | — | — |
 | MS | 🟡 WATCH | 0d | -19.8 | — |
 | BTSG | 🟡 WATCH | 0d | +19.6 | — |
 | NMIH | 🟡 WATCH | 0d | -17.5 | — |
