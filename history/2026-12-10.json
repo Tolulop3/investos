@@ -11,75 +11,55 @@
     "full_exposure_pct": 100.0
   },
   "sharpe": {
-    "sharpe": -0.194,
+    "sharpe": -0.183,
     "avg_ret_pct": -0.11,
-    "std_ret_pct": 4.18,
-    "picks_used": 853,
+    "std_ret_pct": 4.17,
+    "picks_used": 862,
     "date_from": "2026-09-11",
-    "date_to": "2026-12-09",
+    "date_to": "2026-12-10",
     "source": "resolved_returns",
-    "note": "Sharpe from 853 resolved picks (2026-09-11 \u2192 2026-12-09) \u00b7 90d window \u00b7 weekly horizon \u00b7 capped at 4.0"
+    "note": "Sharpe from 862 resolved picks (2026-09-11 \u2192 2026-12-10) \u00b7 90d window \u00b7 weekly horizon \u00b7 capped at 4.0"
   },
   "win_rate_30d": 34.8,
   "win_rate_overall": null,
   "breadth": {
     "total_stocks": 226,
-    "above_ma50": 133,
-    "above_ma200": 153,
-    "pct_above_50": 58.8,
-    "pct_above_200": 67.7,
+    "above_ma50": 130,
+    "above_ma200": 154,
+    "pct_above_50": 57.5,
+    "pct_above_200": 68.1,
     "signal": "MODERATE",
     "note": "Moderate breadth \u2014 majority above 200MA",
     "momentum_breadth": "NEUTRAL",
     "sector_breadth": {
-      "Healthcare": {
-        "pct_above_50": 70,
-        "pct_above_200": 89,
-        "count": 27
-      },
       "Financial Services": {
         "pct_above_50": 44,
-        "pct_above_200": 68,
+        "pct_above_200": 65,
         "count": 34
-      },
-      "Basic Materials": {
-        "pct_above_50": 38,
-        "pct_above_200": 25,
-        "count": 8
       },
       "": {
         "pct_above_50": 38,
         "pct_above_200": 55,
         "count": 47
       },
-      "Utilities": {
-        "pct_above_50": 90,
-        "pct_above_200": 80,
+      "Real Estate": {
+        "pct_above_50": 70,
+        "pct_above_200": 30,
         "count": 10
       },
-      "Consumer Defensive": {
-        "pct_above_50": 85,
-        "pct_above_200": 85,
-        "count": 13
-      },
-      "Energy": {
-        "pct_above_50": 56,
-        "pct_above_200": 78,
-        "count": 9
-      },
       "Technology": {
-        "pct_above_50": 55,
-        "pct_above_200": 77,
+        "pct_above_50": 58,
+        "pct_above_200": 81,
         "count": 31
       },
-      "Communication Services": {
-        "pct_above_50": 83,
-        "pct_above_200": 50,
-        "count": 6
+      "Consumer Cyclical": {
+        "pct_above_50": 61,
+        "pct_above_200": 61,
+        "count": 18
       },
-      "Real Estate": {
+      "Utilities": {
         "pct_above_50": 90,
-        "pct_above_200": 30,
+        "pct_above_200": 90,
         "count": 10
       },
       "Industrials": {
@@ -87,14 +67,274 @@
         "pct_above_200": 85,
         "count": 13
       },
-      "Consumer Cyclical": {
-        "pct_above_50": 61,
-        "pct_above_200": 61,
-        "count": 18
+      "Consumer Defensive": {
+        "pct_above_50": 85,
+        "pct_above_200": 85,
+        "count": 13
+      },
+      "Basic Materials": {
+        "pct_above_50": 38,
+        "pct_above_200": 25,
+        "count": 8
+      },
+      "Healthcare": {
+        "pct_above_50": 67,
+        "pct_above_200": 89,
+        "count": 27
+      },
+      "Energy": {
+        "pct_above_50": 56,
+        "pct_above_200": 78,
+        "count": 9
+      },
+      "Communication Services": {
+        "pct_above_50": 67,
+        "pct_above_200": 50,
+        "count": 6
       }
     }
   },
   "sector_sentiment": {
+    "OIL": {
+      "bullish_score": 200,
+      "bearish_score": 0,
+      "net_score": 200,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "middle_east_tension",
+          "direction": "bullish",
+          "confidence": 100
+        }
+      ]
+    },
+    "CANADIAN_ENERGY": {
+      "bullish_score": 200,
+      "bearish_score": 275.0,
+      "net_score": -75.0,
+      "sentiment": "BEARISH",
+      "signals": [
+        {
+          "name": "middle_east_tension",
+          "direction": "bullish",
+          "confidence": 100
+        },
+        {
+          "name": "trump_tariff_negative",
+          "direction": "bearish",
+          "confidence": 100
+        },
+        {
+          "name": "oil_price_drop",
+          "direction": "bearish",
+          "confidence": 50
+        }
+      ]
+    },
+    "DEFENSE": {
+      "bullish_score": 340.0,
+      "bearish_score": 102.0,
+      "net_score": 238.0,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "middle_east_tension",
+          "direction": "bullish",
+          "confidence": 100
+        },
+        {
+          "name": "russia_ukraine",
+          "direction": "bullish",
+          "confidence": 93
+        },
+        {
+          "name": "peace_deal",
+          "direction": "bearish",
+          "confidence": 68
+        }
+      ]
+    },
+    "GOLD": {
+      "bullish_score": 340.0,
+      "bearish_score": 102.0,
+      "net_score": 238.0,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "middle_east_tension",
+          "direction": "bullish",
+          "confidence": 100
+        },
+        {
+          "name": "russia_ukraine",
+          "direction": "bullish",
+          "confidence": 93
+        },
+        {
+          "name": "peace_deal",
+          "direction": "bearish",
+          "confidence": 68
+        }
+      ]
+    },
+    "AIRLINES": {
+      "bullish_score": 75.0,
+      "bearish_score": 400,
+      "net_score": -325.0,
+      "sentiment": "BEARISH",
+      "signals": [
+        {
+          "name": "middle_east_tension",
+          "direction": "bearish",
+          "confidence": 100
+        },
+        {
+          "name": "health_outbreak",
+          "direction": "bearish",
+          "confidence": 100
+        },
+        {
+          "name": "oil_price_drop",
+          "direction": "bullish",
+          "confidence": 50
+        }
+      ]
+    },
+    "SHIPPING": {
+      "bullish_score": 0,
+      "bearish_score": 200,
+      "net_score": -200,
+      "sentiment": "BEARISH",
+      "signals": [
+        {
+          "name": "middle_east_tension",
+          "direction": "bearish",
+          "confidence": 100
+        }
+      ]
+    },
+    "PHARMA": {
+      "bullish_score": 200,
+      "bearish_score": 0,
+      "net_score": 200,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "health_outbreak",
+          "direction": "bullish",
+          "confidence": 100
+        }
+      ]
+    },
+    "BIOTECH": {
+      "bullish_score": 200,
+      "bearish_score": 0,
+      "net_score": 200,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "health_outbreak",
+          "direction": "bullish",
+          "confidence": 100
+        }
+      ]
+    },
+    "HEALTHCARE": {
+      "bullish_score": 200,
+      "bearish_score": 0,
+      "net_score": 200,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "health_outbreak",
+          "direction": "bullish",
+          "confidence": 100
+        }
+      ]
+    },
+    "CONSUMER_STAPLES": {
+      "bullish_score": 200,
+      "bearish_score": 0,
+      "net_score": 200,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "health_outbreak",
+          "direction": "bullish",
+          "confidence": 100
+        }
+      ]
+    },
+    "ECOMMERCE": {
+      "bullish_score": 200,
+      "bearish_score": 0,
+      "net_score": 200,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "health_outbreak",
+          "direction": "bullish",
+          "confidence": 100
+        }
+      ]
+    },
+    "TRAVEL": {
+      "bullish_score": 102.0,
+      "bearish_score": 200,
+      "net_score": -98.0,
+      "sentiment": "BEARISH",
+      "signals": [
+        {
+          "name": "health_outbreak",
+          "direction": "bearish",
+          "confidence": 100
+        },
+        {
+          "name": "peace_deal",
+          "direction": "bullish",
+          "confidence": 68
+        }
+      ]
+    },
+    "HOSPITALITY": {
+      "bullish_score": 0,
+      "bearish_score": 200,
+      "net_score": -200,
+      "sentiment": "BEARISH",
+      "signals": [
+        {
+          "name": "health_outbreak",
+          "direction": "bearish",
+          "confidence": 100
+        }
+      ]
+    },
+    "RESTAURANTS": {
+      "bullish_score": 0,
+      "bearish_score": 200,
+      "net_score": -200,
+      "sentiment": "BEARISH",
+      "signals": [
+        {
+          "name": "health_outbreak",
+          "direction": "bearish",
+          "confidence": 100
+        }
+      ]
+    },
+    "REITs_RETAIL": {
+      "bullish_score": 0,
+      "bearish_score": 200,
+      "net_score": -200,
+      "sentiment": "BEARISH",
+      "signals": [
+        {
+          "name": "health_outbreak",
+          "direction": "bearish",
+          "confidence": 100
+        }
+      ]
+    },
     "FINANCIALS": {
       "bullish_score": 150,
       "bearish_score": 0,
@@ -188,8 +428,8 @@
     },
     "TELECOM": {
       "bullish_score": 0,
-      "bearish_score": 254,
-      "net_score": -254,
+      "bearish_score": 252,
+      "net_score": -252,
       "sentiment": "BEARISH",
       "signals": [
         {
@@ -200,7 +440,7 @@
         {
           "name": "boc_rate_hike",
           "direction": "bearish",
-          "confidence": 52
+          "confidence": 51
         }
       ]
     },
@@ -226,24 +466,6 @@
         {
           "name": "trump_tariff_negative",
           "direction": "bearish",
-          "confidence": 100
-        }
-      ]
-    },
-    "CANADIAN_ENERGY": {
-      "bullish_score": 200,
-      "bearish_score": 200,
-      "net_score": 0,
-      "sentiment": "NEUTRAL",
-      "signals": [
-        {
-          "name": "trump_tariff_negative",
-          "direction": "bearish",
-          "confidence": 100
-        },
-        {
-          "name": "middle_east_tension",
-          "direction": "bullish",
           "confidence": 100
         }
       ]
@@ -274,384 +496,216 @@
         }
       ]
     },
-    "DEFENSE": {
-      "bullish_score": 329.0,
-      "bearish_score": 93.0,
-      "net_score": 236.0,
-      "sentiment": "BULLISH",
-      "signals": [
-        {
-          "name": "russia_ukraine",
-          "direction": "bullish",
-          "confidence": 86
-        },
-        {
-          "name": "peace_deal",
-          "direction": "bearish",
-          "confidence": 62
-        },
-        {
-          "name": "middle_east_tension",
-          "direction": "bullish",
-          "confidence": 100
-        }
-      ]
-    },
     "EUROPEAN_ENERGY": {
-      "bullish_score": 129.0,
+      "bullish_score": 140.0,
       "bearish_score": 0,
-      "net_score": 129.0,
+      "net_score": 140.0,
       "sentiment": "BULLISH",
       "signals": [
         {
           "name": "russia_ukraine",
           "direction": "bullish",
-          "confidence": 86
-        }
-      ]
-    },
-    "GOLD": {
-      "bullish_score": 329.0,
-      "bearish_score": 93.0,
-      "net_score": 236.0,
-      "sentiment": "BULLISH",
-      "signals": [
-        {
-          "name": "russia_ukraine",
-          "direction": "bullish",
-          "confidence": 86
-        },
-        {
-          "name": "peace_deal",
-          "direction": "bearish",
-          "confidence": 62
-        },
-        {
-          "name": "middle_east_tension",
-          "direction": "bullish",
-          "confidence": 100
+          "confidence": 93
         }
       ]
     },
     "AGRICULTURE": {
-      "bullish_score": 129.0,
+      "bullish_score": 140.0,
       "bearish_score": 0,
-      "net_score": 129.0,
+      "net_score": 140.0,
       "sentiment": "BULLISH",
       "signals": [
         {
           "name": "russia_ukraine",
           "direction": "bullish",
-          "confidence": 86
+          "confidence": 93
         }
       ]
     },
     "EUROPEAN_STOCKS": {
       "bullish_score": 0,
-      "bearish_score": 129.0,
-      "net_score": -129.0,
+      "bearish_score": 140.0,
+      "net_score": -140.0,
       "sentiment": "BEARISH",
       "signals": [
         {
           "name": "russia_ukraine",
           "direction": "bearish",
-          "confidence": 86
+          "confidence": 93
         }
       ]
     },
     "NATURAL_GAS": {
       "bullish_score": 0,
-      "bearish_score": 129.0,
-      "net_score": -129.0,
+      "bearish_score": 140.0,
+      "net_score": -140.0,
       "sentiment": "BEARISH",
       "signals": [
         {
           "name": "russia_ukraine",
           "direction": "bearish",
-          "confidence": 86
-        }
-      ]
-    },
-    "TRAVEL": {
-      "bullish_score": 93.0,
-      "bearish_score": 200,
-      "net_score": -107.0,
-      "sentiment": "BEARISH",
-      "signals": [
-        {
-          "name": "peace_deal",
-          "direction": "bullish",
-          "confidence": 62
-        },
-        {
-          "name": "health_outbreak",
-          "direction": "bearish",
-          "confidence": 100
+          "confidence": 93
         }
       ]
     },
     "CONSUMER": {
-      "bullish_score": 93.0,
+      "bullish_score": 177.0,
       "bearish_score": 0,
-      "net_score": 93.0,
+      "net_score": 177.0,
       "sentiment": "BULLISH",
       "signals": [
         {
           "name": "peace_deal",
           "direction": "bullish",
-          "confidence": 62
+          "confidence": 68
+        },
+        {
+          "name": "oil_price_drop",
+          "direction": "bullish",
+          "confidence": 50
         }
       ]
     },
     "EMERGING_MARKETS": {
-      "bullish_score": 93.0,
+      "bullish_score": 102.0,
       "bearish_score": 0,
-      "net_score": 93.0,
+      "net_score": 102.0,
       "sentiment": "BULLISH",
       "signals": [
         {
           "name": "peace_deal",
           "direction": "bullish",
-          "confidence": 62
+          "confidence": 68
         }
       ]
     },
     "INDUSTRIALS": {
-      "bullish_score": 93.0,
+      "bullish_score": 102.0,
       "bearish_score": 0,
-      "net_score": 93.0,
+      "net_score": 102.0,
       "sentiment": "BULLISH",
       "signals": [
         {
           "name": "peace_deal",
           "direction": "bullish",
-          "confidence": 62
-        }
-      ]
-    },
-    "OIL": {
-      "bullish_score": 200,
-      "bearish_score": 0,
-      "net_score": 200,
-      "sentiment": "BULLISH",
-      "signals": [
-        {
-          "name": "middle_east_tension",
-          "direction": "bullish",
-          "confidence": 100
-        }
-      ]
-    },
-    "AIRLINES": {
-      "bullish_score": 0,
-      "bearish_score": 400,
-      "net_score": -400,
-      "sentiment": "BEARISH",
-      "signals": [
-        {
-          "name": "middle_east_tension",
-          "direction": "bearish",
-          "confidence": 100
-        },
-        {
-          "name": "health_outbreak",
-          "direction": "bearish",
-          "confidence": 100
-        }
-      ]
-    },
-    "SHIPPING": {
-      "bullish_score": 0,
-      "bearish_score": 200,
-      "net_score": -200,
-      "sentiment": "BEARISH",
-      "signals": [
-        {
-          "name": "middle_east_tension",
-          "direction": "bearish",
-          "confidence": 100
+          "confidence": 68
         }
       ]
     },
     "CANADIAN_BANKS": {
-      "bullish_score": 104,
+      "bullish_score": 102,
       "bearish_score": 0,
-      "net_score": 104,
+      "net_score": 102,
       "sentiment": "BULLISH",
       "signals": [
         {
           "name": "boc_rate_hike",
           "direction": "bullish",
-          "confidence": 52
+          "confidence": 51
         }
       ]
     },
     "CAD_CURRENCY": {
-      "bullish_score": 104,
+      "bullish_score": 102,
       "bearish_score": 0,
-      "net_score": 104,
+      "net_score": 102,
       "sentiment": "BULLISH",
       "signals": [
         {
           "name": "boc_rate_hike",
           "direction": "bullish",
-          "confidence": 52
+          "confidence": 51
         }
       ]
     },
     "CANADIAN_REITS": {
       "bullish_score": 0,
-      "bearish_score": 104,
-      "net_score": -104,
+      "bearish_score": 102,
+      "net_score": -102,
       "sentiment": "BEARISH",
       "signals": [
         {
           "name": "boc_rate_hike",
           "direction": "bearish",
-          "confidence": 52
+          "confidence": 51
         }
       ]
     },
     "CANADIAN_UTILITIES": {
       "bullish_score": 0,
-      "bearish_score": 104,
-      "net_score": -104,
+      "bearish_score": 102,
+      "net_score": -102,
       "sentiment": "BEARISH",
       "signals": [
         {
           "name": "boc_rate_hike",
           "direction": "bearish",
-          "confidence": 52
+          "confidence": 51
         }
       ]
     },
     "CANADIAN_HOUSING": {
       "bullish_score": 0,
-      "bearish_score": 104,
-      "net_score": -104,
+      "bearish_score": 102,
+      "net_score": -102,
       "sentiment": "BEARISH",
       "signals": [
         {
           "name": "boc_rate_hike",
           "direction": "bearish",
-          "confidence": 52
+          "confidence": 51
         }
       ]
     },
     "GROWTH_STOCKS": {
       "bullish_score": 0,
-      "bearish_score": 104,
-      "net_score": -104,
+      "bearish_score": 102,
+      "net_score": -102,
       "sentiment": "BEARISH",
       "signals": [
         {
           "name": "boc_rate_hike",
           "direction": "bearish",
-          "confidence": 52
+          "confidence": 51
         }
       ]
     },
-    "PHARMA": {
-      "bullish_score": 200,
+    "TRANSPORT": {
+      "bullish_score": 75.0,
       "bearish_score": 0,
-      "net_score": 200,
+      "net_score": 75.0,
       "sentiment": "BULLISH",
       "signals": [
         {
-          "name": "health_outbreak",
+          "name": "oil_price_drop",
           "direction": "bullish",
-          "confidence": 100
+          "confidence": 50
         }
       ]
     },
-    "BIOTECH": {
-      "bullish_score": 200,
-      "bearish_score": 0,
-      "net_score": 200,
-      "sentiment": "BULLISH",
-      "signals": [
-        {
-          "name": "health_outbreak",
-          "direction": "bullish",
-          "confidence": 100
-        }
-      ]
-    },
-    "HEALTHCARE": {
-      "bullish_score": 200,
-      "bearish_score": 0,
-      "net_score": 200,
-      "sentiment": "BULLISH",
-      "signals": [
-        {
-          "name": "health_outbreak",
-          "direction": "bullish",
-          "confidence": 100
-        }
-      ]
-    },
-    "CONSUMER_STAPLES": {
-      "bullish_score": 200,
-      "bearish_score": 0,
-      "net_score": 200,
-      "sentiment": "BULLISH",
-      "signals": [
-        {
-          "name": "health_outbreak",
-          "direction": "bullish",
-          "confidence": 100
-        }
-      ]
-    },
-    "ECOMMERCE": {
-      "bullish_score": 200,
-      "bearish_score": 0,
-      "net_score": 200,
-      "sentiment": "BULLISH",
-      "signals": [
-        {
-          "name": "health_outbreak",
-          "direction": "bullish",
-          "confidence": 100
-        }
-      ]
-    },
-    "HOSPITALITY": {
+    "TSX_ENERGY": {
       "bullish_score": 0,
-      "bearish_score": 200,
-      "net_score": -200,
+      "bearish_score": 75.0,
+      "net_score": -75.0,
       "sentiment": "BEARISH",
       "signals": [
         {
-          "name": "health_outbreak",
+          "name": "oil_price_drop",
           "direction": "bearish",
-          "confidence": 100
+          "confidence": 50
         }
       ]
     },
-    "RESTAURANTS": {
+    "PIPELINES": {
       "bullish_score": 0,
-      "bearish_score": 200,
-      "net_score": -200,
+      "bearish_score": 75.0,
+      "net_score": -75.0,
       "sentiment": "BEARISH",
       "signals": [
         {
-          "name": "health_outbreak",
+          "name": "oil_price_drop",
           "direction": "bearish",
-          "confidence": 100
-        }
-      ]
-    },
-    "REITs_RETAIL": {
-      "bullish_score": 0,
-      "bearish_score": 200,
-      "net_score": -200,
-      "sentiment": "BEARISH",
-      "signals": [
-        {
-          "name": "health_outbreak",
-          "direction": "bearish",
-          "confidence": 100
+          "confidence": 50
         }
       ]
     }
@@ -660,7 +714,7 @@
     "pct": 1.0,
     "label": "RISK_ON",
     "reason": "M:+1.0 N:-0.3 \u2192 +0.55 (health/Sharpe H:-0.5 is sizing-only, not regime-weighted)",
-    "sharpe": -0.19,
+    "sharpe": -0.18,
     "unified_score": 0.545,
     "unified_regime": "RISK_ON",
     "confidence": 0.38,
@@ -676,387 +730,31 @@
     "health_score": -0.5,
     "high_risk_count": 3
   },
-  "conviction_picks": [
-    {
-      "ticker": "TGT",
-      "score": 87.124,
-      "data": {
-        "ticker": "TGT",
-        "price": 171.77,
-        "price_date": "2026-12-08",
-        "day_chg_pct": -1.1,
-        "perf_30d": 10.41,
-        "perf_90d": 7.49,
-        "w52_high": 180.86,
-        "w52_low": 92.94,
-        "drawdown_high": -5.03,
-        "recovery_pct": 84.82,
-        "avg_volume": 4623866,
-        "volatility": 1.62,
-        "rsi_approx": 68.5,
-        "div_yield": 2.6,
-        "div_rate": 4.64,
-        "ex_div_date": "Nov 10, 2026",
-        "days_to_ex_div": -31,
-        "pe_ratio": 16.4,
-        "peg_ratio": 9.05,
-        "profit_margin": 4.5,
-        "rev_growth": 7.1,
-        "earn_growth": 75.5,
-        "debt_equity": 104.4,
-        "roe": 29.0,
-        "current_ratio": 0.99,
-        "target_price": 172.97,
-        "upside_target": 0.7,
-        "analyst_rec": "none",
-        "sector": "Consumer Defensive",
-        "industry": "Discount Stores",
-        "next_earnings": "Mar 03, 2027",
-        "short_pct_float": 3.7,
-        "vol_accum_score": 3,
-        "earnings_surprise_pct": 27.2,
-        "status": "ok",
-        "closes_30d": [
-          146.9751,
-          147.9185,
-          150.7585,
-          153.3006,
-          157.2726,
-          153.3204,
-          161.9596,
-          156.8456,
-          157.3024,
-          164.74,
-          161.78,
-          162.7,
-          160.9,
-          161.45,
-          160.32,
-          159.53,
-          165.93,
-          167.46,
-          165.83,
-          168.19,
-          176.06,
-          172.22,
-          171.97,
-          170.99,
-          171.28,
-          176.26,
-          175.95,
-          176.84,
-          178.7,
-          173.68
-        ],
-        "pct_from_20d_high": -2.81,
-        "above_ma50": true,
-        "above_ma200": true,
-        "momentum_12m_real": 0.7768
-      },
-      "pillars": {
-        "momentum": 3.4,
-        "dividend_income": 15,
-        "growth": 13.6,
-        "value": 16,
-        "safety": 15,
-        "volume_liquidity": 10.0
-      },
-      "reasons": [
-        "\ud83d\udcc8 Positive 90d: +7.49%",
-        "\ud83d\udcc8 30d momentum: +10.41%",
-        "\ud83d\udcc9 Pullback entry: -2.8% from 20d high (trend intact)",
-        "\ud83d\udcb0 Good yield: 2.6%",
-        "\ud83d\udcca Earnings growth: +75.5%",
-        "\ud83d\udcaa Strong ROE: 29.0%",
-        "\u2705 Fair value: P/E 16.4",
-        "\ud83d\udcca Good liquidity",
-        "\ud83d\udcc8 Strong earnings beat: +27.2% vs est. (strong_beat)",
-        "\ud83d\udcca Options: bullish stock PCR (0.19)",
-        "\ud83d\udcaa RS Rating: 71 \u2014 \ud83d\udcca ABOVE AVERAGE"
-      ],
-      "flags": [
-        "\ud83d\udd34 Cluster SELL: 2 insiders, $11,550,995",
-        "\ud83d\udd34 Cluster SELL: 2 insiders, $11,550,995"
-      ],
-      "pick": {
-        "category": "DIVIDEND GROWTH",
-        "venue": "STOCK_ACCOUNT",
-        "tag": "[TFSA]",
-        "hold_days": 365,
-        "risk_label": "MODERATE",
-        "amount": 0.65,
-        "action": "Suggested: $200 | Hold 365 days for income cycle | \u23f3 87d old (earnings t\u00bd=30d) \u221217pts",
-        "exit_note": "Monthly review. Reassess if fundamentals deteriorate or div cut.",
-        "exp_low": 1.8,
-        "exp_high": 11.7,
-        "exp_prob": 65,
-        "options_eligible": true,
-        "suggested_play": "covered_call",
-        "est_premium_pct": 0.39,
-        "short_interest": 3.7,
-        "next_earnings": "Mar 03, 2027"
-      },
-      "sector": "CONSUMER",
-      "insider_signal": {
-        "adjustment": -5,
-        "reason": "\ud83d\udd34 Cluster SELL: 2 insiders, $11,550,995",
-        "form4_count": 4,
-        "cik": "0000027419",
-        "last_filing": "2026-12-04",
-        "scoring_source": "direction"
-      },
-      "options_signal": {
-        "ticker": "TGT",
-        "signal": "BULLISH_PCR",
-        "adjustment": 2,
-        "reason": "\ud83d\udcca Options: bullish stock PCR (0.19)",
-        "call_volume": 11638,
-        "put_volume": 2216,
-        "pcr_stock": 0.19,
-        "atm_iv": 0.4666,
-        "atm_oi": 843
-      },
-      "sector_canonical": "CONSUMER",
-      "ml_prob": 0.8121,
-      "ml_prob_raw": 0.80878,
-      "ml_prob_xgb": 0.80878,
-      "ml_prob_source": "rules_based",
-      "scored_by_model_trained_at": null,
-      "ml_signal": "\ud83d\udd25 STRONG BUY",
-      "evidence": {
-        "count": 1015,
-        "regime_count": 913,
-        "win_rate": 49.3,
-        "regime_win_rate": 50.3,
-        "avg_return": 0.1,
-        "regime_avg_return": 0.19,
-        "median_return": 0.46,
-        "max_drawdown": -35.96,
-        "regime_match_pct": 90.0,
-        "expected_alpha": -5.98,
-        "confidence": "HIGH",
-        "score_band": "73-89",
-        "evidence_text": "1015 similar setups (913 in same regime) | WR: 50.3% | Avg: +0.2% | Expected alpha: -6.0% vs SPX",
-        "rule_note": null
-      },
-      "rs_rating": 71,
-      "rs_signal": "\ud83d\udcca ABOVE AVERAGE",
-      "rs_adj": 5,
-      "score_velocity": 0.05830303030303007,
-      "velocity_boost": 0,
-      "decay_penalty": 17,
-      "decay_half_life": 30,
-      "signal_age_note": "\u23f3 87d old (earnings t\u00bd=30d) \u221217pts",
-      "stale_label": "DEGRADING",
-      "conviction_signals": [
-        "\ud83d\udcaa RS 71",
-        "\ud83e\udd16 ML Score 81%",
-        "\ud83d\udcca Options: Bullish PCR 0.19"
-      ],
-      "conviction_boost": 18,
-      "conviction_count": 3,
-      "expected_value": -0.05,
-      "size_guardrail": {
-        "ticker": "TGT",
-        "category": "DIVIDEND GROWTH",
-        "bucket": "Dividend core. Pays you 5-7%/yr regardless of model quality.",
-        "bucket_pool": 5.0,
-        "max_raw": 1.0,
-        "regime_adj": 1.0,
-        "accuracy_adj": 0.65,
-        "recommended": 0.65,
-        "if_zero_pct": 6.5,
-        "regime": "BULL",
-        "survival_note": "If this goes to zero \u2192 you lose 6.5% of account. \u26a0\ufe0f Consider smaller size"
-      }
-    },
-    {
-      "ticker": "PPL.TO",
-      "score": 100,
-      "data": {
-        "ticker": "PPL.TO",
-        "price": 74.72,
-        "price_date": "2026-12-09",
-        "day_chg_pct": 0.73,
-        "perf_30d": 7.51,
-        "perf_90d": 11.12,
-        "w52_high": 75.06,
-        "w52_low": 50.15,
-        "drawdown_high": -0.45,
-        "recovery_pct": 48.99,
-        "avg_volume": 2702079,
-        "volatility": 1.4,
-        "rsi_approx": 76.0,
-        "div_yield": 3.99,
-        "div_rate": 2.94,
-        "ex_div_date": "Dec 15, 2026",
-        "days_to_ex_div": 4,
-        "pe_ratio": 22.4,
-        "peg_ratio": 2.01,
-        "profit_margin": 24.8,
-        "rev_growth": 21.7,
-        "earn_growth": 114.0,
-        "debt_equity": 79.7,
-        "roe": 12.1,
-        "current_ratio": 0.75,
-        "target_price": 74.42,
-        "upside_target": -0.4,
-        "analyst_rec": "buy",
-        "sector": "Energy",
-        "industry": "Oil & Gas Midstream",
-        "next_earnings": "Feb 25, 2027",
-        "short_pct_float": 0,
-        "vol_accum_score": 6,
-        "earnings_surprise_pct": 13.5,
-        "status": "ok",
-        "closes_30d": [
-          71.17,
-          71.71,
-          70.5,
-          69.26,
-          68.01,
-          66.84,
-          68.16,
-          68.87,
-          69.5,
-          71.04,
-          71.31,
-          71.73,
-          71.13,
-          71.58,
-          70.62,
-          69.97,
-          69.06,
-          68.07,
-          69.24,
-          70.16,
-          70.4,
-          70.16,
-          71.38,
-          71.97,
-          73.7,
-          73.73,
-          73.75,
-          73.69,
-          74.18,
-          74.72
-        ],
-        "pct_from_20d_high": 0.0,
-        "above_ma50": true,
-        "above_ma200": true,
-        "momentum_12m_real": 0.4186
-      },
-      "pillars": {
-        "momentum": 3.0,
-        "dividend_income": 15,
-        "growth": 14.4,
-        "value": 11.2,
-        "safety": 15,
-        "volume_liquidity": 10.0
-      },
-      "reasons": [
-        "\ud83d\udcc8 Good 90d: +11.12%",
-        "\ud83d\udcc8 30d momentum: +7.51%",
-        "\ud83d\udcb0 Good yield: 3.99%",
-        "\ud83d\udcc5 Ex-div in 4 days \u2014 collect soon!",
-        "\ud83d\udcca Revenue growth: +21.7%",
-        "\ud83d\udcca Earnings growth: +114.0%",
-        "\ud83d\udcca Good liquidity",
-        "\ud83d\udcc8 Volume accumulation \u2014 up-day volume dominates",
-        "\u2705 Analyst consensus: buy",
-        "\ud83d\udcc8 Earnings beat: +13.5% vs est. (earnings_beat)",
-        "\ud83d\udcaa RS Rating: 73 \u2014 \ud83d\udcca ABOVE AVERAGE"
-      ],
-      "flags": [],
-      "pick": {
-        "category": "DIVIDEND GROWTH",
-        "venue": "STOCK_ACCOUNT",
-        "tag": "[TFSA]",
-        "hold_days": 365,
-        "risk_label": "MODERATE",
-        "amount": 0.65,
-        "action": "Suggested: $300 | Hold 365 days for income cycle | Buy before Dec 15, 2026 to capture $2.94/share dividend",
-        "exit_note": "Monthly review. Reassess if fundamentals deteriorate or div cut.",
-        "exp_low": 2.8,
-        "exp_high": 17.5,
-        "exp_prob": 65,
-        "options_eligible": true,
-        "suggested_play": "covered_call",
-        "est_premium_pct": 0.34,
-        "short_interest": 0,
-        "next_earnings": "Feb 25, 2027"
-      },
-      "sector": "ENERGY",
-      "sector_canonical": "ENERGY",
-      "ml_prob": 0.6982,
-      "ml_prob_raw": 0.699145,
-      "ml_prob_xgb": 0.699145,
-      "ml_prob_source": "rules_based",
-      "scored_by_model_trained_at": null,
-      "ml_signal": "\u2705 BUY",
-      "evidence": {
-        "count": 1045,
-        "regime_count": 925,
-        "win_rate": 48.7,
-        "regime_win_rate": 50.2,
-        "avg_return": -0.02,
-        "regime_avg_return": 0.06,
-        "median_return": 0.42,
-        "max_drawdown": -35.96,
-        "regime_match_pct": 88.5,
-        "expected_alpha": -6.11,
-        "confidence": "HIGH",
-        "score_band": "80-96",
-        "evidence_text": "1045 similar setups (925 in same regime) | WR: 50.2% | Avg: +0.1% | Expected alpha: -6.1% vs SPX",
-        "rule_note": null
-      },
-      "rs_rating": 73,
-      "rs_signal": "\ud83d\udcca ABOVE AVERAGE",
-      "rs_adj": 5,
-      "score_velocity": 0.8699999999999989,
-      "velocity_boost": 0,
-      "signal_age_note": "\ud83d\udd04 FRESH \u2014 score +9.4 pts over 7 days",
-      "conviction_signals": [
-        "\ud83d\udcaa RS 73",
-        "\ud83e\udd16 ML Score 70%"
-      ],
-      "conviction_boost": 12,
-      "conviction_count": 2,
-      "expected_value": -0.203,
-      "size_guardrail": {
-        "ticker": "PPL.TO",
-        "category": "DIVIDEND GROWTH",
-        "bucket": "Dividend core. Pays you 5-7%/yr regardless of model quality.",
-        "bucket_pool": 5.0,
-        "max_raw": 1.0,
-        "regime_adj": 1.0,
-        "accuracy_adj": 0.65,
-        "recommended": 0.65,
-        "if_zero_pct": 6.5,
-        "regime": "BULL",
-        "survival_note": "If this goes to zero \u2192 you lose 6.5% of account. \u26a0\ufe0f Consider smaller size"
-      }
-    }
-  ],
+  "conviction_picks": [],
   "top_picks": [
     {
       "ticker": "NA.TO",
-      "score": 80.80000000000001,
+      "score": 87.6,
+      "category": "WATCH"
+    },
+    {
+      "ticker": "AEP",
+      "score": 65.0,
       "category": "WATCH"
     },
     {
       "ticker": "SU.TO",
-      "score": 90.6,
-      "category": "FHSA Conservative Growth"
-    },
-    {
-      "ticker": "CNQ.TO",
-      "score": 88.8,
+      "score": 63.599999999999994,
       "category": "FHSA Conservative Growth"
     },
     {
       "ticker": "PEY.TO",
       "score": 79.0,
+      "category": "FHSA Conservative Growth"
+    },
+    {
+      "ticker": "CNQ.TO",
+      "score": 61.8,
       "category": "FHSA Conservative Growth"
     }
   ],
@@ -1069,22 +767,22 @@
     {
       "ticker": "ARKG",
       "score": 77.0,
-      "ret_90": 12.5
+      "ret_90": 9.9
     },
     {
-      "ticker": "CIBR",
-      "score": 76.0,
-      "ret_90": 19.8
-    },
-    {
-      "ticker": "PPA",
-      "score": 74.0,
-      "ret_90": -9.5
-    },
-    {
-      "ticker": "XEG.TO",
+      "ticker": "XLE",
       "score": 70.0,
-      "ret_90": 5.4
+      "ret_90": 8.0
+    },
+    {
+      "ticker": "SHLD",
+      "score": 70.0,
+      "ret_90": -5.0
+    },
+    {
+      "ticker": "XLV",
+      "score": 69.0,
+      "ret_90": 13.8
     }
   ],
   "macro_signals": []
