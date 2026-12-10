@@ -2,7 +2,7 @@
 ticker: NA.TO
 updated: 2026-12-10
 streak_days: 3
-score_now: 87.6
+score_now: 87.5
 velocity: 0
 pf_30d: None
 picks_30d: 0
@@ -13,7 +13,7 @@ tags: [investos, ticker, pattern]
 
 ## Streak
 Appeared in picks **3 of last 7 days**.
-Avg score: 87.6
+Avg score: 87.5
 Dates: 2026-12-08, 2026-12-09, 2026-12-10
 
 ---

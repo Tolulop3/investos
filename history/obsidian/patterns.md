@@ -19,7 +19,7 @@ tags: [investos, patterns, weekly]
 - **CNQ.TO** — 4d streak, avg score 73.5
 - **TGT** — 3d streak, avg score 82.7
 - **COP** — 3d streak, avg score 68.9
-- **NA.TO** — 3d streak, avg score 87.6
+- **NA.TO** — 3d streak, avg score 87.5
 
 ## Score Velocity (rising/falling fast)
 - 📉 **MS** -19.8 pts/day  (100.0 → 60.5)
@@ -45,8 +45,8 @@ tags: [investos, patterns, weekly]
 | NMIH | 🟡 WATCH | 0d | -17.5 | — |
 | BKNG | 🟡 WATCH | 0d | +17.1 | — |
 | GE | 🟡 WATCH | 0d | -16.6 | — |
-| GS | 🟡 WATCH | 0d | -15.0 | — |
 | UNP | 🟡 WATCH | 0d | -15.0 | — |
+| GS | 🟡 WATCH | 0d | -15.0 | — |
 
 ## 📉 Alpha Half-Life Monitor (90–100 tier, monthly WR)
 - Status: **🚨 ALERT** (flag if 2 consecutive months < 45.0%)
