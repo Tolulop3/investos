@@ -122,6 +122,7 @@ def fetch_ngx_price(ticker):
             volume     = _extract(raw, ["volume", "vol", "v"])
             ma50       = _extract(raw, ["ma50", "sma50", "moving_average_50"])
             ma200      = _extract(raw, ["ma200", "sma200", "moving_average_200"])
+            price_date = _extract_date(raw)
 
             if close is None:
                 continue
@@ -139,6 +140,7 @@ def fetch_ngx_price(ticker):
                 "ma200":        round(float(ma200), 2) if ma200 else None,
                 "above_ma50":   above_ma50,
                 "above_ma200":  above_ma200,
+                "price_date":   price_date,
                 "source":       "ngn_markets",
             }
 
@@ -371,6 +373,7 @@ def _fetch_snapshot(tickers, verbose=False):
             volume     = _extract(stock, ["volume", "vol", "v"])
             ma50       = _extract(stock, ["ma50", "sma50", "moving_average_50", "ma_50"])
             ma200      = _extract(stock, ["ma200", "sma200", "moving_average_200", "ma_200"])
+            price_date = _extract_date(stock)
 
             if close is None:
                 continue
@@ -388,6 +391,7 @@ def _fetch_snapshot(tickers, verbose=False):
                 "ma200":        round(float(ma200), 2) if ma200 else None,
                 "above_ma50":   above_ma50,
                 "above_ma200":  above_ma200,
+                "price_date":   price_date,
                 "source":       "ngn_market_snapshot",
             }
             _save_to_cache(sym, data)
@@ -482,6 +486,29 @@ def _extract(d, keys):
                 if v is not None:
                     try: return float(v)
                     except (TypeError, ValueError): pass
+    return None
+
+
+def _extract_date(d):
+    """Best-effort ISO date from an upstream payload; None if absent.
+
+    Never substitute fetch/cache date for the market session date.
+    """
+    if not isinstance(d, dict):
+        return None
+    keys = ["price_date", "date", "trade_date", "trading_date",
+            "last_trade_date", "as_of", "asOf", "timestamp"]
+    candidates = [d] + [v for v in d.values() if isinstance(v, dict)]
+    for cand in candidates:
+        for k in keys:
+            v = cand.get(k)
+            if isinstance(v, str) and len(v) >= 10:
+                date_part = v[:10]
+                try:
+                    datetime.strptime(date_part, "%Y-%m-%d")
+                    return date_part
+                except ValueError:
+                    continue
     return None
 
 

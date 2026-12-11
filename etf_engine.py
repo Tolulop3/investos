@@ -162,6 +162,36 @@ def _norm_yield_pct(raw):
     return round(v / 100, 2)
 
 
+# Above this, a normalized ETF yield is treated as a probable unit error
+# unless the cash dividend rate divided by price independently confirms it.
+# Display/data-integrity guard only; ETF scoring never consumes div_yield.
+DIV_YIELD_PLAUSIBLE_MAX_PCT = 15.0
+
+
+def _dividend_plausibility(div_yield, dividend_rate=None, price=None):
+    """Return (display_yield, flag, raw_yield, implied_yield).
+
+    The Dec 2026 failure class was a percent-point value below 0.5 (for
+    example 0.23 meaning 0.23%) being normalized as a fraction to 23%.
+    A >15% yield is therefore suppressed unless dividend_rate / price
+    confirms approximately the same yield. The unconfirmed normalized
+    value is retained separately as raw evidence, never as the headline.
+    """
+    if div_yield is None:
+        return None, "NONE", None, None
+    implied = None
+    try:
+        if dividend_rate and price:
+            implied = round(float(dividend_rate) / float(price) * 100, 2)
+    except (TypeError, ValueError, ZeroDivisionError):
+        implied = None
+    if div_yield <= DIV_YIELD_PLAUSIBLE_MAX_PCT:
+        return div_yield, None, div_yield, implied
+    if implied is not None and abs(implied - div_yield) <= max(3.0, div_yield * 0.25):
+        return div_yield, None, div_yield, implied
+    return None, "IMPLAUSIBLE", div_yield, implied
+
+
 def _fetch_etf_data(ticker):
     try:
         t    = yf.Ticker(ticker)
@@ -184,11 +214,18 @@ def _fetch_etf_data(ticker):
         dca_recommended = overextended or (price > (ma200 or 0) and range_pct >= 70)
 
         div_yield = div_5yr_avg = div_flag = None
+        div_yield_raw = div_yield_implied = None
         try:
             info = t.info
-            div_yield   = _norm_yield_pct(info.get("dividendYield") or info.get("trailingAnnualDividendYield"))
+            normalized_yield = _norm_yield_pct(info.get("dividendYield") or info.get("trailingAnnualDividendYield"))
             div_5yr_avg = _norm_yield_pct(info.get("fiveYearAvgDividendYield"))
-            if div_yield and div_5yr_avg and div_5yr_avg > 0:
+            dividend_rate = (info.get("dividendRate")
+                             or info.get("trailingAnnualDividendRate"))
+            div_yield, plausibility_flag, div_yield_raw, div_yield_implied = \
+                _dividend_plausibility(normalized_yield, dividend_rate, price)
+            if plausibility_flag == "IMPLAUSIBLE":
+                div_flag = "IMPLAUSIBLE"
+            elif div_yield and div_5yr_avg and div_5yr_avg > 0:
                 ratio = div_yield / div_5yr_avg
                 div_flag = "HIGH" if ratio > 1.5 else "NORMAL" if ratio > 0.8 else "LOW"
             elif div_yield and div_yield > 0: div_flag = "NORMAL"
@@ -204,7 +241,9 @@ def _fetch_etf_data(ticker):
             "hi52": round(hi52, 2), "lo52": round(lo52, 2),
             "range_pct": range_pct, "overextended": overextended,
             "dca_recommended": dca_recommended,
-            "div_yield": div_yield, "div_5yr_avg": div_5yr_avg, "div_flag": div_flag,
+            "div_yield": div_yield, "div_yield_raw": div_yield_raw,
+            "div_yield_implied": div_yield_implied,
+            "div_5yr_avg": div_5yr_avg, "div_flag": div_flag,
         }
     except: return None
 
@@ -355,6 +394,8 @@ def run_etf_engine(sector_sentiment, unified_regime, breadth, verbose=True):
             "overextended": pd_data.get("overextended", False),
             "dca_recommended": pd_data.get("dca_recommended", False),
             "div_yield": pd_data.get("div_yield"),
+            "div_yield_raw": pd_data.get("div_yield_raw"),
+            "div_yield_implied": pd_data.get("div_yield_implied"),
             "div_flag": pd_data.get("div_flag"),
             "energy_confirmed": energy_confirmed if overlap_group in ("cdn_energy","us_energy") else None,
         })

@@ -577,6 +577,14 @@ def bake_audit_page():
     # Pitch JSON
     _since = stats.get("date_range","").split("→")[0].strip() if stats.get("date_range") else ""
     _oos   = stats.get("oos", {}) or {}
+    _universe_size = "North American equity universe screened daily"
+    try:
+        with open("latest_brief.json") as _bf:
+            _screen_stats = json.load(_bf).get("screen_stats", {})
+        if _screen_stats.get("screened"):
+            _universe_size = f"{_screen_stats['screened']} tickers screened in latest run"
+    except Exception:
+        pass
     pitch = {
         "InvestOS Track Record": {
             "as_of":               stats.get("generated_at",""),
@@ -601,7 +609,7 @@ def bake_audit_page():
             "worst_pick":          f"{stats.get('worst_return','N/A')}%",
             "chain_integrity":     "INTACT" if stats.get("chain_intact") else "BROKEN",
             "markets_covered":     ["TSX (Canada)", "US Equities", "Global ETFs", "NGX (Nigeria)"],
-            "universe_size":       "177+ tickers screened daily",
+            "universe_size":       _universe_size,
             "signal_layers":       ["ML/XGBoost", "Relative Strength", "News/Macro",
                                     "Insider (SEC EDGAR)", "52W Breakout", "Earnings Quality"],
             "note":                "NFA — educational signal system. Past performance ≠ future results. "

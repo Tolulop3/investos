@@ -1040,7 +1040,7 @@ body::after {
       <div id="bannerNote" style="font-size:10px;margin-top:2px">Fetching news feeds and signal analysis</div>
     </div>
     <div style="text-align:right;font-size:9px;color:var(--t3);line-height:1.8;min-width:120px">
-      <div>FHSA <span class="ptag ptag-g" style="font-size:7px">CONSV</span></div>
+      <div>FHSA <span class="ptag ptag-g" style="font-size:7px">STOCK PICKS · NOT ETF-ONLY</span></div>
       <div>TFSA <span class="ptag ptag-c" style="font-size:7px">GROWTH</span></div>
     </div>
   </div>
@@ -1085,12 +1085,13 @@ body::after {
         </div>
       </div>
       <div style="background:var(--bg3);padding:16px 20px;display:flex;flex-direction:column;justify-content:center;min-width:140px">
-        <div style="font-size:9px;color:var(--t3);letter-spacing:1px;margin-bottom:6px">REGIME</div>
+        <div style="font-size:9px;color:var(--t3);letter-spacing:1px;margin-bottom:6px">MARKET REGIME</div>
         <div id="deployRegime" style="font-size:13px;font-weight:700;font-family:var(--display);color:var(--a)">NORMAL</div>
         <div style="font-size:8px;color:var(--t3);margin-top:4px" id="deployRegimeNote">85% deployed</div>
       </div>
     </div>
 
+    <div id="deployBasisNote" style="padding:8px 20px;font-size:9px;color:var(--a);border-bottom:1px solid var(--border)">Enter your own amount. Account balances are not configured unless the brief says otherwise.</div>
     <!-- Split bars -->
     <div id="deployBars" style="display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)">
       <div class="deploy-bucket" style="border-right:1px solid var(--border);padding:12px 14px;text-align:center">
@@ -1101,7 +1102,7 @@ body::after {
       <div class="deploy-bucket" style="border-right:1px solid var(--border);padding:12px 14px;text-align:center">
         <div style="font-size:8px;color:var(--t3);letter-spacing:.5px;margin-bottom:4px">MODEL 30%</div>
         <div id="db-model" style="font-size:20px;font-weight:800;font-family:var(--display);color:var(--c)">$—</div>
-        <div style="font-size:8px;color:var(--t2);margin-top:2px">ML picks</div>
+        <div style="font-size:8px;color:var(--t2);margin-top:2px">Model/rules picks</div>
       </div>
       <div class="deploy-bucket" style="border-right:1px solid var(--border);padding:12px 14px;text-align:center">
         <div style="font-size:8px;color:var(--t3);letter-spacing:.5px;margin-bottom:4px">SWING 15%</div>
@@ -1127,7 +1128,7 @@ body::after {
   <div class="fi" id="funnelRow" style="font-size:8.5px;color:var(--t3);padding:0 2px 10px;letter-spacing:.02em"></div>
 
   <!-- SHORTLIST -->
-  <div class="sec fi">🎯 TODAY'S SHORTLIST — ACT ON THESE</div>
+  <div class="sec fi">🎯 TODAY'S SHORTLIST — SIZED PICKS ONLY</div>
   <div id="shortlistWrap" class="fi" style="margin-bottom:14px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px" id="shortlistGrid">
       <div class="empty" style="grid-column:1/-1">Loading shortlist...</div>
@@ -1149,7 +1150,7 @@ body::after {
   <!-- UNIFIED PICK LIST -->
   <div class="sec fi">📋 ALL PICKS TODAY — RANKED BY CONVICTION</div>
   <div style="font-size:8px;color:var(--t3);margin-bottom:10px;padding:0 2px" class="fi">
-    Tags show account and venue. <span style="color:var(--g)">[FHSA]</span> = conservative.
+    Tags show account and venue. <span style="color:var(--g)">[FHSA]</span> = single-stock picks, not ETF-only.
     <span style="color:var(--c)">[TFSA]</span> = growth/income.
     <span style="color:var(--a)">[FX]</span> = needs FX account.
     <span style="color:rgba(255,153,0,.8)">[CRYPTO]</span> = needs crypto account.
@@ -1176,7 +1177,7 @@ body::after {
           <div id="macroSigList"><div class="empty">Scanning...</div></div>
         </div>
         <div class="panel" style="margin-top:10px">
-          <div class="panel-hdr"><span class="panel-title">📡 X FEEDS</span><span class="ptag ptag-p" id="xFeedStat">10 SOURCES</span></div>
+          <div class="panel-hdr"><span class="panel-title">📡 X FEEDS</span><span class="ptag ptag-p" id="xFeedStat">SOURCES</span></div>
           <div id="xFeedList"><div class="empty">Loading...</div></div>
         </div>
       </div>
@@ -1407,7 +1408,7 @@ body::after {
       <div id="mlRows"><div class="empty">Loading...</div></div>
     </div>
     <div class="sys-card">
-      <div class="sys-title">📊 BACKTEST SUMMARY</div>
+      <div class="sys-title">📊 STATIC FACTOR ASSUMPTIONS — NOT LIVE PERFORMANCE</div>
       <div id="btRows"><div class="empty">Loading...</div></div>
     </div>
     <div class="sys-card">
@@ -1433,16 +1434,16 @@ body::after {
   <div class="acc-body fi" id="acc-proj-body">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
     <div class="sys-card">
-      <div class="sys-title" style="color:var(--g)">🏠 FHSA — 8% + $8,000/yr</div>
-      <div class="proj-bars" id="fhsaProjBars"></div>
+      <div class="sys-title" style="color:var(--g)">🏠 FHSA — HYPOTHETICAL PROJECTION</div>
+      <div class="proj-bars" id="fhsaProjBars"></div><div id="fhsaProjNote" style="font-size:8px;color:var(--t3);padding:0 8px 6px"></div>
       <div style="display:flex;justify-content:space-between;padding:8px;background:var(--bg3);border-radius:3px">
         <div><div class="stat-lbl">Year 3</div><div class="stat-val g" id="fhsa3y">—</div></div>
         <div style="text-align:right"><div class="stat-lbl">Year 5</div><div class="stat-val g" id="fhsa5y">—</div></div>
       </div>
     </div>
     <div class="sys-card">
-      <div class="sys-title" style="color:var(--c)">📈 TFSA — 12% + $300/mo</div>
-      <div class="proj-bars" id="tfsaProjBars"></div>
+      <div class="sys-title" style="color:var(--c)">📈 TFSA — HYPOTHETICAL PROJECTION</div>
+      <div class="proj-bars" id="tfsaProjBars"></div><div id="tfsaProjNote" style="font-size:8px;color:var(--t3);padding:0 8px 6px"></div>
       <div style="display:flex;justify-content:space-between;padding:8px;background:var(--bg3);border-radius:3px">
         <div><div class="stat-lbl">Year 5</div><div class="stat-val c" id="tfsa5y2">—</div></div>
         <div style="text-align:right"><div class="stat-lbl">Year 10</div><div class="stat-val c" id="tfsa10y">—</div></div>
@@ -1467,8 +1468,8 @@ body::after {
       Loading survival analysis...
     </div>
     <div style="margin-top:10px;font-size:8px;color:var(--t3);line-height:1.8">
-      <div>• <span style="color:var(--g)">Floor (50%)</span> = Dividend core. Even if model is 100% wrong, this bucket pays you 5–7%/yr.</div>
-      <div>• <span style="color:var(--c)">Model Picks (30%)</span> = ML-assisted. Max loss if model completely fails = 30% of TFSA.</div>
+      <div>• <span style="color:var(--g)">Floor (50%)</span> = Dividend core. Yield is not guaranteed and varies by holding.</div>
+      <div>• <span style="color:var(--c)">Model Picks (30%)</span> = Model/rules-assisted. Max loss if the system completely fails = 30% of TFSA.</div>
       <div>• <span style="color:var(--a)">Swing (15%)</span> = Short-term. Hard cap $100/trade. Losses are small and defined.</div>
       <div>• <span style="color:rgba(255,153,0,.9)">Crypto (5%)</span> = Speculation. Mentally written off. Never more than 5% total.</div>
     </div>
@@ -1494,7 +1495,7 @@ body::after {
       </div>
       <div>
         <div style="color:var(--g);font-family:var(--display);font-weight:700;letter-spacing:1px;margin-bottom:8px">THE SYSTEM CAN</div>
-        <div>• Screen 500+ stocks daily with zero bias</div>
+        <div>• Screen the current North American universe daily</div>
         <div>• Detect macro signals in real time</div>
         <div>• Rank stocks vs full universe (RS)</div>
         <div>• Provide FX/Gold directional bias</div>
@@ -1513,12 +1514,12 @@ body::after {
 
   <div class="sec fi">🔍 STOCK · ETF · CRYPTO LOOKUP</div>
   <div style="font-size:8px;color:var(--t3);margin-bottom:14px;padding:0 2px" class="fi">
-    Research any ticker on demand. TSX: add .TO suffix (AEM.TO). US stocks: no suffix (NVDA). Crypto: BTC-USD, SOL-USD.
+    Research any ticker on demand. TSX: add .TO suffix (ENB.TO). US stocks: no suffix (NVDA). Crypto: BTC-USD, SOL-USD. Standalone lookup score is not the InvestOS pipeline score; pipeline cap/cooldown warnings are shown when present.
   </div>
 
   <div class="panel fi" style="padding:16px;margin-bottom:14px">
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-      <input id="lookupInput" type="text" placeholder="e.g. AEM.TO · NVDA · BTC-USD"
+      <input id="lookupInput" type="text" placeholder="e.g. ENB.TO · NVDA · BTC-USD"
         style="flex:1;min-width:180px;background:var(--bg3);border:1px solid var(--border);
                border-radius:3px;color:var(--t1);font-family:var(--mono);font-size:14px;
                font-weight:700;padding:10px 14px;outline:none;text-transform:uppercase"
@@ -1532,10 +1533,10 @@ body::after {
     </div>
     <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
       <span style="font-size:8px;color:var(--t3)">Quick:</span>
-      <button onclick="document.getElementById('lookupInput').value='AEM.TO';runLookup()"
-        style="padding:3px 8px;background:var(--bg3);border:1px solid var(--border);border-radius:2px;color:var(--t2);font-family:var(--mono);font-size:8px;cursor:pointer">AEM.TO</button>
-      <button onclick="document.getElementById('lookupInput').value='WPM.TO';runLookup()"
-        style="padding:3px 8px;background:var(--bg3);border:1px solid var(--border);border-radius:2px;color:var(--t2);font-family:var(--mono);font-size:8px;cursor:pointer">WPM.TO</button>
+      <button onclick="document.getElementById('lookupInput').value='ENB.TO';runLookup()"
+        style="padding:3px 8px;background:var(--bg3);border:1px solid var(--border);border-radius:2px;color:var(--t2);font-family:var(--mono);font-size:8px;cursor:pointer">ENB.TO</button>
+      <button onclick="document.getElementById('lookupInput').value='RY.TO';runLookup()"
+        style="padding:3px 8px;background:var(--bg3);border:1px solid var(--border);border-radius:2px;color:var(--t2);font-family:var(--mono);font-size:8px;cursor:pointer">RY.TO</button>
       <button onclick="document.getElementById('lookupInput').value='CNQ.TO';runLookup()"
         style="padding:3px 8px;background:var(--bg3);border:1px solid var(--border);border-radius:2px;color:var(--t2);font-family:var(--mono);font-size:8px;cursor:pointer">CNQ.TO</button>
       <button onclick="document.getElementById('lookupInput').value='NVDA';runLookup()"
@@ -1567,7 +1568,7 @@ body::after {
     <div style="padding:14px 16px;font-size:11px;color:var(--t2);line-height:1.8">
       <p>The Brief tab is your morning command centre. It shows today's picks, ranked by conviction score (0–100). Higher score = more signals aligned.</p>
       <p><strong style="color:var(--t1)">Score tiers:</strong> 90–100 = High conviction (multiple signals). 75–89 = Strong. 55–74 = Watch. Below 55 = filtered out.</p>
-      <p><strong style="color:var(--t1)">[FHSA] picks</strong> = conservative, low volatility, suitable for home savings timeline. <strong style="color:var(--t1)">[TFSA] picks</strong> = growth-oriented.</p>
+      <p><strong style="color:var(--t1)">[FHSA] picks</strong> = single-stock picks currently routed to the FHSA list; they are not ETF-only and are not automatically conservative. <strong style="color:var(--t1)">[TFSA] picks</strong> = growth/income-oriented.</p>
       <p><strong style="color:var(--t1)">Deployment calculator</strong> — enter how much you have to invest today. The system splits it across buckets automatically.</p>
     </div>
   </div>
@@ -1576,7 +1577,7 @@ body::after {
     <div class="panel-hdr"><span class="panel-title">📖 HOW TO USE LOOKUP</span></div>
     <div style="padding:14px 16px;font-size:11px;color:var(--t2);line-height:1.8">
       <p>Type any ticker in the Lookup tab to get a full analysis on demand — not just today's screened picks.</p>
-      <p><strong style="color:var(--t1)">TSX stocks:</strong> add .TO suffix → AEM.TO, ENB.TO, RY.TO</p>
+      <p><strong style="color:var(--t1)">TSX stocks:</strong> add .TO suffix → ENB.TO, RY.TO, CNQ.TO</p>
       <p><strong style="color:var(--t1)">US stocks:</strong> no suffix → NVDA, AAPL, PLTR</p>
       <p><strong style="color:var(--t1)">Crypto:</strong> BTC-USD, ETH-USD, SOL-USD</p>
       <p>The TRADE card answers: should I buy this now for a short-term move? The INVEST card answers: is this worth holding long term?</p>
@@ -1586,9 +1587,9 @@ body::after {
   <div class="panel fi" style="margin-bottom:10px">
     <div class="panel-hdr"><span class="panel-title">📖 ACCOUNT SETUP — WEALTHSIMPLE</span></div>
     <div style="padding:14px 16px;font-size:11px;color:var(--t2);line-height:1.8">
-      <p><strong style="color:var(--t1)">FHSA (First Home Savings Account):</strong> Tax-free savings for first home. $8,000/yr contribution room. Invest in conservative Floor picks only. Hard rule: never let a position drop more than 16% from purchase price.</p>
+      <p><strong style="color:var(--t1)">FHSA (First Home Savings Account):</strong> Tax-free savings for first home. $8,000/yr contribution room. The current FHSA list holds single-stock picks, not ETF-only holdings. The system uses a 16% drawdown guardrail; that does not make the picks conservative.</p>
       <p><strong style="color:var(--t1)">TFSA (Tax-Free Savings Account):</strong> Tax-free growth on everything. No withdrawal restrictions. Use for Model picks, Swing trades, and income-generating Floor positions.</p>
-      <p><strong style="color:var(--t1)">Stop losses:</strong> Set these the moment your buy fills. Not optional — they protect your FHSA from the 16% limit.</p>
+      <p><strong style="color:var(--t1)">Stop losses:</strong> Set these the moment your buy fills. Not optional — they are part of the FHSA 16% drawdown guardrail.</p>
     </div>
   </div>
 
@@ -1599,7 +1600,7 @@ body::after {
       <p><strong style="color:var(--t1)">🩳 SHORT %</strong> — Short interest. 10–19% = caution. 20%+ = high risk (but potential squeeze). Already penalised in score.</p>
       <p><strong style="color:var(--t1)">EARNS Xd</strong> — Earnings date warning. Orange ⚠️ means earnings within 14 days — binary event risk. Swing trades blocked within 7 days.</p>
       <p><strong style="color:var(--t1)">AGING/STALE/DEGRADING</strong> — Score decay. Signal was fresh days ago but hasn't improved. DEGRADING = 14+ days stale, −15pts penalty.</p>
-      <p><strong style="color:var(--t1)">RS Rating</strong> — Relative Strength vs 177 stocks screened. RS 90 = outperforming 90% of universe. CANSLIM requires RS 80+.</p>
+      <p><strong style="color:var(--t1)">RS Rating</strong> — Relative Strength versus the current screened universe shown in the brief. RS 90 = stronger than about 90% of that universe.</p>
     </div>
   </div>
 
@@ -1920,7 +1921,7 @@ let RISK    = null;
 
 // ── SAMPLE DATA (fallback on first open) ────
 const SAMPLE_BRIEF = {
-  date:"February 28, 2026",generated_at:new Date().toISOString(),run_duration_sec:142,
+  date:"SAMPLE DATA — not live",generated_at:null,baked_at:null,run_duration_sec:0,
   macro:{regime:"CAUTIOUS",regime_note:"Tariff signals detected — slight defensive tilt for FHSA",signals_detected:4,articles_read:187,
     active_signals:{
       trump_tariff_canada_specific:{confidence:85,note:"Direct Canada tariff — defensive FHSA positioning, reduce TSX exporters"},
@@ -1959,19 +1960,19 @@ const SAMPLE_BRIEF = {
   ],
   accounts:{
     FHSA:{balance:0,max_loss_buffer:0,top_picks:[
-      {ticker:"XGRO.TO",score:74,_tag:"[FHSA]",_tagCol:"var(--g)",_venue:"STOCK_ACCOUNT",
-       pick:{category:"FHSA Conservative",tag:"[FHSA]",venue:"STOCK_ACCOUNT",hold_days:180,risk_label:"LOW",amount:50,action:"Buy — Core FHSA ETF, conservative growth, low volatility",exit_note:"Stop: -16% from entry (FHSA hard rule). Review annually.",exp_low:2.5,exp_high:9.8,exp_prob:68},
+      {ticker:"TD.TO",score:74,_tag:"[FHSA]",_tagCol:"var(--g)",_venue:"STOCK_ACCOUNT",
+       pick:{category:"FHSA Conservative Growth",tag:"[FHSA]",venue:"STOCK_ACCOUNT",hold_days:180,risk_label:"LOW",amount:50,action:"Sample only — FHSA single-stock candidate; not ETF-only",exit_note:"Stop: -16% from entry (FHSA hard rule). Review annually.",exp_low:2.5,exp_high:9.8,exp_prob:68},
        data:{price:27.45,day_chg_pct:0.32,perf_30d:1.2,perf_90d:4.8,div_yield:2.1},
-       rs_rating:72,reasons:["Low volatility ETF","FHSA eligible","Broad global exposure"],flags:[]},
-      {ticker:"VEA",score:68,_tag:"[FHSA]",_tagCol:"var(--g)",_venue:"STOCK_ACCOUNT",
-       pick:{category:"FHSA Conservative",tag:"[FHSA]",venue:"STOCK_ACCOUNT",hold_days:180,risk_label:"LOW",amount:50,action:"Buy — Developed markets ETF, Japan+Europe+Australia exposure",exit_note:"Stop: -16% from entry. Global diversification.",exp_low:3.0,exp_high:10.2,exp_prob:62},
+       rs_rating:72,reasons:["Sample data","FHSA single-stock list","Not a live pick"],flags:[]},
+      {ticker:"BNS.TO",score:68,_tag:"[FHSA]",_tagCol:"var(--g)",_venue:"STOCK_ACCOUNT",
+       pick:{category:"FHSA Conservative Growth",tag:"[FHSA]",venue:"STOCK_ACCOUNT",hold_days:180,risk_label:"LOW",amount:50,action:"Sample only — FHSA single-stock candidate; not ETF-only",exit_note:"Stop: -16% from entry. Global diversification.",exp_low:3.0,exp_high:10.2,exp_prob:62},
        data:{price:52.18,day_chg_pct:0.14,perf_30d:0.8,perf_90d:3.9,div_yield:3.2},
-       rs_rating:68,reasons:["Global diversification","Developed markets","Low CAD correlation"],flags:[]}
+       rs_rating:68,reasons:["Sample data","FHSA single-stock list","Not a live pick"],flags:[]}
     ]},
     TFSA:{balance:0,
       buckets:{
         floor:{pct:50,dollars:0,max_position:0,desc:"Dividend core — pays you regardless of model quality"},
-        model_picks:{pct:30,dollars:0,max_position:0,desc:"ML-assisted growth picks"},
+        model_picks:{pct:30,dollars:0,max_position:0,desc:"Model/rules-assisted growth picks"},
         swing:{pct:15,dollars:0,max_position:10,desc:"Short-term swings — $100 max per trade"},
         crypto:{pct:5,dollars:0,max_position:0,desc:"BTC/SOL — written off mentally"},
         _survival_check:{if_model_fails_completely:"Floor dividend core still intact + FHSA compounding",worst_case_tfsa_loss:"50% of TFSA if model+swing+crypto all zero",floor_annual_income:"~6% avg dividend yield on floor bucket"}
@@ -2008,7 +2009,7 @@ const SAMPLE_BRIEF = {
   ml:{feature_importance:{rs_rating:0.182,momentum_6m:0.164,momentum_12m:0.141,market_regime:0.128,earnings_yield:0.112,roe:0.089,volatility_90d:0.071},
     position_sizing:[{ticker:"NVDA",weight_pct:8.2,dollar_amt:200,ml_prob:0.78},{ticker:"ENB.TO",weight_pct:7.1,dollar_amt:200,ml_prob:0.74}]},
   signal_accuracy:{total_signals:0,resolved:0,pending:0,accuracy_7d:null,model_verdict:"⏳ Building — runs automatically each day",note:"Fully automatic — no manual trade logging needed",by_category:{},degrading:false},
-  screen_stats:{universe:518,screened:412,fhsa_passed:14,tfsa_growth:22,tfsa_income:18,tfsa_swing:9}
+  screen_stats:{universe:0,screened:0,scored:0,fhsa_passed:0,tfsa_growth:0,tfsa_income:0,tfsa_swing:0}
 };
 
 const SAMPLE_FX = {
@@ -2060,7 +2061,7 @@ const SAMPLE_CONTENT = {
   tweet:"⚠️ Tariff noise hitting TSX today.\n\nWatching $ENB.TO — energy holding strong while exporters bleed.\n\nOil signal + dividend deadline approaching. Worth knowing.\n\nNFA | Educational only 🇨🇦",
   tweet_hashtags:"#investing #TSX #macro",
   thread:[
-    "1/ Morning brief — February 28, 2026 🧵\n\n187 news articles read.\n412 stocks screened.\nHere's what matters today.",
+    "1/ Morning brief — February 28, 2026 🧵\n\n187 news articles read.\nSample data only — no live screen count.\nHere's what matters today.",
     "2/ ⚠️ MACRO REGIME: CAUTIOUS\n\nTariff signals detected — slight defensive tilt.\n\nKey signals: Trump Tariff Canada Specific + Oil Price Spike",
     "3/ TOP SIGNAL: $ENB.TO\n\nScore: 91/100 | 5 signals aligned\nExceptional yield: 7.2%\n\nCategory: INCOME+GROWTH\nExpected: +9.2% → +18.4%\n\nNFA — do your own research.",
     "4/ FX & GOLD\n\n🟢 XAU/USD (Gold): LONG (78% conviction)\nDriver: Risk-off + tariff uncertainty\n\n🟢 USD/CAD: LONG (74%)\nCAD weakening under tariff pressure\n\nSignals ALIGNED ✅\nNFA — manual execution only.",
@@ -2170,8 +2171,8 @@ function pollUntilDone() {
   const steps = [
     '📰 Fetching news feeds and macro signals...',
     '📊 Checking market regime (200-day MA)...',
-    '🔍 Screening 500+ stocks...',
-    '🤖 Running ML engine (XGBoost)...',
+    '🔍 Screening the current universe...',
+    '🤖 Running model/rules scoring...',
     '💱 Generating FX & Gold signals...',
     '✍️  Building social content...',
     '💾 Baking data into dashboard...',
@@ -2285,9 +2286,19 @@ function renderAll() {
              safe(() => renderPortfolio(),              'renderPortfolio');
   safe(() => {
     const tfsaBal = BRIEF?.accounts?.TFSA?.balance;
-    if (tfsaBal > 0) {
-      document.getElementById('deployInput').value = tfsaBal;
-      updateDeployPlan(tfsaBal);
+    const input = document.getElementById('deployInput');
+    const basis = document.getElementById('deployBasisNote');
+    if (input && !input.value) {
+      if (tfsaBal > 0) {
+        input.value = tfsaBal;
+        if (basis) basis.textContent = 'Prefilled from the configured TFSA balance in the brief. Edit the amount to model different cash.';
+        updateDeployPlan(tfsaBal);
+      } else if (BRIEF?.deployment_plan?.deploy_amount > 0) {
+        const amt = BRIEF.deployment_plan.deploy_amount;
+        input.value = amt;
+        if (basis) basis.textContent = `Prefilled with an illustrative $${Number(amt).toLocaleString()} — account balance not configured. Edit the amount to model your own cash.`;
+        updateDeployPlan(amt);
+      }
     }
   }, 'deployCalc');
   if(CONTENT) safe(() => renderContent(CONTENT),      'renderContent');
@@ -2343,10 +2354,105 @@ function _txt(id,txt){ var el=_g(id); if(el) el.textContent=txt; }
 function _cls(id,cls){ var el=_g(id); if(el) el.className=cls; }
 function _ringOffset(sc){ return (125.7 - (sc/100)*125.7).toFixed(1); }
 function _ringColor(sc){ return sc>=75?'var(--sh)':sc>=50?'var(--a,#ffb830)':'var(--sl,#ff4466)'; }
-function _actionBadge(cat){
+function _esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function _fmtStamp(v){
+  if(!v) return 'date unavailable';
+  var d=new Date(v);
+  return isNaN(d.getTime()) ? String(v) : d.toLocaleString('en-CA',{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+}
+function _briefStamp(D){
+  return (D&&(D.baked_at||D.generated_at)) ||
+    ((typeof BAKED!=='undefined'&&BAKED&&BAKED.baked_at)||null);
+}
+function _priceAsOfText(D){
+  var pa=(D&&D.price_as_of)||{};
+  if(pa.earliest&&pa.latest) return pa.earliest===pa.latest ? 'prices '+pa.latest : 'prices '+pa.earliest+' to '+pa.latest;
+  if(pa.latest) return 'prices '+pa.latest;
+  return 'price dates unavailable';
+}
+function _priceDateLabel(p){
+  var d=p&&((p.data&&p.data.price_date)||p.price_date);
+  return d ? 'price '+d : 'price date unavailable';
+}
+function _catLabel(cat){
+  cat=String(cat||'');
+  if(cat.toUpperCase().indexOf('FHSA')>-1) return 'FHSA stock picks (single names; not ETF-only)';
+  return cat;
+}
+function _probPct(v,alreadyPct){
+  if(v==null||v===''||isNaN(+v)) return null;
+  v=+v;
+  return Math.round(alreadyPct||v>1 ? v : v*100);
+}
+function _probLabel(p,alreadyPct){
+  var pct=_probPct(p&&p.ml_prob,alreadyPct);
+  if(pct==null) return '';
+  var src=p&&p.ml_prob_source;
+  var label=src==='rules_based' ? 'Rules prob' : (src ? 'Model prob' : 'Prob');
+  return label+' '+pct+'%';
+}
+function _divYieldText(v,flag){
+  if(flag==='IMPLAUSIBLE'||v==null||v===''||isNaN(+v)) return null;
+  v=+v;
+  if(v<=0||v>15) return null;
+  return (Math.round(v*100)/100)+'%';
+}
+function _etfVerdict(p){ return p&&p.dca_recommended ? 'DCA' : 'LUMP'; }
+function _etfBadge(p){
+  var v=_etfVerdict(p);
+  return '<div class="act-badge '+(v==='DCA'?'ab-dca':'ab-buy')+'">'+v+'</div>';
+}
+function _sizedPick(D,ticker){
+  return ((D&&D.sized_positions)||[]).find(function(p){return p&&p.ticker===ticker;})||null;
+}
+function _findAccountPick(D,ticker){
+  if(!D||!ticker) return null;
+  var groups=[
+    ['conviction',D.conviction_picks||[]],
+    ['FHSA stock picks',((D.accounts||{}).FHSA||{}).top_picks||[]],
+    ['TFSA growth',((D.accounts||{}).TFSA||{}).growth_picks||[]],
+    ['TFSA income',((D.accounts||{}).TFSA||{}).income_picks||[]],
+    ['TFSA swing',((D.accounts||{}).TFSA||{}).swing_picks||[]],
+    ['RRSP',((D.accounts||{}).RRSP||{}).top_picks||[]]
+  ];
+  for(var i=0;i<groups.length;i++){
+    var hit=groups[i][1].find(function(p){return p&&p.ticker===ticker;});
+    if(hit) return {pick:hit,source:groups[i][0]};
+  }
+  return null;
+}
+function _scoreProvenance(D,ticker,score,label){
+  var sized=_sizedPick(D,ticker);
+  var base=label+' '+Math.round(+score||0);
+  if(sized&&sized.score!=null&&Math.round(+sized.score)!==Math.round(+score||0)){
+    return base+' · sizing snapshot '+Math.round(+sized.score);
+  }
+  return base+(sized?' · sizing snapshot matches':'');
+}
+function _lookupWarnings(ticker){
+  var gs=(typeof BRIEF!=='undefined'&&BRIEF&&BRIEF.gate_status)||{};
+  var warnings=((gs.lookup_warnings||{})[ticker]||[]).slice();
+  if(!warnings.length){
+    if((gs.score_cap_74||[]).indexOf(ticker)>-1) warnings.push('InvestOS score is capped at 74 for this name');
+    var until=(gs.long_cooldowns||{})[ticker]||(gs.cooldown_flags||{})[ticker];
+    if(until) warnings.push('Cooldown until '+until);
+    if((gs.news_hard_excluded||[]).indexOf(ticker)>-1) warnings.push('News hard-exclusion active in the latest pipeline run');
+  }
+  return warnings;
+}
+function _lookupWarningHtml(ticker){
+  var warnings=_lookupWarnings(ticker);
+  if(!warnings.length) return '';
+  return '<div style="background:rgba(255,170,0,.10);border:1px solid rgba(255,170,0,.45);border-radius:4px;padding:10px 12px;margin-bottom:10px">'
+    +'<div style="font-size:9px;font-weight:800;color:var(--a);letter-spacing:1px;margin-bottom:4px">⚠️ PIPELINE WARNING — '+_esc(ticker)+'</div>'
+    +warnings.map(function(w){return '<div style="font-size:10px;color:var(--t2);line-height:1.6">'+_esc(w)+'</div>';}).join('')
+    +'<div style="font-size:8px;color:var(--t3);margin-top:4px">Warning only. This standalone lookup does not change pipeline eligibility.</div></div>';
+}
+function _actionBadge(cat,isShortlist){
   cat=(cat||'').toUpperCase();
+  if(!isShortlist) return '<div class="act-badge ab-mon">MONITOR</div>';
   if(cat==='SWING'||cat==='GROWTH CORE') return '<div class="act-badge ab-buy">BUY NOW</div>';
-  if(cat.indexOf('INCOME')>-1||cat.indexOf('DIVIDEND')>-1||cat==='FHSA CONSERVATIVE GROWTH') return '<div class="act-badge ab-dca">DCA THIS WEEK</div>';
+  if(cat.indexOf('INCOME')>-1||cat.indexOf('DIVIDEND')>-1||cat.indexOf('FHSA')>-1) return '<div class="act-badge ab-dca">DCA THIS WEEK</div>';
   return '<div class="act-badge ab-mon">MONITOR</div>';
 }
 function _fxDirCls(d){ return d==='LONG'?'fxdir fd-l':d==='SHORT'?'fxdir fd-s':'fxdir fd-n'; }
@@ -2355,18 +2461,20 @@ function _chgCol(v){ return v>=0?'var(--sh)':'var(--sl,#ff4466)'; }
 
 function updateRegimeBand(D) {
   if(!D) return;
-  var sys=D.system_exposure||{}, regime=sys.unified_regime||'NEUTRAL';
+  var sys=D.system_exposure||{}, regime=sys.unified_regime_label||sys.unified_regime||'NEUTRAL';
   var mr=D.market_regime||{}, mac=D.macro||{};
-  // Update regime band
+  var market=sys.market_regime_label||mr.regime||'—';
+  var macro=sys.macro_regime_label||mac.regime||'—';
   var band=_g('regimeBand'); if(band) band.className='regime-band rb-'+regime;
-  _txt('rbNewLabel', regime.replace(/_/g,' ')+' REGIME');
-  _txt('rbNewMeta', 'SPX '+(mr.pct_above_ma?('+'+mr.pct_above_ma.toFixed(1)+'% vs 200MA'):'')+' · Sharpe '+(sys.sharpe||0).toFixed(2)+' · '+((sys.pct||0)*100)+'% exposure');
-  _txt('rbNewDate', D.date||'—');
-  _txt('rbNewSignals', (mac.signals_detected||0)+' signals · '+D.run_duration_sec+'s');
-  // Also update existing header elements
-  var pill=_g('regimePill'); if(pill) pill.className='regime-pill rp-'+(sys.unified_regime||'NEUTRAL');
-  _txt('regimeTxt', regime.replace(/_/g,' '));
-  _txt('dateTs', D.date||'');
+  _txt('rbNewLabel', 'UNIFIED '+regime.replace(/_/g,' ')+' REGIME');
+  var spx=(mr.pct_above_ma==null?'':((mr.pct_above_ma>=0?'+':'')+Number(mr.pct_above_ma).toFixed(1)+'% vs 200MA'));
+  var sharpeMult=sys.sharpe_multiplier==null?'':(' · Sharpe sizing ×'+Number(sys.sharpe_multiplier).toFixed(2));
+  _txt('rbNewMeta', 'Market '+market+' · Macro '+macro+(spx?' · SPX '+spx:'')+' · Sharpe '+(sys.sharpe||0).toFixed(2)+' · '+Math.round((sys.pct||0)*100)+'% exposure'+sharpeMult);
+  _txt('rbNewDate', 'Brief '+(D.date||'—')+' · baked '+_fmtStamp(_briefStamp(D)));
+  _txt('rbNewSignals', (mac.signals_detected||0)+' macro signals · '+_priceAsOfText(D));
+  var pill=_g('regimePill'); if(pill) pill.className='regime-pill rp-'+regime;
+  _txt('regimeTxt', 'UNIFIED '+regime.replace(/_/g,' '));
+  _txt('dateTs', 'Baked '+_fmtStamp(_briefStamp(D))+' · '+_priceAsOfText(D));
 }
 
 function buildSignalTicker(D) {
@@ -2400,39 +2508,54 @@ function buildSignalTicker(D) {
 function renderToday() {
   var D=BRIEF; if(!D) return;
 
-  // ── BANNER — top pick with full fallback chain ──────────────────
-  var picks=D.conviction_picks||[];
-  var p=picks.length?picks[0]:null;
-  // Fallback 1: shortlist.primary
-  if(!p) { var sl=D.shortlist||{}; if(sl.primary && sl.primary.ticker) p=sl.primary; }
-  // Fallback 2: TFSA swing picks
-  if(!p) { var sw=((D.accounts||{}).TFSA||{}).swing_picks||[]; p=sw.length?sw[0]:null; }
-  // Fallback 3: TFSA growth picks
-  if(!p) { var gp=((D.accounts||{}).TFSA||{}).growth_picks||[]; p=gp.length?gp[0]:null; }
-  // Fallback 4: FHSA top picks
-  if(!p) { var fp=((D.accounts||{}).FHSA||{}).top_picks||[]; p=fp.length?fp[0]:null; }
-  // Fallback 5: screen_results
-  if(!p && D.screen_results) { var sr=D.screen_results; p=sr.length?sr[0]:null; }
-
-  if(p) {
-    var sc=Math.min(100,Math.max(0,+(p.score||0)||0)), px=(p.data||{}).price||0, chgv=(p.data||{}).day_chg_pct||0, p90=(p.data||{}).perf_90d||0;
-    var col=_ringColor(sc), off=_ringOffset(sc), cat=(p.pick||{}).category||'', mlv=Math.round((p.ml_prob||0)*100);
+  // ── BANNER — shortlist primary only; no account/screen fallback ──
+  var sl=D.shortlist||{};
+  var primary=(sl.primary&&sl.primary.ticker)?sl.primary:null;
+  var sized=D.sized_positions||[];
+  if(primary) {
+    var found=_findAccountPick(D,primary.ticker);
+    var match=found?found.pick:null;
+    var sc=Math.min(100,Math.max(0,+(primary.score||0)||0));
+    var d=(match&&match.data)||{};
+    var px=d.price||0, chgv=d.day_chg_pct, p90=d.perf_90d||0;
+    var col=_ringColor(sc), off=_ringOffset(sc);
+    var cat=primary.category||((match&&match.pick&&match.pick.category)||'');
     var arc=_g('tdRingArc');
     if(arc){ arc.setAttribute('stroke-dashoffset',off); arc.setAttribute('stroke',col); }
-    _set('tdRingNum','<span style="color:'+col+'">'+sc+'</span>');
+    _set('tdRingNum','<span style="color:'+col+'">'+Math.round(sc)+'</span>');
     var banner=_g('tdBanner'); if(banner) banner.className='td-banner '+(sc>=75?'bc-g':sc>=50?'bc-a':'bc-r');
-    _set('tdTicker','<span style="color:'+col+'">'+p.ticker+'</span>');
-    _txt('tdName', (p.sector||'')+' · '+(cat||''));
-    var acctTag=(p.pick||{}).tag?('<span style="font-size:7px;font-weight:700;padding:1px 6px;border-radius:2px;border:1px solid var(--border2);color:var(--c);margin-right:4px">'+(p.pick.tag||'').replace(/[[\]]/g,'')+'</span>'):'';
-    var mlTag=mlv?('<span style="font-size:7px;padding:1px 6px;border-radius:2px;border:1px solid var(--border2);color:var(--t2);margin-right:4px">ML&nbsp;'+mlv+'%</span>'):'';
-    var rsTag=(p.rs_rating||0)>=80?('<span style="font-size:7px;font-weight:700;padding:1px 6px;border-radius:2px;border:1px solid rgba(0,229,255,.3);color:var(--c)">RS&nbsp;'+(p.rs_rating||0)+'</span>'):'';
-    _set('tdTags', acctTag+mlTag+rsTag);
-    _set('tdAction', _actionBadge(cat));
-    _txt('tdPrice', '$'+px.toFixed(2));
-    _set('tdChg','<span style="color:'+_chgCol(chgv)+'">'+_chgStr(chgv)+' today</span>');
-    var en=(p.pick||{}).exit_note||''; var sm=en.match(/Stop[^:]*:\s*\$?([\d.]+)/); var tm=en.match(/Target[^:]*:\s*\$?([\d.]+)/);
-    var sub=[]; if(sm) sub.push('Stop $'+parseFloat(sm[1]).toFixed(2)); if(tm) sub.push('Target $'+parseFloat(tm[1]).toFixed(2)); if(p90) sub.push('90d: +'+p90.toFixed(1)+'%');
+    _set('tdTicker','<span style="color:'+col+'">'+_esc(primary.ticker)+'</span>');
+    _txt('tdName', ((match&&match.sector)||d.sector||'')+' · '+_catLabel(cat));
+    var prob=_probLabel(Object.assign({},match||{}, {ml_prob:primary.ml_prob}),true);
+    var tags='<span style="font-size:7px;font-weight:700;padding:1px 6px;border-radius:2px;border:1px solid var(--border2);color:var(--g);margin-right:4px">SHORTLIST PRIMARY</span>';
+    if(found) tags+='<span style="font-size:7px;padding:1px 6px;border-radius:2px;border:1px solid var(--border2);color:var(--c);margin-right:4px">'+_esc(found.source)+'</span>';
+    if(prob) tags+='<span style="font-size:7px;padding:1px 6px;border-radius:2px;border:1px solid var(--border2);color:var(--t2);margin-right:4px">'+_esc(prob)+'</span>';
+    if(match&&match.rs_rating>=80) tags+='<span style="font-size:7px;font-weight:700;padding:1px 6px;border-radius:2px;border:1px solid rgba(0,229,255,.3);color:var(--c)">RS&nbsp;'+match.rs_rating+'</span>';
+    _set('tdTags',tags);
+    _set('tdAction', _actionBadge(cat,true));
+    _txt('tdPrice', px?'$'+Number(px).toFixed(2):'—');
+    _set('tdChg', chgv==null ? '<span style="color:var(--t2)">change unavailable · '+_priceDateLabel(match)+'</span>'
+      : '<span style="color:'+_chgCol(chgv)+'">'+_chgStr(chgv)+' · '+_priceDateLabel(match)+'</span>');
+    var en=(match&&match.pick&&match.pick.exit_note)||'';
+    var sm=en.match(/Stop[^:]*:\s*\$?([\d.]+)/), tm=en.match(/Target[^:]*:\s*\$?([\d.]+)/);
+    var sub=[_scoreProvenance(D,primary.ticker,sc,'Shortlist/account-processed score')];
+    if(sm) sub.push('Stop $'+parseFloat(sm[1]).toFixed(2));
+    if(tm) sub.push('Target $'+parseFloat(tm[1]).toFixed(2));
+    if(p90) sub.push('90d: '+(p90>=0?'+':'')+Number(p90).toFixed(1)+'%');
+    sub.push('baked '+_fmtStamp(_briefStamp(D)));
     _txt('tdSub', sub.join(' · '));
+  } else {
+    var arc0=_g('tdRingArc');
+    if(arc0){ arc0.setAttribute('stroke-dashoffset',_ringOffset(0)); arc0.setAttribute('stroke','var(--a,#ffb830)'); }
+    _set('tdRingNum','<span style="color:var(--a,#ffb830)">—</span>');
+    var banner0=_g('tdBanner'); if(banner0) banner0.className='td-banner bc-a';
+    _set('tdTicker','<span style="color:var(--a,#ffb830)">No pick today</span>');
+    _txt('tdName', sized.length ? sized.length+' sized position(s), but none met the shortlist bar' : 'No sized shortlist primary met the bar');
+    _set('tdTags','<span style="font-size:7px;font-weight:700;padding:1px 6px;border-radius:2px;border:1px solid var(--border2);color:var(--a)">SHORTLIST EMPTY</span>');
+    _set('tdAction','<div class="act-badge ab-mon">MONITOR</div>');
+    _txt('tdPrice','—');
+    _set('tdChg','<span style="color:var(--t2)">No shortlist primary · '+_priceAsOfText(D)+'</span>');
+    _txt('tdSub','Baked '+_fmtStamp(_briefStamp(D))+' · account/screen names are not promoted into this card');
   }
 
   // ── WIN RATE ─────────────────────────────────────────────────────
@@ -2482,14 +2605,14 @@ function renderToday() {
   if(ea){ ea.setAttribute('stroke-dashoffset',_ringOffset(esc)); ea.setAttribute('stroke',ec); }
   _set('tdEtfScore','<span style="color:'+ec+'">'+esc.toFixed(0)+'</span>');
   _txt('tdEtfTicker',rp.ticker||'—');
-  _txt('tdEtfName',(rp.name||'')+(rp.mer?' · MER '+rp.mer+'%':''));
-  _set('tdEtfTags',rp.dca_recommended?'<span class="sec-tag">DCA</span>':'');
-  _set('tdEtfAction',_actionBadge(rp.dca_recommended?'INCOME + GROWTH':'WATCH'));
+  var _etfDiv=_divYieldText(rp.div_yield,rp.div_flag); _txt('tdEtfName',(rp.name||'')+(rp.mer?' · MER '+rp.mer+'%':'')+(_etfDiv?' · div '+_etfDiv:(rp.div_yield_raw||rp.div_flag==='IMPLAUSIBLE'?' · div suppressed (implausible)':'')));
+  _set('tdEtfTags','<span class="sec-tag">'+_etfVerdict(rp)+'</span><span class="sec-tag">ETF-engine score</span>');
+  _set('tdEtfAction',_etfBadge(rp));
   var eq=al.equity_pct||60, bd=al.bond_pct||25, au=al.gold_pct||10, ca2=al.cash_pct||5;
   var ab=_g('tdAllocBar');
   if(ab) ab.innerHTML='<div style="background:var(--sh);width:'+eq+'%"></div><div style="background:var(--a,#ffb830);width:'+bd+'%"></div><div style="background:#7a5000;width:'+au+'%"></div><div style="background:var(--bg3);width:'+ca2+'%"></div>';
   _set('tdAllocLbls','<span style="color:var(--sh)">EQ '+eq+'%</span><span style="color:var(--a,#ffb830)">BD '+bd+'%</span><span style="color:#7a5000">AU '+au+'%</span><span style="color:var(--t2)">CA '+ca2+'%</span>');
-  _txt('tdAllocLbl','Allocation · '+(etf.regime||'NEUTRAL'));
+  _txt('tdAllocLbl','Allocation · ETF regime '+(etf.regime||'NEUTRAL'));
 
   // ── BREADTH + SYSTEM HEALTH ──────────────────────────────────────
   var br=D.breadth||{}, p50=br.pct_above_50||0, p200=br.pct_above_200||0;
@@ -2535,10 +2658,11 @@ function renderToday() {
       }
     }
   } catch(e) {}
-  _set('tdAlphaLine','<span style="color:var(--t2)">vs S&P 500: '+(dm.alpha<0?'underperforming index':'outperforming index')+'</span>');
-  _txt('tdAlphaSub',(dm.neg_alpha_days||0)+' days · monitor only');
+  var sharpeDiff=(dm.sharpe_diff!=null?dm.sharpe_diff:dm.alpha);
+  _set('tdAlphaLine','<span style="color:var(--t2)">Sharpe gap vs S&P 500: '+(sharpeDiff==null?'unavailable':((sharpeDiff>=0?'+':'')+Number(sharpeDiff).toFixed(2)))+'</span>');
+  _txt('tdAlphaSub',(sharpeDiff==null?'Sharpe difference unavailable':(dm.neg_alpha_days||0)+' negative-gap days')+' · Sharpe difference, not return alpha');
   var wr2=D.win_rate||{},res2=wr2.total_resolved||0,avgR=wr2.avg_return||0,shSrc=(dm.rolling_sharpe||{}).source||'score_proxy';
-  _txt('tdTrackRecord',res2.toLocaleString()+' picks · +'+(avgR||0).toFixed(2)+'% avg · '+(shSrc==='resolved_returns'?'Real Sharpe':'Score Proxy'));
+  _txt('tdTrackRecord',res2.toLocaleString()+' picks · '+((avgR||0)>=0?'+':'')+(avgR||0).toFixed(2)+'% avg · '+(shSrc==='resolved_returns'?'Real Sharpe':'Score Proxy'));
   _txt('tdRobust','Robust '+(dm.robustness_score||0)+'/100');
 
   // ── NGX STRIP ────────────────────────────────────────────────────
@@ -2546,33 +2670,47 @@ function renderToday() {
   var mr2=ngx.macro_regime||'RISK_OFF', ms=ngx.macro_score||0, brent=ngx.brent_trend||'—';
   var bchg=((ngx.macro_components||{}).oil||{}).chg_20d||0, fs=ngx.fx_stress||0;
   var scored=ngx.all_scored||[], sigs=ngx.signals||[];
-  var dtf=Math.max(0,60-phd);
+  var phaseTarget=ph==='PAPER_ONLY'?30:ph==='RESTRICTED'?60:null;
+  var dtf=phaseTarget==null?0:Math.max(0,phaseTarget-phd);
   var pbEl=_g('tdNgxPhase');
-  if(pbEl){ pbEl.textContent=ph+' DAY '+phd; pbEl.className='ngx-phase-badge ngx-pb-'+(ph==='LIVE'?'g':ph==='RESTRICTED'?'a':'r'); }
-  var pf=_g('tdNgxPbFill'); if(pf) pf.style.width=Math.min(100,(phd/60)*100).toFixed(0)+'%';
-  _txt('tdNgxCountdown',dtf>0?'Live signals in '+dtf+' days':'Live signals active');
-  _txt('tdNgxDays','Day '+phd+' of 60');
+  if(pbEl){ pbEl.textContent=ph.replace(/_/g,' ')+' · DAY '+phd; pbEl.className='ngx-phase-badge ngx-pb-'+(ph==='FULL'?'g':ph==='RESTRICTED'?'a':'r'); }
+  var pf=_g('tdNgxPbFill'); if(pf) pf.style.width=(phaseTarget==null?100:Math.min(100,(phd/phaseTarget)*100)).toFixed(0)+'%';
+  _txt('tdNgxCountdown', ph==='FULL' ? 'Full phase — score/streak gates govern signals'
+    : ph==='RESTRICTED' ? 'Restricted phase — '+dtf+' days to full phase'
+    : 'Paper-only phase — '+dtf+' days to restricted phase');
+  _txt('tdNgxDays','Day '+phd+(phaseTarget==null?' · FULL':' of '+phaseTarget));
   var mc=mr2==='RISK_ON'?'var(--sh)':mr2==='RISK_OFF'?'var(--sl,#ff4466)':'var(--a,#ffb830)';
   _set('tdNgxEmReg','<span style="color:'+mc+'">'+mr2.replace(/_/g,' ')+'</span>');
   _set('tdNgxBrent','<span style="color:'+(brent==='DOWN'?'var(--sl,#ff4466)':'var(--sh)')+'">'+brent+' '+bchg.toFixed(1)+'%</span>');
   _set('tdNgxScore','<span style="color:'+(ms<0?'var(--sl,#ff4466)':'var(--sh)')+'">'+ms.toFixed(2)+'</span>');
-  _set('tdNgxFx','<span style="color:'+(fs>5?'var(--sl,#ff4466)':'var(--a,#ffb830)')+'">+'+fs.toFixed(2)+'</span>');
+  _set('tdNgxFx','<span style="color:'+(fs>5?'var(--sl,#ff4466)':'var(--a,#ffb830)')+'">'+(fs>=0?'+':'')+fs.toFixed(2)+'</span>');
+  var sigTickers={}; sigs.forEach(function(x){sigTickers[x.ticker]=true;});
+  var ngxPriceDates=scored.map(function(x){return x.price_data&&x.price_data.price_date;}).filter(Boolean).sort();
+  var ngxAsOf=ngxPriceDates.length?ngxPriceDates[ngxPriceDates.length-1]:null;
   [1,2,3].forEach(function(n){
     var pk=scored[n-1]||{};
     _txt('tdNgxT'+n, pk.name||'—');
-    _txt('tdNgxS'+n, (pk.sector||'').toUpperCase()+' · Tier '+(pk.tier||'?'));
-    var be=_g('tdNgxB'+n); if(be){ be.textContent='WAIT'; be.className='ngx-badge nb-w'; }
-    var flags=pk.flags||[], ft=flags.length?flags[0].replace(/-[\d.]+pts/,'').trim():'';
-    // NGN context — auto-renders when data exists
-    var ngn=pk.ngn_context||{};
-    if(ngn.ngn_usd_rate){ _set('tdNgxF'+n,'<span style="color:var(--t2);font-size:7.5px">₦1 = $'+ngn.ngn_usd_rate+' USD</span>'); }
-    else if(ft){ _set('tdNgxF'+n,'<span style="color:var(--sl,#ff4466);font-size:7.5px">'+ft+'</span>'); }
+    _txt('tdNgxS'+n, ((pk.sector||'').toUpperCase()+' · Tier '+(pk.tier||'?')+' · score '+(pk.score==null?'—':pk.score)+' · '+(pk.persistence||'no streak')).trim());
+    var be=_g('tdNgxB'+n);
+    if(be){
+      var act=sigTickers[pk.ticker]?'ENTER':(pk.action==='WATCH'?'WATCH':'WAIT');
+      be.textContent=act; be.className='ngx-badge '+(act==='ENTER'?'nb-e':act==='WATCH'?'nb-w':'nb-w');
+    }
+    var pd=pk.price_data||{};
+    var rate=(pk.ngn_context&&pk.ngn_context.ngn_usd_rate)||ngx.ngn_usd_rate;
+    var bits=[];
+    if(pd.close!=null) bits.push('₦'+Number(pd.close).toLocaleString('en-US',{maximumFractionDigits:2}));
+    bits.push(pd.price_date?'price '+pd.price_date:'price date unavailable');
+    if(rate) bits.push('$1 = ₦'+Number(rate).toLocaleString('en-US',{maximumFractionDigits:1}));
+    _set('tdNgxF'+n,'<span style="color:var(--t2);font-size:7.5px">'+_esc(bits.join(' · '))+'</span>');
   });
-  var liveTag=(ngx.data_mode==='PRICE')?' · <span style="color:var(--sh)">live prices</span>':'';
+  var liveTag=(ngx.data_mode==='PRICE')?' · <span style="color:var(--sh)">price-blended</span>':'';
+  var asOfTag=ngxAsOf?' · prices as of '+ngxAsOf:' · price dates unavailable';
   if(sigs.length>0){
-    _set('tdNgxStatus','<span style="color:var(--sh);font-size:11px">●</span><span>'+sigs.length+' signals active · basket: '+(ngx.basket_regime||'')+' · RESTRICTED Tier 1 ≥80 only'+liveTag+'</span>');
+    _set('tdNgxStatus','<span style="color:var(--sh);font-size:11px">●</span><span>'+sigs.length+' signal(s) active · '+ph.replace(/_/g,' ')+' phase · basket: '+(ngx.basket_regime||'')+liveTag+asOfTag+'</span>');
   } else {
-    _set('tdNgxStatus','<span style="color:var(--sl,#ff4466);font-size:11px">●</span><span>No signals today — '+(mr2.replace(/_/g,' '))+' + Brent '+bchg.toFixed(1)+'% blocks all '+scored.length+' stocks. Returns when Brent stabilises + EM score > −5.'+liveTag+'</span>');
+    var topScore=scored.length?Math.max.apply(null,scored.map(function(x){return +x.score||0;})):null;
+    _set('tdNgxStatus','<span style="color:var(--sl,#ff4466);font-size:11px">●</span><span>No signals today — top score '+(topScore==null?'unavailable':topScore)+' vs 75 bar + 3-day streak gate · '+mr2.replace(/_/g,' ')+' · Brent '+bchg.toFixed(1)+'%'+liveTag+asOfTag+'</span>');
   }
 }
 
@@ -2607,14 +2745,20 @@ function renderStocks() {
   setBar('stBar90','stWr90',t90,'var(--a)');
   setBar('stBar75','stWr75',t75,'var(--sh)');
   setBar('stBar60','stWr60',t60,'var(--sh)');
-  // Build deduped picks list
-  var all=[]; var seen=new Set();
-  function add(picks,tag,tc){(picks||[]).forEach(function(p){if(!seen.has(p.ticker)){seen.add(p.ticker);all.push(Object.assign({},p,{_tag:tag,_tc:tc}));}});}
-  add(D.conviction_picks,'★','tag-conv');
-  add((D.accounts||{}).FHSA?(D.accounts.FHSA.top_picks||[]):[],'FHSA','tag-fhsa');
-  add((D.accounts||{}).TFSA?(D.accounts.TFSA.growth_picks||[]):[],'TFSA','tag-tfsa');
-  add((D.accounts||{}).TFSA?(D.accounts.TFSA.income_picks||[]):[],'TFSA','tag-tfsa');
-  add((D.accounts||{}).RRSP?(D.accounts.RRSP.top_picks||[]):[],'RRSP','tag-rrsp');
+  // Build deduped picks list, retaining every source list for provenance.
+  var all=[]; var byTicker={};
+  function add(picks,tag,tc,label){(picks||[]).forEach(function(p){
+    if(!p||!p.ticker) return;
+    if(byTicker[p.ticker]){ byTicker[p.ticker]._sources.push(label); return; }
+    var copy=Object.assign({},p,{_tag:tag,_tc:tc,_sources:[label]});
+    byTicker[p.ticker]=copy; all.push(copy);
+  });}
+  add(D.conviction_picks,'★','tag-conv','conviction');
+  add((D.accounts||{}).FHSA?(D.accounts.FHSA.top_picks||[]):[],'FHSA','tag-fhsa','FHSA stock picks');
+  add((D.accounts||{}).TFSA?(D.accounts.TFSA.growth_picks||[]):[],'TFSA','tag-tfsa','TFSA growth');
+  add((D.accounts||{}).TFSA?(D.accounts.TFSA.income_picks||[]):[],'TFSA','tag-tfsa','TFSA income');
+  add((D.accounts||{}).TFSA?(D.accounts.TFSA.swing_picks||[]):[],'TFSA','tag-tfsa','TFSA swing');
+  add((D.accounts||{}).RRSP?(D.accounts.RRSP.top_picks||[]):[],'RRSP','tag-rrsp','RRSP');
   all.sort(function(a,b){return (b.score||0)-(a.score||0);});
   var el2=_g('stPicksList');
   if(!el2)return;
@@ -2623,7 +2767,7 @@ function renderStocks() {
     var _rawSc=+(p.score||0)||0; var sc=(_rawSc>0&&_rawSc<=100)?_rawSc:(_rawSc>100?100:0); var _scBad=_rawSc>100; var d=p.data||{},pk=p.pick||{};
     var col=_ringColor(sc),off=_ringOffset(sc);
     var _rawPrice=d.price||0; var price=(_rawPrice>0&&_rawPrice<100000)?_rawPrice:0; var chg=d.day_chg_pct||0;
-    var ml=Math.round((p.ml_prob||0)*100);
+    var ml=_probLabel(p,false);
     var rs=p.rs_rating||0;
     var chgCol=chg>=0?'var(--sh)':'var(--sl)';
     var cat=pk.category||'';
@@ -2632,7 +2776,12 @@ var exitWarn=(p.trend==='falling'||p.score_trend==='FALLING'||p.exit_watch)?'<sp
     var optB=p.options_signal?'<span style="font-size:7px;padding:1px 5px;border-radius:2px;border:1px solid rgba(255,201,71,.3);color:var(--a)">OPT</span>':'';
     var rsB=rs>=80?'<span style="font-size:7px;padding:1px 5px;border-radius:2px;border:1px solid rgba(0,229,255,.3);color:var(--c)">RS'+rs+'</span>':'';
     var convB=(p.conviction_count||0)>=2?'<span style="font-size:7px;padding:1px 5px;border-radius:2px;border:1px solid rgba(255,201,71,.3);color:var(--a)">★CONV</span>':'';
-    var act=cat.includes('INCOME')||cat.includes('DIVIDEND')||cat.includes('FHSA')?'<span style="font-size:8px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--a);color:#000">DCA</span>':cat.includes('SWING')||cat.includes('CORE')?'<span style="font-size:8px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--sh);color:#000">BUY</span>':'<span style="font-size:8px;font-weight:700;padding:2px 8px;border-radius:3px;border:1px solid var(--border2);color:var(--t2)">HOLD</span>';
+    var isPrimary=!!(D.shortlist&&D.shortlist.primary&&D.shortlist.primary.ticker===p.ticker);
+    var act=isPrimary
+      ? (cat.includes('INCOME')||cat.includes('DIVIDEND')||cat.includes('FHSA')
+          ? '<span style="font-size:8px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--a);color:#000">DCA THIS WEEK</span>'
+          : '<span style="font-size:8px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--sh);color:#000">BUY NOW</span>')
+      : '<span style="font-size:8px;font-weight:700;padding:2px 8px;border-radius:3px;border:1px solid var(--border2);color:var(--t2)">MONITOR · '+_esc(_catLabel(cat)||'account list')+'</span>';
     var C=2*Math.PI*20;
     return '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--border)">'
       +'<svg width="44" height="44" viewBox="0 0 44 44" style="flex-shrink:0">'
@@ -2648,12 +2797,14 @@ var exitWarn=(p.trend==='falling'||p.score_trend==='FALLING'||p.exit_watch)?'<sp
           +'<span style="font-size:7px;font-weight:700;padding:1px 5px;border-radius:2px;border:1px solid var(--border2);" class="'+p._tc+'">'+p._tag+'</span>'
           +optB+rsB+convB+exitWarn
         +'</div>'
-        +'<div style="font-size:8px;color:var(--t3);margin-bottom:3px">'+(d.sector||'').toUpperCase()+' '+above200+'</div>'
-        +act+(ml?'<span style="font-size:7px;padding:1px 5px;border-radius:2px;border:1px solid var(--border2);color:var(--t2);margin-left:4px">ML&nbsp;'+ml+'%</span>':'')
+        +'<div style="font-size:8px;color:var(--t3);margin-bottom:3px">'+_esc((d.sector||p.sector||'').toUpperCase())+' '+above200+' · '+_esc((p._sources||[]).join(' + '))+' score</div>'
+        +'<div style="font-size:8px;color:var(--t3);margin-bottom:3px">'+_esc(_scoreProvenance(D,p.ticker,sc,'Account-processed score'))+'</div>'
+        +act+(ml?'<span style="font-size:7px;padding:1px 5px;border-radius:2px;border:1px solid var(--border2);color:var(--t2);margin-left:4px">'+_esc(ml)+'</span>':'')
       +'</div>'
       +'<div style="text-align:right;flex-shrink:0">'
         +'<div style="font-family:var(--display);font-size:16px;font-weight:800">'+(price>0?'$'+price.toFixed(2):'—')+'</div>'
         +'<div style="font-size:9px;color:'+chgCol+'">'+(chg>=0?'+':'')+chg.toFixed(2)+'%</div>'
+        +'<div style="font-size:7px;color:var(--t3)">'+_esc(_priceDateLabel(p))+'</div>'
       +'</div>'
     +'</div>';
   }).join('');
@@ -2665,11 +2816,8 @@ function renderBrief(D) {
   const macro = D.macro || {};
   const regime = macro.regime || 'NORMAL';
 
-  // Header
-  document.getElementById('dateTs').textContent = D.date || '';
-  const pill = document.getElementById('regimePill');
-  if(pill) pill.className = `regime-pill rp-${regime}`;
-  document.getElementById('regimeTxt').textContent = regime.replace('_',' ');
+  // Header stays on the unified regime; macro is labelled in its banner.
+  updateRegimeBand(D);
 
   // Macro banner
   const banner = document.getElementById('macroBanner');
@@ -2677,7 +2825,7 @@ function renderBrief(D) {
   if(banner) banner.className = `macro-banner fi ${r==='RISK_OFF'?'mb-risk-off':r==='CAUTIOUS'||r==='CAUTION'?'mb-cautious':r==='BULL'||r==='RISK_ON'?'mb-risk-on':'mb-normal'}`;
   const icons = {RISK_OFF:'🚨',CAUTIOUS:'⚠️',CAUTION:'⚠️',BULL:'✅',RECOVERY:'📈',NORMAL:'📡',BEAR:'🔴'};
   document.getElementById('bannerIcon').textContent  = icons[r] || '📡';
-  document.getElementById('bannerTitle').textContent = `${r} REGIME — ${macro.articles_read||0} articles · ${macro.signals_detected||0} signals`;
+  document.getElementById('bannerTitle').textContent = `MACRO REGIME ${r} — ${macro.articles_read||0} articles · ${macro.signals_detected||0} signals`;
   document.getElementById('bannerNote').textContent  = macro.regime_note || '';
 
   // Accounts — feed live balance into deployment calculator
@@ -2685,18 +2833,28 @@ function renderBrief(D) {
   const tfsa = D.accounts?.TFSA || {};
   const bal  = tfsa.balance || 0;
 
-  // Update FHSA banner note in macro banner
-  const fhsaNote = fhsa.balance > 0
-    ? `FHSA $${fhsa.balance.toLocaleString()} · max loss $${(fhsa.max_loss_buffer||0).toFixed(0)} · TFSA $${bal.toLocaleString()}`
-    : 'FHSA + TFSA accounts — update balances in portfolio_engine.py CONFIG';
+  const fhsaNote = (fhsa.balance > 0 || bal > 0)
+    ? `FHSA stock picks (single names; not ETF-only) · FHSA $${(fhsa.balance||0).toLocaleString()} · TFSA $${bal.toLocaleString()}`
+    : 'FHSA stock picks (single names; not ETF-only) · account balances not configured — dollar plans are illustrative';
   const bnEl = document.getElementById('bannerNote');
-  if (bnEl && !bnEl.textContent.includes('articles')) bnEl.textContent = fhsaNote;
+  if (bnEl) bnEl.textContent = [macro.regime_note||'', fhsaNote].filter(Boolean).join(' · ');
 
-  // Pre-populate deployment calculator with TFSA balance if set
+  // Prefill only a configured balance, or a clearly labelled illustration.
   const deployInputEl = document.getElementById('deployInput');
-  if (deployInputEl && bal > 0 && !deployInputEl.value) {
-    deployInputEl.value = bal;
-    updateDeployPlan(bal);
+  const deployBasisEl = document.getElementById('deployBasisNote');
+  const dp = D.deployment_plan || {};
+  if (deployInputEl && !deployInputEl.value) {
+    if (bal > 0) {
+      deployInputEl.value = bal;
+      if (deployBasisEl) deployBasisEl.textContent = 'Prefilled from the configured TFSA balance in the brief. Edit the amount to model different cash.';
+      updateDeployPlan(bal);
+    } else if (dp.deploy_amount > 0) {
+      deployInputEl.value = dp.deploy_amount;
+      if (deployBasisEl) deployBasisEl.textContent = `Prefilled with an illustrative $${Number(dp.deploy_amount).toLocaleString()} — account balance not configured. Edit the amount to model your own cash.`;
+      updateDeployPlan(dp.deploy_amount);
+    }
+  } else if (deployBasisEl && bal <= 0) {
+    deployBasisEl.textContent = 'Account balance not configured. Any amount entered here is your own modelling input, not a claimed balance.';
   }
 
   // Shortlist
@@ -2737,17 +2895,35 @@ function renderBrief(D) {
     return `<div class="msig-item"><div class="mag mag-${mag}">${mag}</div><div style="flex:1"><div class="msig-name">${n.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}</div><div class="msig-note">${d.note||''}</div></div><div style="font-size:8px;color:var(--t3)">${conf}%</div></div>`;
   }).join('') : '<div class="empty">No major macro signals</div>';
 
-  // X feeds
-  const online=(D.x_feeds_status||[]).filter(f=>f.status==='ok').length;
-  document.getElementById('xFeedStat').textContent=`${online}/10 ONLINE`;
-  const sums=D.signals?.account_summaries||[];
-  document.getElementById('xFeedList').innerHTML=sums.map(s=>{
-    const sc=s.sentiment?.includes('Bullish')?'sent-bull':s.sentiment?.includes('Bearish')?'sent-bear':'sent-neut';
-    const fs=(D.x_feeds_status||[]).find(f=>f.handle===s.handle);
-    const off=fs&&fs.status!=='ok'?'<span style="color:var(--r);font-size:8px"> ✕</span>':'';
-    const ticks=(s.tickers||[]).map(t=>`<span class="sig-tick">$${t}</span>`).join('');
-    return `<div class="sig-item"><div class="sig-top"><span class="sig-handle">@${s.handle}${off}</span><span class="sent ${sc}">${s.sentiment}</span></div><div class="sig-ticks">${ticks}</div><div class="sig-txt">${s.latest_post||''}</div></div>`;
-  }).join('') || '<div class="empty">X feeds offline</div>';
+  // X feeds — render from status so total failure cannot look empty.
+  const xStatus = D.x_feeds_status || [];
+  const xSummary = D.x_feeds_summary || {
+    online: xStatus.filter(f=>f.status==='ok').length,
+    total: xStatus.length,
+    all_down: xStatus.length>0 && xStatus.every(f=>f.status!=='ok'),
+    posts: xStatus.reduce((n,f)=>n+(f.posts||0),0)
+  };
+  document.getElementById('xFeedStat').textContent = `${xSummary.online||0}/${xSummary.total||0} ONLINE`;
+  const sums = D.signals?.account_summaries || [];
+  const sumByHandle = Object.fromEntries(sums.map(s=>[s.handle,s]));
+  const xBanner = xSummary.all_down
+    ? `<div style="background:rgba(255,77,77,.10);border:1px solid rgba(255,77,77,.45);border-radius:4px;padding:10px 12px;margin-bottom:10px">
+         <div style="font-size:10px;font-weight:800;color:var(--r);letter-spacing:.5px">⚠️ X FEEDS DOWN — 0/${xSummary.total} ONLINE</div>
+         <div style="font-size:9px;color:var(--t2);margin-top:3px">No X posts were available for this brief. Treat X-derived signals as missing, not neutral.</div>
+       </div>`
+    : (xSummary.total && xSummary.online < xSummary.total
+      ? `<div style="background:rgba(255,170,0,.08);border:1px solid rgba(255,170,0,.35);border-radius:4px;padding:8px 10px;margin-bottom:10px;font-size:9px;color:var(--a)">⚠️ X feeds partial — ${xSummary.online}/${xSummary.total} online.</div>`
+      : '');
+  document.getElementById('xFeedList').innerHTML = xBanner + (xStatus.length ? xStatus.map(fs=>{
+    const s = sumByHandle[fs.handle] || {};
+    const ok = fs.status==='ok';
+    const sc = s.sentiment?.includes('Bullish')?'sent-bull':s.sentiment?.includes('Bearish')?'sent-bear':'sent-neut';
+    const ticks = (s.tickers||[]).map(t=>`<span class="sig-tick">$${_esc(t)}</span>`).join('');
+    const detail = ok
+      ? (s.latest_post || `${fs.posts||0} post(s) fetched`)
+      : `Unavailable${fs.error ? ' — '+_esc(fs.error) : ''}${fs.checked_at ? ' · checked '+_esc(_fmtStamp(fs.checked_at)) : ''}`;
+    return `<div class="sig-item"><div class="sig-top"><span class="sig-handle">@${_esc(fs.handle)}${ok?'':'<span style="color:var(--r);font-size:8px"> ✕ DOWN</span>'}</span><span class="sent ${sc}">${_esc(s.sentiment || (ok?'Fetched':'Unavailable'))}</span></div><div class="sig-ticks">${ticks}</div><div class="sig-txt">${_esc(detail)}</div></div>`;
+  }).join('') : '<div class="empty">X feed status unavailable in this brief</div>');
 
   // Calendar
   const cal=D.calendar||[];
@@ -2792,10 +2968,10 @@ function renderBrief(D) {
   const accCol = acc7==null?'var(--t3)':acc7>=65?'var(--g)':acc7>=50?'var(--a)':'var(--r)';
   const catRows = Object.entries(sa.by_category||{}).map(([cat,pct])=>{
     const c = pct>=65?'g':pct>=50?'a':'r';
-    return `<div class="sc-item"><div class="sc-val ${c}">${pct}%</div><div class="sc-lbl">${cat.replace('GROWTH CORE','Growth').replace('INCOME','Income').replace('SWING','Swing')}</div></div>`;
+    return `<div class="sc-item"><div class="sc-val ${c}">${pct}%</div><div class="sc-lbl">${_esc(_catLabel(cat).replace('GROWTH CORE','Growth').replace('INCOME','Income').replace('SWING','Swing'))}</div></div>`;
   }).join('');
   document.getElementById('scGrid').innerHTML=`
-    <div class="sc-item"><div class="sc-val c">${sa.total_signals||0}</div><div class="sc-lbl">Signals Logged</div></div>
+    <div class="sc-item"><div class="sc-val c">${sa.total_signals||0}</div><div class="sc-lbl">Window observations</div></div>
     <div class="sc-item"><div class="sc-val" style="color:${accCol}">${acc7!=null?acc7+'%':'—'}</div><div class="sc-lbl">7d Accuracy</div></div>
     <div class="sc-item"><div class="sc-val" style="color:${acc3!=null?(acc3>=65?'var(--g)':acc3>=50?'var(--a)':'var(--r)'):'var(--t3)'}">${acc3!=null?acc3+'%':'—'}</div><div class="sc-lbl">3d Accuracy</div></div>
     <div class="sc-item"><div class="sc-val" style="color:${acc14!=null?(acc14>=65?'var(--g)':acc14>=50?'var(--a)':'var(--r)'):'var(--t3)'}">${acc14!=null?acc14+'%':'—'}</div><div class="sc-lbl">14d Accuracy</div></div>
@@ -2803,40 +2979,45 @@ function renderBrief(D) {
     ${sa.best_call?`<div class="sc-item"><div class="sc-val g">+${sa.best_call.pct}%</div><div class="sc-lbl">Best Call (${sa.best_call.ticker})</div></div>`:''}
     ${sa.worst_call?`<div class="sc-item"><div class="sc-val r">${sa.worst_call.pct}%</div><div class="sc-lbl">Worst Call (${sa.worst_call.ticker})</div></div>`:''}`;
   const verdictCol = (sa.model_verdict||'').includes('HEALTHY')?'var(--g)':(sa.model_verdict||'').includes('DEGRADING')?'var(--r)':'var(--a)';
-  document.getElementById('scNote').innerHTML = `<span style="color:${verdictCol};font-weight:700">${sa.model_verdict||'Building...'}</span><br>${sa.note||'Signals tracked automatically — 3/7/14 day windows'}`;
+  const db = sa.degrading_basis || {};
+  const delta = db.delta_pts!=null ? db.delta_pts : (sa.recent_30d_acc!=null&&sa.older_acc!=null ? Math.round((sa.recent_30d_acc-sa.older_acc)*10)/10 : null);
+  const basisText = `Degrading flag: ${sa.degrading?'YES':'NO'} — recent 30d ${sa.recent_30d_acc??'—'}% vs older ${sa.older_acc??'—'}% (${delta==null?'delta unavailable':(delta>=0?'+':'')+delta+' pts'}; threshold −${db.threshold_pts??10} pts). `
+    + `Counts pool 3/7/14-day windows, so they are window-observations, not unique picks. `
+    + (sa.degrading ? '' : '“Not degrading” only means no >10-point drop; it does not mean healthy.');
+  document.getElementById('scNote').innerHTML = `<span style="color:${verdictCol};font-weight:700">${_esc(sa.model_verdict||'Building...')}</span><br>${_esc(sa.note||'Signals tracked automatically — 3/7/14 day windows')}<br><span style="color:var(--t3)">${_esc(basisText)}</span>`;
 
-  // Capital structure panel
+  // Capital structure panel — percentages always; dollars only with a basis.
   const bktsS = D.accounts?.TFSA?.buckets || {};
-  const balS   = D.accounts?.TFSA?.balance || 10000;
+  const balS = D.accounts?.TFSA?.balance || 0;
+  const illustrativeAmt = D.deployment_plan?.deploy_amount || 100;
   const bucketDefs = [
-    {key:'floor',       label:'FLOOR',       pct:50, col:'var(--g)',              colBg:'rgba(0,245,160,.08)',   desc:'Dividend core — ENB, RY, T.TO, CNR'},
-    {key:'model_picks', label:'MODEL PICKS',  pct:30, col:'var(--c)',              colBg:'rgba(61,155,255,.08)',  desc:'ML-assisted growth picks'},
-    {key:'swing',       label:'SWING TRADES', pct:15, col:'var(--a)',              colBg:'rgba(255,201,71,.08)',  desc:'Short-term, $100 cap per trade'},
-    {key:'crypto',      label:'CRYPTO',       pct:5,  col:'rgba(255,153,0,.9)',    colBg:'rgba(255,153,0,.06)',   desc:'BTC + SOL speculation'},
+    {key:'floor',       label:'FLOOR',       pct:50, col:'var(--g)',              desc:'Dividend core'},
+    {key:'model_picks', label:'MODEL PICKS', pct:30, col:'var(--c)',              desc:'Model/rules-assisted growth picks'},
+    {key:'swing',       label:'SWING TRADES',pct:15, col:'var(--a)',              desc:'Short-term trades'},
+    {key:'crypto',      label:'CRYPTO',      pct:5,  col:'rgba(255,153,0,.9)',    desc:'BTC + SOL speculation'},
   ];
   const buckHtml = bucketDefs.map(b=>{
     const bkt = bktsS[b.key] || {};
-    const dollars  = bkt.dollars || Math.round(balS * b.pct/100);
-    const maxPos   = bkt.max_position || 0;
-    const barW     = b.pct + '%';
+    const dollars = balS>0 ? (bkt.dollars || Math.round(balS*b.pct/100)) : Math.round(illustrativeAmt*b.pct/100);
+    const maxPos = balS>0 ? (bkt.max_position||0) : 0;
     return `<div style="display:grid;grid-template-columns:100px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
       <div><div style="font-size:9px;font-weight:700;color:${b.col};letter-spacing:.5px">${b.label}</div><div style="font-size:8px;color:var(--t3)">${b.pct}% · ${b.desc}</div></div>
-      <div style="height:6px;background:var(--bg3);border-radius:3px;overflow:hidden"><div style="height:100%;width:${barW};background:${b.col};border-radius:3px;opacity:.7"></div></div>
-      <div style="text-align:right;min-width:90px">
-        <div style="font-size:13px;font-weight:700;color:${b.col}">$${dollars.toLocaleString()}</div>
+      <div style="height:6px;background:var(--bg3);border-radius:3px;overflow:hidden"><div style="height:100%;width:${b.pct}%;background:${b.col};border-radius:3px;opacity:.7"></div></div>
+      <div style="text-align:right;min-width:110px">
+        <div style="font-size:13px;font-weight:700;color:${b.col}">$${dollars.toLocaleString()}${balS>0?'':' illustrative'}</div>
         ${maxPos?`<div style="font-size:8px;color:var(--t3)">max $${maxPos.toLocaleString()}/pick</div>`:''}
       </div>
     </div>`;
   }).join('');
   const capEl = document.getElementById('capitalBuckets');
   if (capEl) capEl.innerHTML = buckHtml || '<div class="empty">No allocation data</div>';
-
-  const sc2 = bktsS._survival_check || {};
   const survEl = document.getElementById('survivalStructure');
-  if (survEl) survEl.innerHTML = `
-    <div style="color:var(--g);font-weight:700;margin-bottom:4px">IF THE MODEL FAILS COMPLETELY:</div>
-    <div>${sc2.if_model_fails_completely || ('$'+Math.round(balS*.5).toLocaleString()+' dividend floor still intact + FHSA compounding')}</div>
-    <div style="margin-top:4px;color:var(--t3)">Worst-case TFSA loss: ${sc2.worst_case_tfsa_loss || '$'+Math.round(balS*.5).toLocaleString()} · Floor income: ${sc2.floor_annual_income || '~$'+(Math.round(balS*.5*.06)).toLocaleString()+'/yr'}</div>`;
+  if (survEl) survEl.innerHTML = balS>0
+    ? `<div style="color:var(--g);font-weight:700;margin-bottom:4px">IF THE MODEL FAILS COMPLETELY:</div>
+       <div>${_esc(bktsS._survival_check?.if_model_fails_completely || 'Floor bucket remains; income is not guaranteed.')}</div>
+       <div style="margin-top:4px;color:var(--t3)">Worst-case TFSA loss: ${_esc(bktsS._survival_check?.worst_case_tfsa_loss || '—')} · Floor income: ${_esc(bktsS._survival_check?.floor_annual_income || '—')}</div>`
+    : `<div style="color:var(--a);font-weight:700;margin-bottom:4px">ACCOUNT BALANCE NOT CONFIGURED</div>
+       <div>Bucket dollars above use an illustrative $${Number(illustrativeAmt).toLocaleString()} amount only. No real floor balance, survival amount, or income is claimed.</div>`;
 
   // Headlines
   const hl=(macro.headline_summary?.top_headlines||[]);
@@ -2857,20 +3038,25 @@ function renderShortlist(D) {
   const el = document.getElementById('shortlistGrid');
   if (!el) return;
   if (!sl || !sl.primary) {
-    el.innerHTML = '<div class="empty" style="grid-column:1/-1">No shortlist data yet — run pipeline first</div>';
+    el.innerHTML = '<div class="empty" style="grid-column:1/-1">No pick today — no sized primary met the shortlist bar. Baked '+_esc(_fmtStamp(_briefStamp(D)))+'.</div>';
     return;
   }
   const {primary, backup, third, fx_play} = sl;
 
   function card(p, label, cls) {
     if (!p) return `<div class="panel" style="padding:12px;opacity:0.5"><div style="font-size:9px;color:var(--t3);letter-spacing:1px">${label}</div><div class="empty" style="margin-top:8px">No pick</div></div>`;
-    const mlCol = p.ml_prob>=0.68?'var(--g)':p.ml_prob>=0.50?'var(--a)':'var(--r)';
+    const found=_findAccountPick(D,p.ticker);
+    const probPct=_probPct(p.ml_prob,true);
+    const probLabel=_probLabel(Object.assign({},found?found.pick:{},{ml_prob:p.ml_prob}),true);
+    const mlCol = probPct>=68?'var(--g)':probPct>=50?'var(--a)':'var(--r)';
     return `<div class="panel" style="padding:12px;border-left:3px solid ${cls}">
       <div style="font-size:9px;color:var(--t3);letter-spacing:1px;margin-bottom:6px">${label}</div>
-      <div style="font-size:20px;font-weight:800;color:var(--t);font-family:var(--display)">${p.ticker}</div>
+      <div style="font-size:20px;font-weight:800;color:var(--t);font-family:var(--display)">${_esc(p.ticker)}</div>
       <div style="margin-top:6px;font-size:22px;font-weight:900;color:${cls};font-family:monospace">${Math.round(p.score)}<span style="font-size:10px">/100</span></div>
-      <div style="margin-top:4px;font-size:9px;color:var(--t2)">ML&nbsp;<span style="color:${mlCol}">${Math.round((p.ml_prob||0)*100)}%</span>&ensp;·&ensp;${p.signals||0}&nbsp;SIG</div>
-      <div style="margin-top:4px;font-size:9px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.category||''}</div>
+      <div style="margin-top:2px;font-size:8px;color:var(--t3)">${_esc(_scoreProvenance(D,p.ticker,p.score,'Shortlist/account-processed score'))}</div>
+      <div style="margin-top:4px;font-size:9px;color:var(--t2)"><span style="color:${mlCol}">${_esc(probLabel||'Prob unavailable')}</span>&ensp;·&ensp;${p.signals||0}&nbsp;SIG</div>
+      <div style="margin-top:4px;font-size:9px;color:var(--t3)">${_esc(_catLabel(p.category||''))}</div>
+      <div style="margin-top:4px;font-size:8px;color:var(--t3)">${_esc(_priceDateLabel(found?found.pick:null))}</div>
       ${(p.exp_low||p.exp_high) ? `<div style="margin-top:4px;font-size:9px;color:var(--g)">${p.exp_low>0?'+':''}${p.exp_low||0}%→+${p.exp_high||0}%</div>` : ''}
     </div>`;
   }
@@ -2973,12 +3159,13 @@ function renderWinRate(wr) {
         <div style="font-size:12px;font-weight:700;font-family:var(--mono);color:${Number(sysExp.market_score||0)>=0.3?'var(--g)':Number(sysExp.market_score||0)>=-0.3?'var(--a)':'var(--r)'}">${Number(sysExp.market_score||0)>=0?'+':''}${sysExp.market_score||0}</div></div>
       <div><div style="font-size:7px;color:var(--t3)">MACRO</div>
         <div style="font-size:12px;font-weight:700;font-family:var(--mono);color:${Number(sysExp.macro_score||0)>=0?'var(--g)':Number(sysExp.macro_score||0)>=-0.3?'var(--a)':'var(--r)'}">${Number(sysExp.macro_score||0)>=0?'+':''}${sysExp.macro_score||0}</div></div>
-      <div><div style="font-size:7px;color:var(--t3)">HEALTH</div>
+      <div><div style="font-size:7px;color:var(--t3)">HEALTH (SIZING ONLY)</div>
         <div style="font-size:12px;font-weight:700;font-family:var(--mono);color:${Number(sysExp.health_score||0)>=0?'var(--g)':Number(sysExp.health_score||0)>=-0.5?'var(--a)':'var(--r)'}">${Number(sysExp.health_score||0)>=0?'+':''}${sysExp.health_score||0}</div></div>
-      <div><div style="font-size:7px;color:var(--t3)">UNIFIED</div>
+      <div><div style="font-size:7px;color:var(--t3)">UNIFIED = 0.65 MARKET + 0.35 MACRO</div>
         <div style="font-size:12px;font-weight:700;font-family:var(--mono);color:${Number(sysExp.unified_score||0)>=0.1?'var(--g)':Number(sysExp.unified_score||0)>=-0.2?'var(--a)':'var(--r)'}">${Number(sysExp.unified_score||0)>=0?'+':''}${sysExp.unified_score||0}</div></div>
       <div><div style="font-size:7px;color:var(--t3)">SHARPE</div>
         <div style="font-size:12px;font-weight:700;font-family:var(--mono);color:${Number(sysExp.sharpe||0)>=0.5?'var(--g)':Number(sysExp.sharpe||0)>=0?'var(--a)':'var(--r)'}">${sysExp.sharpe||'—'}</div></div>
+      ${sysExp.sharpe_multiplier!=null?'<div><div style="font-size:7px;color:var(--t3)">SHARPE SIZING</div><div style="font-size:12px;font-weight:700;font-family:var(--mono);color:var(--t2)">×'+Number(sysExp.sharpe_multiplier).toFixed(2)+'</div></div>':''}
       ${Number(sysExp.high_risk_count||0)>0?'<div><div style="font-size:7px;color:var(--t3)">HIGH RISK</div><div style="font-size:12px;font-weight:700;font-family:var(--mono);color:var(--r)">'+sysExp.high_risk_count+' sig</div></div>':''}
     </div>
   </div>` : ''}
@@ -3056,9 +3243,11 @@ function renderWinRate(wr) {
             <div style="font-size:20px;font-weight:800;font-family:var(--mono);color:${wrCol}">${o.win_rate!=null?o.win_rate+'%':'pending'}</div></div>
         </div>
         <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:8px;color:var(--t3);margin-bottom:8px">
-          <span>SPX since ${o.start_date}: <strong style="color:var(--t2)">${o.spx_return!=null?(o.spx_return>=0?'+':'')+o.spx_return+'%':'—'}</strong></span>
-          <span>Active return vs SPX: <strong style="color:${actCol}">${o.active_return!=null?(o.active_return>=0?'+':'')+o.active_return+'%':'pending'}</strong></span>
+          <span>SPY ${o.benchmark_start_date?`(${o.benchmark_start_date} → ${o.benchmark_end_date||'latest'})`:`since ${o.start_date}`}: <strong style="color:var(--t2)">${o.spx_return!=null?(o.spx_return>=0?'+':'')+o.spx_return+'%':'unavailable'}</strong></span>
+          <span>Avg pick return: <strong style="color:var(--t2)">${o.avg_return!=null?(o.avg_return>=0?'+':'')+o.avg_return+'%':'pending'}</strong></span>
+          <span>Avg pick − cumulative SPY (not like-for-like): <strong style="color:${actCol}">${o.active_return!=null?(o.active_return>=0?'+':'')+o.active_return+'%':'pending'}</strong></span>
         </div>
+        <div style="font-size:8px;color:var(--t3);margin-bottom:8px">${_esc(o.active_return_basis || 'Average per-pick return and cumulative index return are different measures; do not read the difference as active return.')}</div>
         <div style="font-size:8px;color:var(--t3);letter-spacing:.8px;margin-bottom:4px">TIER BREAKDOWN</div>
         ${Object.entries(o.tiers||{}).map(([tier,td])=>{
           const tc=td.wr==null?'var(--t3)':td.wr>=50?'var(--g)':td.wr>=35?'var(--a)':'var(--r)';
@@ -3080,7 +3269,7 @@ function renderWinRate(wr) {
     </div>
     <div style="padding:10px 14px;background:var(--bg2)">
       ${buildWalkforwardChart(BAKED.walkforward)}
-      <div style="font-size:7px;color:var(--t3);margin-top:6px;font-style:italic">Dot color = alpha vs SPX that day (green = beating SPX, red = trailing). Dashed vertical line = strategy version change. Hover a dot for exact numbers.</div>
+      <div style="font-size:7px;color:var(--t3);margin-top:6px;font-style:italic">Dot color uses the stored Sharpe-gap field versus SPX (green = positive Sharpe gap, red = negative); it is not return alpha and does not by itself prove beating the index. Dashed vertical line = strategy version change. Hover a dot for exact numbers.</div>
     </div>
   </div>` : ''}`;
 }
@@ -3093,12 +3282,12 @@ function renderConviction(picks) {
   el.innerHTML=picks.slice(0,3).map(p=>{
     const d=p.data||{},pk=p.pick||{};
     const sigs=(p.conviction_signals||[]).map(s=>`<span class="sig">${s}</span>`).join('');
-    const safeYield = d.div_yield>30 ? (d.div_yield/100).toFixed(2) : d.div_yield;
-    const div=safeYield>0?`<div class="cm"><div class="stat-lbl">DIV YIELD</div><div class="stat-val g">${safeYield}%</div></div>`:
+    const safeYield = _divYieldText(d.div_yield,d.div_flag);
+    const div=safeYield?`<div class="cm"><div class="stat-lbl">DIV YIELD</div><div class="stat-val g">${safeYield}</div></div>`:
                              `<div class="cm"><div class="stat-lbl">EARNINGS</div><div class="stat-val">${d.next_earnings||'N/A'}</div></div>`;
     return `<div class="conv-card">
-      <div class="conv-top"><div><div class="conv-ticker">${p.ticker}</div><div class="conv-cat">${pk.category}</div></div>
-      <div><div class="conv-score ${sc(p.score)}">${Math.round(p.score)}</div><div class="conv-slbl">/100 SCORE</div></div></div>
+      <div class="conv-top"><div><div class="conv-ticker">${p.ticker}</div><div class="conv-cat">${_esc(_catLabel(pk.category||''))}</div></div>
+      <div><div class="conv-score ${sc(p.score)}">${Math.round(p.score)}</div><div class="conv-slbl">ACCOUNT-PROCESSED SCORE</div></div></div>
       <div class="sigs">${sigs}${(()=>{
         const op = pk.options_eligible;
         const play = pk.suggested_play;
@@ -3108,7 +3297,7 @@ function renderConviction(picks) {
         return `<span style="display:inline-flex;align-items:center;gap:3px;background:${badgeCol}20;border:1px solid ${badgeCol}55;border-radius:2px;padding:2px 6px;font-size:7px;font-weight:700;color:${badgeCol};letter-spacing:.5px;margin-left:4px;font-family:var(--mono)">${badgeLabel}</span>`;
       })()}</div>
       <div class="conv-meta">
-        <div class="cm"><div class="stat-lbl">PRICE</div><div class="stat-val">$${d.price} ${chg(d.day_chg_pct)}</div></div>
+        <div class="cm"><div class="stat-lbl">PRICE</div><div class="stat-val">$${d.price} ${chg(d.day_chg_pct)}</div><div style="font-size:7px;color:var(--t3)">${_esc(_priceDateLabel(p))}</div></div>
         <div class="cm"><div class="stat-lbl">90D PERF</div><div class="stat-val ${(d.perf_90d||0)>=0?'g':'r'}">${(d.perf_90d||0)>=0?'+':''}${d.perf_90d||0}%</div></div>
         ${div}
         ${(()=>{
@@ -3146,7 +3335,9 @@ function renderConviction(picks) {
       </div>
       <div class="conv-act">
         <div class="conv-act-txt">${pk.action||''}</div>
-        ${p.size_guardrail ? `<div style="font-size:9px;margin-top:3px;color:var(--c)">Max size: $${p.size_guardrail.recommended} · ${p.size_guardrail.survival_note?.split('→')[0]||''}</div>` : ''}
+        ${p.size_guardrail ? (p.size_guardrail.recommended>0
+          ? `<div style="font-size:9px;margin-top:3px;color:var(--c)">Max size: $${p.size_guardrail.recommended} · ${_esc(p.size_guardrail.balance_basis||'')}</div>`
+          : `<div style="font-size:9px;margin-top:3px;color:var(--a)">No dollar size claimed — ${_esc(p.size_guardrail.balance_basis||'account balance not configured')}</div>`) : ''}
         ${(()=>{
           const k=BRIEF?.kelly_sizing;
           if(!k) return '';
@@ -3176,15 +3367,15 @@ function buildPick(p, cls) {
     const col = eqColors[eq.eq_rating] || 'var(--t3)';
     eqBadge = `<span style="font-size:7px;padding:1px 5px;background:${col}18;border:1px solid ${col}44;border-radius:2px;color:${col};font-weight:700">${eqIcons[eq.eq_rating]||''} EQ: ${eq.eq_rating}</span>`;
   }
-  const safeYield2 = d.div_yield>30 ? (d.div_yield/100).toFixed(2) : d.div_yield;
-  const div=safeYield2>0?`<div class="pb"><div class="stat-lbl">DIV YIELD</div><div class="stat-val g">${safeYield2}%</div></div>`:
+  const safeYield2 = _divYieldText(d.div_yield,d.div_flag);
+  const div=safeYield2?`<div class="pb"><div class="stat-lbl">DIV YIELD</div><div class="stat-val g">${safeYield2}</div></div>`:
                           `<div class="pb"><div class="stat-lbl">P/E</div><div class="stat-val">${d.pe_ratio||'—'}</div></div>`;
   return `<div class="pick ${cls}">
     <div class="pick-r1">
       <div><span class="pick-tkr">${p.ticker}</span></div>
-      <div><div class="pick-sc ${sc(p.score)}">${Math.round(p.score)}</div><div class="pick-sclbl">SCORE</div></div>
+      <div><div class="pick-sc ${sc(p.score)}">${Math.round(p.score)}</div><div class="pick-sclbl">ACCOUNT-PROCESSED SCORE</div></div>
     </div>
-    <div class="pick-p2"><span class="pick-price">$${d.price||0}</span>${chg(d.day_chg_pct||0)}<span class="rs-pill ${rsc}">RS ${rs}</span><span style="font-size:7px;padding:1px 5px;border-radius:2px;border:1px solid var(--border2);color:var(--t2);margin-left:2px">ML&nbsp;${Math.round(ml*100)}%</span></div>
+    <div class="pick-p2"><span class="pick-price">$${d.price||0}</span>${chg(d.day_chg_pct||0)}<span class="rs-pill ${rsc}">RS ${rs}</span><span style="font-size:7px;padding:1px 5px;border-radius:2px;border:1px solid var(--border2);color:var(--t2);margin-left:2px">${_esc(_probLabel(p,false)||'Prob unavailable')}</span><span style="font-size:7px;color:var(--t3);margin-left:4px">${_esc(_priceDateLabel(p))}</span></div>
     <div class="pick-bars">
       <div class="pb"><div class="stat-lbl">30D</div><div class="stat-val ${(d.perf_30d||0)>=0?'g':'r'}">${(d.perf_30d||0)>=0?'+':''}${d.perf_30d||0}%</div></div>
       <div class="pb"><div class="stat-lbl">90D</div><div class="stat-val ${(d.perf_90d||0)>=0?'g':'r'}">${(d.perf_90d||0)>=0?'+':''}${d.perf_90d||0}%</div></div>
@@ -3221,7 +3412,7 @@ function buildPick(p, cls) {
       return `<span style="display:inline-flex;align-items:center;gap:2px;background:${bc}20;border:1px solid ${bc}55;border-radius:2px;padding:1px 5px;font-size:7px;font-weight:700;color:${bc};letter-spacing:.5px;font-family:var(--mono)">${bl}</span>`;
     })()}</div>
     <div class="pick-act">
-      <div class="pick-act-row"><div class="pick-act-txt">${pk.action||''}</div>
+      <div style="font-size:8px;color:var(--t3);margin-bottom:3px">${_esc(_catLabel(pk.category||''))}</div><div class="pick-act-row"><div class="pick-act-txt">${pk.action||''}</div>
       <div><div class="pick-ret-rng">+${pk.exp_low||0}%→+${pk.exp_high||0}%</div><div class="pick-ret-p">${pk.exp_prob||0}% · ${pk.hold_days||0}D</div></div></div>
       <div class="pick-exit">📅 ${pk.exit_note||''}</div>
     </div>
@@ -3346,31 +3537,38 @@ function renderSystem(D) {
   const regime=D.market_regime||{};
   const bt=ml.backtest_summary||{};
 
-  // ML rows
+  // ML rows — trained model and today's probability sources are distinct.
+  const srcCounts = ml.ml_prob_source_counts || {};
+  const srcText = Object.keys(srcCounts).length
+    ? Object.entries(srcCounts).map(([k,v])=>`${k}: ${v}`).join(' · ')
+    : 'unavailable in this brief';
+  const sizingBasis = ml.sizing_capital_basis || {};
   document.getElementById('mlRows').innerHTML=[
-    {k:'Model',v:'XGBoost Classifier'},
-    {k:'ML Trained',v:ml.ml_trained!==false?'✅ Yes':'⚠️ Fallback mode'},
-    {k:'Picks Scored',v:(ml.picks_scored||0)+''},
-    {k:'SPX Regime',v:`${regime.regime||'?'} (${(regime.pct_above_ma||0)>0?'+':''}${regime.pct_above_ma||0}% vs 200d MA)`},
+    {k:'Model status',v:ml.ml_trained===true?'Trained model available':ml.ml_trained===false?'⚠️ Fallback / not trained':'Unavailable in this brief'},
+    {k:'Picks scored',v:ml.picks_scored==null?'Unavailable':String(ml.picks_scored)},
+    {k:'Picks-scored basis',v:ml.picks_scored_basis||'Basis unavailable in this brief'},
+    {k:'Probability sources',v:srcText},
+    {k:'Sizing capital basis',v:sizingBasis.label || (sizingBasis.configured?'Configured accounts':'Account balance not configured / basis unavailable')},
+    {k:'Market regime',v:`${regime.regime||'?'} (${(regime.pct_above_ma||0)>0?'+':''}${regime.pct_above_ma||0}% vs 200d MA)`},
     {k:'Cash Allocation',v:`${((regime.cash_pct||0)*100).toFixed(0)}% (${((regime.full_exposure_pct||100)).toFixed(0)}% equity)`},
     {k:'Regime Signal',v:ml.regime_signal||'NEUTRAL'},
-  ].map(r=>`<div class="sys-row"><span class="sys-key">${r.k}</span><span class="sys-val">${r.v}</span></div>`).join('');
+  ].map(r=>`<div class="sys-row"><span class="sys-key">${r.k}</span><span class="sys-val">${_esc(r.v)}</span></div>`).join('');
 
-  // Backtest rows
+  // Static assumptions are quarantined from live performance.
   document.getElementById('btRows').innerHTML=[
-    {k:'Est. Annual Return',v:bt.estimated_annual_return_range||'—',c:'g'},
-    {k:'Est. Sharpe',v:bt.estimated_sharpe||'—',c:'b'},
-    {k:'Est. Max Drawdown',v:bt.estimated_max_dd||'—',c:'r'},
-    {k:'vs S&P 500 avg',v:'10.4%',c:'t2'},
-    {k:'2008 Scenario',v:bt.stress_tests?._2008_scenario?.split('—')[0]||'—',c:'a'},
-    {k:'2020 Scenario',v:bt.stress_tests?._2020_scenario||'—',c:'a'},
-    {k:'2022 Scenario',v:bt.stress_tests?._2022_scenario||'—',c:'a'},
-  ].map(r=>`<div class="sys-row"><span class="sys-key">${r.k}</span><span class="sys-val ${r.c||''}">${r.v}</span></div>`).join('');
+    {k:'Basis',v:bt.label||'Static hypothetical factor assumptions (undated; not live performance)',c:'a'},
+    {k:'As of',v:bt.as_of||'Undated',c:'a'},
+    {k:'Assumed return range',v:bt.estimated_annual_return_range||'—',c:'t2'},
+    {k:'Assumed Sharpe',v:bt.estimated_sharpe??'—',c:'t2'},
+    {k:'Assumed max drawdown',v:bt.estimated_max_dd||'—',c:'t2'},
+    {k:'Limitations',v:(bt.honest_limitations||['Not a live InvestOS backtest']).join(' · '),c:'a'},
+  ].map(r=>`<div class="sys-row"><span class="sys-key">${r.k}</span><span class="sys-val ${r.c||''}">${_esc(r.v)}</span></div>`).join('');
 
-  // Feature importance
+  // Feature importance — label stale/trained-model context honestly.
   const fi=ml.feature_importance||{};
+  const fiNote = ml.ml_trained===true ? '' : '<div class="empty">Last trained model feature importance — today’s probabilities may be rules-based; see Probability sources above.</div>';
   const fiEntries=Object.entries(fi).slice(0,8);
-  document.getElementById('featRows').innerHTML=fiEntries.map(([f,v])=>`
+  document.getElementById('featRows').innerHTML=fiNote+fiEntries.map(([f,v])=>`
     <div class="feat-bar">
       <div class="feat-name">${f.replace(/_/g,' ')}</div>
       <div class="feat-track"><div class="feat-fill" style="width:${v*300}%"></div></div>
@@ -3392,40 +3590,52 @@ function renderSystem(D) {
       {k:'Materials≥75 block', v: gs.materials_75_block ? '✅ ACTIVE' : '—'},
       {k:'ML gate (neutral)',  v: gs.ml_gate_threshold_pct ? `ML ≥ ${gs.ml_gate_threshold_pct}%` : '—'},
       {k:`Long cooldowns (${gs.long_cooldowns_count||Object.keys(lc).length})`, v: lcList},
+      {k:'Score cap 74', v:(gs.score_cap_74||[]).join(', ')||'—'},
+      {k:'Lookup warnings', v:`${Object.keys(gs.lookup_warnings||{}).length} ticker(s) — warnings only`},
     ].map(r=>`<div class="sys-row"><span class="sys-key">${r.k}</span><span class="sys-val" style="font-size:9px">${r.v}</span></div>`).join('');
   }
 
   // Run stats
   document.getElementById('runRows').innerHTML=[
-    {k:'Last Run',v:D.date||'—'},
+    {k:'Brief date',v:D.date||'—'},
+    {k:'Baked at',v:_fmtStamp(_briefStamp(D))},
+    {k:'Price as-of',v:_priceAsOfText(D)},
     {k:'Duration',v:`${D.run_duration_sec||0}s`},
     {k:'Articles Read',v:`${D.macro?.articles_read||0}`},
     {k:'Signals Detected',v:`${D.macro?.signals_detected||0}`},
     {k:'Stocks Screened',v:`${D.screen_stats?.screened||0}/${D.screen_stats?.universe||0}`},
-    {k:'X Feeds Online',v:`${(D.x_feeds_status||[]).filter(f=>f.status==='ok').length}/10`},
+    {k:'X Feeds Online',v:`${D.x_feeds_summary?.online ?? (D.x_feeds_status||[]).filter(f=>f.status==='ok').length}/${D.x_feeds_summary?.total ?? (D.x_feeds_status||[]).length}${D.x_feeds_summary?.all_down?' — ALL DOWN':''}`},
   ].map(r=>`<div class="sys-row"><span class="sys-key">${r.k}</span><span class="sys-val">${r.v}</span></div>`).join('');
 
-  // Projections
-  const fhsaData={"1yr":8800,"2yr":17800,"3yr":27200,"5yr":40500};
-  const fhsaMax=45000;
-  document.getElementById('fhsaProjBars').innerHTML=Object.entries(fhsaData).map(([yr,val])=>`
-    <div class="pbar-col"><div class="pbar-val">${fmt(val)}</div>
-    <div class="pbar fb" style="height:${Math.max(4,val/fhsaMax*80)}px"></div>
-    <div class="pbar-lbl">${yr}</div></div>`).join('');
-  document.getElementById('fhsa3y').textContent='$27,200';
-  document.getElementById('fhsa5y').textContent='$40,500';
-
-  const tfsa=D.accounts?.TFSA;
-  const tfsaP=tfsa?.projection?.projections||{"1yr":12400,"2yr":15200,"3yr":18800,"5yr":28600,"10yr":64200};
-  const tfsaDisp=Object.fromEntries(Object.entries(tfsaP).slice(0,5));
-  const tfsaMax=Math.max(...Object.values(tfsaDisp))*1.1;
-  document.getElementById('tfsaProjBars').innerHTML=Object.entries(tfsaDisp).map(([yr,val])=>`
-    <div class="pbar-col"><div class="pbar-val">${fmt(val)}</div>
-    <div class="pbar tb" style="height:${Math.max(4,val/tfsaMax*80)}px"></div>
-    <div class="pbar-lbl">${yr}</div></div>`).join('');
+  // Projections — brief data only; hypothetical and basis-labelled.
+  function renderProjection(prefix, proj, fallbackNote) {
+    const data = proj?.projections || {};
+    const entries = Object.entries(data).filter(([,v])=>v!=null && !isNaN(+v));
+    const barsEl = document.getElementById(prefix+'ProjBars');
+    const noteEl = document.getElementById(prefix+'ProjNote');
+    if (!entries.length) {
+      if (barsEl) barsEl.innerHTML='<div class="empty">Projection unavailable in this brief</div>';
+      if (noteEl) noteEl.textContent=fallbackNote;
+      return data;
+    }
+    const shown = prefix==='tfsa' ? entries.slice(0,5) : entries;
+    const max = Math.max(...shown.map(([,v])=>+v))*1.1 || 1;
+    if (barsEl) barsEl.innerHTML=shown.map(([yr,val])=>`
+      <div class="pbar-col"><div class="pbar-val">${fmt(+val)}</div>
+      <div class="pbar ${prefix==='fhsa'?'fb':'tb'}" style="height:${Math.max(4,(+val)/max*80)}px"></div>
+      <div class="pbar-lbl">${yr}</div></div>`).join('');
+    if (noteEl) noteEl.textContent = [proj.balance_basis, proj.note].filter(Boolean).join(' · ') || fallbackNote;
+    return data;
+  }
+  const fhsaProj = renderProjection('fhsa', D.accounts?.FHSA?.projection,
+    'FHSA projection unavailable; no starting balance is claimed.');
+  document.getElementById('fhsa3y').textContent = fhsaProj['3yr']!=null ? '$'+Number(fhsaProj['3yr']).toLocaleString(undefined,{maximumFractionDigits:0}) : '—';
+  document.getElementById('fhsa5y').textContent = fhsaProj['5yr']!=null ? '$'+Number(fhsaProj['5yr']).toLocaleString(undefined,{maximumFractionDigits:0}) : '—';
+  const tfsaProj = renderProjection('tfsa', D.accounts?.TFSA?.projection,
+    'TFSA projection unavailable; no starting balance is claimed.');
   const el5y = document.getElementById('tfsa5y2');
-  if(el5y) el5y.textContent='$'+(tfsa?.projection?.projections?.['5yr']||0).toLocaleString(undefined,{maximumFractionDigits:0});
-  document.getElementById('tfsa10y').textContent=fmt(tfsaP['10yr']||64200);
+  if(el5y) el5y.textContent = tfsaProj['5yr']!=null ? '$'+Number(tfsaProj['5yr']).toLocaleString(undefined,{maximumFractionDigits:0}) : '—';
+  document.getElementById('tfsa10y').textContent = tfsaProj['10yr']!=null ? fmt(+tfsaProj['10yr']) : '—';
 
   // Refresh system accordions after content loads
   setTimeout(() => {
@@ -3462,7 +3672,7 @@ function updateDeployPlan(rawAmount) {
   const effScale   = regScale * sharpeMult;
   const regNote    = `${Math.round(effScale*100)}% deployed`
                     + (sharpeMult < 1 ? ` (incl. ${Math.round(sharpeMult*100)}% Sharpe advisory)` : '');
-  document.getElementById('deployRegime').textContent     = regime;
+  document.getElementById('deployRegime').textContent     = 'Market '+regime;
   document.getElementById('deployRegimeNote').textContent = regNote;
   const col = {BULL:'var(--g)',NORMAL:'var(--a)',CAUTION:'var(--a)',BEAR:'var(--r)'}[regime]||'var(--a)';
   document.getElementById('deployRegime').style.color = col;
@@ -3500,7 +3710,7 @@ function updateDeployPlan(rawAmount) {
       ticker:floorPick.ticker, tag, venue:'STOCK_ACCOUNT',
       action: `${floorPick.pick?.action?.substring(0,55)||'Buy + hold'}`,
       stop:`$${stop}`, score:floorPick.score,
-      note: `${floorPick.pick?.category||''} · Score ${Math.round(floorPick.score||0)}`,
+      note: `${_catLabel(floorPick.pick?.category||'')} · account-processed score ${Math.round(floorPick.score||0)} · ${_priceDateLabel(floorPick)}`,
     });
   }
 
@@ -3514,9 +3724,9 @@ function updateDeployPlan(rawAmount) {
     rows.push({
       bucket:'MODEL 30%', col:'var(--c)', dollars:splits.model_picks,
       ticker:modelPick.ticker, tag:'[TFSA]', venue:'STOCK_ACCOUNT',
-      action:`${modelPick.pick?.action?.substring(0,55)||'ML signal — buy'}`,
+      action:`${modelPick.pick?.action?.substring(0,55)||'Model/rules signal'}`,
       stop:`$${stop}`, score:modelPick.score,
-      note:`${modelPick.pick?.category||''} · Score ${Math.round(modelPick.score||0)}`,
+      note:`${_catLabel(modelPick.pick?.category||'')} · account-processed score ${Math.round(modelPick.score||0)} · ${_priceDateLabel(modelPick)} · ${_probLabel(modelPick,false)}`,
     });
   }
 
@@ -3538,7 +3748,7 @@ function updateDeployPlan(rawAmount) {
       ticker:swingStock.ticker, tag:'[TFSA]', venue:'STOCK_ACCOUNT',
       action:`${swingStock.pick?.action?.substring(0,55)||'Swing trade'}`,
       stop:`$${stop}`, score:swingStock.score,
-      note:`SWING · Score ${Math.round(swingStock.score||0)}`,
+      note:`SWING · account-processed score ${Math.round(swingStock.score||0)} · ${_priceDateLabel(swingStock)}`,
     });
   } else {
     rows.push({bucket:'SWING 15%',col:'var(--a)',dollars:splits.swing,ticker:'—',tag:'',
@@ -3597,7 +3807,7 @@ function updateDeployPlan(rawAmount) {
         <div style="text-align:right;min-width:80px">
           <div style="font-size:8px;color:var(--t3);letter-spacing:.5px">STOP LOSS</div>
           <div style="font-size:12px;font-weight:700;color:var(--r)">${r.stop}</div>
-          ${r.score>0?`<div style="font-size:8px;color:var(--t3);margin-top:2px">Score ${r.score}</div>`:''}
+          ${r.score>0?`<div style="font-size:8px;color:var(--t3);margin-top:2px">Score ${Math.round(r.score)}</div>`:''}
         </div>
       </div>`;
   }).join('');
@@ -3609,7 +3819,7 @@ function updateDeployPlan(rawAmount) {
     </div>` : '';
 
   document.getElementById('deployPlan').innerHTML = `
-    <div style="font-size:9px;color:var(--t3);letter-spacing:1px;margin-bottom:10px">EXECUTION PLAN — WHERE EACH DOLLAR GOES</div>
+    <div style="font-size:9px;color:var(--t3);letter-spacing:1px;margin-bottom:10px">EXECUTION PLAN — WHERE EACH DOLLAR GOES · ${_esc(dp?.amount_basis || 'Amount entered by you; not a claimed account balance')}</div>
     ${planHtml}
     ${uninvestHtml}
     <div style="margin-top:10px;font-size:8px;color:var(--t3);padding:6px;background:rgba(255,153,0,.04);border-radius:3px;border:1px solid rgba(255,153,0,.1)">
@@ -3861,7 +4071,7 @@ function renderUnifiedPickList(brief) {
                     display:flex;align-items:center;justify-content:center;
                     background:var(--bg3);font-size:13px;font-weight:800;
                     color:${scC};font-family:var(--display)">${Math.round(sc)}</div>
-        <div style="font-size:7px;color:var(--t3);margin-top:3px;letter-spacing:.5px">/100</div>
+        <div style="font-size:7px;color:var(--t3);margin-top:3px;letter-spacing:.5px">ACCOUNT SCORE</div>
       </div>
 
       <!-- Main content -->
@@ -3872,10 +4082,11 @@ function renderUnifiedPickList(brief) {
                        border:1px solid var(--border);color:${p._tagCol};font-family:var(--mono)">${p._tag}</span>
           <span style="font-size:8px;padding:2px 7px;border-radius:2px;background:var(--bg3);
                        border:1px solid ${bucketCol}33;color:${bucketCol};font-family:var(--mono)">${bucketLabel}</span>
-          <span style="font-size:9px;color:var(--t2)">${cat}</span>
+          <span style="font-size:9px;color:var(--t2)">${_esc(_catLabel(cat))}</span>
         </div>
         <div style="font-size:9px;color:var(--t2);line-height:1.7;margin-bottom:4px">${pk.action?.substring(0,80)||''}</div>
         <div style="font-size:8px;color:var(--t3)">${pk.exit_note?.substring(0,70)||''}</div>
+        <div style="font-size:8px;color:var(--t3);margin-top:2px">${_esc(_scoreProvenance(brief,p.ticker,sc,'Account-processed score'))} · ${_esc(_priceDateLabel(p))}${p.ml_prob!=null?' · '+_esc(_probLabel(p,false)):''}</div>
         ${(p.reasons||[]).slice(0,2).map(r=>`<div style="font-size:8px;color:var(--t3);margin-top:2px">· ${r}</div>`).join('')}
       </div>
 
@@ -3883,7 +4094,7 @@ function renderUnifiedPickList(brief) {
       <div style="text-align:right;min-width:90px">
         <div style="font-size:16px;font-weight:700;color:var(--t1)">
           ${d.price ? '$'+d.price : ''}
-          <span style="font-size:10px;color:${pChgCol}">${pChg>=0?'+':''}${pChg}%</span>
+          <span style="font-size:10px;color:${pChgCol}">${pChg>=0?'+':''}${pChg}%</span><div style="font-size:7px;color:var(--t3)">${_esc(_priceDateLabel(p))}</div>
         </div>
         <div style="font-size:8px;color:var(--t3);margin-top:4px;letter-spacing:.5px">STOP LOSS</div>
         <div style="font-size:12px;font-weight:700;color:var(--r)">${stopPrice}</div>
@@ -4088,7 +4299,7 @@ function buildPriceMap() {
   allPicks.forEach(p => {
     if (!pm[p.ticker] && p.data?.price) {
       pm[p.ticker]  = p.data.price;
-      dm[p.ticker]  = p.data.div_yield || 0;
+      dm[p.ticker]  = (p.data.div_flag==='IMPLAUSIBLE' || +p.data.div_yield>15) ? 0 : (p.data.div_yield || 0);
       sm[p.ticker]  = p.score || 0;
       pkm[p.ticker] = p;
     }
@@ -4640,9 +4851,11 @@ function renderPortfolio() {
   // ── Intelligence Brief ────────────────────────────────────────
   const briefEl = $('portBrief');
   if (briefEl) {
-    const regime    = BRIEF?.macro?.regime    || 'NORMAL';
-    const mktReg    = BRIEF?.market_regime?.regime || 'BULL';
-    const regCol    = mktReg === 'BULL' ? 'var(--g)' : mktReg === 'BEAR' ? 'var(--r)' : 'var(--a)';
+    const sysExp    = BRIEF?.system_exposure || {};
+    const unified   = sysExp.unified_regime_label || sysExp.unified_regime || 'NEUTRAL';
+    const regime    = sysExp.macro_regime_label || BRIEF?.macro?.regime || '—';
+    const mktReg    = sysExp.market_regime_label || BRIEF?.market_regime?.regime || '—';
+    const regCol    = unified==='RISK_ON' ? 'var(--g)' : unified==='RISK_OFF' ? 'var(--r)' : 'var(--a)';
 
     const actionCards = signals.slice(0, 3).map(s => {
       const col = s.type === 'SELL_HALF' || s.type === 'NEAR_STOP' || s.type === 'FHSA_BREACH' ? 'var(--r)'
@@ -4668,8 +4881,9 @@ function renderPortfolio() {
           <div style="font-size:12px;color:var(--t2);margin-top:2px">${summary}</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center">
-          <span style="font-size:8px;padding:3px 8px;background:${regCol}15;border:1px solid ${regCol}44;border-radius:2px;color:${regCol};font-family:var(--mono)">${mktReg}</span>
-          <span style="font-size:8px;padding:3px 8px;background:var(--bg3);border:1px solid var(--border);border-radius:2px;color:var(--t3);font-family:var(--mono)">${regime}</span>
+          <span style="font-size:8px;padding:3px 8px;background:${regCol}15;border:1px solid ${regCol}44;border-radius:2px;color:${regCol};font-family:var(--mono)">UNIFIED ${unified}</span>
+          <span style="font-size:8px;padding:3px 8px;background:var(--bg3);border:1px solid var(--border);border-radius:2px;color:var(--t3);font-family:var(--mono)">MARKET ${mktReg}</span>
+          <span style="font-size:8px;padding:3px 8px;background:var(--bg3);border:1px solid var(--border);border-radius:2px;color:var(--t3);font-family:var(--mono)">MACRO ${regime}</span>
         </div>
       </div>
       ${actionCards ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${actionCards}</div>` : ''}
@@ -4821,13 +5035,13 @@ function renderPortfolio() {
         const bCol   = bucket==='floor'?'var(--g)':bucket==='model'?'var(--c)':'var(--a)';
         const conf   = p.score >= 90 ? 'HIGH' : p.score >= 75 ? 'MEDIUM' : 'LOW';
         const confCol = conf==='HIGH'?'var(--g)':conf==='MEDIUM'?'var(--a)':'var(--t3)';
-        const r = brain0_throttle(p.ticker, 200, exposure, exposure.totalVal || 10000, p.score, BRIEF?.macro?.regime||'NORMAL', loadLimits());
+        const r = exposure.totalVal>0 ? brain0_throttle(p.ticker, 200, exposure, exposure.totalVal, p.score, BRIEF?.macro?.regime||'NORMAL', loadLimits()) : {approved:0,reason:'Portfolio value unavailable — headroom not claimed'};
         return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
           <div>
             <span style="font-size:13px;font-weight:700;font-family:var(--mono);color:var(--t1)">${p.ticker}</span>
             <span style="font-size:8px;padding:1px 5px;background:${bCol}15;border:1px solid ${bCol}44;border-radius:2px;color:${bCol};margin-left:6px">${bucket.toUpperCase()}</span>
             <span style="font-size:8px;padding:1px 5px;background:${confCol}15;border:1px solid ${confCol}44;border-radius:2px;color:${confCol};margin-left:4px">${conf}</span>
-            <div style="font-size:9px;color:var(--t3);margin-top:2px">Score ${p.score} · ${r.reason.split('—')[0].trim()}</div>
+            <div style="font-size:9px;color:var(--t3);margin-top:2px">Account-processed score ${p.score} · ${r.reason.split('—')[0].trim()}</div>
           </div>
           <div style="font-size:9px;color:var(--t3);text-align:right">${r.approved>0?`~$${r.approved} headroom`:'near limit'}</div>
         </div>`;
@@ -5037,7 +5251,7 @@ function renderETF() {
   const acctMeta = {
     rrsp_picks:{label:'RRSP',note:'US-listed · IRS treaty exemption',color:'var(--a)'},
     tfsa_picks:{label:'TFSA',note:'.TO preferred · Sector & thematic OK',color:'var(--g)'},
-    fhsa_picks:{label:'FHSA',note:'Conservative Canadian · Home purchase horizon',color:'#7ec8e3'},
+    fhsa_picks:{label:'FHSA ETF list',note:'ETF-engine list only; FHSA stock picks are separate and not ETF-only',color:'#7ec8e3'},
   };
 
   for (const key of ['rrsp_picks','tfsa_picks','fhsa_picks']) {
@@ -5064,10 +5278,9 @@ function renderETF() {
       const rangeBar = `<div style="background:var(--bg2);border-radius:2px;height:4px;width:50px;display:inline-block;vertical-align:middle;margin:0 3px;position:relative">
         <div style="background:${rpCol};height:4px;border-radius:2px;width:${rp}%"></div></div>`;
 
-      // DCA badge
-      const dcaBadge = p.dca_recommended
-        ? `<span style="background:rgba(255,160,0,.15);color:var(--a);font-size:7px;padding:1px 4px;border-radius:3px;margin-left:4px">DCA</span>`
-        : `<span style="background:rgba(0,200,100,.12);color:var(--g);font-size:7px;padding:1px 4px;border-radius:3px;margin-left:4px">LUMP</span>`;
+      // One ETF verdict mapping everywhere.
+      const verdict = _etfVerdict(p);
+      const dcaBadge = `<span style="background:${verdict==='DCA'?'rgba(255,160,0,.15)':'rgba(0,200,100,.12)'};color:${verdict==='DCA'?'var(--a)':'var(--g)'};font-size:7px;padding:1px 4px;border-radius:3px;margin-left:4px">${verdict}</span>`;
 
       // Overextended warning
       const extWarn = p.overextended
@@ -5085,10 +5298,12 @@ function renderETF() {
         ? `<span style="font-size:7px;color:${thCol};margin-left:4px">[${p.thesis}]</span>`
         : '';
 
-      // Div yield
-      const divStr = p.div_yield
-        ? `<span style="color:${p.div_flag==='HIGH'?'var(--r)':p.div_flag==='LOW'?'var(--a)':'var(--g)'};font-size:7px;margin-left:4px">div ${p.div_yield}%${p.div_flag==='HIGH'?' ⚠️':''}</span>`
-        : '';
+      // Dividend plausibility guard also covers old baked values.
+      const divText = _divYieldText(p.div_yield,p.div_flag);
+      const divStr = divText
+        ? `<span style="color:${p.div_flag==='HIGH'?'var(--r)':p.div_flag==='LOW'?'var(--a)':'var(--g)'};font-size:7px;margin-left:4px">div ${divText}${p.div_flag==='HIGH'?' ⚠️':''}</span>`
+        : (p.div_yield_raw!=null||p.div_flag==='IMPLAUSIBLE'||(+p.div_yield>15)
+          ? `<span style="color:var(--a);font-size:7px;margin-left:4px">div suppressed (implausible)</span>` : '');
 
       // Signal boost
       const boost = (p.signal_boost||0)>0
@@ -5111,7 +5326,7 @@ function renderETF() {
           </div>
         </div>
         <div style="text-align:right;white-space:nowrap">
-          <div style="font-size:11px;font-weight:700;color:${sc};font-family:var(--mono)">${p.score}</div>
+          <div style="font-size:11px;font-weight:700;color:${sc};font-family:var(--mono)">${p.score}</div><div style="font-size:7px;color:var(--t3)">ETF score</div>
           <div style="font-size:8px;color:${r9c}">${p.ret_90>=0?'+':''}${p.ret_90}% 90d</div>
           <div style="font-size:8px;color:${p.above_ma200?'var(--g)':'var(--r)'}">${p.above_ma200?'▲':'▼'}200MA</div>
         </div>
@@ -5129,7 +5344,7 @@ function renderETF() {
       <th style="text-align:left;padding:3px 5px">Ticker</th>
       <th style="text-align:left;padding:3px 5px">Name</th>
       <th style="padding:3px 5px">Thesis</th>
-      <th style="padding:3px 5px">Score</th>
+      <th style="padding:3px 5px">ETF score</th>
       <th style="padding:3px 5px">30d</th>
       <th style="padding:3px 5px">90d</th>
       <th style="padding:3px 5px">52wk%</th>
@@ -5142,8 +5357,8 @@ function renderETF() {
       const rp  = p.range_pct||50;
       const rpc = rp>=80?'var(--r)':rp>=60?'var(--a)':'var(--g)';
       const th  = thesisColor[p.thesis]||'var(--t3)';
-      const div = p.div_yield ? `${p.div_yield}%` : '—';
-      const entry = p.dca_recommended ? 'DCA' : 'Lump';
+      const div = _divYieldText(p.div_yield,p.div_flag) || (p.div_yield_raw!=null||p.div_flag==='IMPLAUSIBLE'||(+p.div_yield>15) ? 'suppressed' : '—');
+      const entry = _etfVerdict(p);
       const ec = p.dca_recommended ? 'var(--a)' : 'var(--g)';
       h += `<tr style="border-top:1px solid var(--border)">
         <td style="padding:3px 5px;font-weight:700;color:${sc};font-family:var(--mono)">${p.ticker}</td>
@@ -5304,7 +5519,8 @@ function renderNGX() {
   h += '</div>';
   h += '<div style="text-align:right">';
   h += '<div style="font-size:8px;color:' + phCol + ';font-weight:700;margin-bottom:3px">' + phase.replace('_',' ') + ' — DAY ' + phaseDays + '</div>';
-  h += '<div style="font-size:8px;color:var(--t3)">' + all.length + ' scored | ' + (signals.length + watch.length) + ' eligible</div>';
+  var _ngxDates=all.map(function(x){return x.price_data&&x.price_data.price_date;}).filter(Boolean).sort();
+  h += '<div style="font-size:8px;color:var(--t3)">' + all.length + ' scored | ' + signals.length + ' signal(s) | ' + (_ngxDates.length?'prices as of '+_ngxDates[_ngxDates.length-1]:'price dates unavailable') + (ngx.ngn_usd_rate?' | $1 = ₦'+Number(ngx.ngn_usd_rate).toLocaleString('en-US',{maximumFractionDigits:1}):'') + '</div>';
   if (dataMode === 'MACRO') h += '<div style="font-size:7px;color:var(--t3);margin-top:2px">Macro-driven scoring</div>';
   if (dataMode === 'PRICE') {
     const pxEnt = all.find(function(x){ return x.price_data && x.price_data.source; });
@@ -5352,14 +5568,15 @@ function renderNGX() {
     if (phase === 'PAPER_ONLY') {
       h += '<div style="font-size:9px;color:var(--a)">PAPER MODE — Day ' + phaseDays + ' of 30. Signals log but not actionable until Day 31.</div>';
     }
+    const buildingEligible = watch.filter(function(w){ return (+w.score||0)>=75 && (w.persistence||'').includes('/3'); });
     h += '<div style="font-size:8px;color:var(--t3);margin-top:6px">';
-    h += (watch.length) + ' stocks building streak | ' + ready.length + ' at full streak';
-    if (building.length > 0) {
-      h += '<br>Top building: ' + building.slice(0,3).map(function(w){ return w.name||w.ticker.replace('.LG','') + ' (' + w.persistence + ')'; }).join(' · ');
+    h += buildingEligible.length + ' at/above 75 building a 3-day streak | ' + ready.length + ' at full streak | ' + watch.length + ' on watch';
+    if (buildingEligible.length > 0) {
+      h += '<br>Top building: ' + buildingEligible.slice(0,3).map(function(w){ return (w.name||w.ticker.replace('.LG','')) + ' (' + w.persistence + ', score ' + w.score + ')'; }).join(' · ');
     }
     h += '</div></div>';
   } else {
-    const ngn_rate = ngx.ngn_usd_rate || 1360;
+    const ngn_rate = ngx.ngn_usd_rate || (signals[0]&&signals[0].ngn_context&&signals[0].ngn_context.ngn_usd_rate) || null;
     h += '<div style="font-size:9px;color:var(--g);letter-spacing:1px;font-weight:700;margin-bottom:8px">' + phase.replace(/_/g,' ') + ' · DAY ' + phaseDays + ' · ' + signals.length + ' SIGNAL' + (signals.length!==1?'S':'') + '</div>';
     signals.forEach(function(p) {
       const sc  = p.score || 0;
@@ -5368,7 +5585,7 @@ function renderNGX() {
       const action = p.action || (sc >= 75 ? 'ENTER' : sc >= 65 ? 'WATCH' : 'WAIT');
       const aCol = action==='ENTER'?'var(--g)':action==='WATCH'?'var(--a)':'var(--t3)';
       const usd_size = sc >= 80 ? 200 : sc >= 75 ? 150 : 100;
-      const ngn_size = Math.round(usd_size * ngn_rate / 1000) + 'k';
+      const ngn_size = ngn_rate ? Math.round(usd_size * ngn_rate / 1000) + 'k' : 'unavailable';
       const streakM  = (p.persistence||'').match(/(\d+)\s*\/\s*3/);
       const streakP  = streakM ? parseInt(streakM[1]) : 0;
       const streakD  = '●'.repeat(streakP) + '○'.repeat(Math.max(0,3-streakP));
@@ -5386,7 +5603,9 @@ function renderNGX() {
       h += '</div>';
       h += '<div style="display:flex;gap:14px;align-items:center;padding-top:6px;border-top:1px solid var(--border);flex-wrap:wrap">';
       h += '<div><div style="font-size:7px;color:var(--t3);letter-spacing:1px">POSITION</div><div style="font-size:11px;font-weight:700;color:var(--t);font-family:var(--mono)">₦' + ngn_size + ' <span style="font-size:8px;color:var(--t3)">≈$' + usd_size + '</span></div></div>';
-      h += '<div><div style="font-size:7px;color:var(--t3);letter-spacing:1px">NGN/USD</div><div style="font-size:11px;font-weight:600;color:var(--t2);font-family:var(--mono)">' + Math.round(ngn_rate) + '</div></div>';
+      h += '<div><div style="font-size:7px;color:var(--t3);letter-spacing:1px">FX</div><div style="font-size:11px;font-weight:600;color:var(--t2);font-family:var(--mono)">$1 = ₦' + Number(ngn_rate).toLocaleString('en-US',{maximumFractionDigits:1}) + '</div></div>';
+      var _pd=p.price_data||{};
+      h += '<div><div style="font-size:7px;color:var(--t3);letter-spacing:1px">PRICE</div><div style="font-size:11px;font-weight:600;color:var(--t2);font-family:var(--mono)">' + (_pd.close!=null?'₦'+Number(_pd.close).toLocaleString('en-US',{maximumFractionDigits:2}):'—') + '</div><div style="font-size:7px;color:var(--t3)">' + (_pd.price_date?'as of '+_pd.price_date:'date unavailable') + '</div></div>';
       h += '<div><div style="font-size:7px;color:var(--t3);letter-spacing:1px">BRENT</div><div style="font-size:11px;font-weight:700;color:' + brntCol + ';font-family:var(--mono)">' + brent + '</div></div>';
       if (streakP > 0) { h += '<div><div style="font-size:7px;color:var(--t3);letter-spacing:1px">STREAK</div><div style="font-size:11px;color:' + (streakP>=3?'var(--g)':'var(--a)') + ';font-family:var(--mono)">' + streakD + (3-streakP>0?' <span style=\"font-size:7px;color:var(--t3)\">' + (3-streakP) + 'd more</span>':'') + '</div></div>'; }
       h += '<div style="margin-left:auto"><span style="font-size:7px;font-weight:700;padding:2px 6px;border-radius:3px;letter-spacing:1px;border:1px solid ' + phCol + ';color:' + phCol + '">' + phase.replace(/_/g,' ') + '</span></div>';
@@ -5395,33 +5614,41 @@ function renderNGX() {
     });
   }
 
-  // ── Watch list ─────────────────────────────────────────────────
+  // ── Watch list: “building streak” only at/above the 75 gate ──
   if (watch.length > 0) {
-    h += '<div style="font-size:9px;color:var(--t3);letter-spacing:1px;margin:10px 0 6px">BUILDING STREAK (' + watch.length + ')</div>';
-    h += '<div style="display:flex;gap:6px;flex-wrap:wrap">';
-    const ngn_rate_w = ngx.ngn_usd_rate || 1360;
-    watch.slice(0,10).forEach(function(w) {
-      const nm  = w.name || w.ticker.replace('.LG','');
-      const sc  = w.score || 0;
-      const sc2 = sc >= 80 ? 'var(--g)' : sc >= 65 ? 'var(--a)' : 'var(--t2)';
-      // Parse streak progress for bar (e.g. "1/3 building" → 1/3)
-      const parts = (w.persistence||'').match(/(\d+)\/3/);
-      const prog  = parts ? parseInt(parts[1]) : 0;
-      const progBar = '▓'.repeat(prog) + '░'.repeat(Math.max(0, 3-prog));
-      h += '<div style="background:var(--bg3);border-radius:3px;padding:5px 8px;font-size:8px">';
-      h += '<div style="color:var(--t);font-weight:700">' + nm + ' <span style="color:var(--t3);font-size:7px">T' + w.tier + '</span></div>';
-      h += '<div style="color:' + sc2 + '">' + sc + ' <span style="color:var(--t3)">' + progBar + '</span></div>';
-      h += '<div style="color:var(--t3);font-size:6px">' + (w.sector||'') + '</div>';
-      h += '</div>';
-    });
-    h += '</div>';
+    const building = watch.filter(function(w){ return (+w.score||0)>=75 && (w.persistence||'').includes('/3'); });
+    const watching = watch.filter(function(w){ return building.indexOf(w)===-1; });
+    function watchCards(list) {
+      return list.slice(0,10).map(function(w) {
+        const nm  = w.name || w.ticker.replace('.LG','');
+        const sc  = w.score || 0;
+        const sc2 = sc >= 80 ? 'var(--g)' : sc >= 65 ? 'var(--a)' : 'var(--t2)';
+        const parts = (w.persistence||'').match(/(\d+)\/3/);
+        const prog  = parts ? parseInt(parts[1]) : 0;
+        const progBar = '▓'.repeat(prog) + '░'.repeat(Math.max(0, 3-prog));
+        const pd = w.price_data || {};
+        return '<div style="background:var(--bg3);border-radius:3px;padding:5px 8px;font-size:8px">'
+          + '<div style="color:var(--t);font-weight:700">' + _esc(nm) + ' <span style="color:var(--t3);font-size:7px">T' + w.tier + '</span></div>'
+          + '<div style="color:' + sc2 + '">' + sc + ' <span style="color:var(--t3)">' + progBar + ' ' + _esc(w.persistence||'no streak') + '</span></div>'
+          + '<div style="color:var(--t3);font-size:6px">' + _esc(w.sector||'') + (pd.close!=null?' · ₦'+Number(pd.close).toLocaleString('en-US',{maximumFractionDigits:2}):'') + (pd.price_date?' · '+pd.price_date:' · date unavailable') + '</div>'
+          + '</div>';
+      }).join('');
+    }
+    if (building.length) {
+      h += '<div style="font-size:9px;color:var(--t3);letter-spacing:1px;margin:10px 0 6px">BUILDING STREAK — SCORE ≥75 (' + building.length + ')</div>';
+      h += '<div style="display:flex;gap:6px;flex-wrap:wrap">' + watchCards(building) + '</div>';
+    }
+    if (watching.length) {
+      h += '<div style="font-size:9px;color:var(--t3);letter-spacing:1px;margin:10px 0 6px">WATCH — BELOW STREAK GATE (' + watching.length + ')</div>';
+      h += '<div style="display:flex;gap:6px;flex-wrap:wrap">' + watchCards(watching) + '</div>';
+    }
   }
 
   // ── Universe table ─────────────────────────────────────────────
   if (all.length > 0) {
     h += '<div style="font-size:9px;color:var(--t3);letter-spacing:1px;margin:12px 0 6px">NGX UNIVERSE — ALL ' + all.length + '</div>';
     h += '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:8px">';
-    h += '<tr style="color:var(--t3)"><th style="text-align:left;padding:3px 6px">STOCK</th><th>TIER</th><th>SECTOR</th><th>PRICE</th><th>DAY %</th><th>SCORE</th><th>STATUS</th></tr>';
+    h += '<tr style="color:var(--t3)"><th style="text-align:left;padding:3px 6px">STOCK</th><th>TIER</th><th>SECTOR</th><th>PRICE</th><th>PRICE DATE</th><th>DAY %</th><th>SCORE</th><th>STATUS</th></tr>';
     all.forEach(function(s) {
       const nm  = s.name || s.ticker.replace('.LG','');
       const sc2 = s.score>=80?'var(--g)':s.score>=65?'var(--a)':s.score>=50?'var(--t2)':'var(--r)';
@@ -5439,6 +5666,7 @@ function renderNGX() {
       h += '<td style="text-align:center;color:var(--t3)">T' + s.tier + '</td>';
       h += '<td style="text-align:center;color:var(--t3)">' + (s.sector||'—') + '</td>';
       h += '<td style="text-align:center;color:var(--t2);font-family:var(--mono)">' + pxTxt + '</td>';
+      h += '<td style="text-align:center;color:var(--t3)">' + (pd.price_date||'unavailable') + '</td>';
       h += '<td style="text-align:center;color:' + chgCol + '">' + chgTxt + '</td>';
       h += '<td style="text-align:center;color:' + sc2 + ';font-weight:700">' + s.score + '</td>';
       h += '<td style="text-align:center;color:' + persCol + '">' + pers + '</td>';
@@ -6118,12 +6346,14 @@ function analyseTickerData(ticker, d) {
     trade.entry      = price;
     trade.entryNote  = `Enter at market. Price is above 20/50 MA with MACD bullish crossover — momentum confirmed.`;
   } else if (score >= 60 && d.aboveMa50) {
-    const pullbackTarget = Math.max(d.ma20, price * 0.97);
+    const pullbackTarget = Math.min(price * 0.97, d.ma20 || price * 0.97);
     trade.action     = 'WAIT FOR PULLBACK';
     trade.actionCol  = 'var(--a)';
     trade.actionIcon = '⏳';
     trade.entry      = pullbackTarget;
-    trade.entryNote  = `Wait for a dip to $${pullbackTarget.toFixed(2)} (near 20-day MA at $${d.ma20?.toFixed(2)}). Signal is positive but price is extended — a pullback gives better risk/reward.`;
+    trade.entryNote  = price <= (d.ma20 || Infinity)
+      ? `Price is already at/below the 20-day MA ($${d.ma20?.toFixed(2)}), so there is no “wait for a dip” to that level. A further pullback reference is $${pullbackTarget.toFixed(2)}; otherwise wait for confirmation rather than chasing.`
+      : `Wait for a dip to $${pullbackTarget.toFixed(2)} (below current price; 20-day MA is $${d.ma20?.toFixed(2)}). Signal is positive but price is extended — a pullback gives better risk/reward.`;
   } else if (score >= 48 && !d.aboveMa20 && d.aboveMa50) {
     const breakoutTarget = price * 1.02;
     trade.action     = 'WAIT FOR BREAKOUT';
@@ -6220,12 +6450,16 @@ function analyseTickerData(ticker, d) {
     invest.entryStrategy = `Lump sum at current price ($${price.toFixed(2)}) or split into 2 tranches over 2 weeks.`;
     invest.idealEntry    = price;
   } else if (invest.verdict === 'BUY') {
-    const dipTarget = Math.max(d.ma50, price * 0.96);
-    invest.entryStrategy = `Dollar-cost average. First tranche now at $${price.toFixed(2)}, second on a dip to $${dipTarget.toFixed(2)} (50-day MA area).`;
+    const dipTarget = Math.min(price * 0.96, d.ma50 || price * 0.96);
+    invest.entryStrategy = price <= (d.ma50 || Infinity)
+      ? `Dollar-cost average. Price is already at/below the 50-day MA ($${d.ma50?.toFixed(2)}); first tranche now at $${price.toFixed(2)}, second only on a further dip to $${dipTarget.toFixed(2)}.`
+      : `Dollar-cost average. First tranche now at $${price.toFixed(2)}, second on a dip to $${dipTarget.toFixed(2)} (below current price; 50-day MA is $${d.ma50?.toFixed(2)}).`;
     invest.idealEntry    = dipTarget;
   } else if (invest.verdict === 'ACCUMULATE') {
-    const bigDip = Math.max(d.ma200, price * 0.92);
-    invest.entryStrategy = `Dips only. Wait for price to reach $${bigDip.toFixed(2)} (near 200-day MA at $${d.ma200?.toFixed(2)}) before adding size.`;
+    const bigDip = Math.min(price * 0.92, d.ma200 || price * 0.92);
+    invest.entryStrategy = price <= (d.ma200 || Infinity)
+      ? `Price is already at/below the 200-day MA ($${d.ma200?.toFixed(2)}), so do not wait for a dip to that higher reference. Add size only on a further dip to $${bigDip.toFixed(2)} or after trend repair.`
+      : `Dips only. Wait for price to reach $${bigDip.toFixed(2)} (below current price; 200-day MA is $${d.ma200?.toFixed(2)}) before adding size.`;
     invest.idealEntry    = bigDip;
   } else {
     invest.entryStrategy = `No entry recommended at current levels. Set a price alert at $${(d.ma200*1.01).toFixed(2)} (1% above 200-day MA) to revisit.`;
@@ -6363,6 +6597,8 @@ function analyseTickerData(ticker, d) {
 
   return {
     score, rawScore, scores, regime, regimeScale,
+    scoreBasis: 'Standalone technical lookup score — not the InvestOS pipeline score',
+    regimeBasis: 'Market/macro regime scale used by standalone lookup',
     trade, invest, macd, bb, levels, signals,
     bucket, bucketNote, positives, risks,
     options, confFactors, confScore,
@@ -6525,7 +6761,7 @@ function renderLookupResult(ticker, d, a, marketCtx, cryptoEnrichment) {
     }
   }
 
-  result.innerHTML = cryptoCard + `
+  result.innerHTML = _lookupWarningHtml(ticker) + cryptoCard + `
     ${d.limitedData ? `<div style="background:#f0a50018;border:1px solid #f0a50044;border-radius:4px;padding:8px 12px;margin-bottom:8px;font-size:9px;color:#f0a500;font-family:var(--mono)">⚠️ PARTIAL DATA — Chart proxy unavailable. Showing quote data only. Technical analysis limited.</div>` : ''}
 
     <!-- ══ HEADER ══════════════════════════════════════ -->
@@ -6541,13 +6777,13 @@ function renderLookupResult(ticker, d, a, marketCtx, cryptoEnrichment) {
           </div>
           <div style="text-align:right">
             <div style="font-size:30px;font-weight:800;font-family:var(--mono);color:var(--t1)">$${price.toFixed(2)}</div>
-            <div style="font-size:11px;font-weight:700;color:${dayCol}">${daySign}${d.dayChg.toFixed(2)}% today</div>
+            <div style="font-size:11px;font-weight:700;color:${dayCol}">${daySign}${d.dayChg.toFixed(2)}% · ${d.timestamps&&d.timestamps.length ? 'bar '+new Date(d.timestamps[d.timestamps.length-1]*1000).toISOString().slice(0,10) : 'bar date unavailable'}</div>
           </div>
         </div>
         ${sparkline}
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:8px">
-          <div style="font-size:9px;color:var(--t3)">${regimeIcon} Regime: <strong style="color:var(--t2)">${a.regime}</strong> · ${Math.round(a.regimeScale*100)}% deployment scale</div>
-          <div style="font-size:9px;color:var(--t3)">Composite score: <strong style="font-family:var(--mono);color:${scCol}">${sc}/100</strong></div>
+          <div style="font-size:9px;color:var(--t3)">${regimeIcon} Standalone lookup regime: <strong style="color:var(--t2)">${a.regime}</strong> · ${Math.round(a.regimeScale*100)}% scale</div>
+          <div style="font-size:9px;color:var(--t3)">Standalone technical score (not pipeline score): <strong style="font-family:var(--mono);color:${scCol}">${sc}/100</strong></div>
         </div>
       </div>
     </div>
@@ -6887,7 +7123,7 @@ function buildWalkforwardChart(entries) {
     const col = perf.active_return == null ? 'var(--t3)' : perf.active_return >= 0 ? '#00f5a0' : '#ff4d4d';
     const alphaTxt = perf.active_return != null ? (perf.active_return >= 0 ? '+' : '') + perf.active_return + '%' : '—';
     const tag = perf.backfilled ? ' [reconstructed]' : '';
-    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2" fill="${col}"><title>${e.date} (v${e.version})${tag} — WR ${perf.win_rate}% (n=${perf.resolved}), alpha vs SPX ${alphaTxt}</title></circle>`;
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2" fill="${col}"><title>${e.date} (v${e.version})${tag} — WR ${perf.win_rate}% (n=${perf.resolved}), avg pick − cumulative SPX (not like-for-like) ${alphaTxt}</title></circle>`;
   }).join('');
 
   // Per-version summary strip — outside the SVG, see comment above.
@@ -6910,7 +7146,7 @@ function buildWalkforwardChart(entries) {
     const alphaCol = last.active_return == null ? 'var(--t3)' : last.active_return >= 0 ? 'var(--g)' : 'var(--r)';
     return `<div style="flex:1;min-width:120px">
       <div style="font-size:7px;color:var(--t3);font-family:var(--mono)">v${v} · ${first} → ${lastDate}</div>
-      <div style="font-size:11px;font-weight:700">WR ${wrTxt} <span style="font-size:9px;font-weight:400;color:${alphaCol}">(α ${alphaTxt})</span></div>
+      <div style="font-size:11px;font-weight:700">WR ${wrTxt} <span style="font-size:9px;font-weight:400;color:${alphaCol}">(avg−cum SPX ${alphaTxt}, not like-for-like)</span></div>
     </div>`;
   }).join('');
 
@@ -7077,6 +7313,7 @@ document.addEventListener('DOMContentLoaded', function() {
     try {
       if (typeof BAKED !== 'undefined' && BAKED && BAKED.brief) {
         BRIEF   = BAKED.brief;
+        if (!BRIEF.baked_at && BAKED.baked_at) BRIEF.baked_at = BAKED.baked_at;
         FX      = BAKED.fx || BAKED.brief.fx_signals || {};
         CONTENT = BAKED.content || BAKED.brief.content || {};
         CRYPTO  = BAKED.brief.crypto || {};
@@ -7099,6 +7336,7 @@ document.addEventListener('DOMContentLoaded', function() {
       // Last-resort: sample data render
       try {
         BRIEF = SAMPLE_BRIEF; FX = SAMPLE_FX; CONTENT = SAMPLE_CONTENT;
+        console.warn('[InvestOS] SAMPLE DATA fallback — not live');
         CRYPTO = typeof SAMPLE_CRYPTO !== 'undefined' ? SAMPLE_CRYPTO : {};
         renderAll(); updateRegimeBand(); switchTab('today');
       } catch(e2) {
@@ -7138,13 +7376,16 @@ document.addEventListener('DOMContentLoaded', function() {
       // Preserve NGX from BAKED if latest_brief.json doesn't have it yet
       // (latest_brief.json is written before NGX runs, BAKED is written after)
       if (!data.ngx && BRIEF && BRIEF.ngx) data.ngx = BRIEF.ngx;
+      ['gate_status','sized_positions','x_feeds_summary','price_as_of','baked_at'].forEach(function(k){
+        if ((data[k]==null || (Array.isArray(data[k]) && !data[k].length)) && BRIEF && BRIEF[k]!=null) data[k]=BRIEF[k];
+      });
       BRIEF   = data;
       FX      = data.fx_signals || FX || {};
       CONTENT = data.content    || CONTENT || {};
       CRYPTO  = data.crypto     || CRYPTO || {};
       RISK    = data.risk_report || RISK || null;
       const dsEl = document.getElementById('dateTs');
-      if (dsEl && data.date) dsEl.textContent = data.date;
+      if (dsEl) dsEl.textContent = 'Baked '+_fmtStamp(_briefStamp(data))+' · '+_priceAsOfText(data);
       console.log('[InvestOS] Refreshed from fetch — date:', data.date);
       renderAll();
       try { updateRegimeBand(BRIEF); } catch(e) {}
@@ -7193,7 +7434,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div id="searchOverlay" onclick="if(event.target===this)closeSearch()">
 <div class="so-panel">
 <div class="so-header">
-       <input class="so-input" id="soInput" placeholder="Type a ticker — NVDA, AEM.TO, BTC-USD..." autocomplete="off" oninput="soOnType(this.value)" onkeydown="soOnKey(event)"/>
+       <input class="so-input" id="soInput" placeholder="Type a ticker — NVDA, ENB.TO, BTC-USD..." autocomplete="off" oninput="soOnType(this.value)" onkeydown="soOnKey(event)"/>
     <button class="so-close" onclick="closeSearch()">ESC</button>
   </div>
   <div class="so-divider"></div>
@@ -7206,7 +7447,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="so-chip" onclick="soLoad('ENB.TO')">ENB.TO</div>
         <div class="so-chip" onclick="soLoad('XEG.TO')">XEG.TO</div>
         <div class="so-chip" onclick="soLoad('NVDA')">NVDA</div>
-        <div class="so-chip" onclick="soLoad('AEM.TO')">AEM.TO</div>
+        <div class="so-chip" onclick="soLoad('RY.TO')">RY.TO</div>
         <div class="so-chip" onclick="soLoad('BTC-USD')">BTC-USD</div>
         <div class="so-chip" onclick="soLoad('SEPLAT.LG')">SEPLAT</div>
         <div class="so-chip" onclick="soLoad('CNQ.TO')">CNQ.TO</div>

@@ -6,7 +6,7 @@ Runs automatically via GitHub Actions every morning (Toronto time).
 LAYERS:
   1. News & Macro Analysis      (news_analyzer.py)
   2. Market Regime Filter       (ml_engine.py)
-  3. Stock Screen 500+          (stock_screener.py)
+  3. Stock Screen (current universe) (stock_screener.py)
   4. News Score Adjustment      (bridge layer)
   5. ML Scoring + Sizing        (ml_engine.py)
   6. RS + History + Analyst     (intelligence_layers.py)
@@ -194,7 +194,9 @@ def compute_early_regime(macro_regime_str, market_regime_dict):
     # folded in only by the now-deleted second regime engine). Market regime
     # is still the primary signal — SPX +8% above 200MA in BULL should NOT be
     # overridden by news sentiment alone. News macro affects individual pick
-    # adjustments (±8pts) separately.
+    # adjustments separately (ticker adjustment capped at ±15pts in
+    # apply_news_adjustments; a separate sector-headwind penalty can add
+    # -5/-8/-12pts).
     score = round(0.65 * m + 0.35 * n, 4)   # round BEFORE comparing to bands --
     # IEEE-754 fix: 0.65*1.0 + 0.35*(-1.0) (or the old 0.70/0.30 weights'
     # equivalent) can land a hair under an exact band boundary (e.g.
@@ -959,7 +961,7 @@ def run_daily(test_mode=False, dry_run=False):
 
     # ── 3. Stock Screen ──────────────────────────────────────────
     _mark("Market Regime Filter")
-    print(f"\n[3/10] 🔍 STOCK SCREEN (500+ universe)")
+    print(f"\n[3/10] 🔍 STOCK SCREEN (current North American universe)")
     try:
         screener = run_full_screen(max_tickers=30 if test_mode else None, verbose=True, strategy_profile=strategy_profile)
     except Exception as _scr_err:
@@ -1306,6 +1308,9 @@ def run_daily(test_mode=False, dry_run=False):
         ml_results = {
             "picks": _all, "ml_trained": False, "feature_importance": {},
             "position_sizing": [], "backtest_summary": {}, "picks_scored": 0,
+            "picks_scored_basis": "ML engine crashed before scoring",
+            "ml_prob_source_counts": {},
+            "sizing_capital_basis": {"source": "unavailable", "configured": False},
             "regime_signal": "NEUTRAL",
             "regime": {"regime":"BULL","signal":"FULL_EXPOSURE","cash_pct":0.0,
                        "spx_price":0,"ma200":0,"pct_diff":0,"full_exposure_pct":100},
@@ -1685,7 +1690,10 @@ def run_daily(test_mode=False, dry_run=False):
     if sigs_detected >= 5: high_risk_count = max(high_risk_count, 3)
 
     rolling_sharpe = risk_report.get("decay_monitor", {}).get("rolling_sharpe", {}).get("sharpe", 0) or 0
-    neg_alpha_days = risk_report.get("decay_monitor", {}).get("neg_alpha_streak", 0) or 0
+    _decay_monitor = risk_report.get("decay_monitor", {})
+    neg_alpha_days = (_decay_monitor.get("neg_alpha_days")
+                      if _decay_monitor.get("neg_alpha_days") is not None
+                      else _decay_monitor.get("neg_alpha_streak", 0)) or 0
 
     # health_score: display-only cross-reference (brief["system_exposure"]) --
     # not summed into unified_score/unified_regime. Sharpe/neg_alpha_days
@@ -1898,11 +1906,18 @@ def run_daily(test_mode=False, dry_run=False):
     fhsa_bal  = CONFIG["accounts"]["FHSA"]["balance"]
     tfsa_proj = project_portfolio_growth(tfsa_bal, 300, 12, 20)
     fhsa_proj = project_portfolio_growth(fhsa_bal, 667, 8, 5)
+    for _proj, _bal in ((tfsa_proj, tfsa_bal), (fhsa_proj, fhsa_bal)):
+        _proj["balance_source"] = "configured" if _bal else "unconfigured"
+        _proj["balance_basis"] = ("Configured account balance" if _bal else
+                                  "Starting balance not configured; contributions only")
     calendar  = build_calendar(screener, news)
 
+    # CONFIG balances are 0 = unconfigured. The $100 deployment plan is an
+    # explicitly labelled illustration, never a claimed account balance.
     deploy_amt = tfsa_bal if tfsa_bal > 0 else 100
     deployment_plan = compute_deployment_plan(
         deploy_amount=deploy_amt, account_balance=tfsa_bal,
+        amount_source="configured_balance" if tfsa_bal > 0 else "illustrative_default",
         top_picks=(screener.get("TFSA_growth_top5",[]) +
                    screener.get("TFSA_income_top5",[]) +
                    screener.get("TFSA_swing_top3",[])),
@@ -1917,6 +1932,14 @@ def run_daily(test_mode=False, dry_run=False):
     # internally as a safety net; fed an already-deduped list it's a fast no-op.
     score_hist_for_acc = intel.get("history", {})
     signal_accuracy = track_signal_accuracy(canonical_top_picks, score_hist_for_acc)
+    _price_dates = sorted({
+        str(v.get("price_date")) for v in screener.get("universe_prices", {}).values()
+        if isinstance(v, dict) and v.get("price_date")})
+    price_as_of = {
+        "earliest": _price_dates[0] if _price_dates else None,
+        "latest": _price_dates[-1] if _price_dates else None,
+        "basis": "last price-history bar date per ticker (price_date)",
+    }
 
     for pick in conviction[:5]:
         acc_sum  = signal_accuracy if signal_accuracy.get("resolved",0) > 0 else None
@@ -1925,6 +1948,8 @@ def run_daily(test_mode=False, dry_run=False):
             get_pick_field(pick, "category", "GROWTH CORE"),
             acc_sum, regime.get("regime","NORMAL")
         )
+        guardrail["balance_basis"] = ("Configured TFSA balance" if tfsa_bal > 0 else
+                                      "Account balance not configured — no dollar size claimed")
         pick["size_guardrail"] = guardrail
         if pick.get("pick") and guardrail["recommended"] > 0:
             pick["pick"]["amount"] = guardrail["recommended"]
@@ -1958,6 +1983,14 @@ def run_daily(test_mode=False, dry_run=False):
             "market_score":   round(market_score, 1),
             "macro_score":    round(macro_score, 1),
             "health_score":   round(health_score, 1),
+            "health_basis":   "display/sizing cross-reference only; not weighted into regime",
+            "neg_alpha_days": neg_alpha_days,
+            "neg_alpha_basis": "consecutive days with negative Sharpe gap vs SPX",
+            "sharpe_multiplier": sharpe_multiplier,
+            "regime_formula": "0.65 × market + 0.35 × macro; health/Sharpe affects sizing only",
+            "market_regime_label": market_reg,
+            "macro_regime_label": macro_reg,
+            "unified_regime_label": unified_regime,
             "high_risk_count": high_risk_count,
         },
 
@@ -2009,6 +2042,9 @@ def run_daily(test_mode=False, dry_run=False):
         "accounts": {
             "FHSA": {
                 "balance":         CONFIG["accounts"]["FHSA"]["balance"],
+                "balance_source":  CONFIG["accounts"]["FHSA"].get("balance_source", "unconfigured"),
+                "display_label":   CONFIG["accounts"]["FHSA"].get("display_label", "FHSA stock picks (single names; not ETF-only)"),
+                "holdings_note":   "Single-stock picks; not restricted to ETFs",
                 "max_loss_buffer": round(CONFIG["accounts"]["FHSA"]["balance"]*0.16,2),
                 "top_picks":       [p for p in screener.get("FHSA_top5",[])
                                      if p.get("ticker") not in cooldown_set
@@ -2017,6 +2053,8 @@ def run_daily(test_mode=False, dry_run=False):
             },
             "TFSA": {
                 "balance":      CONFIG["accounts"]["TFSA"]["balance"],
+                "balance_source": CONFIG["accounts"]["TFSA"].get("balance_source", "unconfigured"),
+                "display_label": CONFIG["accounts"]["TFSA"].get("display_label", "TFSA picks"),
                 "buckets":      compute_bucket_allocation(CONFIG["accounts"]["TFSA"]["balance"]),
                 "growth_picks": [p for p in screener.get("TFSA_growth_top5",[])
                                   if p.get("ticker") not in cooldown_set
@@ -2041,6 +2079,11 @@ def run_daily(test_mode=False, dry_run=False):
             "backtest_summary":    ml_results.get("backtest_summary",{}),
             "feature_importance":  ml_results.get("feature_importance",{}),
             "regime_signal":       ml_results.get("regime_signal",""),
+            "ml_trained":          ml_results.get("ml_trained"),
+            "picks_scored":        ml_results.get("picks_scored"),
+            "picks_scored_basis":  ml_results.get("picks_scored_basis"),
+            "ml_prob_source_counts": ml_results.get("ml_prob_source_counts", {}),
+            "sizing_capital_basis": ml_results.get("sizing_capital_basis", {}),
         },
 
         "intelligence": {
@@ -2051,7 +2094,16 @@ def run_daily(test_mode=False, dry_run=False):
 
         "signals":        x_signals,
         "x_feeds_status": [{"handle":f["handle"],"status":f["status"],
-                            "posts":len(f.get("posts",[]))} for f in x_feeds],
+                            "posts":len(f.get("posts",[])),
+                            "error":f.get("error"),
+                            "checked_at":f.get("checked_at")} for f in x_feeds],
+        "x_feeds_summary": {
+            "online": online_feeds,
+            "total": len(x_feeds),
+            "all_down": bool(x_feeds) and online_feeds == 0,
+            "posts": sum(len(f.get("posts", [])) for f in x_feeds),
+        },
+        "price_as_of": price_as_of,
         "calendar":       calendar,
         "signal_accuracy": signal_accuracy,
         "screen_stats":   screener["stats"] | {
@@ -2113,6 +2165,41 @@ def run_daily(test_mode=False, dry_run=False):
                            if _today_gs <= v.get("blocked_until", "")}
         _gate_obj = ml_results.get("gate") if ml_results else None
         _gate_summary = _gate_obj.summary() if _gate_obj else {}
+        # Lookup warnings only: publish the same cap/cooldown facts the
+        # pipeline already applies elsewhere so a standalone lookup cannot
+        # present a capped/cooled-down name as clean. This does not change
+        # lookup eligibility or any scoring/sizing rule.
+        try:
+            from stock_screener import SCORE_CAP_74 as _score_cap_74
+        except Exception:
+            _score_cap_74 = set()
+        _flag_cooldowns = {}
+        try:
+            if _osg.path.exists("cooldown_flags.json"):
+                _flags_raw = _jgs.load(open("cooldown_flags.json"))
+                _flag_cooldowns = {t: v.get("expires", "") for t, v in _flags_raw.items()
+                                   if _today_gs <= v.get("expires", "")}
+        except Exception:
+            _flag_cooldowns = {}
+        _news_hard = sorted(screener.get("_news_hard_excluded", set()) or [])
+        _lookup_warnings = {}
+        def _warn(ticker, text):
+            if ticker:
+                _lookup_warnings.setdefault(ticker, [])
+                if text not in _lookup_warnings[ticker]:
+                    _lookup_warnings[ticker].append(text)
+        for _t in sorted(_score_cap_74):
+            _warn(_t, "InvestOS score is capped at 74 for this name")
+        for _t, _until in sorted(_lc_gs_data.items()):
+            _warn(_t, f"Long cooldown until {_until}" if _until else "Long cooldown active")
+        for _t, _until in sorted(_flag_cooldowns.items()):
+            _warn(_t, f"Loss-streak cooldown until {_until}" if _until else "Loss-streak cooldown active")
+        for _t in _news_hard:
+            _warn(_t, "News hard-exclusion active in the latest pipeline run")
+        for _t in sorted(cooldown_set or []):
+            if _t not in _lookup_warnings:
+                _tier = (cooldown_tiers or {}).get(_t)
+                _warn(_t, f"Cooldown active ({_tier})" if _tier else "Cooldown/exclusion active in the latest pipeline run")
         brief["gate_status"] = {
             "sector_first_gate":       True,
             "sector_allow":            ["ENERGY", "BANKS", "FINANCIALS"],
@@ -2122,6 +2209,11 @@ def run_daily(test_mode=False, dry_run=False):
             **_gate_summary,
             "long_cooldowns":          _lc_gs_data,
             "long_cooldowns_count":    len(_lc_gs_data),
+            "score_cap_74":            sorted(_score_cap_74),
+            "cooldown_flags":          _flag_cooldowns,
+            "news_hard_excluded":      _news_hard,
+            "lookup_warnings":         _lookup_warnings,
+            "lookup_warnings_basis":   "warnings only; standalone lookup score is not the pipeline score",
         }
     except Exception:
         brief["gate_status"] = None
@@ -2494,7 +2586,8 @@ def bake_dashboard(brief, fx_signals, crypto_signals):
             "date", "generated_at", "run_duration_sec",
             "macro", "market_regime", "system_exposure",
             "accounts", "conviction_picks", "fx_signals",
-            "ml", "intelligence", "signals", "x_feeds_status", "calendar",
+            "ml", "intelligence", "signals", "x_feeds_status", "x_feeds_summary",
+            "price_as_of", "sized_positions", "calendar",
             "signal_accuracy", "screen_stats", "breadth", "crypto",
             "deployment_plan", "risk_report", "content", "win_rate", "shortlist",
             "etf_signals", "ngx",
@@ -2573,12 +2666,14 @@ def bake_dashboard(brief, fx_signals, crypto_signals):
         except Exception as _wfe:
             print(f"  ⚠️  Walk-forward ledger skipped: {_wfe}")
 
+        _baked_at = datetime.now().isoformat()
+        slim_brief["baked_at"] = _baked_at
         baked_payload = _sanitize_floats({
             "brief":       slim_brief,
             "fx":          fx_signals  or {},
             "crypto":      crypto_signals or {},
             "walkforward": walkforward,
-            "baked_at":    datetime.now().isoformat(),
+            "baked_at":    _baked_at,
         })
         baked = json.dumps(baked_payload, default=str, ensure_ascii=True)
         baked = baked.replace("</script>", r"<\/script>").replace("</", r"<\/")

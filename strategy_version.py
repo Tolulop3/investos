@@ -134,7 +134,12 @@ RULES = {
         "Raw 100 → 91 (was 94). Raw 92 → 87.8 (tier shift to 75-89). "
         "Preserves ordinal ordering and ML gate diagnostic unlike hard ceiling."
     ),
-    "news_adjustment_cap_pts": 8,
+    "news_adjustment_cap_pts": 15,
+    "news_adjustment_note": (
+        "Ticker news adjustment capped at ±15 in run_daily.apply_news_adjustments. "
+        "A separate sector-headwind penalty (-5/-8/-12) can apply on top; "
+        "news hard-exclusion triggers at capped penalty -15 with HIGH/CRITICAL magnitude."
+    ),
 
     # ── Pillar caps (v4.2, 2026-08-15) ───────────────────────────────────────
     # Rebalanced from V2 (2026-05-03: momentum 20->35, growth 20->15,
@@ -151,9 +156,14 @@ RULES = {
 
     # ── ML gate ─────────────────────────────────────────────────────────────
     "ml_gate_score_threshold": 90,
-    "ml_gate_ml_prob_threshold": 0.20,
-    "ml_gate_note": "score≥90 AND ml_prob<0.20 → removed from sizing AND conviction. Evidence: PF 0.96→1.65.",
-    "ml_gate_applies_to": ["sizing", "conviction"],
+    "ml_gate_ml_prob_threshold": None,
+    "ml_gate_note": (
+        "Adaptive gate (gate_engine.py): only score>=90 names outside the sector "
+        "allow/block lists reach it; INERT when p90-p10 spread <0.10, otherwise "
+        "threshold=max(0.35, median ml_prob) with ±0.02 hysteresis. "
+        "Conviction is not ML-prob gated."
+    ),
+    "ml_gate_applies_to": ["sizing"],
 
     # ── Position sizing ─────────────────────────────────────────────────────
     "sizing_blend": "33% Kelly + 33% vol-targeted + 33% ML-proportional",
@@ -173,19 +183,24 @@ RULES = {
     "loss_streak_cooldown_days": 7,
 
     # ── Permanent exclusions ─────────────────────────────────────────────────
-    "permanent_exclusions_file": "cooldown_flags.json",
-    "permanent_exclusions_note": "7 tickers blocked to 2036 based on factor_investigation.py section 5",
+    "permanent_exclusions_file": None,
+    "permanent_exclusions_note": (
+        "No permanent/indefinite exclusion list is read by the live pipeline. "
+        "Current mechanisms are score_cap_74, loss-streak cooldown_flags.json, "
+        "and renewable 90-day long_cooldowns.json."
+    ),
 
     # ── Unified regime engine ────────────────────────────────────────────────
     "regime_weights": {
-        "market": 0.40,    # SPX vs 200MA
-        "macro":  0.30,    # news signals
-        "health": 0.30,    # rolling Sharpe
+        "market": 0.65,    # SPX vs 200MA market regime
+        "macro":  0.35,    # news macro regime
+        "health": 0.0,     # rolling Sharpe/health is sizing-only, not regime-weighted
     },
+    "regime_formula": "0.65 × market + 0.35 × macro (run_daily.compute_early_regime)",
     "regime_thresholds": {
-        "RISK_ON":               0.50,
+        "RISK_ON":               0.40,
         "NEUTRAL":               0.10,
-        "DEFENSIVE":            -0.20,
+        "DEFENSIVE":            -0.30,
         "CAPITAL_PRESERVATION": -9.99,   # below DEFENSIVE
     },
     "regime_exposure": {
@@ -197,9 +212,13 @@ RULES = {
 
     # ── Sharpe Guard ─────────────────────────────────────────────────────────
     "sharpe_guard_min_threshold": 0.3,
-    "sharpe_guard_trigger_below": 0.0,   # fires when Sharpe < 0
-    "sharpe_guard_sizing_factor": 0.12,  # 12% of normal when fired
-    "sharpe_guard_note": "Guard auto-disengages when Sharpe > 0.3",
+    "sharpe_guard_trigger_below": 0.0,
+    "sharpe_guard_sizing_factor": None,
+    "sharpe_guard_note": (
+        "Rolling-Sharpe sizing multiplier in run_daily: 0.75x when Sharpe <0, "
+        "0.90x when 0<=Sharpe<0.3, 1.0x at >=0.3. It scales deployable capital; "
+        "it does not change the regime label or system_exposure percentage."
+    ),
 
     # ── Risk multiplier (PCR conflict) ───────────────────────────────────────
     "risk_multiplier_rules": {
@@ -224,6 +243,25 @@ RULES = {
 
     # ── Universe ─────────────────────────────────────────────────────────────
     "universe_static_count": 175,
+    "universe_note": (
+        "175-name static base plus scout-added dynamic names; the live daily "
+        "universe/screened/scored counts are published in brief.screen_stats "
+        "and must be read from there, not inferred from the static base."
+    ),
+    "fhsa_note": (
+        "FHSA picks are single-stock names from the FHSA bucket; eligibility is "
+        "not restricted to ETFs. The internal category string remains "
+        "'FHSA Conservative Growth' for routing/history continuity and is not "
+        "a holdings description."
+    ),
+    "documentation_corrections_2026_12_11": [
+        "News cap corrected to ±15 as coded; ±8 was stale text, not enforced.",
+        "Regime corrected to 0.65 market + 0.35 macro; health is sizing-only.",
+        "ML gate corrected to the adaptive gate_engine description.",
+        "Permanent-exclusion text corrected to cap/cooldown mechanisms.",
+        "Sharpe guard corrected to 0.75x/0.90x/1.0x sizing multiplier.",
+        "Documentation only: RULES is logged, not read by scoring code; VERSION unchanged.",
+    ],
     "universe_dynamic_file": "universe_current.json",
     "universe_dynamic_source": "scout_agent.py (Sunday 6AM)",
     "universe_removed": ["EEM", "ZCN.TO"],   # yfinance 404

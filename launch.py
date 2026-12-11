@@ -100,7 +100,7 @@ def run_analysis(test_mode=False):
     STEPS = [
         ("[1/",  "📰 News & macro analysis..."),
         ("[2/",  "📊 Market regime check..."),
-        ("[3/",  "🔍 Screening 500+ stocks..."),
+        ("[3/",  "🔍 Screening the North American universe..."),
         ("[4/",  "🔗 Applying news adjustments..."),
         ("[5/",  "🤖 ML engine (XGBoost)..."),
         ("[6/",  "🧠 RS rankings & intelligence..."),

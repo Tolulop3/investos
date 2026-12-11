@@ -1890,16 +1890,24 @@ def run_backtest_summary(regime, ml_predictor, verbose=True):
     est_high = round((base["annual_ret"] * regime_bonus + 0.06) * 100, 1)
 
     result = {
+        # These are fixed historical factor assumptions, not a live or
+        # walk-forward backtest of InvestOS and not a return forecast.
+        "basis": "static_hypothetical_factor_assumptions",
+        "as_of": None,
+        "label": "Static hypothetical factor assumptions (undated; not live performance)",
         "factor_performance": factor_returns,
         "current_regime":     regime_name,
         "estimated_annual_return_range": f"{est_low}% to {est_high}%",
         "estimated_sharpe":   round(base["sharpe"] * regime_bonus, 2),
         "estimated_max_dd":   f"{round(base['max_dd'] * 100, 1)}%",
         "vs_benchmark": {"sp500_hist_avg": "10.4%"},
-        "honest_limitations": ["Past factor performance does not guarantee future results"],
+        "honest_limitations": [
+            "Static hypothetical factor assumptions; not a live InvestOS backtest",
+            "Past factor performance does not guarantee future results",
+        ],
     }
     if verbose:
-        print(f"\n📊 BACKTEST SUMMARY")
+        print(f"\n📊 STATIC HYPOTHETICAL FACTOR ASSUMPTIONS (not live performance)")
         print(f"   Strategy estimated return: {result['estimated_annual_return_range']}")
         print(f"   Estimated Sharpe:          {result['estimated_sharpe']}")
         print(f"   Estimated Max Drawdown:    {result['estimated_max_dd']}")
@@ -2422,6 +2430,16 @@ def run_ml_engine(screener_picks, rs_ratings, verbose=True, max_equity=1.0,
             sharpe_multiplier=sharpe_multiplier,
         )
 
+    from collections import Counter as _Counter
+    ml_prob_source_counts = dict(_Counter(
+        p.get("ml_prob_source") or "unknown" for p in all_picks))
+    sizing_capital_basis = (
+        {"source": "accounts_json", "configured": True,
+         "accounts": [a.get("name", "ACCOUNT") for a in accounts]}
+        if accounts else
+        {"source": "legacy_illustrative_default", "configured": False,
+         "capital": 10000,
+         "label": "Illustrative $10,000 sizing basis — account balance not configured"})
     backtest = run_backtest_summary(regime, predictor, verbose=verbose)
 
     if verbose and predictor.feature_importance:
@@ -2440,6 +2458,9 @@ def run_ml_engine(screener_picks, rs_ratings, verbose=True, max_equity=1.0,
         "account_allocations": account_allocations,
         "backtest_summary":    backtest,
         "picks_scored":        len(all_picks),
+        "picks_scored_basis":  "deduped top-bucket picks (not the full screened universe)",
+        "ml_prob_source_counts": ml_prob_source_counts,
+        "sizing_capital_basis": sizing_capital_basis,
         "regime_signal":       regime["signal"],
         "gate":                gate,           # MLGate instance — conviction path reads this
         "substitution_tickers": _substitution_tickers,

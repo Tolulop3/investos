@@ -1270,23 +1270,38 @@ def compute_win_rate():
     _oos_lsum = sum(-o["actual_return"] for o in oos_resolved if o["actual_return"] < 0)
     oos_pf   = round(_oos_wsum / _oos_lsum, 2) if _oos_lsum else 0.0
 
-    # SPY return over OOS period
+    # SPY return over the same OOS window as the pick returns. The old
+    # range=30d fetch silently truncated the benchmark start once the OOS
+    # window exceeded 30 days. Fetch explicitly from before OOS_START and
+    # refuse to publish a return if the first available close is not near
+    # the window start.
     oos_spx_return = None
+    benchmark_start_date = benchmark_end_date = None
+    benchmark_start_px = benchmark_end_px = None
     try:
         import urllib.request as _ur, json as _jspx
-        _spy_url = "https://query1.finance.yahoo.com/v8/finance/chart/SPY?interval=1d&range=30d"
+        from datetime import datetime as _dt, timezone as _tz, timedelta as _td
+        _oos_dt = _dt.fromisoformat(OOS_START).replace(tzinfo=_tz.utc)
+        _period1 = int((_oos_dt - _td(days=7)).timestamp())
+        _period2 = int((_dt.now(_tz.utc) + _td(days=1)).timestamp())
+        _spy_url = ("https://query1.finance.yahoo.com/v8/finance/chart/SPY"
+                    f"?interval=1d&period1={_period1}&period2={_period2}")
         _req = _ur.Request(_spy_url, headers={"User-Agent": "Mozilla/5.0"})
         with _ur.urlopen(_req, timeout=8) as _r:
             _d = _jspx.loads(_r.read().decode())
         _ts   = _d["chart"]["result"][0]["timestamp"]
         _cls  = _d["chart"]["result"][0]["indicators"]["quote"][0]["close"]
-        _dates = [__import__("datetime").date.fromtimestamp(t).isoformat() for t in _ts]
-        # find closest close on or after OOS_START
+        _dates = [_dt.fromtimestamp(t, _tz.utc).date().isoformat() for t in _ts]
         _pairs = [(d, c) for d, c in zip(_dates, _cls) if d >= OOS_START and c]
         if _pairs:
-            _start_px = _pairs[0][1]
-            _end_px   = next((c for d, c in reversed(_pairs) if c), _pairs[-1][1])
-            oos_spx_return = round((_end_px - _start_px) / _start_px * 100, 2)
+            _first_date = _dt.fromisoformat(_pairs[0][0]).date()
+            _oos_date = _oos_dt.date()
+            if (_first_date - _oos_date).days <= 7:
+                benchmark_start_date, benchmark_start_px = _pairs[0]
+                benchmark_end_date, benchmark_end_px = next(
+                    ((d, c) for d, c in reversed(_pairs) if c), _pairs[-1])
+                oos_spx_return = round(
+                    (benchmark_end_px - benchmark_start_px) / benchmark_start_px * 100, 2)
     except Exception:
         pass
 
@@ -1318,7 +1333,16 @@ def compute_win_rate():
         "expectancy":   oos_expectancy,
         "profit_factor": oos_pf,
         "spx_return":   oos_spx_return,
+        "benchmark_start_date": benchmark_start_date,
+        "benchmark_end_date": benchmark_end_date,
+        "benchmark_start_px": benchmark_start_px,
+        "benchmark_end_px": benchmark_end_px,
+        "benchmark_basis": "SPY close on/after OOS start to latest close",
+        # Retained for schema continuity, but this subtracts a cumulative
+        # index return from an average per-pick return; it is NOT a
+        # like-for-like active return and must not be labelled as one.
         "active_return": round(oos_avg_ret - oos_spx_return, 2) if (oos_avg_ret is not None and oos_spx_return is not None) else None,
+        "active_return_basis": "not like-for-like: average per-pick return minus cumulative SPY return",
         "tiers":        oos_tiers,
     }
 

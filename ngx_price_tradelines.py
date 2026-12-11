@@ -360,6 +360,7 @@ def _build_price_data(row, table_date, history_series=None):
         "ma200":       ma200,
         "above_ma50":  (close > ma50) if ma50 else None,
         "above_ma200": (close > ma200) if ma200 else None,
+        "price_date":  table_date,
         "source":      "tradelines",
     }
 

@@ -27,15 +27,23 @@ CONFIG = {
     },
     "accounts": {
         "FHSA": {
-            "balance":          10,
+            # 0 means NOT CONFIGURED, not a real $0 account. The old $10
+            # placeholder was rendered as if it were Tolulope's balance.
+            "balance":          0,
+            "balance_source":   "unconfigured",
+            "display_label":    "FHSA stock picks (single names; not ETF-only)",
             "max_drawdown_pct": 16,
-            "style":            "conservative_growth",
+            "style":            "fhsa_stock_picks",
             "venue":            "STOCK_ACCOUNT",
             "tag":              "[FHSA]",
         },
         "TFSA": {
-            "balance":          10,
-            "style":            "growth_income",
+            # 0 means NOT CONFIGURED. run_daily falls back to a clearly
+            # labelled $100 illustrative deployment amount.
+            "balance":        0,
+            "balance_source": "unconfigured",
+            "display_label":  "TFSA picks",
+            "style":                   "growth_income",
             "venue":            "STOCK_ACCOUNT",
             "tag":              "[TFSA]",
             "buckets": {
@@ -46,7 +54,7 @@ CONFIG = {
                 },
                 "model_picks": {
                     "pct":  30,
-                    "desc": "ML-assisted growth picks. Max loss if model fails = 30% of TFSA.",
+                    "desc": "Model/rules-assisted growth picks. Max loss if the system fails = 30% of TFSA.",
                     "examples": ["SHOP.TO", "NVDA", "MSFT", "CSU.TO", "CRWD"],
                 },
                 "swing": {
@@ -175,6 +183,7 @@ def fetch_rss_signals(handle):
         f"https://nitter.poast.org/{handle}/rss",
         f"https://nitter.net/{handle}/rss"
     ]
+    errors = []
     for rss_url in nitter_instances:
         try:
             req = urllib.request.Request(rss_url, headers={'User-Agent': 'Mozilla/5.0'})
@@ -192,10 +201,14 @@ def fetch_rss_signals(handle):
                 clean_desc = re.sub('<[^<]+?>', '', description)
                 clean_desc = clean_desc.replace('&amp;','&').replace('&lt;','<').replace('&gt;','>').replace('&quot;','"')
                 posts.append({"text": f"{title} {clean_desc}".strip()[:500], "date": pub_date[:16]})
-            return {"handle": handle, "posts": posts, "status": "ok"}
-        except:
+            return {"handle": handle, "posts": posts, "status": "ok",
+                    "error": None, "checked_at": datetime.now().isoformat()}
+        except Exception as e:
+            errors.append(f"{type(e).__name__}: {e}")
             continue
-    return {"handle": handle, "posts": [], "status": "unavailable"}
+    return {"handle": handle, "posts": [], "status": "unavailable",
+            "error": "; ".join(errors[-3:]) or "all RSS mirrors failed",
+            "checked_at": datetime.now().isoformat()}
 
 
 def extract_tickers_from_text(text):
@@ -285,7 +298,7 @@ def compute_bucket_allocation(account_balance):
 
 def compute_deployment_plan(deploy_amount, account_balance=None, top_picks=None,
                              fx_signals=None, crypto_signals=None, regime="NORMAL",
-                             sharpe_multiplier=1.0):
+                             sharpe_multiplier=1.0, amount_source=None):
     """
     sharpe_multiplier: rolling-Sharpe advisory multiplier (added 2026-08-10,
     same value/basis as ml_engine.render_allocations()'s sharpe_multiplier --
@@ -298,7 +311,14 @@ def compute_deployment_plan(deploy_amount, account_balance=None, top_picks=None,
     stops    = CONFIG["risk_rules"]["stop_loss_pct"]
     regime_scale   = {"BULL":1.0,"NORMAL":0.85,"CAUTION":0.65,"BEAR":0.40}.get(regime,0.85)
     effective_scale = regime_scale * sharpe_multiplier
-    plan = {"deploy_amount":deploy_amount,"regime":regime,"regime_scale":regime_scale,
+    if amount_source is None:
+        amount_source = "configured_balance" if account_balance else "illustrative_default"
+    plan = {"deploy_amount":deploy_amount,"amount_source":amount_source,
+            "amount_basis": ("Configured account balance" if amount_source == "configured_balance"
+                             else "Illustrative amount — account balance not configured"),
+            "account_balance": account_balance or None,
+            "balance_source": "configured" if account_balance else "unconfigured",
+            "regime":regime,"regime_scale":regime_scale,
             "sharpe_multiplier":sharpe_multiplier,"effective_scale":effective_scale,
             "splits":{},"skip_buckets":[],"uninvested":0,"venue_map":{},
             "generated_at":datetime.now().isoformat()}

@@ -695,14 +695,14 @@ def run_decay_monitor(score_history=None, screener_results=None, verbose=True, w
     if neg_alpha_days >= DECAY_ALERT_DAYS and (our_sharpe is None or our_sharpe < 0.0):
         alerts.append({
             "level":   "🚨 CRITICAL",
-            "message": f"Strategy has underperformed S&P 500 for {neg_alpha_days} days. "
+            "message": f"Sharpe gap vs S&P 500 has been negative for {neg_alpha_days} days. "
                        f"Factor may be decaying. Review system.",
         })
     elif neg_alpha_days >= DECAY_ALERT_DAYS and our_sharpe is not None and our_sharpe >= 0.0:
         # Streak exists but Sharpe is positive — system is recovering, note only
         alerts.append({
             "level":   "ℹ️ NOTE",
-            "message": f"Alpha vs SPX negative for {neg_alpha_days} days but Sharpe {our_sharpe:.2f} "
+            "message": f"Sharpe gap vs SPX negative for {neg_alpha_days} days but Sharpe {our_sharpe:.2f} "
                        f"is positive — system recovering, monitor.",
         })
 
@@ -752,7 +752,8 @@ def run_decay_monitor(score_history=None, screener_results=None, verbose=True, w
         "rolling_sharpe":              rolling_sharpe,
         "benchmark_spx":               benchmark,
         "benchmark_tsx":               tsx,
-        "alpha_vs_spx":                alpha,
+        "alpha_vs_spx":                alpha,  # legacy key; value is a Sharpe difference
+        "sharpe_diff_vs_spx":          alpha,
         "neg_alpha_days":              neg_alpha_days,
         "last_streak_increment_date":  _today_date_str if (alpha is not None and alpha < 0) else None,
         "momentum_health":             momentum_health,
@@ -780,9 +781,9 @@ def run_decay_monitor(score_history=None, screener_results=None, verbose=True, w
         print(f"  Rolling Sharpe:    {our_sharpe if our_sharpe is not None else 'Building...'}{_sh_range}")
         if benchmark:
             print(f"  S&P 500 Sharpe:   {benchmark['sharpe']}")
-            print(f"  Alpha vs SPX:     {alpha:+.3f}" if alpha is not None else "  Alpha:            Building...")
+            print(f"  Sharpe gap vs SPX:{alpha:+.3f}" if alpha is not None else "  Sharpe gap:       Building...")
         print(f"  Momentum Factor:  {momentum_health.get('verdict','N/A')}")
-        print(f"  Neg Alpha Streak: {neg_alpha_days} calendar days (deduplicated)")
+        print(f"  Neg Sharpe-gap streak: {neg_alpha_days} calendar days (deduplicated)")
 
         if alerts:
             print(f"\n  {'─'*45}")
@@ -798,7 +799,9 @@ def run_decay_monitor(score_history=None, screener_results=None, verbose=True, w
         "robustness_score": robustness,
         "rolling_sharpe":   rolling_sharpe,
         "benchmark":        benchmark,
-        "alpha":            alpha,
+        "alpha":            alpha,  # legacy key; Sharpe difference, not return alpha
+        "sharpe_diff":      alpha,
+        "alpha_basis":      "our rolling Sharpe minus SPX Sharpe (not return alpha)",
         "neg_alpha_days":   neg_alpha_days,
         "momentum_health":  momentum_health,
         "alerts":           alerts,
@@ -1346,6 +1349,10 @@ def compute_accuracy_summary(entries):
             "best_call":       None,
             "worst_call":      None,
             "model_verdict":   "⏳ Building — need 14+ days of data",
+            "degrading":       False,
+            "degrading_basis": {"threshold_pts": 10, "delta_pts": None,
+                                "pooled_windows": [3, 7, 14],
+                                "counting": "window-observations, not unique picks"},
             "note":            f"{len(pending)} signals logged, checking in 3/7/14 days automatically",
         }
 
@@ -1420,6 +1427,16 @@ def compute_accuracy_summary(entries):
         "recent_30d_acc":  recent_acc,
         "older_acc":       older_acc,
         "degrading":       degrading,
+        "degrading_basis": {
+            "threshold_pts": 10,
+            "delta_pts": (round(recent_acc - older_acc, 1)
+                          if recent_acc is not None and older_acc is not None else None),
+            "recent_30d_acc": recent_acc,
+            "older_acc": older_acc,
+            "pooled_windows": [3, 7, 14],
+            "counting": "window-observations, not unique picks",
+            "meaning": "False means no >10-point recent-vs-older drop; it does not mean healthy",
+        },
         "best_call":       {"ticker":best["ticker"],"pct":best["pct_move"],"date":best["logged_date"]} if best else None,
         "worst_call":      {"ticker":worst["ticker"],"pct":worst["pct_move"],"date":worst["logged_date"]} if worst else None,
         "model_verdict":   verdict,
@@ -1521,7 +1538,7 @@ def compute_position_size_guardrail(ticker, account_balance, pick_category,
         # FHSA: account_balance IS the FHSA balance when called for FHSA picks
         fhsa_bal   = account_balance if account_balance > 0 else 0
         max_single = round(fhsa_bal * 0.25, 2) if fhsa_bal > 0 else 50
-        bucket     = {"dollars": fhsa_bal, "desc": "FHSA — conservative growth ETFs"}
+        bucket     = {"dollars": fhsa_bal, "desc": "FHSA stock picks (single names; not ETF-only)"}
     else:
         bucket     = buckets["model_picks"]
         max_single = bucket["max_position"]

@@ -375,19 +375,19 @@ def build_thread(brief):
         active_sigs_all = list(macro.get("active_signals", {}).keys())
         sig_preview = active_sigs_all[0].replace("_", " ").title() if active_sigs_all else "Risk signals"
         hook_options = [
-            f"1/ 🚨 {sigs} risk signals firing today.\n\nI read {arts} articles and screened {screened}+ stocks this morning.\n\nHere's what you actually need to know. 🧵",
-            f"1/ Macro is loud this morning.\n\n{sig_preview} — and {sigs - 1} other signals.\n\n{screened}+ stocks screened. Here's what stood out. 🧵",
-            f"1/ {'⚠️ CAUTIOUS' if regime == 'CAUTIOUS' else '🔴 RISK-OFF' if regime in ('RISK_OFF', 'BEAR') else '📊 NEUTRAL'} market today.\n\nBefore you do anything — read this. 🧵\n\n{arts} articles. {screened}+ stocks. {sigs} signals.",
+            f"1/ 🚨 {sigs} risk signals firing today.\n\nI read {arts} articles and screened {screened} stocks this morning.\n\nHere's what you actually need to know. 🧵",
+            f"1/ Macro is loud this morning.\n\n{sig_preview} — and {sigs - 1} other signals.\n\n{screened} stocks screened. Here's what stood out. 🧵",
+            f"1/ {'⚠️ CAUTIOUS' if regime == 'CAUTIOUS' else '🔴 RISK-OFF' if regime in ('RISK_OFF', 'BEAR') else '📊 NEUTRAL'} market today.\n\nBefore you do anything — read this. 🧵\n\n{arts} articles. {screened} stocks. {sigs} signals.",
         ]
     elif top_ticker:
         hook_options = [
-            f"1/ {date} brief 🧵\n\nOne name clearing every filter today: ${top_ticker}\n\n{screened}+ stocks screened. Here's the full picture.",
-            f"1/ Morning analysis — {date} 🧵\n\n{arts} articles read. {screened}+ stocks ranked.\n\nHere's what matters today.",
-            f"1/ Daily brief — {date} 🧵\n\n{sigs} signals detected. {screened}+ stocks screened.\n\nLet's get into it.",
+            f"1/ {date} brief 🧵\n\nOne name clearing every filter today: ${top_ticker}\n\n{screened} stocks screened. Here's the full picture.",
+            f"1/ Morning analysis — {date} 🧵\n\n{arts} articles read. {screened} stocks ranked.\n\nHere's what matters today.",
+            f"1/ Daily brief — {date} 🧵\n\n{sigs} signals detected. {screened} stocks screened.\n\nLet's get into it.",
         ]
     else:
         hook_options = [
-            f"1/ {date} brief 🧵\n\n{arts} news articles read.\n{screened}+ stocks screened.\nHere's what matters today.",
+            f"1/ {date} brief 🧵\n\n{arts} news articles read.\n{screened} stocks screened.\nHere's what matters today.",
             f"1/ Daily analysis — {date} 🧵\n\n{sigs} signals detected. {screened} stocks screened.\nThread 👇",
         ]
     threads.append(random.choice(hook_options))
@@ -442,7 +442,7 @@ def build_thread(brief):
     else:
         threads.append(
             f"3/ No high-conviction picks today.\n\n"
-            f"Screened {screen.get('screened',0)}+ stocks.\n"
+            f"Screened {screen.get('screened',0)} stocks.\n"
             f"Nothing clearing all filters.\n\n"
             f"Staying patient. That's a valid position."
         )
@@ -508,7 +508,7 @@ def build_thread(brief):
 
     # ── Tweet 6: Close ─────────────────────────────────────
     close_lines = [
-        f"6/ That's the brief.\n\nBuilt on real data. 500+ stocks screened daily.\nNot predictions — signal analysis.\n\n{VOICE['disclaimer']}\n\nFollow for daily analysis 👊",
+        f"6/ That's the brief.\n\nBuilt on real data. {screened} stocks screened in the latest run.\nNot predictions — signal analysis.\n\n{VOICE['disclaimer']}\n\nFollow for daily analysis 👊",
         f"6/ System runs daily.\n\nNews feeds, price data, macro signals — all automated.\nI share what's worth knowing.\n\n{VOICE['disclaimer']}\n\nFollow for more 📊",
         f"6/ Daily analysis done.\n\nNot financial advice — sharing the process.\nBuild your own view from the data.\n\n{VOICE['disclaimer']}",
     ]

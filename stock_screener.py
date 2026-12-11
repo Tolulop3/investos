@@ -1,10 +1,10 @@
 """
 InvestOS — Independent Stock Screener & Analyzer
 ================================================
-Screens 500+ stocks across TSX + US markets entirely independently
+Screens a North American equity universe across TSX + US markets entirely independently
 of your X signal sources. Finds hidden gems matching your profile:
   - Age 33, growth + income + dividends
-  - FHSA: conservative growth, 16% max drawdown
+  - FHSA: single-stock picks (not ETF-only), 16% max drawdown
   - TFSA: growth + income core, swing opportunities
   
 No paid APIs. Runs free on Yahoo Finance data.
@@ -158,7 +158,7 @@ EXCLUDED_TICKERS = {
 ALL_TICKERS = [t for t in ALL_TICKERS if t not in EXCLUDED_TICKERS]
 
 # ── Scout universe expansion (written weekly by scout_agent.py) ───────────
-# universe_current.json = static 175 + momentum scouts from ETF holdings.
+# universe_current.json = 175-name static base + momentum scouts from ETF holdings.
 # Merges dynamic tickers into the daily screening universe automatically.
 # Graceful fallback: if file missing, static universe runs as normal.
 import json as _scout_json, os as _scout_os
@@ -1567,7 +1567,7 @@ SCREENING RESULTS
 if __name__ == "__main__":
     import sys
 
-    # Quick test mode (20 tickers) vs full screen (all 500+)
+    # Quick test mode (20 tickers) vs full screen (entire current universe)
     test_mode = "--test" in sys.argv
     limit     = 20 if test_mode else None
 
