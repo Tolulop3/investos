@@ -479,6 +479,19 @@ def fetch_ticker_full(ticker, retries=2):
                 rs = avg_gain / avg_loss
                 rsi_approx = round(100 - (100 / (1 + rs)), 1)
 
+            # Sector fill (audit held fix, 2026-12-11): yfinance omits
+            # sector for funds and some names (47/226 blank in the Dec 10
+            # bake), leaving breadth/headwind/ML sector paths blind.
+            # Fill blanks from pipeline-held data only; a real yfinance
+            # sector always wins. The old industryKey fallback emitted
+            # slugs ("banks-diversified") no downstream map recognizes.
+            try:
+                from portfolio_engine import resolve_sector
+                sector = resolve_sector(ticker, info.get("sector", "") or "",
+                                        is_etf=is_etf)
+            except Exception:
+                sector = info.get("sector", "") or ""
+
             return {
                 "ticker":           ticker,
                 "price":            round(price, 2),
@@ -508,7 +521,7 @@ def fetch_ticker_full(ticker, retries=2):
                 "target_price":     round(target_price, 2) if target_price else None,
                 "upside_target":    round(upside_to_target, 1),
                 "analyst_rec":      analyst_rec if isinstance(analyst_rec, str) else "",
-                "sector":           info.get("sector", "") or info.get("industryKey", "") or "",
+                "sector":           sector,
                 "industry":         info.get("industry", "") or "",
                 "next_earnings":    next_earnings,
                 "earnings_date_status": earnings_date_status,

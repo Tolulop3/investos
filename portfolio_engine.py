@@ -493,6 +493,181 @@ def get_scorecard():
             "note":f"{len(open_t)} open positions · {len(closed)} closed"}
 
 
+# Sector-cap buckets per ticker (extracted to module level 2026-12-11 so
+# the screener can reuse it as a sector-fill fallback; values unchanged).
+SECTOR_CAP_MAP = {
+    # ── Energy ─────────────────────────────────────────────────────
+    "ENB.TO":"ENERGY","CNQ.TO":"ENERGY","SU.TO":"ENERGY","CVE.TO":"ENERGY",
+    "TRP.TO":"ENERGY","PPL.TO":"ENERGY","WCP.TO":"ENERGY","ARX.TO":"ENERGY",
+    # ── Banks ──────────────────────────────────────────────────────
+    "TD.TO":"BANKS","RY.TO":"BANKS","BNS.TO":"BANKS","BMO.TO":"BANKS",
+    "CM.TO":"BANKS","NA.TO":"BANKS",
+    # ── Tech — split into genuine subsectors ───────────────────────
+    # Semiconductors
+    "NVDA":"TECH_SEMIS","AMD":"TECH_SEMIS",
+    # Software platforms
+    "MSFT":"TECH_SOFTWARE","AAPL":"TECH_SOFTWARE",
+    # Internet/ad platforms
+    "GOOGL":"TECH_INTERNET","META":"TECH_INTERNET","AMZN":"TECH_INTERNET",
+    # Cybersecurity / cloud data
+    "CRWD":"TECH_CYBER","PANW":"TECH_CYBER","ZS":"TECH_CYBER",
+    "DDOG":"TECH_CYBER","SNOW":"TECH_CYBER","MDB":"TECH_CYBER",
+    # Fintech / high-beta growth
+    "PLTR":"FINTECH","HOOD":"FINTECH","SOFI":"FINTECH",
+    "AFRM":"FINTECH","NU":"FINTECH","RBLX":"FINTECH","HIMS":"FINTECH",
+    # Canadian tech
+    "SHOP.TO":"TECH_CA","CSU.TO":"TECH_CA","OTEX.TO":"TECH_CA",
+    "BB.TO":"TECH_CA","DSG.TO":"TECH_CA","LSPD.TO":"TECH_CA",
+    # ── Telecom ────────────────────────────────────────────────────
+    "T.TO":"TELECOM","BCE.TO":"TELECOM","RCI-B.TO":"TELECOM","VZ":"TELECOM",
+    # ── ETFs — split by region/type ────────────────────────────────
+    "VOO":"ETF_US","VTI":"ETF_US","QQQ":"ETF_US","SPY":"ETF_US","IWM":"ETF_US",
+    "SCHD":"ETF_US","VYM":"ETF_US","DVY":"ETF_US","HDV":"ETF_US","DGRO":"ETF_US",
+    "XGRO.TO":"ETF_CA","XEQT.TO":"ETF_CA","VFV.TO":"ETF_CA","ZCN.TO":"ETF_CA",
+    "XIU.TO":"ETF_CA","XIC.TO":"ETF_CA","XBAL.TO":"ETF_CA","HXT.TO":"ETF_CA",
+    "HXS.TO":"ETF_CA","ZEB.TO":"ETF_CA","ZRE.TO":"ETF_CA","ZDV.TO":"ETF_CA",
+    "VEA":"ETF_INTL","VWO":"ETF_INTL","EEM":"ETF_INTL","EFA":"ETF_INTL",
+    "VGK":"ETF_INTL","EWJ":"ETF_INTL","EWG":"ETF_INTL","EWU":"ETF_INTL",
+    "EWA":"ETF_INTL","EWC":"ETF_INTL","INDA":"ETF_INTL","FXI":"ETF_INTL",
+    "KWEB":"ETF_INTL","EWZ":"ETF_INTL","URTH":"ETF_INTL","ACWI":"ETF_INTL","MCHI":"ETF_INTL",
+    "XLF":"ETF_SECTOR","XLK":"ETF_SECTOR","XLE":"ETF_SECTOR",
+    "XLV":"ETF_SECTOR","XLU":"ETF_SECTOR","XLRE":"ETF_SECTOR",
+    # ── Consumer ───────────────────────────────────────────────────
+    "ATD.TO":"CONSUMER","MRU.TO":"CONSUMER","L.TO":"CONSUMER","DOL.TO":"CONSUMER",
+    "WMT":"CONSUMER","TGT":"CONSUMER","SBUX":"CONSUMER","CMG":"CONSUMER",
+    "NKE":"CONSUMER","LULU":"CONSUMER","MCD":"CONSUMER","KO":"CONSUMER","PEP":"CONSUMER",
+    # ── Infrastructure ─────────────────────────────────────────────
+    "BN.TO":"INFRA","BAM.TO":"INFRA","CNR.TO":"INFRA","CP.TO":"INFRA","WSP.TO":"INFRA",
+    # ── Utilities ──────────────────────────────────────────────────
+    "FTS.TO":"UTILITIES","AQN.TO":"UTILITIES","EMA.TO":"UTILITIES","H.TO":"UTILITIES",
+    "NEE":"UTILITIES","DUK":"UTILITIES","SO":"UTILITIES","AEP":"UTILITIES","XEL":"UTILITIES",
+    # ── REITs ──────────────────────────────────────────────────────
+    "REI-UN.TO":"REIT","HR-UN.TO":"REIT","AP-UN.TO":"REIT","CAR-UN.TO":"REIT",
+    "GRT-UN.TO":"REIT","O":"REIT","MAIN":"REIT","STAG":"REIT","VICI":"REIT",
+    "AMT":"REIT","PLD":"REIT",
+    # ── Healthcare ─────────────────────────────────────────────────
+    "JNJ":"HEALTHCARE","MRK":"HEALTHCARE","ABBV":"HEALTHCARE","ABT":"HEALTHCARE",
+    "PFE":"HEALTHCARE","BMY":"HEALTHCARE","AMGN":"HEALTHCARE","MDT":"HEALTHCARE",
+    "ISRG":"HEALTHCARE","DXCM":"HEALTHCARE","VEEV":"HEALTHCARE",
+    # ── Financials ─────────────────────────────────────────────────
+    "JPM":"FINANCIALS","BAC":"FINANCIALS","WFC":"FINANCIALS","GS":"FINANCIALS",
+    "MS":"FINANCIALS","BLK":"FINANCIALS","BX":"FINANCIALS",
+    "MFC.TO":"FINANCIALS","SLF.TO":"FINANCIALS","IAG.TO":"FINANCIALS",
+    "FFH.TO":"FINANCIALS","POW.TO":"FINANCIALS",
+    # ── Materials / Gold ───────────────────────────────────────────
+    "ABX.TO":"MATERIALS","WPM.TO":"MATERIALS","AEM.TO":"MATERIALS","K.TO":"MATERIALS",
+    "NTR.TO":"MATERIALS","AGI.TO":"MATERIALS","LUN.TO":"MATERIALS","FM.TO":"MATERIALS",
+    # ── EV / Auto ──────────────────────────────────────────────────
+    "TSLA":"AUTO","RIVN":"AUTO","F":"AUTO","GM":"AUTO","MG.TO":"AUTO",
+    # ── Defense / Aerospace ────────────────────────────────────────
+    "LMT":"DEFENSE","RTX":"DEFENSE","NOC":"DEFENSE","GD":"DEFENSE",
+    "BA":"DEFENSE","RKLB":"DEFENSE","CAE.TO":"DEFENSE",
+    # ── Industrials ────────────────────────────────────────────────
+    "GE":"INDUSTRIALS","CAT":"INDUSTRIALS","DE":"INDUSTRIALS","MMM":"INDUSTRIALS",
+    "ETN":"INDUSTRIALS","HWM":"INDUSTRIALS","GEV":"INDUSTRIALS","NVT":"INDUSTRIALS",
+    "XPO":"INDUSTRIALS","FLEX":"INDUSTRIALS","TIH.TO":"INDUSTRIALS",
+    "BYD.TO":"INDUSTRIALS","GFL.TO":"INDUSTRIALS",
+    # ── Infra additions ────────────────────────────────────────────
+    "STN.TO":"INFRA","UNP":"INFRA",
+    # ── Telecom additions ──────────────────────────────────────────
+    "QBR-B.TO":"TELECOM",
+    # ── Tech — semis additions (full family) ───────────────────────
+    "AVGO":"TECH_SEMIS","QCOM":"TECH_SEMIS","INTC":"TECH_SEMIS",
+    "AMAT":"TECH_SEMIS","LRCX":"TECH_SEMIS","KLAC":"TECH_SEMIS",
+    "TXN":"TECH_SEMIS","TSM":"TECH_SEMIS","MU":"TECH_SEMIS","MRVL":"TECH_SEMIS",
+    # ── Tech — IT / enterprise networking ─────────────────────────
+    "CSCO":"TECH_IT","FFIV":"TECH_IT","IBM":"TECH_IT",
+    # ── Tech — Internet additions ──────────────────────────────────
+    "GOOG":"TECH_INTERNET","UBER":"TECH_INTERNET",
+    # ── Tech — Cyber additions ─────────────────────────────────────
+    "FTNT":"TECH_CYBER",
+    # ── Tech — Canadian additions ──────────────────────────────────
+    "KXS.TO":"TECH_CA","CLS.TO":"TECH_CA","WELL.TO":"TECH_CA",
+    # ── Consumer additions ─────────────────────────────────────────
+    "PG":"CONSUMER","HD":"CONSUMER","LOW":"CONSUMER",
+    "MO":"CONSUMER","PM":"CONSUMER","CL":"CONSUMER","MAR":"CONSUMER",
+    # ── Healthcare additions ────────────────────────────────────────
+    "LLY":"HEALTHCARE","UNH":"HEALTHCARE","NBIX":"HEALTHCARE","ILMN":"HEALTHCARE",
+    "EXEL":"HEALTHCARE","BEAM":"HEALTHCARE","ARWR":"HEALTHCARE","CRSP":"HEALTHCARE",
+    # ── Banks additions ─────────────────────────────────────────────
+    "WAFD":"BANKS","EWBC":"BANKS","C":"BANKS",
+    # ── Financials additions ────────────────────────────────────────
+    "BNY":"FINANCIALS","NTRS":"FINANCIALS","VOYA":"FINANCIALS",
+    "APO":"FINANCIALS","BRK-B":"FINANCIALS","V":"FINANCIALS",
+    # ── Fintech additions ───────────────────────────────────────────
+    "UPST":"FINTECH","XYZ":"FINTECH",
+    # ── Materials additions ─────────────────────────────────────────
+    "CCO.TO":"MATERIALS",
+    # ── Energy additions ────────────────────────────────────────────
+    "TVE.TO":"ENERGY","BE":"ENERGY",
+    # ── ETF additions ───────────────────────────────────────────────
+    "ITOT":"ETF_US",
+    "XRE.TO":"ETF_CA","CDZ.TO":"ETF_CA","XDV.TO":"ETF_CA",
+    "XCNS.TO":"ETF_CA","ZLB.TO":"ETF_CA","XEF.TO":"ETF_CA",
+    "IEMG":"ETF_INTL",
+    "ITA":"ETF_SECTOR","SKYY":"ETF_SECTOR","CIBR":"ETF_SECTOR","SMH":"ETF_SECTOR",
+    # ── International exchange-listed stocks ───────────────────────
+    "6383.T":"INTL_JP","6861.T":"INTL_JP","6506.T":"INTL_JP","ABBN.SW":"INTL_EU",
+}
+
+# Cap bucket -> yfinance-format sector string (the taxonomy data["sector"]
+# carries everywhere else: breadth, news-headwind map, ML normalization).
+# CONSUMER maps to Consumer Cyclical because the headwind map keys on it;
+# a staples name filled this way is approximate, and only ever fills a
+# blank — a real yfinance sector always wins. INTL_* buckets have no
+# honest single-sector equivalent and stay blank.
+_BUCKET_TO_YF_SECTOR = {
+    "ENERGY": "Energy", "BANKS": "Financial Services",
+    "FINANCIALS": "Financial Services", "FINTECH": "Financial Services",
+    "TECH_SEMIS": "Technology", "TECH_SOFTWARE": "Technology",
+    "TECH_INTERNET": "Technology", "TECH_CYBER": "Technology",
+    "TECH_CA": "Technology", "TECH_IT": "Technology",
+    "TELECOM": "Communication Services", "CONSUMER": "Consumer Cyclical",
+    "AUTO": "Consumer Cyclical", "INFRA": "Industrials",
+    "INDUSTRIALS": "Industrials", "DEFENSE": "Industrials",
+    "UTILITIES": "Utilities", "REIT": "Real Estate",
+    "HEALTHCARE": "Healthcare", "MATERIALS": "Basic Materials",
+    "ETF_US": "ETF", "ETF_CA": "ETF", "ETF_INTL": "ETF",
+    "ETF_SECTOR": "ETF",
+}
+
+_SECTOR_OVERRIDE_CACHE = None
+
+
+def resolve_sector(ticker, yf_sector="", is_etf=False):
+    """
+    Sector string for a screened name, filling blanks from data the
+    pipeline already carries (audit held fix, 2026-12-11: 47/226 screened
+    names had blank sector, so breadth grouped them as "" and the
+    news-headwind penalty / ML sector paths skipped them).
+
+    Order: real yfinance sector -> per-ticker override (ml_engine's
+    _TICKER_SECTOR_OVERRIDE, already Title-Case) -> SECTOR_CAP_MAP bucket
+    translated to yfinance taxonomy -> "ETF" for funds yfinance gives no
+    sector -> "" (honestly blank; never guessed). Prospective only:
+    called at fetch time, historical records untouched.
+    """
+    global _SECTOR_OVERRIDE_CACHE
+    if yf_sector and str(yf_sector).strip():
+        return yf_sector
+    if _SECTOR_OVERRIDE_CACHE is None:
+        try:
+            from ml_engine import _TICKER_SECTOR_OVERRIDE
+            _SECTOR_OVERRIDE_CACHE = dict(_TICKER_SECTOR_OVERRIDE)
+        except Exception:
+            _SECTOR_OVERRIDE_CACHE = {}
+    override = _SECTOR_OVERRIDE_CACHE.get(ticker, "")
+    if override:
+        return override
+    bucket = SECTOR_CAP_MAP.get(ticker, "")
+    mapped = _BUCKET_TO_YF_SECTOR.get(bucket, "")
+    if mapped:
+        return mapped
+    if is_etf:
+        return "ETF"
+    return ""
+
+
 def apply_sector_cap(picks, max_per_sector=2, regime=None):
     """
     Enforce sector diversification: max N picks per sector.
@@ -519,120 +694,7 @@ def apply_sector_cap(picks, max_per_sector=2, regime=None):
     regime_caps = {"BULL":3,"NORMAL":2,"CAUTION":2,"BEAR":1}
     effective_max = regime_caps.get(regime, max_per_sector)
 
-    SECTOR_MAP = {
-        # ── Energy ─────────────────────────────────────────────────────
-        "ENB.TO":"ENERGY","CNQ.TO":"ENERGY","SU.TO":"ENERGY","CVE.TO":"ENERGY",
-        "TRP.TO":"ENERGY","PPL.TO":"ENERGY","WCP.TO":"ENERGY","ARX.TO":"ENERGY",
-        # ── Banks ──────────────────────────────────────────────────────
-        "TD.TO":"BANKS","RY.TO":"BANKS","BNS.TO":"BANKS","BMO.TO":"BANKS",
-        "CM.TO":"BANKS","NA.TO":"BANKS",
-        # ── Tech — split into genuine subsectors ───────────────────────
-        # Semiconductors
-        "NVDA":"TECH_SEMIS","AMD":"TECH_SEMIS",
-        # Software platforms
-        "MSFT":"TECH_SOFTWARE","AAPL":"TECH_SOFTWARE",
-        # Internet/ad platforms
-        "GOOGL":"TECH_INTERNET","META":"TECH_INTERNET","AMZN":"TECH_INTERNET",
-        # Cybersecurity / cloud data
-        "CRWD":"TECH_CYBER","PANW":"TECH_CYBER","ZS":"TECH_CYBER",
-        "DDOG":"TECH_CYBER","SNOW":"TECH_CYBER","MDB":"TECH_CYBER",
-        # Fintech / high-beta growth
-        "PLTR":"FINTECH","HOOD":"FINTECH","SOFI":"FINTECH",
-        "AFRM":"FINTECH","NU":"FINTECH","RBLX":"FINTECH","HIMS":"FINTECH",
-        # Canadian tech
-        "SHOP.TO":"TECH_CA","CSU.TO":"TECH_CA","OTEX.TO":"TECH_CA",
-        "BB.TO":"TECH_CA","DSG.TO":"TECH_CA","LSPD.TO":"TECH_CA",
-        # ── Telecom ────────────────────────────────────────────────────
-        "T.TO":"TELECOM","BCE.TO":"TELECOM","RCI-B.TO":"TELECOM","VZ":"TELECOM",
-        # ── ETFs — split by region/type ────────────────────────────────
-        "VOO":"ETF_US","VTI":"ETF_US","QQQ":"ETF_US","SPY":"ETF_US","IWM":"ETF_US",
-        "SCHD":"ETF_US","VYM":"ETF_US","DVY":"ETF_US","HDV":"ETF_US","DGRO":"ETF_US",
-        "XGRO.TO":"ETF_CA","XEQT.TO":"ETF_CA","VFV.TO":"ETF_CA","ZCN.TO":"ETF_CA",
-        "XIU.TO":"ETF_CA","XIC.TO":"ETF_CA","XBAL.TO":"ETF_CA","HXT.TO":"ETF_CA",
-        "HXS.TO":"ETF_CA","ZEB.TO":"ETF_CA","ZRE.TO":"ETF_CA","ZDV.TO":"ETF_CA",
-        "VEA":"ETF_INTL","VWO":"ETF_INTL","EEM":"ETF_INTL","EFA":"ETF_INTL",
-        "VGK":"ETF_INTL","EWJ":"ETF_INTL","EWG":"ETF_INTL","EWU":"ETF_INTL",
-        "EWA":"ETF_INTL","EWC":"ETF_INTL","INDA":"ETF_INTL","FXI":"ETF_INTL",
-        "KWEB":"ETF_INTL","EWZ":"ETF_INTL","URTH":"ETF_INTL","ACWI":"ETF_INTL","MCHI":"ETF_INTL",
-        "XLF":"ETF_SECTOR","XLK":"ETF_SECTOR","XLE":"ETF_SECTOR",
-        "XLV":"ETF_SECTOR","XLU":"ETF_SECTOR","XLRE":"ETF_SECTOR",
-        # ── Consumer ───────────────────────────────────────────────────
-        "ATD.TO":"CONSUMER","MRU.TO":"CONSUMER","L.TO":"CONSUMER","DOL.TO":"CONSUMER",
-        "WMT":"CONSUMER","TGT":"CONSUMER","SBUX":"CONSUMER","CMG":"CONSUMER",
-        "NKE":"CONSUMER","LULU":"CONSUMER","MCD":"CONSUMER","KO":"CONSUMER","PEP":"CONSUMER",
-        # ── Infrastructure ─────────────────────────────────────────────
-        "BN.TO":"INFRA","BAM.TO":"INFRA","CNR.TO":"INFRA","CP.TO":"INFRA","WSP.TO":"INFRA",
-        # ── Utilities ──────────────────────────────────────────────────
-        "FTS.TO":"UTILITIES","AQN.TO":"UTILITIES","EMA.TO":"UTILITIES","H.TO":"UTILITIES",
-        "NEE":"UTILITIES","DUK":"UTILITIES","SO":"UTILITIES","AEP":"UTILITIES","XEL":"UTILITIES",
-        # ── REITs ──────────────────────────────────────────────────────
-        "REI-UN.TO":"REIT","HR-UN.TO":"REIT","AP-UN.TO":"REIT","CAR-UN.TO":"REIT",
-        "GRT-UN.TO":"REIT","O":"REIT","MAIN":"REIT","STAG":"REIT","VICI":"REIT",
-        "AMT":"REIT","PLD":"REIT",
-        # ── Healthcare ─────────────────────────────────────────────────
-        "JNJ":"HEALTHCARE","MRK":"HEALTHCARE","ABBV":"HEALTHCARE","ABT":"HEALTHCARE",
-        "PFE":"HEALTHCARE","BMY":"HEALTHCARE","AMGN":"HEALTHCARE","MDT":"HEALTHCARE",
-        "ISRG":"HEALTHCARE","DXCM":"HEALTHCARE","VEEV":"HEALTHCARE",
-        # ── Financials ─────────────────────────────────────────────────
-        "JPM":"FINANCIALS","BAC":"FINANCIALS","WFC":"FINANCIALS","GS":"FINANCIALS",
-        "MS":"FINANCIALS","BLK":"FINANCIALS","BX":"FINANCIALS",
-        "MFC.TO":"FINANCIALS","SLF.TO":"FINANCIALS","IAG.TO":"FINANCIALS",
-        "FFH.TO":"FINANCIALS","POW.TO":"FINANCIALS",
-        # ── Materials / Gold ───────────────────────────────────────────
-        "ABX.TO":"MATERIALS","WPM.TO":"MATERIALS","AEM.TO":"MATERIALS","K.TO":"MATERIALS",
-        "NTR.TO":"MATERIALS","AGI.TO":"MATERIALS","LUN.TO":"MATERIALS","FM.TO":"MATERIALS",
-        # ── EV / Auto ──────────────────────────────────────────────────
-        "TSLA":"AUTO","RIVN":"AUTO","F":"AUTO","GM":"AUTO","MG.TO":"AUTO",
-        # ── Defense / Aerospace ────────────────────────────────────────
-        "LMT":"DEFENSE","RTX":"DEFENSE","NOC":"DEFENSE","GD":"DEFENSE",
-        "BA":"DEFENSE","RKLB":"DEFENSE","CAE.TO":"DEFENSE",
-        # ── Industrials ────────────────────────────────────────────────
-        "GE":"INDUSTRIALS","CAT":"INDUSTRIALS","DE":"INDUSTRIALS","MMM":"INDUSTRIALS",
-        "ETN":"INDUSTRIALS","HWM":"INDUSTRIALS","GEV":"INDUSTRIALS","NVT":"INDUSTRIALS",
-        "XPO":"INDUSTRIALS","FLEX":"INDUSTRIALS","TIH.TO":"INDUSTRIALS",
-        "BYD.TO":"INDUSTRIALS","GFL.TO":"INDUSTRIALS",
-        # ── Infra additions ────────────────────────────────────────────
-        "STN.TO":"INFRA","UNP":"INFRA",
-        # ── Telecom additions ──────────────────────────────────────────
-        "QBR-B.TO":"TELECOM",
-        # ── Tech — semis additions (full family) ───────────────────────
-        "AVGO":"TECH_SEMIS","QCOM":"TECH_SEMIS","INTC":"TECH_SEMIS",
-        "AMAT":"TECH_SEMIS","LRCX":"TECH_SEMIS","KLAC":"TECH_SEMIS",
-        "TXN":"TECH_SEMIS","TSM":"TECH_SEMIS","MU":"TECH_SEMIS","MRVL":"TECH_SEMIS",
-        # ── Tech — IT / enterprise networking ─────────────────────────
-        "CSCO":"TECH_IT","FFIV":"TECH_IT","IBM":"TECH_IT",
-        # ── Tech — Internet additions ──────────────────────────────────
-        "GOOG":"TECH_INTERNET","UBER":"TECH_INTERNET",
-        # ── Tech — Cyber additions ─────────────────────────────────────
-        "FTNT":"TECH_CYBER",
-        # ── Tech — Canadian additions ──────────────────────────────────
-        "KXS.TO":"TECH_CA","CLS.TO":"TECH_CA","WELL.TO":"TECH_CA",
-        # ── Consumer additions ─────────────────────────────────────────
-        "PG":"CONSUMER","HD":"CONSUMER","LOW":"CONSUMER",
-        "MO":"CONSUMER","PM":"CONSUMER","CL":"CONSUMER","MAR":"CONSUMER",
-        # ── Healthcare additions ────────────────────────────────────────
-        "LLY":"HEALTHCARE","UNH":"HEALTHCARE","NBIX":"HEALTHCARE","ILMN":"HEALTHCARE",
-        "EXEL":"HEALTHCARE","BEAM":"HEALTHCARE","ARWR":"HEALTHCARE","CRSP":"HEALTHCARE",
-        # ── Banks additions ─────────────────────────────────────────────
-        "WAFD":"BANKS","EWBC":"BANKS","C":"BANKS",
-        # ── Financials additions ────────────────────────────────────────
-        "BNY":"FINANCIALS","NTRS":"FINANCIALS","VOYA":"FINANCIALS",
-        "APO":"FINANCIALS","BRK-B":"FINANCIALS","V":"FINANCIALS",
-        # ── Fintech additions ───────────────────────────────────────────
-        "UPST":"FINTECH","XYZ":"FINTECH",
-        # ── Materials additions ─────────────────────────────────────────
-        "CCO.TO":"MATERIALS",
-        # ── Energy additions ────────────────────────────────────────────
-        "TVE.TO":"ENERGY","BE":"ENERGY",
-        # ── ETF additions ───────────────────────────────────────────────
-        "ITOT":"ETF_US",
-        "XRE.TO":"ETF_CA","CDZ.TO":"ETF_CA","XDV.TO":"ETF_CA",
-        "XCNS.TO":"ETF_CA","ZLB.TO":"ETF_CA","XEF.TO":"ETF_CA",
-        "IEMG":"ETF_INTL",
-        "ITA":"ETF_SECTOR","SKYY":"ETF_SECTOR","CIBR":"ETF_SECTOR","SMH":"ETF_SECTOR",
-        # ── International exchange-listed stocks ───────────────────────
-        "6383.T":"INTL_JP","6861.T":"INTL_JP","6506.T":"INTL_JP","ABBN.SW":"INTL_EU",
-    }
+    SECTOR_MAP = SECTOR_CAP_MAP
 
     # Sort by score desc, then ticker asc as tiebreaker — fully deterministic
     # across all cap rounds even when two picks share the same composite score.

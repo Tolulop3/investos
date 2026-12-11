@@ -150,6 +150,34 @@ def get_canonical_sector(p):
     return _SECTOR_NORM_INF.get(raw.lower(), raw.upper() or "UNKNOWN")
 
 
+def _annualized_vol(data):
+    """
+    Annualized volatility (decimal) for vol-targeted sizing.
+
+    FIX (2026-12-11, audit held fix): sizing read data["volatility_90d"],
+    a field the screener never emits — the emitted field is
+    data["volatility"], the std-dev of daily returns in PERCENT
+    (stock_screener.fetch_ticker_full, e.g. 1.62 = 1.62%/day). Every pick
+    therefore defaulted to 0.2 and vol-targeting never differentiated.
+    Convert daily % to annualized decimal (x sqrt(252)) so real values
+    land on the TARGET_VOL=0.20 scale the clamp [0.05, 0.80] assumes
+    (1%/day -> 0.159, 2%/day -> 0.317). A genuine volatility_90d, if a
+    future data path emits one, is already decimal and used as-is.
+    Missing/garbage/non-positive volatility falls back to 0.2 (the old
+    default) — never raises, never sizes on a guessed vol.
+    """
+    try:
+        v90 = (data or {}).get("volatility_90d")
+        if v90 is not None and float(v90) > 0:
+            return max(0.05, min(0.80, float(v90)))
+        daily_pct = float((data or {}).get("volatility") or 0)
+        if daily_pct > 0:
+            return max(0.05, min(0.80, daily_pct / 100.0 * (252 ** 0.5)))
+    except (TypeError, ValueError):
+        pass
+    return 0.2
+
+
 ML_CONFIG = {
     "features": [
         "momentum_6m",
@@ -1525,8 +1553,7 @@ def compute_target_weights(picks, market_regime, sector_sentiment=None,
 
     # ── VOLATILITY TARGETING ──────────────────────────────────────────────────
     TARGET_VOL = 0.20
-    vols = [max(0.05, min(0.80, float(p.get("data", {}).get("volatility_90d", 0.2) or 0.2)))
-            for p in picks[:n_picks]]
+    vols = [_annualized_vol(p.get("data", {})) for p in picks[:n_picks]]
     vol_wts   = [(TARGET_VOL / v) * base_wt for v in vols]
     total_vol = sum(vol_wts)
     norm_vol  = [w / total_vol for w in vol_wts] if total_vol > 0 else [base_wt] * n_picks
