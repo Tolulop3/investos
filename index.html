@@ -2368,7 +2368,28 @@ function _priceAsOfText(D){
   var pa=(D&&D.price_as_of)||{};
   if(pa.earliest&&pa.latest) return pa.earliest===pa.latest ? 'prices '+pa.latest : 'prices '+pa.earliest+' to '+pa.latest;
   if(pa.latest) return 'prices '+pa.latest;
-  return 'price dates unavailable';
+  // Older baked payloads predate price_as_of: read the same per-pick
+  // data.price_date field the Stocks cards display, so the header can
+  // never say "unavailable" while the cards show a date.
+  var dates=[];
+  function scan(list){ (list||[]).forEach(function(x){
+    var d=x&&((x.data&&x.data.price_date)||x.price_date);
+    if(d) dates.push(String(d));
+  }); }
+  if(D){
+    scan(D.conviction_picks); scan(D.sized_positions);
+    var ac=D.accounts||{};
+    Object.keys(ac).forEach(function(k){
+      var a=ac[k]||{};
+      scan(a.top_picks); scan(a.growth_picks); scan(a.income_picks); scan(a.swing_picks);
+    });
+    var etf=D.etf_signals||{};
+    scan(etf.rrsp_picks); scan(etf.tfsa_picks); scan(etf.scored);
+  }
+  if(!dates.length) return 'price dates unavailable';
+  dates.sort();
+  return dates[0]===dates[dates.length-1] ? 'prices '+dates[0]
+    : 'prices '+dates[0]+' to '+dates[dates.length-1];
 }
 function _priceDateLabel(p){
   var d=p&&((p.data&&p.data.price_date)||p.price_date);
@@ -2432,12 +2453,21 @@ function _scoreProvenance(D,ticker,score,label){
 function _lookupWarnings(ticker){
   var gs=(typeof BRIEF!=='undefined'&&BRIEF&&BRIEF.gate_status)||{};
   var warnings=((gs.lookup_warnings||{})[ticker]||[]).slice();
-  if(!warnings.length){
-    if((gs.score_cap_74||[]).indexOf(ticker)>-1) warnings.push('InvestOS score is capped at 74 for this name');
-    var until=(gs.long_cooldowns||{})[ticker]||(gs.cooldown_flags||{})[ticker];
-    if(until) warnings.push('Cooldown until '+until);
-    if((gs.news_hard_excluded||[]).indexOf(ticker)>-1) warnings.push('News hard-exclusion active in the latest pipeline run');
-  }
+  function add(text){ if(text&&warnings.indexOf(text)===-1) warnings.push(text); }
+  // Always merge every source: a published lookup_warnings entry (or an
+  // older payload missing score_cap_74) must never hide the other facts.
+  // Fallback cap list mirrors SCORE_CAP_74 in stock_screener.py for
+  // payloads baked before gate_status.score_cap_74 was published; the
+  // published list wins whenever present.
+  var capList=gs.score_cap_74||['F','DXCM','WPM.TO','FM.TO','ABX.TO','AEM.TO','AGI.TO','MDB','MSFT','HOOD'];
+  if(capList.indexOf(ticker)>-1
+     && !warnings.some(function(w){return /capped at 74/.test(w);}))
+    add('InvestOS score is capped at 74 for this name (SCORE_CAP_74)');
+  var until=(gs.long_cooldowns||{})[ticker]||(gs.cooldown_flags||{})[ticker];
+  if(until && !warnings.some(function(w){return /cooldown/i.test(w);}))
+    add('Cooldown until '+until);
+  if((gs.news_hard_excluded||[]).indexOf(ticker)>-1)
+    add('News hard-exclusion active in the latest pipeline run');
   return warnings;
 }
 function _lookupWarningHtml(ticker){
@@ -2468,7 +2498,9 @@ function updateRegimeBand(D) {
   var band=_g('regimeBand'); if(band) band.className='regime-band rb-'+regime;
   _txt('rbNewLabel', 'UNIFIED '+regime.replace(/_/g,' ')+' REGIME');
   var spx=(mr.pct_above_ma==null?'':((mr.pct_above_ma>=0?'+':'')+Number(mr.pct_above_ma).toFixed(1)+'% vs 200MA'));
-  var sharpeMult=sys.sharpe_multiplier==null?'':(' · Sharpe sizing ×'+Number(sys.sharpe_multiplier).toFixed(2));
+  var _smVal=sys.sharpe_multiplier!=null?sys.sharpe_multiplier
+    :((D.deployment_plan||{}).sharpe_multiplier);
+  var sharpeMult=_smVal==null?'':(' · Sharpe sizing ×'+Number(_smVal).toFixed(2));
   _txt('rbNewMeta', 'Market '+market+' · Macro '+macro+(spx?' · SPX '+spx:'')+' · Sharpe '+(sys.sharpe||0).toFixed(2)+' · '+Math.round((sys.pct||0)*100)+'% exposure'+sharpeMult);
   _txt('rbNewDate', 'Brief '+(D.date||'—')+' · baked '+_fmtStamp(_briefStamp(D)));
   _txt('rbNewSignals', (mac.signals_detected||0)+' macro signals · '+_priceAsOfText(D));
@@ -2606,7 +2638,7 @@ function renderToday() {
   _set('tdEtfScore','<span style="color:'+ec+'">'+esc.toFixed(0)+'</span>');
   _txt('tdEtfTicker',rp.ticker||'—');
   var _etfDiv=_divYieldText(rp.div_yield,rp.div_flag); _txt('tdEtfName',(rp.name||'')+(rp.mer?' · MER '+rp.mer+'%':'')+(_etfDiv?' · div '+_etfDiv:(rp.div_yield_raw||rp.div_flag==='IMPLAUSIBLE'?' · div suppressed (implausible)':'')));
-  _set('tdEtfTags','<span class="sec-tag">'+_etfVerdict(rp)+'</span><span class="sec-tag">ETF-engine score</span>');
+  _set('tdEtfTags','<span class="sec-tag">'+_etfVerdict(rp)+'</span> <span class="sec-tag">· ETF-engine score</span>');
   _set('tdEtfAction',_etfBadge(rp));
   var eq=al.equity_pct||60, bd=al.bond_pct||25, au=al.gold_pct||10, ca2=al.cash_pct||5;
   var ab=_g('tdAllocBar');
@@ -2690,7 +2722,9 @@ function renderToday() {
   [1,2,3].forEach(function(n){
     var pk=scored[n-1]||{};
     _txt('tdNgxT'+n, pk.name||'—');
-    _txt('tdNgxS'+n, ((pk.sector||'').toUpperCase()+' · Tier '+(pk.tier||'?')+' · score '+(pk.score==null?'—':pk.score)+' · '+(pk.persistence||'no streak')).trim());
+    var _ngxBasis=pk.size_label||(pk.action==='WATCH'?'WATCH — tracking (score 45–74, below 75 bar)'
+      :(pk.score!=null&&pk.score<45?'WAIT — score below 45':'WAIT'));
+    _txt('tdNgxS'+n, ((pk.sector||'').toUpperCase()+' · Tier '+(pk.tier||'?')+' · score '+(pk.score==null?'—':pk.score)+' · '+(pk.persistence||'no streak')+' · '+_ngxBasis).trim());
     var be=_g('tdNgxB'+n);
     if(be){
       var act=sigTickers[pk.ticker]?'ENTER':(pk.action==='WATCH'?'WATCH':'WAIT');
@@ -2775,7 +2809,17 @@ function renderStocks() {
 var exitWarn=(p.trend==='falling'||p.score_trend==='FALLING'||p.exit_watch)?'<span style="font-size:7px;padding:1px 5px;border-radius:2px;border:1px solid rgba(255,56,96,.4);color:var(--r)">EXIT WATCH</span>':'';
     var optB=p.options_signal?'<span style="font-size:7px;padding:1px 5px;border-radius:2px;border:1px solid rgba(255,201,71,.3);color:var(--a)">OPT</span>':'';
     var rsB=rs>=80?'<span style="font-size:7px;padding:1px 5px;border-radius:2px;border:1px solid rgba(0,229,255,.3);color:var(--c)">RS'+rs+'</span>':'';
-    var convB=(p.conviction_count||0)>=2?'<span style="font-size:7px;padding:1px 5px;border-radius:2px;border:1px solid rgba(255,201,71,.3);color:var(--a)">★CONV</span>':'';
+    var _inConv=(D.conviction_picks||[]).some(function(x){return x&&x.ticker===p.ticker;});
+    var convB=_inConv
+      ? '<span style="font-size:7px;padding:1px 5px;border-radius:2px;border:1px solid rgba(255,201,71,.3);color:var(--a)">★CONV</span>'
+      : ((p.conviction_count||0)>=2
+        ? '<span style="font-size:7px;padding:1px 5px;border-radius:2px;border:1px solid var(--border2);color:var(--t3)">'+p.conviction_count+' aligned signals</span>'
+        : '');
+    var _secCanon=String(p.sector_canonical||d.sector||'').toUpperCase();
+    var _secBlocked=((D.gate_status||{}).sector_block||[]).indexOf(_secCanon)>-1;
+    var secBlockB=_secBlocked
+      ? '<span style="font-size:7px;padding:1px 5px;border-radius:2px;border:1px solid rgba(255,56,96,.4);color:var(--r)">'+_esc(_secCanon)+' sector blocked</span>'
+      : '';
     var isPrimary=!!(D.shortlist&&D.shortlist.primary&&D.shortlist.primary.ticker===p.ticker);
     var act=isPrimary
       ? (cat.includes('INCOME')||cat.includes('DIVIDEND')||cat.includes('FHSA')
@@ -2795,7 +2839,7 @@ var exitWarn=(p.trend==='falling'||p.score_trend==='FALLING'||p.exit_watch)?'<sp
         +'<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:3px">'
           +'<span style="font-family:var(--display);font-size:18px;font-weight:900;color:'+col+'">'+p.ticker+'</span>'
           +'<span style="font-size:7px;font-weight:700;padding:1px 5px;border-radius:2px;border:1px solid var(--border2);" class="'+p._tc+'">'+p._tag+'</span>'
-          +optB+rsB+convB+exitWarn
+          +optB+rsB+convB+secBlockB+exitWarn
         +'</div>'
         +'<div style="font-size:8px;color:var(--t3);margin-bottom:3px">'+_esc((d.sector||p.sector||'').toUpperCase())+' '+above200+' · '+_esc((p._sources||[]).join(' + '))+' score</div>'
         +'<div style="font-size:8px;color:var(--t3);margin-bottom:3px">'+_esc(_scoreProvenance(D,p.ticker,sc,'Account-processed score'))+'</div>'
@@ -3165,7 +3209,7 @@ function renderWinRate(wr) {
         <div style="font-size:12px;font-weight:700;font-family:var(--mono);color:${Number(sysExp.unified_score||0)>=0.1?'var(--g)':Number(sysExp.unified_score||0)>=-0.2?'var(--a)':'var(--r)'}">${Number(sysExp.unified_score||0)>=0?'+':''}${sysExp.unified_score||0}</div></div>
       <div><div style="font-size:7px;color:var(--t3)">SHARPE</div>
         <div style="font-size:12px;font-weight:700;font-family:var(--mono);color:${Number(sysExp.sharpe||0)>=0.5?'var(--g)':Number(sysExp.sharpe||0)>=0?'var(--a)':'var(--r)'}">${sysExp.sharpe||'—'}</div></div>
-      ${sysExp.sharpe_multiplier!=null?'<div><div style="font-size:7px;color:var(--t3)">SHARPE SIZING</div><div style="font-size:12px;font-weight:700;font-family:var(--mono);color:var(--t2)">×'+Number(sysExp.sharpe_multiplier).toFixed(2)+'</div></div>':''}
+      ${(sysExp.sharpe_multiplier??BRIEF?.deployment_plan?.sharpe_multiplier)!=null?'<div><div style="font-size:7px;color:var(--t3)">SHARPE SIZING</div><div style="font-size:12px;font-weight:700;font-family:var(--mono);color:var(--t2)">×'+Number(sysExp.sharpe_multiplier??BRIEF?.deployment_plan?.sharpe_multiplier).toFixed(2)+'</div></div>':''}
       ${Number(sysExp.high_risk_count||0)>0?'<div><div style="font-size:7px;color:var(--t3)">HIGH RISK</div><div style="font-size:12px;font-weight:700;font-family:var(--mono);color:var(--r)">'+sysExp.high_risk_count+' sig</div></div>':''}
     </div>
   </div>` : ''}
@@ -5647,6 +5691,7 @@ function renderNGX() {
   // ── Universe table ─────────────────────────────────────────────
   if (all.length > 0) {
     h += '<div style="font-size:9px;color:var(--t3);letter-spacing:1px;margin:12px 0 6px">NGX UNIVERSE — ALL ' + all.length + '</div>';
+    h += '<div style="font-size:8px;color:var(--t3);margin-bottom:6px">WATCH = score 45–74, tracking below the 75 bar · WAIT = score below 45 or sector-blocked · ENTER = score ≥75 + streak gate</div>';
     h += '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:8px">';
     h += '<tr style="color:var(--t3)"><th style="text-align:left;padding:3px 6px">STOCK</th><th>TIER</th><th>SECTOR</th><th>PRICE</th><th>PRICE DATE</th><th>DAY %</th><th>SCORE</th><th>STATUS</th></tr>';
     all.forEach(function(s) {
@@ -5669,7 +5714,9 @@ function renderNGX() {
       h += '<td style="text-align:center;color:var(--t3)">' + (pd.price_date||'unavailable') + '</td>';
       h += '<td style="text-align:center;color:' + chgCol + '">' + chgTxt + '</td>';
       h += '<td style="text-align:center;color:' + sc2 + ';font-weight:700">' + s.score + '</td>';
-      h += '<td style="text-align:center;color:' + persCol + '">' + pers + '</td>';
+      var _stBasis=s.size_label||(s.action==='WATCH'?'WATCH — tracking (score 45–74)'
+        :(s.score!=null&&s.score<45?'WAIT — score below 45':(s.action||pers)));
+      h += '<td style="text-align:left;color:' + persCol + '">' + _esc(_stBasis) + (pers&&pers!=='—'?' · '+_esc(pers):'') + '</td>';
       h += '</tr>';
     });
     h += '</table></div>';
@@ -6398,7 +6445,11 @@ function analyseTickerData(ticker, d) {
   }
 
   // Invalidation
-  trade.invalidation = `Exit if price closes below $${trade.stop.toFixed(2)} on any day. Invalidated if 50-day MA ($${d.ma50?.toFixed(2)}) is breached on volume.`;
+  trade.invalidation = (d.ma50!=null && price < d.ma50)
+    ? `Exit if price closes below $${trade.stop.toFixed(2)} on any day. Already below the 50-day MA ($${d.ma50.toFixed(2)}) — that invalidation level is already breached.`
+    : (d.ma50!=null
+      ? `Exit if price closes below $${trade.stop.toFixed(2)} on any day. Invalidated if 50-day MA ($${d.ma50.toFixed(2)}) is breached on volume.`
+      : `Exit if price closes below $${trade.stop.toFixed(2)} on any day.`);
 
   // Trade confidence
   let tradeSigs = 0;
