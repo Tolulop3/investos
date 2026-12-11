@@ -1,8 +1,8 @@
 ---
 ticker: BAM.TO
-updated: 2026-12-10
-streak_days: 10
-score_now: 99.6
+updated: 2026-12-11
+streak_days: 8
+score_now: 99.5
 velocity: 0
 pf_30d: 0.0
 picks_30d: 8
@@ -12,9 +12,9 @@ tags: [investos, ticker, pattern]
 # BAM.TO — Pattern Log
 
 ## Streak
-Appeared in picks **10 of last 7 days**.
-Avg score: 99.6
-Dates: 2026-12-02, 2026-12-02, 2026-12-03, 2026-12-03, 2026-12-04, 2026-12-04, 2026-12-05, 2026-12-05, 2026-12-08, 2026-12-08
+Appeared in picks **8 of last 7 days**.
+Avg score: 99.5
+Dates: 2026-12-03, 2026-12-03, 2026-12-04, 2026-12-04, 2026-12-05, 2026-12-05, 2026-12-08, 2026-12-08
 
 ## Recent Performance (last 30d)
 Profit Factor: **0.0** 🔴  |  n=8 picks
