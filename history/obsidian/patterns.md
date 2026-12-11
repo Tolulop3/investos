@@ -8,17 +8,17 @@ tags: [investos, patterns, weekly]
 ## Regime Drift
 - ⚠️ Breadth declining -1.8%/day — watch for regime shift if sustained
 - Breadth (200MA): 57.1%  (-1.84%/day)
-- Sharpe: -0.166  (+0.017/day)
+- Sharpe: -0.185  (+0.014/day)
 
 ## Ticker Streaks (appeared 3+ days in picks)
 - **BAM.TO** — 8d streak, avg score 99.5
-- **SU.TO** — 7d streak, avg score 87.3
+- **SU.TO** — 7d streak, avg score 83.0
 - **PEY.TO** — 7d streak, avg score 86.0
-- **CNQ.TO** — 5d streak, avg score 78.8
+- **CNQ.TO** — 5d streak, avg score 77.2
 - **PPL.TO** — 5d streak, avg score 100.0
+- **AQN.TO** — 4d streak, avg score 95.7
 - **NA.TO** — 4d streak, avg score 84.2
 - **CVX** — 3d streak, avg score 79.4
-- **AQN.TO** — 3d streak, avg score 99.3
 
 ## Score Velocity (rising/falling fast)
 - 📉 **MS** -19.8 pts/day  (100.0 → 60.5)
@@ -28,24 +28,24 @@ tags: [investos, patterns, weekly]
 - 📉 **GE** -16.6 pts/day  (94.1 → 60.8)
 - 📉 **GS** -15.0 pts/day  (92.0 → 62.0)
 - 📉 **UNP** -15.0 pts/day  (76.9 → 46.9)
-- 📈 **RTX** +13.1 pts/day  (50.0 → 76.1)
+- 📈 **AQN.TO** +13.7 pts/day  (67.9 → 95.3)
 
 ## ⚠️ Sector Concentration Risk
-- **UNKNOWN**: 88.2% of recent picks (15 picks) — HIGH_CONCENTRATION
+- **UNKNOWN**: 89.5% of recent picks (17 picks) — HIGH_CONCENTRATION
 
 ## Signal Watchlist (top 10)
 | Ticker | Action | Streak | Velocity | PF |
 |--------|--------|--------|----------|----|
+| AQN.TO | 🟢 CONSIDER | 4d | +13.7 | 8.44 |
 | PPL.TO | 🔴 AVOID | 5d | -11.5 | 0.28 |
-| AQN.TO | 🟢 CONSIDER | 3d | +12.2 | 8.44 |
 | MS | 🟡 WATCH | 0d | -19.8 | — |
 | BTSG | 🟡 WATCH | 0d | +19.6 | — |
 | NMIH | 🟡 WATCH | 0d | -17.5 | — |
 | BKNG | 🟡 WATCH | 0d | +17.1 | — |
 | GE | 🟡 WATCH | 0d | -16.6 | — |
 | BAM.TO | 🟡 WATCH | 8d | — | — |
-| CNQ.TO | 🟢 CONSIDER | 5d | +5.0 | — |
 | UNP | 🟡 WATCH | 0d | -15.0 | — |
+| GS | 🟡 WATCH | 0d | -15.0 | — |
 
 ## 📉 Alpha Half-Life Monitor (90–100 tier, monthly WR)
 - Status: **🚨 ALERT** (flag if 2 consecutive months < 45.0%)

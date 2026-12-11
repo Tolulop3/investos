@@ -2,8 +2,8 @@
 ticker: CNQ.TO
 updated: 2026-12-11
 streak_days: 5
-score_now: 78.8
-velocity: 5.05
+score_now: 77.2
+velocity: 0
 pf_30d: 0.0
 picks_30d: 5
 tags: [investos, ticker, pattern]
@@ -13,12 +13,8 @@ tags: [investos, ticker, pattern]
 
 ## Streak
 Appeared in picks **5 of last 7 days**.
-Avg score: 78.8
+Avg score: 77.2
 Dates: 2026-12-03, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-11
-
-## Score Velocity
-📈 **RISING** at +5.0 pts/day
-Score: 81.9 → 92.0 (Δ +10.1 over 3 days)
 
 ## Recent Performance (last 30d)
 Profit Factor: **0.0** 🔴  |  n=5 picks

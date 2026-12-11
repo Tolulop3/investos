@@ -2,7 +2,7 @@
 ticker: SU.TO
 updated: 2026-12-11
 streak_days: 7
-score_now: 87.3
+score_now: 83.0
 velocity: 0
 pf_30d: None
 picks_30d: 6
@@ -13,7 +13,7 @@ tags: [investos, ticker, pattern]
 
 ## Streak
 Appeared in picks **7 of last 7 days**.
-Avg score: 87.3
+Avg score: 83.0
 Dates: 2026-12-03, 2026-12-04, 2026-12-05, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-11
 
 ---
