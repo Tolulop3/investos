@@ -298,6 +298,39 @@ def _parse_next_earnings(cal):
         return "N/A"
 
 
+def _earnings_date_status(cal, next_earnings):
+    """
+    Certainty of the logged earnings date at fetch time.
+
+    Yahoo's underlying calendarEvents payload carries
+    isEarningsDateEstimate, but yfinance's Ticker.calendar dict does not
+    expose it (keys are Earnings Date/Average/High/Low, Revenue ...,
+    Dividend/Ex-Dividend Date). With no confirmation signal available,
+    a Yahoo-sourced date must never log as "confirmed": it logs as
+    "estimated" until corroborated (company announcement, or the EDGAR
+    8-K Item 2.02 actual landing on/near the logged date, reconciled at
+    grading time). A two-date list is the historical range shape and is
+    estimated by construction. If a future yfinance surfaces the Yahoo
+    flag in the calendar dict, honour it. No date -> None, never a
+    guessed status.
+    """
+    try:
+        if not next_earnings or next_earnings == "N/A":
+            return None
+        if isinstance(cal, dict):
+            ev = cal.get("Earnings Date")
+            if isinstance(ev, (list, tuple)) and len(ev) > 1:
+                return "estimated"
+            for key in ("isEarningsDateEstimate",
+                        "Is Earnings Date Estimate",
+                        "Earnings Date Estimate"):
+                if key in cal:
+                    return "estimated" if cal[key] else "confirmed"
+        return "estimated"
+    except Exception:
+        return "estimated" if next_earnings and next_earnings != "N/A" else None
+
+
 def fetch_ticker_full(ticker, retries=2):
     """
     Pull everything needed to score a stock.
@@ -406,8 +439,12 @@ def fetch_ticker_full(ticker, retries=2):
             # Phase 0.1: see _parse_next_earnings — t.calendar is a dict
             # in current yfinance, not a DataFrame.
             next_earnings = "N/A"
+            earnings_date_status = None
             try:
-                next_earnings = _parse_next_earnings(t.calendar)
+                _cal = t.calendar
+                next_earnings = _parse_next_earnings(_cal)
+                earnings_date_status = _earnings_date_status(
+                    _cal, next_earnings)
             except Exception:
                 pass
 
@@ -474,6 +511,7 @@ def fetch_ticker_full(ticker, retries=2):
                 "sector":           info.get("sector", "") or info.get("industryKey", "") or "",
                 "industry":         info.get("industry", "") or "",
                 "next_earnings":    next_earnings,
+                "earnings_date_status": earnings_date_status,
                 "short_pct_float":      round((info.get("shortPercentOfFloat") or 0) * 100, 1),
                 "vol_accum_score":      vol_accum_score,
                 "earnings_surprise_pct": earnings_surprise_pct,
@@ -1042,6 +1080,7 @@ def classify_pick(data, score, account_type):
         "est_premium_pct":  est_premium_pct,
         "short_interest":   data.get("short_pct_float", 0),
         "next_earnings":    data.get("next_earnings", "N/A"),
+        "earnings_date_status": data.get("earnings_date_status"),
     }
 
 

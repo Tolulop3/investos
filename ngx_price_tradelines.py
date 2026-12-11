@@ -47,7 +47,7 @@ import re
 import json
 import time
 import urllib.request
-from datetime import datetime
+from datetime import datetime, date
 from html.parser import HTMLParser
 
 WP_API = "https://tradelines.com.ng/wp-json/wp/v2/stock_price"
@@ -169,6 +169,34 @@ def parse_title_date(title):
                                int(m.group(1)))
 
 
+def resolve_session_date(title, published_iso):
+    """
+    Trading-session date for a price-list post, guarded against title
+    typos. The Dec 3, 2026 post is titled "Thursday, 3rd November,
+    2026" — parsing the title alone loses the Dec 3 session, collides
+    with Nov 3, shifts MA-window offsets by one session, and leaves
+    Dec 3 closes out of appended histories. Guard (same rule as the
+    Sabi fallback scripts): if the parsed session sits more than 10
+    days before the post's publication date, the session is the
+    publication date. Normal titles (published same/next day, or after
+    a weekend/holiday gap) are unaffected. Unparseable title falls
+    back to the publication date, as before.
+    """
+    published = (published_iso or "")[:10] or None
+    parsed = parse_title_date(title)
+    if not parsed:
+        return published
+    if published:
+        try:
+            gap = (date.fromisoformat(published)
+                   - date.fromisoformat(parsed)).days
+        except ValueError:
+            return parsed
+        if gap > 10:
+            return published
+    return parsed
+
+
 def parse_price_table(html):
     """
     Post page HTML → {SYM: row} for the daily price table, or {}.
@@ -228,9 +256,12 @@ def latest_post(verbose=False):
             return None, None
         post = posts[0]
         url = post.get("link")
-        date = parse_title_date((post.get("title") or {}).get("rendered", ""))
-        if not date:   # title format drifted — publication date is close
-            date = (post.get("date") or "")[:10] or None
+        # Title date, guarded: a title typo (Dec 3, 2026 post titled
+        # "3rd November") must not move the session — see
+        # resolve_session_date. Publication date is the fallback.
+        date = resolve_session_date(
+            (post.get("title") or {}).get("rendered", ""),
+            post.get("date") or "")
         return url, date
     except Exception as e:
         if verbose:

@@ -457,6 +457,22 @@ def _earnings_context(raw, signal_date_str):
         return None, None
 
 
+def _earnings_date_status(raw_status, ne_iso):
+    """
+    Earnings-date certainty at log time: "estimated" | "confirmed" |
+    None. None whenever there is no logged date — never a guessed
+    status. "confirmed" is written only when upstream explicitly
+    supplies it (evidence-backed); any other/absent upstream value
+    with a date present logs as "estimated", because the current
+    source (Yahoo via yfinance) exposes no confirmation signal.
+    (Same helper as signal_ledger._earnings_date_status.)
+    """
+    if not ne_iso:
+        return None
+    s = str(raw_status).strip().lower() if raw_status else ""
+    return s if s in ("confirmed", "estimated") else "estimated"
+
+
 def _pattern_layer_flag(pick):
     """
     Phase 0 / R13 logging: did the intelligence (pattern) layer touch this
@@ -541,6 +557,8 @@ def log_picks(picks, run_time=None, regime=None, unified_regime=None,
         # Phase 0 / R13: earnings context + pattern-layer flag at signal
         # time (logging-only; computed defensively, never raises).
         _ne_iso, _ne_days = _earnings_context(d.get("next_earnings"), date_str)
+        _ne_status = _earnings_date_status(
+            d.get("earnings_date_status"), _ne_iso)
         _pattern_layer = _pattern_layer_flag(pick)
 
         # ── ML feature snapshot — captured at signal time ─────────────────
@@ -618,6 +636,7 @@ def log_picks(picks, run_time=None, regime=None, unified_regime=None,
             # signal date; both None when the screener had no date ("N/A").
             "next_earnings":    _ne_iso,
             "days_to_earnings": _ne_days,
+            "earnings_date_status": _ne_status,
 
             # ── Pattern-layer attribution at signal time (Phase 0 / R13) ─
             # boost / penalty / boost+penalty / no_touch / None (not
