@@ -14,9 +14,8 @@ tags: [investos, patterns, weekly]
 - **BAM.TO** — 8d streak, avg score 99.5
 - **SU.TO** — 7d streak, avg score 83.0
 - **PEY.TO** — 7d streak, avg score 86.0
-- **CNQ.TO** — 5d streak, avg score 77.2
+- **CNQ.TO** — 5d streak, avg score 76.6
 - **PPL.TO** — 5d streak, avg score 100.0
-- **AQN.TO** — 4d streak, avg score 95.7
 - **NA.TO** — 4d streak, avg score 84.2
 - **CVX** — 3d streak, avg score 79.4
 
@@ -28,15 +27,14 @@ tags: [investos, patterns, weekly]
 - 📉 **GE** -16.6 pts/day  (94.1 → 60.8)
 - 📉 **GS** -15.0 pts/day  (92.0 → 62.0)
 - 📉 **UNP** -15.0 pts/day  (76.9 → 46.9)
-- 📈 **AQN.TO** +13.7 pts/day  (67.9 → 95.3)
+- 📈 **RTX** +13.1 pts/day  (50.0 → 76.1)
 
 ## ⚠️ Sector Concentration Risk
-- **UNKNOWN**: 89.5% of recent picks (17 picks) — HIGH_CONCENTRATION
+- **UNKNOWN**: 94.1% of recent picks (16 picks) — HIGH_CONCENTRATION
 
 ## Signal Watchlist (top 10)
 | Ticker | Action | Streak | Velocity | PF |
 |--------|--------|--------|----------|----|
-| AQN.TO | 🟢 CONSIDER | 4d | +13.7 | 8.44 |
 | PPL.TO | 🔴 AVOID | 5d | -11.5 | 0.28 |
 | MS | 🟡 WATCH | 0d | -19.8 | — |
 | BTSG | 🟡 WATCH | 0d | +19.6 | — |
@@ -46,6 +44,7 @@ tags: [investos, patterns, weekly]
 | BAM.TO | 🟡 WATCH | 8d | — | — |
 | UNP | 🟡 WATCH | 0d | -15.0 | — |
 | GS | 🟡 WATCH | 0d | -15.0 | — |
+| SU.TO | 🟡 WATCH | 7d | — | — |
 
 ## 📉 Alpha Half-Life Monitor (90–100 tier, monthly WR)
 - Status: **🚨 ALERT** (flag if 2 consecutive months < 45.0%)
