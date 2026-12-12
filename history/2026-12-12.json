@@ -11,14 +11,14 @@
     "full_exposure_pct": 100.0
   },
   "sharpe": {
-    "sharpe": -0.185,
-    "avg_ret_pct": -0.11,
+    "sharpe": -0.252,
+    "avg_ret_pct": -0.15,
     "std_ret_pct": 4.18,
-    "picks_used": 858,
+    "picks_used": 866,
     "date_from": "2026-09-14",
-    "date_to": "2026-12-11",
+    "date_to": "2026-12-12",
     "source": "resolved_returns",
-    "note": "Sharpe from 858 resolved picks (2026-09-14 \u2192 2026-12-11) \u00b7 90d window \u00b7 weekly horizon \u00b7 capped at 4.0"
+    "note": "Sharpe from 866 resolved picks (2026-09-14 \u2192 2026-12-12) \u00b7 90d window \u00b7 weekly horizon \u00b7 capped at 4.0"
   },
   "win_rate_30d": 34.9,
   "win_rate_overall": null,
@@ -32,59 +32,59 @@
     "note": "Moderate breadth \u2014 majority above 200MA",
     "momentum_breadth": "CONTRACTING",
     "sector_breadth": {
-      "Communication Services": {
-        "pct_above_50": 83,
-        "pct_above_200": 50,
-        "count": 6
-      },
-      "ETF": {
-        "pct_above_50": 11,
-        "pct_above_200": 30,
-        "count": 47
+      "Technology": {
+        "pct_above_50": 39,
+        "pct_above_200": 74,
+        "count": 31
       },
       "Financial Services": {
         "pct_above_50": 26,
         "pct_above_200": 44,
         "count": 34
       },
-      "Consumer Cyclical": {
-        "pct_above_50": 50,
-        "pct_above_200": 61,
-        "count": 18
+      "ETF": {
+        "pct_above_50": 11,
+        "pct_above_200": 30,
+        "count": 47
       },
       "Healthcare": {
         "pct_above_50": 52,
         "pct_above_200": 85,
         "count": 27
       },
+      "Real Estate": {
+        "pct_above_50": 60,
+        "pct_above_200": 20,
+        "count": 10
+      },
+      "Consumer Cyclical": {
+        "pct_above_50": 50,
+        "pct_above_200": 61,
+        "count": 18
+      },
+      "Consumer Defensive": {
+        "pct_above_50": 69,
+        "pct_above_200": 85,
+        "count": 13
+      },
+      "Communication Services": {
+        "pct_above_50": 83,
+        "pct_above_200": 50,
+        "count": 6
+      },
       "Utilities": {
         "pct_above_50": 60,
         "pct_above_200": 70,
         "count": 10
-      },
-      "Industrials": {
-        "pct_above_50": 77,
-        "pct_above_200": 77,
-        "count": 13
       },
       "Basic Materials": {
         "pct_above_50": 12,
         "pct_above_200": 12,
         "count": 8
       },
-      "Technology": {
-        "pct_above_50": 39,
-        "pct_above_200": 74,
-        "count": 31
-      },
-      "Real Estate": {
-        "pct_above_50": 60,
-        "pct_above_200": 20,
-        "count": 10
-      },
-      "Consumer Defensive": {
-        "pct_above_50": 69,
-        "pct_above_200": 85,
+      "Industrials": {
+        "pct_above_50": 77,
+        "pct_above_200": 77,
         "count": 13
       },
       "Energy": {
@@ -95,12 +95,22 @@
     }
   },
   "sector_sentiment": {
-    "OIL": {
-      "bullish_score": 300,
-      "bearish_score": 0,
-      "net_score": 300,
+    "DEFENSE": {
+      "bullish_score": 450.0,
+      "bearish_score": 130.0,
+      "net_score": 320.0,
       "sentiment": "BULLISH",
       "signals": [
+        {
+          "name": "russia_ukraine",
+          "direction": "bullish",
+          "confidence": 100
+        },
+        {
+          "name": "peace_deal",
+          "direction": "bearish",
+          "confidence": 87
+        },
         {
           "name": "middle_east_tension",
           "direction": "bullish",
@@ -110,6 +120,223 @@
           "name": "war_escalation",
           "direction": "bullish",
           "confidence": 50
+        }
+      ]
+    },
+    "EUROPEAN_ENERGY": {
+      "bullish_score": 150.0,
+      "bearish_score": 0,
+      "net_score": 150.0,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "russia_ukraine",
+          "direction": "bullish",
+          "confidence": 100
+        }
+      ]
+    },
+    "GOLD": {
+      "bullish_score": 450.0,
+      "bearish_score": 130.0,
+      "net_score": 320.0,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "russia_ukraine",
+          "direction": "bullish",
+          "confidence": 100
+        },
+        {
+          "name": "peace_deal",
+          "direction": "bearish",
+          "confidence": 87
+        },
+        {
+          "name": "middle_east_tension",
+          "direction": "bullish",
+          "confidence": 100
+        },
+        {
+          "name": "war_escalation",
+          "direction": "bullish",
+          "confidence": 50
+        }
+      ]
+    },
+    "AGRICULTURE": {
+      "bullish_score": 150.0,
+      "bearish_score": 0,
+      "net_score": 150.0,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "russia_ukraine",
+          "direction": "bullish",
+          "confidence": 100
+        }
+      ]
+    },
+    "EUROPEAN_STOCKS": {
+      "bullish_score": 0,
+      "bearish_score": 150.0,
+      "net_score": -150.0,
+      "sentiment": "BEARISH",
+      "signals": [
+        {
+          "name": "russia_ukraine",
+          "direction": "bearish",
+          "confidence": 100
+        }
+      ]
+    },
+    "NATURAL_GAS": {
+      "bullish_score": 0,
+      "bearish_score": 150.0,
+      "net_score": -150.0,
+      "sentiment": "BEARISH",
+      "signals": [
+        {
+          "name": "russia_ukraine",
+          "direction": "bearish",
+          "confidence": 100
+        }
+      ]
+    },
+    "TRAVEL": {
+      "bullish_score": 130.0,
+      "bearish_score": 300,
+      "net_score": -170.0,
+      "sentiment": "BEARISH",
+      "signals": [
+        {
+          "name": "peace_deal",
+          "direction": "bullish",
+          "confidence": 87
+        },
+        {
+          "name": "health_outbreak",
+          "direction": "bearish",
+          "confidence": 100
+        },
+        {
+          "name": "war_escalation",
+          "direction": "bearish",
+          "confidence": 50
+        }
+      ]
+    },
+    "CONSUMER": {
+      "bullish_score": 206.0,
+      "bearish_score": 0,
+      "net_score": 206.0,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "peace_deal",
+          "direction": "bullish",
+          "confidence": 87
+        },
+        {
+          "name": "oil_price_drop",
+          "direction": "bullish",
+          "confidence": 50
+        }
+      ]
+    },
+    "EMERGING_MARKETS": {
+      "bullish_score": 130.0,
+      "bearish_score": 100,
+      "net_score": 30.0,
+      "sentiment": "NEUTRAL",
+      "signals": [
+        {
+          "name": "peace_deal",
+          "direction": "bullish",
+          "confidence": 87
+        },
+        {
+          "name": "war_escalation",
+          "direction": "bearish",
+          "confidence": 50
+        }
+      ]
+    },
+    "INDUSTRIALS": {
+      "bullish_score": 130.0,
+      "bearish_score": 0,
+      "net_score": 130.0,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "peace_deal",
+          "direction": "bullish",
+          "confidence": 87
+        }
+      ]
+    },
+    "US_FINANCIALS": {
+      "bullish_score": 111.0,
+      "bearish_score": 0,
+      "net_score": 111.0,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "trump_deregulation_positive",
+          "direction": "bullish",
+          "confidence": 74
+        }
+      ]
+    },
+    "US_ENERGY": {
+      "bullish_score": 111.0,
+      "bearish_score": 0,
+      "net_score": 111.0,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "trump_deregulation_positive",
+          "direction": "bullish",
+          "confidence": 74
+        }
+      ]
+    },
+    "US_INDUSTRIALS": {
+      "bullish_score": 111.0,
+      "bearish_score": 0,
+      "net_score": 111.0,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "trump_deregulation_positive",
+          "direction": "bullish",
+          "confidence": 74
+        }
+      ]
+    },
+    "TSX_EXPORTERS": {
+      "bullish_score": 0,
+      "bearish_score": 200,
+      "net_score": -200,
+      "sentiment": "BEARISH",
+      "signals": [
+        {
+          "name": "trump_tariff_negative",
+          "direction": "bearish",
+          "confidence": 100
+        }
+      ]
+    },
+    "TRADE_SENSITIVE_US": {
+      "bullish_score": 0,
+      "bearish_score": 200,
+      "net_score": -200,
+      "sentiment": "BEARISH",
+      "signals": [
+        {
+          "name": "trump_tariff_negative",
+          "direction": "bearish",
+          "confidence": 100
         }
       ]
     },
@@ -120,13 +347,13 @@
       "sentiment": "BEARISH",
       "signals": [
         {
-          "name": "middle_east_tension",
-          "direction": "bullish",
+          "name": "trump_tariff_negative",
+          "direction": "bearish",
           "confidence": 100
         },
         {
-          "name": "trump_tariff_negative",
-          "direction": "bearish",
+          "name": "middle_east_tension",
+          "direction": "bullish",
           "confidence": 100
         },
         {
@@ -136,54 +363,42 @@
         }
       ]
     },
-    "DEFENSE": {
-      "bullish_score": 448.0,
-      "bearish_score": 111.0,
-      "net_score": 338.0,
-      "sentiment": "BULLISH",
+    "CANADIAN_MATERIALS": {
+      "bullish_score": 0,
+      "bearish_score": 200,
+      "net_score": -200,
+      "sentiment": "BEARISH",
       "signals": [
         {
-          "name": "middle_east_tension",
-          "direction": "bullish",
-          "confidence": 100
-        },
-        {
-          "name": "russia_ukraine",
-          "direction": "bullish",
-          "confidence": 99
-        },
-        {
-          "name": "peace_deal",
+          "name": "trump_tariff_negative",
           "direction": "bearish",
-          "confidence": 74
-        },
-        {
-          "name": "war_escalation",
-          "direction": "bullish",
-          "confidence": 50
+          "confidence": 100
         }
       ]
     },
-    "GOLD": {
-      "bullish_score": 448.0,
-      "bearish_score": 111.0,
-      "net_score": 338.0,
+    "AUTOS": {
+      "bullish_score": 0,
+      "bearish_score": 200,
+      "net_score": -200,
+      "sentiment": "BEARISH",
+      "signals": [
+        {
+          "name": "trump_tariff_negative",
+          "direction": "bearish",
+          "confidence": 100
+        }
+      ]
+    },
+    "OIL": {
+      "bullish_score": 300,
+      "bearish_score": 0,
+      "net_score": 300,
       "sentiment": "BULLISH",
       "signals": [
         {
           "name": "middle_east_tension",
           "direction": "bullish",
           "confidence": 100
-        },
-        {
-          "name": "russia_ukraine",
-          "direction": "bullish",
-          "confidence": 99
-        },
-        {
-          "name": "peace_deal",
-          "direction": "bearish",
-          "confidence": 74
         },
         {
           "name": "war_escalation",
@@ -223,182 +438,6 @@
       "signals": [
         {
           "name": "middle_east_tension",
-          "direction": "bearish",
-          "confidence": 100
-        }
-      ]
-    },
-    "EUROPEAN_ENERGY": {
-      "bullish_score": 148.0,
-      "bearish_score": 0,
-      "net_score": 148.0,
-      "sentiment": "BULLISH",
-      "signals": [
-        {
-          "name": "russia_ukraine",
-          "direction": "bullish",
-          "confidence": 99
-        }
-      ]
-    },
-    "AGRICULTURE": {
-      "bullish_score": 148.0,
-      "bearish_score": 0,
-      "net_score": 148.0,
-      "sentiment": "BULLISH",
-      "signals": [
-        {
-          "name": "russia_ukraine",
-          "direction": "bullish",
-          "confidence": 99
-        }
-      ]
-    },
-    "EUROPEAN_STOCKS": {
-      "bullish_score": 0,
-      "bearish_score": 148.0,
-      "net_score": -148.0,
-      "sentiment": "BEARISH",
-      "signals": [
-        {
-          "name": "russia_ukraine",
-          "direction": "bearish",
-          "confidence": 99
-        }
-      ]
-    },
-    "NATURAL_GAS": {
-      "bullish_score": 0,
-      "bearish_score": 148.0,
-      "net_score": -148.0,
-      "sentiment": "BEARISH",
-      "signals": [
-        {
-          "name": "russia_ukraine",
-          "direction": "bearish",
-          "confidence": 99
-        }
-      ]
-    },
-    "TRAVEL": {
-      "bullish_score": 111.0,
-      "bearish_score": 300,
-      "net_score": -189.0,
-      "sentiment": "BEARISH",
-      "signals": [
-        {
-          "name": "peace_deal",
-          "direction": "bullish",
-          "confidence": 74
-        },
-        {
-          "name": "health_outbreak",
-          "direction": "bearish",
-          "confidence": 100
-        },
-        {
-          "name": "war_escalation",
-          "direction": "bearish",
-          "confidence": 50
-        }
-      ]
-    },
-    "CONSUMER": {
-      "bullish_score": 186.0,
-      "bearish_score": 0,
-      "net_score": 186.0,
-      "sentiment": "BULLISH",
-      "signals": [
-        {
-          "name": "peace_deal",
-          "direction": "bullish",
-          "confidence": 74
-        },
-        {
-          "name": "oil_price_drop",
-          "direction": "bullish",
-          "confidence": 50
-        }
-      ]
-    },
-    "EMERGING_MARKETS": {
-      "bullish_score": 111.0,
-      "bearish_score": 100,
-      "net_score": 11.0,
-      "sentiment": "NEUTRAL",
-      "signals": [
-        {
-          "name": "peace_deal",
-          "direction": "bullish",
-          "confidence": 74
-        },
-        {
-          "name": "war_escalation",
-          "direction": "bearish",
-          "confidence": 50
-        }
-      ]
-    },
-    "INDUSTRIALS": {
-      "bullish_score": 111.0,
-      "bearish_score": 0,
-      "net_score": 111.0,
-      "sentiment": "BULLISH",
-      "signals": [
-        {
-          "name": "peace_deal",
-          "direction": "bullish",
-          "confidence": 74
-        }
-      ]
-    },
-    "TSX_EXPORTERS": {
-      "bullish_score": 0,
-      "bearish_score": 200,
-      "net_score": -200,
-      "sentiment": "BEARISH",
-      "signals": [
-        {
-          "name": "trump_tariff_negative",
-          "direction": "bearish",
-          "confidence": 100
-        }
-      ]
-    },
-    "TRADE_SENSITIVE_US": {
-      "bullish_score": 0,
-      "bearish_score": 200,
-      "net_score": -200,
-      "sentiment": "BEARISH",
-      "signals": [
-        {
-          "name": "trump_tariff_negative",
-          "direction": "bearish",
-          "confidence": 100
-        }
-      ]
-    },
-    "CANADIAN_MATERIALS": {
-      "bullish_score": 0,
-      "bearish_score": 200,
-      "net_score": -200,
-      "sentiment": "BEARISH",
-      "signals": [
-        {
-          "name": "trump_tariff_negative",
-          "direction": "bearish",
-          "confidence": 100
-        }
-      ]
-    },
-    "AUTOS": {
-      "bullish_score": 0,
-      "bearish_score": 200,
-      "net_score": -200,
-      "sentiment": "BEARISH",
-      "signals": [
-        {
-          "name": "trump_tariff_negative",
           "direction": "bearish",
           "confidence": 100
         }
@@ -578,7 +617,7 @@
     "pct": 1.0,
     "label": "RISK_ON",
     "reason": "M:+1.0 N:-1.0 \u2192 +0.30 (health/Sharpe H:-0.5 is sizing-only, not regime-weighted) \u00b7 label held at RISK_ON (raw NEUTRAL, NEUTRAL pending (2/3 days) -- holding RISK_ON)",
-    "sharpe": -0.18,
+    "sharpe": -0.25,
     "unified_score": 0.3,
     "unified_regime": "RISK_ON",
     "confidence": 0.21,
@@ -602,180 +641,7 @@
     "unified_regime_label": "RISK_ON",
     "high_risk_count": 3
   },
-  "conviction_picks": [
-    {
-      "ticker": "AQN.TO",
-      "score": 97.7,
-      "data": {
-        "ticker": "AQN.TO",
-        "price": 8.23,
-        "price_date": "2026-12-11",
-        "day_chg_pct": -0.12,
-        "perf_30d": 4.18,
-        "perf_90d": 13.44,
-        "w52_high": 9.69,
-        "w52_low": 6.96,
-        "drawdown_high": -15.07,
-        "recovery_pct": 18.25,
-        "avg_volume": 3159013,
-        "volatility": 1.65,
-        "rsi_approx": 59.2,
-        "div_yield": 4.4,
-        "div_rate": 0.36,
-        "ex_div_date": "Dec 31, 2026",
-        "days_to_ex_div": 18,
-        "pe_ratio": 25.7,
-        "peg_ratio": 0.11,
-        "profit_margin": 6.5,
-        "rev_growth": 10.3,
-        "earn_growth": 53.9,
-        "debt_equity": 130.7,
-        "roe": 2.2,
-        "current_ratio": 0.95,
-        "target_price": 9.18,
-        "upside_target": 11.5,
-        "analyst_rec": "hold",
-        "sector": "Utilities",
-        "industry": "Utilities - Diversified",
-        "next_earnings": "Mar 05, 2027",
-        "earnings_date_status": "estimated",
-        "short_pct_float": 0,
-        "vol_accum_score": 0,
-        "earnings_surprise_pct": 11.9,
-        "status": "ok",
-        "closes_30d": [
-          7.85,
-          7.74,
-          7.87,
-          7.88,
-          7.8,
-          7.98,
-          7.97,
-          7.93,
-          7.9,
-          8.0,
-          8.15,
-          8.04,
-          8.01,
-          7.99,
-          8.01,
-          8.1,
-          8.24,
-          8.19,
-          8.22,
-          8.19,
-          8.2,
-          8.3,
-          8.26,
-          8.32,
-          8.36,
-          8.34,
-          8.22,
-          8.26,
-          8.24,
-          8.23
-        ],
-        "pct_from_20d_high": -1.56,
-        "above_ma50": true,
-        "above_ma200": true,
-        "momentum_12m_real": -0.0249
-      },
-      "pillars": {
-        "momentum": 3.5,
-        "dividend_income": 15,
-        "growth": 11.2,
-        "value": 16,
-        "safety": 15,
-        "volume_liquidity": 8.0
-      },
-      "reasons": [
-        "\ud83d\udcc8 Good 90d: +13.44%",
-        "\ud83d\udcc9 Pullback entry: -1.6% from 20d high (trend intact)",
-        "\ud83d\udcb0 Strong yield: 4.4%",
-        "\ud83d\udcc5 Ex-div in 18 days \u2014 collect soon!",
-        "\ud83d\udcca Earnings growth: +53.9%",
-        "\ud83d\udc8e PEG < 1: 0.11 (undervalued vs growth)",
-        "\ud83d\udcca Good liquidity",
-        "\ud83d\udcc8 Earnings beat: +11.9% vs est. (earnings_beat)",
-        "\ud83d\udcaa RS Rating: 79 \u2014 \u2705 STRONG"
-      ],
-      "flags": [],
-      "pick": {
-        "category": "INCOME + GROWTH",
-        "venue": "STOCK_ACCOUNT",
-        "tag": "[TFSA]",
-        "hold_days": 365,
-        "risk_label": "MODERATE",
-        "amount": 300,
-        "action": "Suggested: $300 | Hold 365 days for income cycle | Buy before Dec 31, 2026 to capture $0.36/share dividend | \u23f3 22d old (earnings t\u00bd=30d) \u22129pts",
-        "exit_note": "Monthly review. Reassess if fundamentals deteriorate or div cut.",
-        "exp_low": 3.1,
-        "exp_high": 20.8,
-        "exp_prob": 72,
-        "options_eligible": true,
-        "suggested_play": "covered_call",
-        "est_premium_pct": 0.4,
-        "short_interest": 0,
-        "next_earnings": "Mar 05, 2027",
-        "earnings_date_status": "estimated"
-      },
-      "sector": "UTILITIES",
-      "sector_canonical": "UTILITIES",
-      "ml_prob": 0.586,
-      "ml_prob_raw": 0.585555,
-      "ml_prob_xgb": 0.585555,
-      "ml_prob_source": "rules_based",
-      "scored_by_model_trained_at": null,
-      "ml_signal": "\u2705 BUY",
-      "evidence": {
-        "count": 1056,
-        "regime_count": 940,
-        "win_rate": 48.7,
-        "regime_win_rate": 50.1,
-        "avg_return": -0.06,
-        "regime_avg_return": 0.04,
-        "median_return": 0.42,
-        "max_drawdown": -35.96,
-        "regime_match_pct": 89.0,
-        "expected_alpha": -6.11,
-        "confidence": "HIGH",
-        "score_band": "78-94",
-        "evidence_text": "1056 similar setups (940 in same regime) | WR: 50.1% | Avg: +0.0% | Expected alpha: -6.1% vs SPX",
-        "rule_note": null
-      },
-      "rs_rating": 79,
-      "rs_signal": "\u2705 STRONG",
-      "rs_adj": 5,
-      "score_velocity": 0.17857142857142858,
-      "velocity_boost": 0,
-      "decay_penalty": 9,
-      "decay_half_life": 30,
-      "signal_age_note": "\u23f3 22d old (earnings t\u00bd=30d) \u22129pts",
-      "stale_label": "STALE",
-      "conviction_signals": [
-        "\ud83d\udcc8 Score Trending Up",
-        "\ud83d\udcaa RS 79",
-        "\ud83e\udd16 ML Score 59%"
-      ],
-      "conviction_boost": 16,
-      "conviction_count": 3,
-      "expected_value": -0.203,
-      "size_guardrail": {
-        "ticker": "AQN.TO",
-        "category": "INCOME + GROWTH",
-        "bucket": "Dividend core. Pays you 5-7%/yr regardless of model quality.",
-        "bucket_pool": 0.0,
-        "max_raw": 0.0,
-        "regime_adj": 1.0,
-        "accuracy_adj": 0.65,
-        "recommended": 0.0,
-        "if_zero_pct": 0,
-        "regime": "BULL",
-        "survival_note": "If this goes to zero \u2192 you lose 0% of account. \u2705 Acceptable",
-        "balance_basis": "Account balance not configured \u2014 no dollar size claimed"
-      }
-    }
-  ],
+  "conviction_picks": [],
   "top_picks": [
     {
       "ticker": "META",
