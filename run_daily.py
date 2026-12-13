@@ -493,7 +493,7 @@ def build_calendar(screener_results, news_analysis):
 
     if "trump_tariff_canada_specific" in active_sig:
         calendar.append({"date":"Today","title":"🚨 Canada Tariff Alert",
-                         "desc":"Trump tariff news — FHSA defensive positioning recommended",
+                         "desc":"Trump tariff news detected",
                          "urgency":"urgent","ticker":"MACRO","action":"REVIEW"})
     if "boc_rate_cut" in active_sig or "boc_rate_hike" in active_sig:
         calendar.append({"date":"Today","title":"🏦 Bank of Canada Rate Decision",

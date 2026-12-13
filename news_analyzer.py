@@ -221,7 +221,7 @@ SIGNAL_MAP = {
         "macro_effects":    {"USD": "positive", "GROWTH_STOCKS": "negative"},
         "score_adjust":     {"safety_weight": +5, "value_weight": +3, "growth_weight": -4},
         "magnitude":        "HIGH",
-        "note":             "Fed hike = defensive tilt. Value over growth. FHSA more conservative."
+        "note":             "Fed hike signal detected in today's macro news."
     },
     "inflation_hot": {
         "keywords": ["inflation higher", "cpi above", "inflation surges", "prices rising faster",
@@ -281,7 +281,7 @@ SIGNAL_MAP = {
         "macro_effects":    {"BROAD_SENTIMENT": "negative"},
         "score_adjust":     {"safety_weight": +3, "momentum_weight": -2},
         "magnitude":        "MODERATE",
-        "note":             "Earnings misses = defensive tilt, watch FHSA positions"
+        "note":             "Earnings-miss signal detected in today's macro news"
     },
     "oil_price_spike": {
         "keywords": ["oil price spike", "crude surges", "brent rises", "wti higher",
@@ -525,16 +525,16 @@ def build_score_weight_adjustments(detected_signals):
 
     if safety > 8:
         adjustments["regime"] = "RISK_OFF"
-        adjustments["regime_note"] = "Multiple risk signals — defensive positioning recommended"
+        adjustments["regime_note"] = "Multiple risk signals in today's macro news"
     elif safety > 4:
         adjustments["regime"] = "CAUTIOUS"
-        adjustments["regime_note"] = "Elevated uncertainty — slight defensive tilt"
+        adjustments["regime_note"] = "Elevated uncertainty in today's macro news"
     elif growth > 6:
         adjustments["regime"] = "RISK_ON"
-        adjustments["regime_note"] = "Positive macro signals — growth stocks favoured"
+        adjustments["regime_note"] = "Positive macro signals in today's news"
     elif growth > 3:
         adjustments["regime"] = "CONSTRUCTIVE"
-        adjustments["regime_note"] = "Moderately positive environment"
+        adjustments["regime_note"] = "Moderately positive macro signals in today's news"
 
     return adjustments
 

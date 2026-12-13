@@ -636,7 +636,7 @@ if __name__ == "__main__":
         "date": datetime.now().strftime("%B %d, %Y"),
         "macro": {
             "regime": "CAUTIOUS",
-            "regime_note": "Tariff signals detected — slight defensive tilt",
+            "regime_note": "Tariff signals detected in today's macro news",
             "signals_detected": 4,
             "articles_read": 187,
             "active_signals": {
