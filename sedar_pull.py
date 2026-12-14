@@ -217,8 +217,14 @@ def summarise_facts(facts_json, cik):
             "fields": fields}
 
 
+# CIK overrides where the SEC ticker now belongs to another issuer.
+# ABX.TO (Barrick Mining, CIK 756894) traded as GOLD on NYSE; GOLD now
+# resolves to Gold.com, Inc. (CIK 1591588) — verified Dec 14, 2026.
+SEC_CIK_OVERRIDES = {"ABX.TO": 756894}
+
+
 def tier_a_row(ticker, sec_ticker, ticker_map):
-    cik = ticker_map.get(sec_ticker)
+    cik = SEC_CIK_OVERRIDES.get(ticker) or ticker_map.get(sec_ticker)
     if cik is None:
         return {"ticker": ticker, "status": "not_found",
                 "reason": f"SEC ticker {sec_ticker} not in company_tickers.json",
