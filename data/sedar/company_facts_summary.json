@@ -1,14 +1,24 @@
 {
- "fetched_at": "2026-12-14T19:34:36+00:00",
+ "fetched_at": "2026-12-14T21:44:51+00:00",
  "source": "TSX filings pipeline (SEC dual-listed + issuer IR PDFs; SEDAR+ blocked \u2014 see run_summary)",
- "user_agent": "InvestOS research tolulop3@users.noreply.github.com",
+ "user_agent": "Adejuwon Advisory john8ade@gmail.com",
  "count": 58,
  "rows": [
   {
+   "entity_name": "Brookfield Corp Ltd.",
+   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002161815.json",
+   "fields": {
+    "revenue": null,
+    "net_income": null,
+    "eps_diluted": null,
+    "dividend_per_share_declared": null
+   },
    "ticker": "BN.TO",
-   "status": "not_found",
-   "reason": "SEC ticker BN not in company_tickers.json",
-   "fields": null
+   "cik": 2161815,
+   "status": "parse_failed",
+   "route": "sec_dual_listed",
+   "sec_ticker": "BN",
+   "reason": "companyfacts present, no annual fields matched"
   },
   {
    "ticker": "WSP.TO",
@@ -17,22 +27,314 @@
    "fields": null
   },
   {
+   "entity_name": "BROOKFIELD ASSET MANAGEMENT LTD.",
+   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001937926.json",
+   "fields": {
+    "revenue": {
+     "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+     "unit": "USD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 3944000000,
+       "filed": "2026-03-02",
+       "form": "10-K",
+       "accession": "0001628280-26-013098"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 3381000000,
+       "filed": "2026-03-02",
+       "form": "10-K",
+       "accession": "0001628280-26-013098"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 3142000000,
+       "filed": "2026-03-02",
+       "form": "10-K",
+       "accession": "0001628280-26-013098"
+      }
+     ]
+    },
+    "net_income": {
+     "concept": "us-gaap:NetIncomeLoss",
+     "unit": "USD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 2398000000,
+       "filed": "2026-03-02",
+       "form": "10-K",
+       "accession": "0001628280-26-013098"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 2108000000,
+       "filed": "2026-03-02",
+       "form": "10-K",
+       "accession": "0001628280-26-013098"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 2137000000,
+       "filed": "2026-03-02",
+       "form": "10-K",
+       "accession": "0001628280-26-013098"
+      }
+     ]
+    },
+    "eps_diluted": {
+     "concept": "us-gaap:EarningsPerShareDiluted",
+     "unit": "USD/shares",
+     "years": [
+      {
+       "period_end": "2023-12-31",
+       "value": 1.13,
+       "filed": "2024-03-19",
+       "form": "40-F",
+       "accession": "0001937926-24-000004"
+      }
+     ]
+    },
+    "dividend_per_share_declared": {
+     "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
+     "unit": "USD/shares",
+     "years": [
+      {
+       "period_end": "2024-12-31",
+       "value": 1.52,
+       "filed": "2025-03-17",
+       "form": "10-K",
+       "accession": "0001937926-25-000007"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 1.28,
+       "filed": "2025-03-17",
+       "form": "10-K",
+       "accession": "0001937926-25-000007"
+      }
+     ]
+    }
+   },
    "ticker": "BAM.TO",
-   "status": "not_found",
-   "reason": "SEC ticker BAM not in company_tickers.json",
-   "fields": null
+   "cik": 1937926,
+   "status": "ok",
+   "route": "sec_dual_listed",
+   "sec_ticker": "BAM"
   },
   {
+   "entity_name": "FORTIS INC.",
+   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001666175.json",
+   "fields": {
+    "revenue": {
+     "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 11900000000,
+       "filed": "2026-02-12",
+       "form": "40-F",
+       "accession": "0001666175-26-000013"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 11243000000,
+       "filed": "2026-02-12",
+       "form": "40-F",
+       "accession": "0001666175-26-000013"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 11163000000,
+       "filed": "2025-02-14",
+       "form": "40-F",
+       "accession": "0001666175-25-000017"
+      }
+     ]
+    },
+    "net_income": null,
+    "eps_diluted": {
+     "concept": "us-gaap:EarningsPerShareDiluted",
+     "unit": "CAD/shares",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 3.4,
+       "filed": "2026-02-12",
+       "form": "40-F",
+       "accession": "0001666175-26-000013"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 3.24,
+       "filed": "2026-02-12",
+       "form": "40-F",
+       "accession": "0001666175-26-000013"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 3.1,
+       "filed": "2025-02-14",
+       "form": "40-F",
+       "accession": "0001666175-25-000017"
+      }
+     ]
+    },
+    "dividend_per_share_declared": {
+     "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
+     "unit": "CAD/shares",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 2.51,
+       "filed": "2026-02-12",
+       "form": "40-F",
+       "accession": "0001666175-26-000013"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 2.41,
+       "filed": "2026-02-12",
+       "form": "40-F",
+       "accession": "0001666175-26-000013"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 2.31,
+       "filed": "2025-02-14",
+       "form": "40-F",
+       "accession": "0001666175-25-000017"
+      }
+     ]
+    }
+   },
    "ticker": "FTS.TO",
-   "status": "not_found",
-   "reason": "SEC ticker FTS not in company_tickers.json",
-   "fields": null
+   "cik": 1666175,
+   "status": "ok",
+   "route": "sec_dual_listed",
+   "sec_ticker": "FTS"
   },
   {
+   "entity_name": "Algonquin Power & Utilities Corp.",
+   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001174169.json",
+   "fields": {
+    "revenue": {
+     "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+     "unit": "USD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 2433600000,
+       "filed": "2026-03-06",
+       "form": "40-F",
+       "accession": "0001174169-26-000015"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 2319500000,
+       "filed": "2026-03-06",
+       "form": "40-F",
+       "accession": "0001174169-26-000015"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 2403924000,
+       "filed": "2025-03-07",
+       "form": "40-F",
+       "accession": "0001174169-25-000020"
+      }
+     ]
+    },
+    "net_income": {
+     "concept": "us-gaap:NetIncomeLoss",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2017-12-31",
+       "value": 193094000,
+       "filed": "2018-03-08",
+       "form": "40-F",
+       "accession": "0001628280-18-002905"
+      },
+      {
+       "period_end": "2016-12-31",
+       "value": 130924000,
+       "filed": "2018-03-08",
+       "form": "40-F",
+       "accession": "0001628280-18-002905"
+      },
+      {
+       "period_end": "2015-12-31",
+       "value": 117480000,
+       "filed": "2017-03-10",
+       "form": "40-F",
+       "accession": "0001628280-17-002474"
+      }
+     ]
+    },
+    "eps_diluted": {
+     "concept": "us-gaap:EarningsPerShareDiluted",
+     "unit": "CAD/shares",
+     "years": [
+      {
+       "period_end": "2017-12-31",
+       "value": 0.47,
+       "filed": "2018-03-08",
+       "form": "40-F",
+       "accession": "0001628280-18-002905"
+      },
+      {
+       "period_end": "2016-12-31",
+       "value": 0.44,
+       "filed": "2018-03-08",
+       "form": "40-F",
+       "accession": "0001628280-18-002905"
+      },
+      {
+       "period_end": "2015-12-31",
+       "value": 0.42,
+       "filed": "2017-03-10",
+       "form": "40-F",
+       "accession": "0001628280-17-002474"
+      }
+     ]
+    },
+    "dividend_per_share_declared": {
+     "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
+     "unit": "CAD/shares",
+     "years": [
+      {
+       "period_end": "2017-12-31",
+       "value": 0.6084,
+       "filed": "2018-03-08",
+       "form": "40-F",
+       "accession": "0001628280-18-002905"
+      },
+      {
+       "period_end": "2016-12-31",
+       "value": 0.5452,
+       "filed": "2018-03-08",
+       "form": "40-F",
+       "accession": "0001628280-18-002905"
+      },
+      {
+       "period_end": "2015-12-31",
+       "value": 0.4867,
+       "filed": "2017-03-10",
+       "form": "40-F",
+       "accession": "0001628280-17-002474"
+      }
+     ]
+    }
+   },
    "ticker": "AQN.TO",
-   "status": "not_found",
-   "reason": "SEC ticker AQN not in company_tickers.json",
-   "fields": null
+   "cik": 1174169,
+   "status": "ok",
+   "route": "sec_dual_listed",
+   "sec_ticker": "AQN"
   },
   {
    "ticker": "GRT-UN.TO",
@@ -47,10 +349,123 @@
    "fields": null
   },
   {
+   "entity_name": "STANTEC INC.",
+   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001131383.json",
+   "fields": {
+    "revenue": {
+     "concept": "ifrs-full:Revenue",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2019-12-31",
+       "value": 4827300000,
+       "filed": "2020-02-27",
+       "form": "40-F",
+       "accession": "0001193125-20-050359"
+      },
+      {
+       "period_end": "2018-12-31",
+       "value": 4283800000,
+       "filed": "2020-02-27",
+       "form": "40-F",
+       "accession": "0001193125-20-050359"
+      },
+      {
+       "period_end": "2017-12-31",
+       "value": 4028700000,
+       "filed": "2019-03-01",
+       "form": "40-F/A",
+       "accession": "0001193125-19-061188"
+      }
+     ]
+    },
+    "net_income": {
+     "concept": "ifrs-full:ProfitLoss",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 479400000,
+       "filed": "2026-02-25",
+       "form": "40-F",
+       "accession": "0001131383-26-000007"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 361500000,
+       "filed": "2026-02-25",
+       "form": "40-F",
+       "accession": "0001131383-26-000007"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 316500000,
+       "filed": "2025-02-25",
+       "form": "40-F",
+       "accession": "0001131383-25-000009"
+      }
+     ]
+    },
+    "eps_diluted": {
+     "concept": "ifrs-full:DilutedEarningsLossPerShare",
+     "unit": "CAD/shares",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 4.2,
+       "filed": "2026-02-25",
+       "form": "40-F",
+       "accession": "0001131383-26-000007"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 3.17,
+       "filed": "2026-02-25",
+       "form": "40-F",
+       "accession": "0001131383-26-000007"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 2.85,
+       "filed": "2025-02-25",
+       "form": "40-F",
+       "accession": "0001131383-25-000009"
+      }
+     ]
+    },
+    "dividend_per_share_declared": {
+     "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 101000000,
+       "filed": "2026-02-25",
+       "form": "40-F",
+       "accession": "0001131383-26-000007"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 94000000,
+       "filed": "2026-02-25",
+       "form": "40-F",
+       "accession": "0001131383-26-000007"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 84900000,
+       "filed": "2025-02-25",
+       "form": "40-F",
+       "accession": "0001131383-25-000009"
+      }
+     ]
+    }
+   },
    "ticker": "STN.TO",
-   "status": "not_found",
-   "reason": "SEC ticker STN not in company_tickers.json",
-   "fields": null
+   "cik": 1131383,
+   "status": "ok",
+   "route": "sec_dual_listed",
+   "sec_ticker": "STN"
   },
   {
    "ticker": "NA.TO",
@@ -59,16 +474,242 @@
    "fields": null
   },
   {
+   "entity_name": "TC ENERGY CORPORATION",
+   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001232384.json",
+   "fields": {
+    "revenue": {
+     "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2024-12-31",
+       "value": 13062000000,
+       "filed": "2025-02-14",
+       "form": "40-F",
+       "accession": "0001232384-25-000018"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 12511000000,
+       "filed": "2025-02-14",
+       "form": "40-F",
+       "accession": "0001232384-25-000018"
+      },
+      {
+       "period_end": "2022-12-31",
+       "value": 12125000000,
+       "filed": "2025-02-14",
+       "form": "40-F",
+       "accession": "0001232384-25-000018"
+      }
+     ]
+    },
+    "net_income": {
+     "concept": "us-gaap:NetIncomeLoss",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 3519000000,
+       "filed": "2026-02-13",
+       "form": "40-F",
+       "accession": "0001232384-26-000015"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 4698000000,
+       "filed": "2026-02-13",
+       "form": "40-F",
+       "accession": "0001232384-26-000015"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 2922000000,
+       "filed": "2026-02-13",
+       "form": "40-F",
+       "accession": "0001232384-26-000015"
+      }
+     ]
+    },
+    "eps_diluted": {
+     "concept": "us-gaap:EarningsPerShareDiluted",
+     "unit": "CAD/shares",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 3.27,
+       "filed": "2026-02-13",
+       "form": "40-F",
+       "accession": "0001232384-26-000015"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 4.43,
+       "filed": "2026-02-13",
+       "form": "40-F",
+       "accession": "0001232384-26-000015"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 2.75,
+       "filed": "2026-02-13",
+       "form": "40-F",
+       "accession": "0001232384-26-000015"
+      }
+     ]
+    },
+    "dividend_per_share_declared": {
+     "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
+     "unit": "CAD/shares",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 3.4,
+       "filed": "2026-02-13",
+       "form": "40-F",
+       "accession": "0001232384-26-000015"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 3.7025,
+       "filed": "2026-02-13",
+       "form": "40-F",
+       "accession": "0001232384-26-000015"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 3.72,
+       "filed": "2026-02-13",
+       "form": "40-F",
+       "accession": "0001232384-26-000015"
+      }
+     ]
+    }
+   },
    "ticker": "TRP.TO",
-   "status": "not_found",
-   "reason": "SEC ticker TRP not in company_tickers.json",
-   "fields": null
+   "cik": 1232384,
+   "status": "ok",
+   "route": "sec_dual_listed",
+   "sec_ticker": "TRP"
   },
   {
+   "entity_name": "Magna International Inc.",
+   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000749098.json",
+   "fields": {
+    "revenue": {
+     "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+     "unit": "USD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 42010000000,
+       "filed": "2026-03-27",
+       "form": "40-F",
+       "accession": "0001193125-26-128771"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 42836000000,
+       "filed": "2026-03-27",
+       "form": "40-F",
+       "accession": "0001193125-26-128771"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 42797000000,
+       "filed": "2025-03-28",
+       "form": "40-F",
+       "accession": "0001193125-25-066935"
+      }
+     ]
+    },
+    "net_income": {
+     "concept": "us-gaap:NetIncomeLoss",
+     "unit": "USD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 829000000,
+       "filed": "2026-03-27",
+       "form": "40-F",
+       "accession": "0001193125-26-128771"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 1009000000,
+       "filed": "2026-03-27",
+       "form": "40-F",
+       "accession": "0001193125-26-128771"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 1213000000,
+       "filed": "2025-03-28",
+       "form": "40-F",
+       "accession": "0001193125-25-066935"
+      }
+     ]
+    },
+    "eps_diluted": {
+     "concept": "us-gaap:EarningsPerShareDiluted",
+     "unit": "USD/shares",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 2.93,
+       "filed": "2026-03-27",
+       "form": "40-F",
+       "accession": "0001193125-26-128771"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 3.52,
+       "filed": "2026-03-27",
+       "form": "40-F",
+       "accession": "0001193125-26-128771"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 4.23,
+       "filed": "2025-03-28",
+       "form": "40-F",
+       "accession": "0001193125-25-066935"
+      }
+     ]
+    },
+    "dividend_per_share_declared": {
+     "concept": "us-gaap:CommonStockDividendsPerShareCashPaid",
+     "unit": "USD/shares",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 1.94,
+       "filed": "2026-03-27",
+       "form": "40-F",
+       "accession": "0001193125-26-128771"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 1.9,
+       "filed": "2026-03-27",
+       "form": "40-F",
+       "accession": "0001193125-26-128771"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 1.84,
+       "filed": "2025-03-28",
+       "form": "40-F",
+       "accession": "0001193125-25-066935"
+      }
+     ]
+    }
+   },
    "ticker": "MG.TO",
-   "status": "not_found",
-   "reason": "SEC ticker MGA not in company_tickers.json",
-   "fields": null
+   "cik": 749098,
+   "status": "ok",
+   "route": "sec_dual_listed",
+   "sec_ticker": "MGA"
   },
   {
    "ticker": "POW.TO",
@@ -95,16 +736,183 @@
    "fields": null
   },
   {
+   "entity_name": "BCE INC.",
+   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000718940.json",
+   "fields": {
+    "revenue": {
+     "concept": "ifrs-full:Revenue",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2017-12-31",
+       "value": 22719000000,
+       "filed": "2018-03-14",
+       "form": "40-F",
+       "accession": "0000718940-18-000012"
+      },
+      {
+       "period_end": "2016-12-31",
+       "value": 21719000000,
+       "filed": "2018-03-14",
+       "form": "40-F",
+       "accession": "0000718940-18-000012"
+      }
+     ]
+    },
+    "net_income": {
+     "concept": "ifrs-full:ProfitLoss",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 6514000000,
+       "filed": "2026-03-06",
+       "form": "40-F",
+       "accession": "0001193125-26-095004"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 375000000,
+       "filed": "2026-03-06",
+       "form": "40-F",
+       "accession": "0001193125-26-095004"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 2327000000,
+       "filed": "2025-03-07",
+       "form": "40-F",
+       "accession": "0001193125-25-049950"
+      }
+     ]
+    },
+    "eps_diluted": {
+     "concept": "ifrs-full:DilutedEarningsLossPerShare",
+     "unit": "CAD/shares",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 6.79,
+       "filed": "2026-03-06",
+       "form": "40-F",
+       "accession": "0001193125-26-095004"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 0.18,
+       "filed": "2026-03-06",
+       "form": "40-F",
+       "accession": "0001193125-26-095004"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 2.28,
+       "filed": "2025-03-07",
+       "form": "40-F",
+       "accession": "0001193125-25-049950"
+      }
+     ]
+    },
+    "dividend_per_share_declared": null
+   },
    "ticker": "BCE.TO",
-   "status": "not_found",
-   "reason": "SEC ticker BCE not in company_tickers.json",
-   "fields": null
+   "cik": 718940,
+   "status": "ok",
+   "route": "sec_dual_listed",
+   "sec_ticker": "BCE"
   },
   {
+   "entity_name": "GFL Environmental Inc.",
+   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001780232.json",
+   "fields": {
+    "revenue": null,
+    "net_income": {
+     "concept": "ifrs-full:ProfitLoss",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 3813400000,
+       "filed": "2026-02-18",
+       "form": "40-F",
+       "accession": "0001104659-26-016748"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": -737700000,
+       "filed": "2026-02-18",
+       "form": "40-F",
+       "accession": "0001104659-26-016748"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 32200000,
+       "filed": "2025-02-27",
+       "form": "40-F",
+       "accession": "0001104659-25-017743"
+      }
+     ]
+    },
+    "eps_diluted": {
+     "concept": "ifrs-full:DilutedEarningsLossPerShare",
+     "unit": "CAD/shares",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 9.99,
+       "filed": "2026-02-18",
+       "form": "40-F",
+       "accession": "0001104659-26-016748"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": -2.11,
+       "filed": "2026-02-18",
+       "form": "40-F",
+       "accession": "0001104659-26-016748"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": -0.13,
+       "filed": "2025-02-27",
+       "form": "40-F",
+       "accession": "0001104659-25-017743"
+      }
+     ]
+    },
+    "dividend_per_share_declared": {
+     "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 31100000,
+       "filed": "2026-02-18",
+       "form": "40-F",
+       "accession": "0001104659-26-016748"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 28200000,
+       "filed": "2026-02-18",
+       "form": "40-F",
+       "accession": "0001104659-26-016748"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 25000000,
+       "filed": "2025-02-27",
+       "form": "40-F",
+       "accession": "0001104659-25-017743"
+      }
+     ]
+    }
+   },
    "ticker": "GFL.TO",
-   "status": "not_found",
-   "reason": "SEC ticker GFL not in company_tickers.json",
-   "fields": null
+   "cik": 1780232,
+   "status": "ok",
+   "route": "sec_dual_listed",
+   "sec_ticker": "GFL"
   },
   {
    "ticker": "ZGD.TO",
@@ -113,16 +921,228 @@
    "fields": null
   },
   {
+   "entity_name": "ENBRIDGE INC",
+   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000895728.json",
+   "fields": {
+    "revenue": {
+     "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 29329000000,
+       "filed": "2026-02-13",
+       "form": "10-K",
+       "accession": "0001193125-26-049810"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 25888000000,
+       "filed": "2026-02-13",
+       "form": "10-K",
+       "accession": "0001193125-26-049810"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 24097000000,
+       "filed": "2026-02-13",
+       "form": "10-K",
+       "accession": "0001193125-26-049810"
+      }
+     ]
+    },
+    "net_income": {
+     "concept": "us-gaap:NetIncomeLoss",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 7491000000,
+       "filed": "2026-02-13",
+       "form": "10-K",
+       "accession": "0001193125-26-049810"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 5441000000,
+       "filed": "2026-02-13",
+       "form": "10-K",
+       "accession": "0001193125-26-049810"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 6191000000,
+       "filed": "2026-02-13",
+       "form": "10-K",
+       "accession": "0001193125-26-049810"
+      }
+     ]
+    },
+    "eps_diluted": {
+     "concept": "us-gaap:EarningsPerShareDiluted",
+     "unit": "CAD/shares",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 3.22,
+       "filed": "2026-02-13",
+       "form": "10-K",
+       "accession": "0001193125-26-049810"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 2.34,
+       "filed": "2026-02-13",
+       "form": "10-K",
+       "accession": "0001193125-26-049810"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 2.84,
+       "filed": "2026-02-13",
+       "form": "10-K",
+       "accession": "0001193125-26-049810"
+      }
+     ]
+    },
+    "dividend_per_share_declared": {
+     "concept": "us-gaap:CommonStockDividendsPerShareCashPaid",
+     "unit": "CAD/shares",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 3.77,
+       "filed": "2026-02-13",
+       "form": "10-K",
+       "accession": "0001193125-26-049810"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 3.66,
+       "filed": "2026-02-13",
+       "form": "10-K",
+       "accession": "0001193125-26-049810"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 3.55,
+       "filed": "2026-02-13",
+       "form": "10-K",
+       "accession": "0001193125-26-049810"
+      }
+     ]
+    }
+   },
    "ticker": "ENB.TO",
-   "status": "not_found",
-   "reason": "SEC ticker ENB not in company_tickers.json",
-   "fields": null
+   "cik": 895728,
+   "status": "ok",
+   "route": "sec_dual_listed",
+   "sec_ticker": "ENB"
   },
   {
+   "entity_name": "GOLD.COM, INC.",
+   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001591588.json",
+   "fields": {
+    "revenue": {
+     "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+     "unit": "USD",
+     "years": [
+      {
+       "period_end": "2026-06-30",
+       "value": 618000000,
+       "filed": "2026-09-10",
+       "form": "10-K",
+       "accession": "0001193125-26-386799"
+      },
+      {
+       "period_end": "2025-06-30",
+       "value": 176900000,
+       "filed": "2026-09-10",
+       "form": "10-K",
+       "accession": "0001193125-26-386799"
+      }
+     ]
+    },
+    "net_income": {
+     "concept": "us-gaap:NetIncomeLoss",
+     "unit": "USD",
+     "years": [
+      {
+       "period_end": "2026-06-30",
+       "value": 82341000,
+       "filed": "2026-09-10",
+       "form": "10-K",
+       "accession": "0001193125-26-386799"
+      },
+      {
+       "period_end": "2025-06-30",
+       "value": 17320000,
+       "filed": "2026-09-10",
+       "form": "10-K",
+       "accession": "0001193125-26-386799"
+      },
+      {
+       "period_end": "2024-06-30",
+       "value": 68546000,
+       "filed": "2026-09-10",
+       "form": "10-K",
+       "accession": "0001193125-26-386799"
+      }
+     ]
+    },
+    "eps_diluted": {
+     "concept": "us-gaap:EarningsPerShareDiluted",
+     "unit": "USD/shares",
+     "years": [
+      {
+       "period_end": "2026-06-30",
+       "value": 3.02,
+       "filed": "2026-09-10",
+       "form": "10-K",
+       "accession": "0001193125-26-386799"
+      },
+      {
+       "period_end": "2025-06-30",
+       "value": 0.71,
+       "filed": "2026-09-10",
+       "form": "10-K",
+       "accession": "0001193125-26-386799"
+      },
+      {
+       "period_end": "2024-06-30",
+       "value": 2.84,
+       "filed": "2026-09-10",
+       "form": "10-K",
+       "accession": "0001193125-26-386799"
+      }
+     ]
+    },
+    "dividend_per_share_declared": {
+     "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
+     "unit": "USD/shares",
+     "years": [
+      {
+       "period_end": "2022-06-30",
+       "value": 1,
+       "filed": "2022-09-02",
+       "form": "10-K",
+       "accession": "0000950170-22-018068"
+      },
+      {
+       "period_end": "2021-06-30",
+       "value": 0.75,
+       "filed": "2022-09-02",
+       "form": "10-K",
+       "accession": "0000950170-22-018068"
+      }
+     ]
+    }
+   },
    "ticker": "ABX.TO",
-   "status": "not_found",
-   "reason": "SEC ticker GOLD not in company_tickers.json",
-   "fields": null
+   "cik": 1591588,
+   "status": "ok",
+   "route": "sec_dual_listed",
+   "sec_ticker": "GOLD"
   },
   {
    "ticker": "REI-UN.TO",
@@ -131,10 +1151,123 @@
    "fields": null
   },
   {
+   "entity_name": "AGNICO EAGLE MINES LIMITED",
+   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002809.json",
+   "fields": {
+    "revenue": {
+     "concept": "us-gaap:Revenues",
+     "unit": "USD",
+     "years": [
+      {
+       "period_end": "2009-12-31",
+       "value": 640076000,
+       "filed": "2010-03-26",
+       "form": "20-F",
+       "accession": "0001047469-10-002778"
+      },
+      {
+       "period_end": "2008-12-31",
+       "value": 406285000,
+       "filed": "2010-03-26",
+       "form": "20-F",
+       "accession": "0001047469-10-002778"
+      },
+      {
+       "period_end": "2007-12-31",
+       "value": 461435000,
+       "filed": "2010-03-26",
+       "form": "20-F",
+       "accession": "0001047469-10-002778"
+      }
+     ]
+    },
+    "net_income": {
+     "concept": "ifrs-full:ProfitLoss",
+     "unit": "USD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 4461461000,
+       "filed": "2026-03-19",
+       "form": "40-F",
+       "accession": "0001104659-26-032153"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 1895581000,
+       "filed": "2026-03-19",
+       "form": "40-F",
+       "accession": "0001104659-26-032153"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 1941307000,
+       "filed": "2025-02-27",
+       "form": "40-F",
+       "accession": "0001104659-25-017551"
+      }
+     ]
+    },
+    "eps_diluted": {
+     "concept": "us-gaap:EarningsPerShareDiluted",
+     "unit": "USD/shares",
+     "years": [
+      {
+       "period_end": "2013-12-31",
+       "value": -2.35,
+       "filed": "2014-03-26",
+       "form": "40-F",
+       "accession": "0001047469-14-003006"
+      },
+      {
+       "period_end": "2012-12-31",
+       "value": 1.81,
+       "filed": "2014-03-26",
+       "form": "40-F",
+       "accession": "0001047469-14-003006"
+      },
+      {
+       "period_end": "2011-12-31",
+       "value": -3.36,
+       "filed": "2014-03-26",
+       "form": "40-F",
+       "accession": "0001047469-14-003006"
+      }
+     ]
+    },
+    "dividend_per_share_declared": {
+     "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
+     "unit": "USD/shares",
+     "years": [
+      {
+       "period_end": "2013-12-31",
+       "value": 0.66,
+       "filed": "2014-03-26",
+       "form": "40-F",
+       "accession": "0001047469-14-003006"
+      },
+      {
+       "period_end": "2012-12-31",
+       "value": 1.02,
+       "filed": "2014-03-26",
+       "form": "40-F",
+       "accession": "0001047469-14-003006"
+      },
+      {
+       "period_end": "2011-12-31",
+       "value": 0,
+       "filed": "2012-03-29",
+       "form": "20-F",
+       "accession": "0001047469-12-003484"
+      }
+     ]
+    }
+   },
    "ticker": "AEM.TO",
-   "status": "not_found",
-   "reason": "SEC ticker AEM not in company_tickers.json",
-   "fields": null
+   "cik": 2809,
+   "status": "ok",
+   "route": "sec_dual_listed",
+   "sec_ticker": "AEM"
   },
   {
    "ticker": "KXS.TO",
@@ -155,16 +1288,235 @@
    "fields": null
   },
   {
+   "entity_name": "SUNCOR ENERGY INC",
+   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000311337.json",
+   "fields": {
+    "revenue": {
+     "concept": "ifrs-full:Revenue",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2017-12-31",
+       "value": 32176000000,
+       "filed": "2018-03-02",
+       "form": "40-F",
+       "accession": "0001047469-18-001219"
+      },
+      {
+       "period_end": "2016-12-31",
+       "value": 26968000000,
+       "filed": "2018-03-02",
+       "form": "40-F",
+       "accession": "0001047469-18-001219"
+      }
+     ]
+    },
+    "net_income": {
+     "concept": "ifrs-full:ProfitLoss",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 5918000000,
+       "filed": "2026-02-26",
+       "form": "40-F",
+       "accession": "0001104659-26-020411"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 6016000000,
+       "filed": "2026-02-26",
+       "form": "40-F",
+       "accession": "0001104659-26-020411"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 8295000000,
+       "filed": "2025-02-27",
+       "form": "40-F",
+       "accession": "0001558370-25-001644"
+      }
+     ]
+    },
+    "eps_diluted": {
+     "concept": "ifrs-full:DilutedEarningsLossPerShare",
+     "unit": "CAD/shares",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 4.85,
+       "filed": "2026-02-26",
+       "form": "40-F",
+       "accession": "0001104659-26-020411"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 4.72,
+       "filed": "2026-02-26",
+       "form": "40-F",
+       "accession": "0001104659-26-020411"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 6.33,
+       "filed": "2025-02-27",
+       "form": "40-F",
+       "accession": "0001558370-25-001644"
+      }
+     ]
+    },
+    "dividend_per_share_declared": {
+     "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 2809000000,
+       "filed": "2026-02-26",
+       "form": "40-F",
+       "accession": "0001104659-26-020411"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 2803000000,
+       "filed": "2026-02-26",
+       "form": "40-F",
+       "accession": "0001104659-26-020411"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 2749000000,
+       "filed": "2025-02-27",
+       "form": "40-F",
+       "accession": "0001558370-25-001644"
+      }
+     ]
+    }
+   },
    "ticker": "SU.TO",
-   "status": "not_found",
-   "reason": "SEC ticker SU not in company_tickers.json",
-   "fields": null
+   "cik": 311337,
+   "status": "ok",
+   "route": "sec_dual_listed",
+   "sec_ticker": "SU"
   },
   {
+   "entity_name": "WHEATON PRECIOUS METALS CORP.",
+   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001323404.json",
+   "fields": {
+    "revenue": {
+     "concept": "ifrs-full:Revenue",
+     "unit": "USD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 2314600000,
+       "filed": "2026-03-31",
+       "form": "40-F",
+       "accession": "0001193125-26-134908"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 1284639000,
+       "filed": "2026-03-31",
+       "form": "40-F",
+       "accession": "0001193125-26-134908"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 1016045000,
+       "filed": "2025-03-31",
+       "form": "40-F",
+       "accession": "0001193125-25-068900"
+      }
+     ]
+    },
+    "net_income": {
+     "concept": "ifrs-full:ProfitLoss",
+     "unit": "USD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 1471720000,
+       "filed": "2026-03-31",
+       "form": "40-F",
+       "accession": "0001193125-26-134908"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 529140000,
+       "filed": "2026-03-31",
+       "form": "40-F",
+       "accession": "0001193125-26-134908"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 537644000,
+       "filed": "2025-03-31",
+       "form": "40-F",
+       "accession": "0001193125-25-068900"
+      }
+     ]
+    },
+    "eps_diluted": {
+     "concept": "ifrs-full:DilutedEarningsLossPerShare",
+     "unit": "USD/shares",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 3.237,
+       "filed": "2026-03-31",
+       "form": "40-F",
+       "accession": "0001193125-26-134908"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 1.165,
+       "filed": "2026-03-31",
+       "form": "40-F",
+       "accession": "0001193125-26-134908"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 1.186,
+       "filed": "2025-03-31",
+       "form": "40-F",
+       "accession": "0001193125-25-068900"
+      }
+     ]
+    },
+    "dividend_per_share_declared": {
+     "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
+     "unit": "USD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 296367000,
+       "filed": "2026-03-31",
+       "form": "40-F",
+       "accession": "0001193125-26-134908"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 279050000,
+       "filed": "2026-03-31",
+       "form": "40-F",
+       "accession": "0001193125-26-134908"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 265109000,
+       "filed": "2025-03-31",
+       "form": "40-F",
+       "accession": "0001193125-25-068900"
+      }
+     ]
+    }
+   },
    "ticker": "WPM.TO",
-   "status": "not_found",
-   "reason": "SEC ticker WPM not in company_tickers.json",
-   "fields": null
+   "cik": 1323404,
+   "status": "ok",
+   "route": "sec_dual_listed",
+   "sec_ticker": "WPM"
   },
   {
    "ticker": "XRE.TO",
@@ -191,10 +1543,123 @@
    "fields": null
   },
   {
+   "entity_name": "CANADIAN NATURAL RESOURCES LIMITED",
+   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001017413.json",
+   "fields": {
+    "revenue": {
+     "concept": "ifrs-full:Revenue",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 38762000000,
+       "filed": "2026-03-26",
+       "form": "40-F",
+       "accession": "0001017413-26-000018"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 35656000000,
+       "filed": "2026-03-26",
+       "form": "40-F",
+       "accession": "0001017413-26-000018"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 35968000000,
+       "filed": "2026-03-26",
+       "form": "40-F",
+       "accession": "0001017413-26-000018"
+      }
+     ]
+    },
+    "net_income": {
+     "concept": "ifrs-full:ProfitLoss",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 10820000000,
+       "filed": "2026-03-26",
+       "form": "40-F",
+       "accession": "0001017413-26-000018"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 6106000000,
+       "filed": "2026-03-26",
+       "form": "40-F",
+       "accession": "0001017413-26-000018"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 8233000000,
+       "filed": "2026-03-26",
+       "form": "40-F",
+       "accession": "0001017413-26-000018"
+      }
+     ]
+    },
+    "eps_diluted": {
+     "concept": "ifrs-full:DilutedEarningsLossPerShare",
+     "unit": "CAD/shares",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 5.16,
+       "filed": "2026-03-26",
+       "form": "40-F",
+       "accession": "0001017413-26-000018"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 2.85,
+       "filed": "2026-03-26",
+       "form": "40-F",
+       "accession": "0001017413-26-000018"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 3.74,
+       "filed": "2026-03-26",
+       "form": "40-F",
+       "accession": "0001017413-26-000018"
+      }
+     ]
+    },
+    "dividend_per_share_declared": {
+     "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 4871000000,
+       "filed": "2026-03-26",
+       "form": "40-F",
+       "accession": "0001017413-26-000018"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 4429000000,
+       "filed": "2026-03-26",
+       "form": "40-F",
+       "accession": "0001017413-26-000018"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 3891000000,
+       "filed": "2026-03-26",
+       "form": "40-F",
+       "accession": "0001017413-26-000018"
+      }
+     ]
+    }
+   },
    "ticker": "CNQ.TO",
-   "status": "not_found",
-   "reason": "SEC ticker CNQ not in company_tickers.json",
-   "fields": null
+   "cik": 1017413,
+   "status": "ok",
+   "route": "sec_dual_listed",
+   "sec_ticker": "CNQ"
   },
   {
    "ticker": "TIH.TO",
@@ -203,10 +1668,123 @@
    "fields": null
   },
   {
+   "entity_name": "TORONTO DOMINION BANK",
+   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000947263.json",
+   "fields": {
+    "revenue": {
+     "concept": "ifrs-full:Revenue",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-10-31",
+       "value": 67777000000,
+       "filed": "2025-12-04",
+       "form": "40-F",
+       "accession": "0001562762-25-000289"
+      },
+      {
+       "period_end": "2024-10-31",
+       "value": 57223000000,
+       "filed": "2025-12-04",
+       "form": "40-F",
+       "accession": "0001562762-25-000289"
+      },
+      {
+       "period_end": "2023-10-31",
+       "value": 50690000000,
+       "filed": "2024-12-06",
+       "form": "40-F",
+       "accession": "0001562762-24-000281"
+      }
+     ]
+    },
+    "net_income": {
+     "concept": "ifrs-full:ProfitLoss",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-10-31",
+       "value": 20538000000,
+       "filed": "2025-12-04",
+       "form": "40-F",
+       "accession": "0001562762-25-000289"
+      },
+      {
+       "period_end": "2024-10-31",
+       "value": 8842000000,
+       "filed": "2025-12-04",
+       "form": "40-F",
+       "accession": "0001562762-25-000289"
+      },
+      {
+       "period_end": "2023-10-31",
+       "value": 10634000000,
+       "filed": "2024-12-06",
+       "form": "40-F",
+       "accession": "0001562762-24-000281"
+      }
+     ]
+    },
+    "eps_diluted": {
+     "concept": "ifrs-full:DilutedEarningsLossPerShare",
+     "unit": "CAD/shares",
+     "years": [
+      {
+       "period_end": "2025-10-31",
+       "value": 11.56,
+       "filed": "2025-12-04",
+       "form": "40-F",
+       "accession": "0001562762-25-000289"
+      },
+      {
+       "period_end": "2024-10-31",
+       "value": 4.72,
+       "filed": "2025-12-04",
+       "form": "40-F",
+       "accession": "0001562762-25-000289"
+      },
+      {
+       "period_end": "2023-10-31",
+       "value": 5.52,
+       "filed": "2024-12-06",
+       "form": "40-F",
+       "accession": "0001562762-24-000281"
+      }
+     ]
+    },
+    "dividend_per_share_declared": {
+     "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-10-31",
+       "value": 7663000000,
+       "filed": "2025-12-04",
+       "form": "40-F",
+       "accession": "0001562762-25-000289"
+      },
+      {
+       "period_end": "2024-10-31",
+       "value": 7160000000,
+       "filed": "2025-12-04",
+       "form": "40-F",
+       "accession": "0001562762-25-000289"
+      },
+      {
+       "period_end": "2023-10-31",
+       "value": 5825000000,
+       "filed": "2024-12-06",
+       "form": "40-F",
+       "accession": "0001562762-24-000281"
+      }
+     ]
+    }
+   },
    "ticker": "TD.TO",
-   "status": "not_found",
-   "reason": "SEC ticker TD not in company_tickers.json",
-   "fields": null
+   "cik": 947263,
+   "status": "ok",
+   "route": "sec_dual_listed",
+   "sec_ticker": "TD"
   },
   {
    "ticker": "CSU.TO",
@@ -215,10 +1793,123 @@
    "fields": null
   },
   {
+   "entity_name": "OPEN TEXT CORP",
+   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001002638.json",
+   "fields": {
+    "revenue": {
+     "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+     "unit": "USD",
+     "years": [
+      {
+       "period_end": "2026-06-30",
+       "value": 5246401000,
+       "filed": "2026-08-06",
+       "form": "10-K",
+       "accession": "0001002638-26-000068"
+      },
+      {
+       "period_end": "2025-06-30",
+       "value": 5168405000,
+       "filed": "2026-08-06",
+       "form": "10-K",
+       "accession": "0001002638-26-000068"
+      },
+      {
+       "period_end": "2024-06-30",
+       "value": 5769577000,
+       "filed": "2026-08-06",
+       "form": "10-K",
+       "accession": "0001002638-26-000068"
+      }
+     ]
+    },
+    "net_income": {
+     "concept": "us-gaap:NetIncomeLoss",
+     "unit": "USD",
+     "years": [
+      {
+       "period_end": "2026-06-30",
+       "value": 643022000,
+       "filed": "2026-08-06",
+       "form": "10-K",
+       "accession": "0001002638-26-000068"
+      },
+      {
+       "period_end": "2025-06-30",
+       "value": 435868000,
+       "filed": "2026-08-06",
+       "form": "10-K",
+       "accession": "0001002638-26-000068"
+      },
+      {
+       "period_end": "2024-06-30",
+       "value": 465090000,
+       "filed": "2026-08-06",
+       "form": "10-K",
+       "accession": "0001002638-26-000068"
+      }
+     ]
+    },
+    "eps_diluted": {
+     "concept": "us-gaap:EarningsPerShareDiluted",
+     "unit": "USD/shares",
+     "years": [
+      {
+       "period_end": "2026-06-30",
+       "value": 2.58,
+       "filed": "2026-08-06",
+       "form": "10-K",
+       "accession": "0001002638-26-000068"
+      },
+      {
+       "period_end": "2025-06-30",
+       "value": 1.65,
+       "filed": "2026-08-06",
+       "form": "10-K",
+       "accession": "0001002638-26-000068"
+      },
+      {
+       "period_end": "2024-06-30",
+       "value": 1.71,
+       "filed": "2026-08-06",
+       "form": "10-K",
+       "accession": "0001002638-26-000068"
+      }
+     ]
+    },
+    "dividend_per_share_declared": {
+     "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
+     "unit": "USD/shares",
+     "years": [
+      {
+       "period_end": "2026-06-30",
+       "value": 1.1,
+       "filed": "2026-08-06",
+       "form": "10-K",
+       "accession": "0001002638-26-000068"
+      },
+      {
+       "period_end": "2025-06-30",
+       "value": 1.05,
+       "filed": "2026-08-06",
+       "form": "10-K",
+       "accession": "0001002638-26-000068"
+      },
+      {
+       "period_end": "2024-06-30",
+       "value": 1,
+       "filed": "2026-08-06",
+       "form": "10-K",
+       "accession": "0001002638-26-000068"
+      }
+     ]
+    }
+   },
    "ticker": "OTEX.TO",
-   "status": "not_found",
-   "reason": "SEC ticker OTEX not in company_tickers.json",
-   "fields": null
+   "cik": 1002638,
+   "status": "ok",
+   "route": "sec_dual_listed",
+   "sec_ticker": "OTEX"
   },
   {
    "ticker": "XDIV.TO",
@@ -245,10 +1936,109 @@
    "fields": null
   },
   {
+   "entity_name": "MANULIFE FINANCIAL CORPORATION",
+   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001086888.json",
+   "fields": {
+    "revenue": {
+     "concept": "ifrs-full:Revenue",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 8129000000,
+       "filed": "2026-02-11",
+       "form": "40-F",
+       "accession": "0001086888-26-000003"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 7588000000,
+       "filed": "2026-02-11",
+       "form": "40-F",
+       "accession": "0001086888-26-000003"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 6746000000,
+       "filed": "2025-02-19",
+       "form": "40-F",
+       "accession": "0001086888-25-000054"
+      }
+     ]
+    },
+    "net_income": {
+     "concept": "ifrs-full:ProfitLoss",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 6060000000,
+       "filed": "2026-02-11",
+       "form": "40-F",
+       "accession": "0001086888-26-000003"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 5878000000,
+       "filed": "2026-02-11",
+       "form": "40-F",
+       "accession": "0001086888-26-000003"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 5607000000,
+       "filed": "2025-02-19",
+       "form": "40-F",
+       "accession": "0001086888-25-000054"
+      }
+     ]
+    },
+    "eps_diluted": {
+     "concept": "ifrs-full:DilutedEarningsLossPerShare",
+     "unit": "CAD/shares",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 3.07,
+       "filed": "2026-02-11",
+       "form": "40-F",
+       "accession": "0001086888-26-000003"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 2.84,
+       "filed": "2026-02-11",
+       "form": "40-F",
+       "accession": "0001086888-26-000003"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 2.61,
+       "filed": "2025-02-19",
+       "form": "40-F",
+       "accession": "0001086888-25-000054"
+      }
+     ]
+    },
+    "dividend_per_share_declared": {
+     "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2023-12-31",
+       "value": 0,
+       "filed": "2024-02-14",
+       "form": "40-F",
+       "accession": "0001193125-24-036601"
+      }
+     ]
+    }
+   },
    "ticker": "MFC.TO",
-   "status": "not_found",
-   "reason": "SEC ticker MFC not in company_tickers.json",
-   "fields": null
+   "cik": 1086888,
+   "status": "ok",
+   "route": "sec_dual_listed",
+   "sec_ticker": "MFC"
   },
   {
    "ticker": "ZDV.TO",
@@ -257,10 +2047,71 @@
    "fields": null
   },
   {
+   "entity_name": "LIGHTSPEED COMMERCE INC.",
+   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001823306.json",
+   "fields": {
+    "revenue": null,
+    "net_income": {
+     "concept": "ifrs-full:ProfitLoss",
+     "unit": "USD",
+     "years": [
+      {
+       "period_end": "2025-03-31",
+       "value": -667196000,
+       "filed": "2025-05-22",
+       "form": "40-F",
+       "accession": "0001823306-25-000030"
+      },
+      {
+       "period_end": "2024-03-31",
+       "value": -163964000,
+       "filed": "2025-05-22",
+       "form": "40-F",
+       "accession": "0001823306-25-000030"
+      },
+      {
+       "period_end": "2023-03-31",
+       "value": -1070009000,
+       "filed": "2024-05-16",
+       "form": "40-F",
+       "accession": "0001823306-24-000025"
+      }
+     ]
+    },
+    "eps_diluted": {
+     "concept": "ifrs-full:DilutedEarningsLossPerShare",
+     "unit": "USD/shares",
+     "years": [
+      {
+       "period_end": "2025-03-31",
+       "value": -4.34,
+       "filed": "2025-05-22",
+       "form": "40-F",
+       "accession": "0001823306-25-000030"
+      },
+      {
+       "period_end": "2024-03-31",
+       "value": -1.07,
+       "filed": "2025-05-22",
+       "form": "40-F",
+       "accession": "0001823306-25-000030"
+      },
+      {
+       "period_end": "2023-03-31",
+       "value": -7.11,
+       "filed": "2024-05-16",
+       "form": "40-F",
+       "accession": "0001823306-24-000025"
+      }
+     ]
+    },
+    "dividend_per_share_declared": null
+   },
    "ticker": "LSPD.TO",
-   "status": "not_found",
-   "reason": "SEC ticker LSPD not in company_tickers.json",
-   "fields": null
+   "cik": 1823306,
+   "status": "ok",
+   "route": "sec_dual_listed",
+   "sec_ticker": "LSPD"
   },
   {
    "ticker": "VFV.TO",
@@ -299,10 +2150,123 @@
    "fields": null
   },
   {
+   "entity_name": "SUN LIFE FINANCIAL INC",
+   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001097362.json",
+   "fields": {
+    "revenue": {
+     "concept": "ifrs-full:Revenue",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 41900000000,
+       "filed": "2026-02-12",
+       "form": "40-F",
+       "accession": "0001097362-26-000010"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 38796000000,
+       "filed": "2026-02-12",
+       "form": "40-F",
+       "accession": "0001097362-26-000010"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 40943000000,
+       "filed": "2025-02-13",
+       "form": "40-F",
+       "accession": "0001097362-25-000008"
+      }
+     ]
+    },
+    "net_income": {
+     "concept": "ifrs-full:ProfitLoss",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 3782000000,
+       "filed": "2026-02-12",
+       "form": "40-F",
+       "accession": "0001097362-26-000010"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 3299000000,
+       "filed": "2026-02-12",
+       "form": "40-F",
+       "accession": "0001097362-26-000010"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 3469000000,
+       "filed": "2025-02-13",
+       "form": "40-F",
+       "accession": "0001097362-25-000008"
+      }
+     ]
+    },
+    "eps_diluted": {
+     "concept": "ifrs-full:DilutedEarningsLossPerShare",
+     "unit": "CAD/shares",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 6.15,
+       "filed": "2026-02-12",
+       "form": "40-F",
+       "accession": "0001097362-26-000010"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 5.26,
+       "filed": "2026-02-12",
+       "form": "40-F",
+       "accession": "0001097362-26-000010"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 5.26,
+       "filed": "2025-02-13",
+       "form": "40-F",
+       "accession": "0001097362-25-000008"
+      }
+     ]
+    },
+    "dividend_per_share_declared": {
+     "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
+     "unit": "CAD",
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 2064000000,
+       "filed": "2026-02-12",
+       "form": "40-F",
+       "accession": "0001097362-26-000010"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 1962000000,
+       "filed": "2026-02-12",
+       "form": "40-F",
+       "accession": "0001097362-26-000010"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 1882000000,
+       "filed": "2025-02-13",
+       "form": "40-F",
+       "accession": "0001097362-25-000008"
+      }
+     ]
+    }
+   },
    "ticker": "SLF.TO",
-   "status": "not_found",
-   "reason": "SEC ticker SLF not in company_tickers.json",
-   "fields": null
+   "cik": 1097362,
+   "status": "ok",
+   "route": "sec_dual_listed",
+   "sec_ticker": "SLF"
   },
   {
    "ticker": "ZEB.TO",
