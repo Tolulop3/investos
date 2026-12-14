@@ -99,7 +99,8 @@ class FakeClient:
 
 
 def test_resolve_cik():
-    tmap = ep.load_ticker_map(FakeClient())
+    tmap, err = ep.load_ticker_map(FakeClient())
+    assert err is None and len(tmap) == 2
     assert ep.resolve_cik("AAPL", "US", tmap)["cik"] == 320193
     assert ep.resolve_cik("BRK.B", "US", tmap)["cik"] == 1067983  # dot -> dash
     tsx = ep.resolve_cik("SHOP.TO", "TSX", tmap)
@@ -154,6 +155,44 @@ def test_run_end_to_end_fixture():
                      "run_summary.json"):
             payload = json.load(open(os.path.join(out, name)))
             assert payload["fetched_at"] and payload["source"]
+
+
+class FailingMapClient(FakeClient):
+    """Ticker-map fetch 403s; stale cache optionally present."""
+    def __init__(self, cached=None):
+        super().__init__()
+        self._cached = cached
+
+    def get(self, url, binary=False, cache_ttl_s=0):
+        if "company_tickers" in url:
+            raise RuntimeError("GET failed after 3 tries: HTTP 403")
+        return super().get(url, binary=binary, cache_ttl_s=cache_ttl_s)
+
+    def cached_bytes(self, url):
+        return self._cached
+
+
+def test_ticker_map_failure_non_fatal():
+    # No cache: empty map + recorded error, run still writes outputs and
+    # US names read "error", never a false "no_cik".
+    universe = [{"ticker": "AAPL", "market": "US"},
+                {"ticker": "RY.TO", "market": "TSX"}]
+    with tempfile.TemporaryDirectory() as out:
+        summary = ep.run(universe, FailingMapClient(), out, today=TODAY)
+        assert summary["ticker_map_size"] == 0
+        assert "403" in summary["ticker_map_error"]
+        assert summary["per_ticker"]["AAPL"]["status"] == "error"
+        assert summary["per_ticker"]["RY.TO"]["status"] == "no_cik"
+        cik = json.load(open(os.path.join(out, "cik_map.json")))
+        aapl = [r for r in cik["rows"] if r["ticker"] == "AAPL"][0]
+        assert aapl["status"] == "error"
+        assert "ticker map unavailable" in aapl["reason"]
+    # Stale cache: map recovered, error still recorded with fallback note.
+    cached = json.dumps({"0": {"cik_str": 320193, "ticker": "AAPL",
+                               "title": "Apple Inc."}}).encode()
+    tmap, err = ep.load_ticker_map(FailingMapClient(cached=cached))
+    assert tmap["AAPL"]["cik"] == 320193
+    assert "stale cached" in err
 
 
 if __name__ == "__main__":

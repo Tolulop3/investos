@@ -43,11 +43,16 @@ import os
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
-USER_AGENT = "InvestOS research tolulop3@users.noreply.github.com"
+# SEC fair access: UA must declare organisation name + contact email in
+# "Company Name AdminContact@example.com" form. The previous UA
+# ("InvestOS research tolulop3@users.noreply.github.com") drew HTTP 403
+# on every SEC request from Actions (run #1, 2026-12-14).
+USER_AGENT = "Adejuwon Advisory john8ade@gmail.com"
 SEC_FILES = "https://www.sec.gov/files"
 SEC_DATA = "https://data.sec.gov"
 SEC_ARCHIVES = "https://www.sec.gov/Archives/edgar/data"
@@ -80,6 +85,15 @@ class EdgarClient:
         key = hashlib.sha256(url.encode("utf-8")).hexdigest()[:24]
         return os.path.join(self.cache_dir, f"{key}_{url.rstrip('/').split('/')[-1]}")
 
+    def cached_bytes(self, url):
+        """Stale cache contents for url, or None. Used as a fallback when
+        a live fetch fails — a day-old ticker map beats a dead run."""
+        path = self._cache_path(url)
+        if os.path.exists(path):
+            with open(path, "rb") as f:
+                return f.read()
+        return None
+
     def get(self, url, binary=False, cache_ttl_s=0):
         if cache_ttl_s:
             path = self._cache_path(url)
@@ -94,7 +108,9 @@ class EdgarClient:
             try:
                 req = urllib.request.Request(
                     url, headers={"User-Agent": USER_AGENT,
-                                  "Accept-Encoding": "gzip, deflate"})
+                                  "Accept-Encoding": "gzip, deflate",
+                                  "Accept": "application/json",
+                                  "Host": urllib.parse.urlparse(url).netloc})
                 with urllib.request.urlopen(req, timeout=30) as resp:
                     raw = resp.read()
                     if resp.headers.get("Content-Encoding") == "gzip":
@@ -126,14 +142,30 @@ def load_scored_universe(path="universe_na.json"):
 
 
 def load_ticker_map(client):
-    data = client.get(f"{SEC_FILES}/company_tickers.json",
-                      cache_ttl_s=TICKER_MAP_TTL_S)
+    """Returns (ticker_map, error_or_None). Never raises: on fetch failure
+    fall back to a stale cached map if one exists; if none, return an
+    empty map with the error so the run records it in run_summary and
+    still writes its outputs instead of crashing with no evidence."""
+    url = f"{SEC_FILES}/company_tickers.json"
+    error = None
+    try:
+        data = client.get(url, cache_ttl_s=TICKER_MAP_TTL_S)
+    except Exception as e:                           # noqa: BLE001
+        error = str(e)[:300]
+        raw = client.cached_bytes(url)
+        if raw is None:
+            return {}, error
+        try:
+            data = json.loads(raw.decode("utf-8"))
+        except Exception:                            # noqa: BLE001
+            return {}, error
+        error = f"{error} (fell back to stale cached ticker map)"
     out = {}
     rows = data.values() if isinstance(data, dict) else data
     for row in rows:
         out[row["ticker"].upper()] = {"cik": int(row["cik_str"]),
                                       "name": row.get("title", "")}
-    return out
+    return out, error
 
 
 def resolve_cik(ticker, market, tmap):
@@ -346,14 +378,22 @@ def write_json(out_dir, name, payload):
 def run(universe, client, out_dir, today=None):
     today = today or datetime.now(timezone.utc).date()
     fetched_at = utcnow_iso()
-    tmap = load_ticker_map(client)
+    tmap, ticker_map_error = load_ticker_map(client)
     cik_rows = [resolve_cik(u["ticker"], u["market"], tmap) for u in universe]
+    if ticker_map_error and not tmap:
+        # Map fetch failed with no cache: US names are "error", not
+        # "no_cik" — the record must not claim they aren't SEC filers.
+        for row in cik_rows:
+            if row["status"] == "no_cik" and \
+                    "not in SEC company_tickers" in row.get("reason", ""):
+                row["status"] = "error"
+                row["reason"] = f"ticker map unavailable: {ticker_map_error}"
 
     all_earnings, all_form4, facts_rows, per_ticker = [], [], [], {}
     for row in cik_rows:
         ticker, cik = row["ticker"], row["cik"]
         if cik is None:
-            per_ticker[ticker] = {"status": "no_cik"}
+            per_ticker[ticker] = {"status": row["status"]}
             continue
         entry = {"cik": cik, "status": "ok"}
         try:
@@ -424,6 +464,8 @@ def run(universe, client, out_dir, today=None):
         "facts_with_any_field": sum(1 for r in facts_rows
                                     if r.get("fields") and
                                     any(r["fields"].values())),
+        "ticker_map_size": len(tmap),
+        "ticker_map_error": ticker_map_error,
         "http_fetches": client.fetches, "cache_hits": client.cache_hits,
         "per_ticker": per_ticker}
     write_json(out_dir, "run_summary.json", summary)

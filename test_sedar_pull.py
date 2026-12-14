@@ -65,6 +65,35 @@ def test_no_blind_symbol_matching():
     assert "NA.TO" not in sp.SEC_DUAL_LISTED
 
 
+def test_tier_a_failure_falls_back_to_tier_b():
+    # First-run defect 2026-12-14: SEC ticker map 403'd, map silently
+    # empty, FTS.TO's verified issuer-PDF route never attempted.
+    import tempfile, json, os
+    uni = [{"ticker": "FTS.TO", "score_public": 60, "sector": "UTILITIES"}]
+    orig = (sp.probe_sedar, sp.http_get, sp.tier_b_row)
+    sp.probe_sedar = lambda: {"status": "blocked", "evidence": "fixture"}
+
+    def failing_get(url, binary=False):
+        raise RuntimeError(f"GET failed: {url} (HTTP Error 403: Forbidden)")
+    sp.http_get = failing_get
+    sp.tier_b_row = lambda ticker, cfg: {
+        "ticker": ticker, "status": "ok", "route": "issuer_pdf_dual_read",
+        "fields": {"revenue": {"years": []}}}
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            summary = sp.run(uni, d)
+            rows = json.load(open(os.path.join(
+                d, "company_facts_summary.json")))["rows"]
+    finally:
+        sp.probe_sedar, sp.http_get, sp.tier_b_row = orig
+    assert rows[0]["status"] == "ok"
+    assert rows[0]["route"] == "issuer_pdf_dual_read"
+    assert "not in company_tickers" in rows[0]["tier_a_fallback_reason"]
+    # Map failure recorded, never swallowed.
+    assert summary["sec_ticker_map"]["size"] == 0
+    assert "403" in summary["sec_ticker_map"]["error"]
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):

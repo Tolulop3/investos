@@ -36,16 +36,21 @@ for Tier B. New file — touches no scoring, rules, or brief writers.
 """
 
 import argparse
+import gzip
 import json
 import os
 import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-USER_AGENT = "InvestOS research tolulop3@users.noreply.github.com"
+# SEC fair access: UA must declare organisation name + contact email in
+# "Company Name AdminContact@example.com" form. The previous UA drew
+# HTTP 403 from SEC (first run 2026-12-14: ticker map empty, 0/58 facts).
+USER_AGENT = "Adejuwon Advisory john8ade@gmail.com"
 SEC_FILES = "https://www.sec.gov/files"
 SEC_DATA = "https://data.sec.gov"
 SEDAR_PROBE_URL = "https://www.sedarplus.ca/"
@@ -110,9 +115,13 @@ def http_get(url, binary=False):
         try:
             req = urllib.request.Request(
                 url, headers={"User-Agent": USER_AGENT,
-                              "Accept": "*/*"})
+                              "Accept": "*/*",
+                              "Accept-Encoding": "gzip, deflate",
+                              "Host": urllib.parse.urlparse(url).netloc})
             with urllib.request.urlopen(req, timeout=60) as resp:
                 raw = resp.read()
+                if resp.headers.get("Content-Encoding") == "gzip":
+                    raw = gzip.decompress(raw)
                 status, ctype = resp.status, resp.headers.get("Content-Type", "")
             time.sleep(REQUEST_DELAY_S)
             return status, ctype, raw if binary else raw.decode("utf-8", "ignore")
@@ -367,13 +376,18 @@ def write_json(out_dir, name, payload):
 def run(universe, out_dir):
     fetched_at = utcnow_iso()
     sedar = probe_sedar()
-    ticker_map = {}
+    ticker_map, ticker_map_error = {}, None
     try:
         _, _, body = http_get(f"{SEC_FILES}/company_tickers.json")
         ticker_map = {v["ticker"]: v["cik_str"]
                       for v in json.loads(body).values()}
     except Exception as e:                           # noqa: BLE001
+        # Never swallow: size + error land in run_summary so an empty
+        # map can never again masquerade as 20 "not in map" names.
+        ticker_map_error = str(e)[:300]
         print(f"  SEC ticker map unavailable: {e}", file=sys.stderr)
+    print(f"  SEC ticker map: {len(ticker_map)} tickers"
+          + (f" (error: {ticker_map_error})" if ticker_map_error else ""))
 
     rows, per_ticker = [], {}
     for u in universe:
@@ -384,7 +398,20 @@ def run(universe, out_dir):
                        "reason": "ETF — no issuer financial statements",
                        "fields": None}
             elif ticker in SEC_DUAL_LISTED:
-                row = tier_a_row(ticker, SEC_DUAL_LISTED[ticker], ticker_map)
+                try:
+                    row = tier_a_row(ticker, SEC_DUAL_LISTED[ticker],
+                                     ticker_map)
+                except Exception as e:               # noqa: BLE001
+                    row = {"ticker": ticker, "status": "blocked",
+                           "reason": f"Tier A failed: {e}"[:200],
+                           "fields": None}
+                if row["status"] != "ok" and ticker in ISSUER_PDFS:
+                    # Tier A→B fallback: a verified issuer-PDF route
+                    # must not sit unused behind a failed SEC route
+                    # (FTS.TO, first run 2026-12-14).
+                    tier_a_reason = row.get("reason", row["status"])
+                    row = tier_b_row(ticker, ISSUER_PDFS[ticker])
+                    row["tier_a_fallback_reason"] = tier_a_reason
             elif ticker in ISSUER_PDFS:
                 row = tier_b_row(ticker, ISSUER_PDFS[ticker])
             else:
@@ -421,6 +448,8 @@ def run(universe, out_dir):
                "facts_with_any_field": sum(
                    1 for r in rows if r.get("fields")
                    and any(r["fields"].values())),
+               "sec_ticker_map": {"size": len(ticker_map),
+                                  "error": ticker_map_error},
                "sedar_probe": sedar, "per_ticker": per_ticker}
     write_json(out_dir, "run_summary.json", summary)
     print(f"\nDone: {counts}, {summary['facts_with_any_field']} rows with "
