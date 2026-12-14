@@ -38,10 +38,25 @@ jobs:
       - name: Run TSX filings pull (scored TSX universe)
         run: python sedar_pull.py --out data/sedar
 
+      # always(): a failed pull must still commit its run_summary as evidence.
+      # Rebase-retry: run #2 pulled real data but its push was rejected
+      # because the EDGAR bot commit moved main underneath it.
       - name: Commit TSX filings data
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/sedar
           git diff --cached --quiet || git commit -m "TSX filings data $(date -u +%F)"
-          git push
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push origin main; then
+              break
+            fi
+            echo "Push rejected (attempt $i/5) — retrying after rebase..."
+            sleep $((RANDOM % 10 + 5))
+            if [ "$i" -eq 5 ]; then
+              echo "Push failed after 5 attempts"
+              exit 1
+            fi
+          done
