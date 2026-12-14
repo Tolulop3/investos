@@ -1,0 +1,66 @@
+name: EDGAR Pull
+
+# Live SEC EDGAR pulls run here because SEC blocks the dev VM's egress.
+# Daily 03:17 UTC = after the US close + evening 8-K/Form 4 filings,
+# before the 11:00 UTC daily brief run. Stdlib only, $0.
+on:
+  schedule:
+    - cron: '17 3 * * 2-6'   # Tue–Sat 03:17 UTC (covers Mon–Fri filings)
+  workflow_dispatch:
+
+# Same group as daily_run/pattern_agent/strategist_agent: serialise all
+# main-committing workflows instead of racing pushes.
+concurrency:
+  group: investos-main-commit
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  edgar-pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4.2.2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5.4.0
+        with:
+          python-version: '3.11'
+
+      # company_tickers.json disk cache (24h TTL inside edgar_pull.py);
+      # submissions/companyfacts are always fetched fresh.
+      - name: Restore EDGAR ticker-map cache
+        uses: actions/cache@v4.2.3
+        with:
+          path: .edgar_cache
+          key: edgar-ticker-map-${{ github.run_id }}
+          restore-keys: |
+            edgar-ticker-map-
+
+      - name: Run EDGAR pull (scored universe)
+        run: python edgar_pull.py --out data/edgar
+
+      - name: Commit EDGAR data
+        run: |
+          git config --global user.name "InvestOS Bot"
+          git config --global user.email "investos-bot@users.noreply.github.com"
+          git add data/edgar
+          git diff --staged --quiet || git commit -m "EDGAR pull $(date +'%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push origin main; then
+              break
+            fi
+            echo "Push rejected (attempt $i/5) — retrying after rebase..."
+            sleep $((RANDOM % 10 + 5))
+            if [ "$i" -eq 5 ]; then
+              echo "::error::Push failed after 5 attempts"
+              exit 1
+            fi
+          done
