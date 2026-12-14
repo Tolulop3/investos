@@ -304,19 +304,31 @@ def form4_filings(client, ticker, cik, rows, today, max_parse=FORM4_PARSE_MAX):
 # ─────────────────────────────────────────────────────────────────────────
 # Company-facts summary — last 3 fiscal years, sourced + dated per value
 # ─────────────────────────────────────────────────────────────────────────
-# (output field, [(namespace, concept, unit), ...] in preference order)
+# (output field, [(namespace, concept, unit), ...] in preference order;
+# preference only breaks ties — recency picks the series, see
+# summarise_facts). Candidate lists widened Dec 15, 2026 after live
+# checks showed current series under concepts not listed here:
+# TJX/NEE revenue (IncludingAssessedTax / regulated operating
+# revenue), MA net income (us-gaap ProfitLoss), IFRS filers'
+# RevenueFromContractsWithCustomers and per-share dividends.
 FACT_FIELDS = [
     ("revenue", [("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax", "USD"),
+                 ("us-gaap", "RevenueFromContractWithCustomerIncludingAssessedTax", "USD"),
                  ("us-gaap", "Revenues", "USD"),
                  ("us-gaap", "SalesRevenueNet", "USD"),
-                 ("ifrs-full", "Revenue", "USD")]),
+                 ("us-gaap", "RegulatedAndUnregulatedOperatingRevenue", "USD"),
+                 ("ifrs-full", "Revenue", "USD"),
+                 ("ifrs-full", "RevenueFromContractsWithCustomers", "USD")]),
     ("net_income", [("us-gaap", "NetIncomeLoss", "USD"),
+                    ("us-gaap", "ProfitLoss", "USD"),
                     ("ifrs-full", "ProfitLoss", "USD")]),
     ("eps_diluted", [("us-gaap", "EarningsPerShareDiluted", "USD/shares"),
                      ("ifrs-full", "DilutedEarningsLossPerShare", "USD/shares")]),
     ("dividend_per_share_declared",
      [("us-gaap", "CommonStockDividendsPerShareDeclared", "USD/shares"),
-      ("us-gaap", "CommonStockDividendsPerShareCashPaid", "USD/shares")]),
+      ("us-gaap", "CommonStockDividendsPerShareCashPaid", "USD/shares"),
+      ("ifrs-full", "DividendsRecognisedAsDistributionsToOwnersPerShare", "USD/shares"),
+      ("ifrs-full", "DividendsPaidOrdinarySharesPerShare", "USD/shares")]),
 ]
 
 
@@ -339,30 +351,68 @@ def _annual_points(points):
     return [by_end[e] for e in sorted(by_end, reverse=True)]
 
 
+def _latest_filing_year(facts):
+    """Most recent `filed` year anywhere in the entity's companyfacts —
+    the reference point for the staleness guard."""
+    latest = None
+    for namespace in facts.values():
+        if not isinstance(namespace, dict):
+            continue
+        for concept in namespace.values():
+            if not isinstance(concept, dict):
+                continue
+            for points in concept.get("units", {}).values():
+                for p in points:
+                    filed = str(p.get("filed") or "")
+                    if len(filed) >= 4 and filed[:4].isdigit():
+                        year = int(filed[:4])
+                        if latest is None or year > latest:
+                            latest = year
+    return latest
+
+
 def summarise_facts(facts_json, cik):
     facts = facts_json.get("facts", {})
+    latest_filing_year = _latest_filing_year(facts)
     fields = {}
     for field, candidates in FACT_FIELDS:
-        chosen = None
-        for ns, concept, unit in candidates:
+        # Evaluate EVERY candidate concept and pick the series whose
+        # latest annual period_end is most recent (tie-break: more
+        # year-values, then preference order). First-match picking
+        # shipped stale series when an issuer migrated concepts
+        # (e.g. LMT revenue ending 2019, NEE 2012 — Dec 14, 2026).
+        options = []
+        for pref, (ns, concept, unit) in enumerate(candidates):
             points = (facts.get(ns, {}).get(concept, {})
                       .get("units", {}).get(unit, []))
             annual = _annual_points(points)
             if annual:
-                chosen = (ns, concept, unit, annual[:3])
-                break
-        if not chosen:
+                options.append((annual[0]["end"], len(annual), -pref,
+                                ns, concept, unit, annual))
+        if not options:
             fields[field] = None
             continue
-        ns, concept, unit, annual = chosen
+        _, _, _, ns, concept, unit, annual = max(
+            options, key=lambda o: o[:3])
+        latest_end = annual[0]["end"]
+        # Staleness guard: a series ending >2 years before the entity's
+        # latest filing year is flagged, never presented as current.
+        stale = (latest_filing_year is not None
+                 and latest_filing_year - int(latest_end[:4]) > 2)
         fields[field] = {
-            "concept": f"{ns}:{concept}", "unit": unit,
+            "concept": f"{ns}:{concept}", "unit": unit, "stale": stale,
+            "candidates_considered": [
+                {"concept": f"{o[3]}:{o[4]}", "unit": o[5],
+                 "latest_period_end": o[0], "year_count": o[1]}
+                for o in sorted(options, key=lambda o: o[:3],
+                                reverse=True)],
             "years": [{"period_end": p["end"], "value": p["val"],
                        "filed": p.get("filed"), "form": p.get("form"),
-                       "accession": p.get("accn")} for p in annual],
+                       "accession": p.get("accn")} for p in annual[:3]],
         }
     return {"entity_name": facts_json.get("entityName"),
-            "source_url": companyfacts_url(cik), "fields": fields}
+            "source_url": companyfacts_url(cik),
+            "latest_filing_year": latest_filing_year, "fields": fields}
 
 
 # ─────────────────────────────────────────────────────────────────────────

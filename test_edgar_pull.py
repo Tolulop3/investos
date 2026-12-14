@@ -195,6 +195,83 @@ def test_ticker_map_failure_non_fatal():
     assert "stale cached" in err
 
 
+def _fy_dec(end, val, filed):
+    return _fy(end, val, filed, start=f"{end[:4]}-01-01")
+
+
+def test_concept_pick_prefers_current_series_over_stale_first_match():
+    # Dec 14, 2026 defect: first candidate concept had a series ending
+    # 2019 (issuer migrated concepts); a later candidate was current.
+    # First-match picking shipped the stale series (LMT/MA/TJX/NEE).
+    facts = {"entityName": "Stale First Co", "facts": {"us-gaap": {
+        "RevenueFromContractWithCustomerExcludingAssessedTax": {"units": {"USD": [
+            _fy_dec("2019-12-31", 10, "2020-02-01"),
+            _fy_dec("2018-12-31", 9, "2019-02-01"),
+            _fy_dec("2017-12-31", 8, "2018-02-01"),
+            _fy_dec("2016-12-31", 7, "2017-02-01"),
+        ]}},
+        "Revenues": {"units": {"USD": [
+            _fy_dec("2025-12-31", 50, "2026-02-01"),
+            _fy_dec("2024-12-31", 45, "2025-02-01"),
+        ]}},
+        "NetIncomeLoss": {"units": {"USD": [
+            _fy_dec("2025-12-31", 5, "2026-02-01")]}},
+    }}}
+    s = ep.summarise_facts(facts, 999)
+    rev = s["fields"]["revenue"]
+    assert rev["concept"] == "us-gaap:Revenues", rev
+    assert rev["years"][0]["period_end"] == "2025-12-31"
+    assert rev["stale"] is False
+    assert s["latest_filing_year"] == 2026
+    considered = {c["concept"]: c for c in rev["candidates_considered"]}
+    assert considered[
+        "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+    ]["latest_period_end"] == "2019-12-31"
+    assert s["fields"]["net_income"]["stale"] is False
+
+
+def test_concept_pick_tie_break_more_years_then_preference():
+    facts = {"entityName": "Tie Co", "facts": {"us-gaap": {
+        "RevenueFromContractWithCustomerExcludingAssessedTax": {"units": {"USD": [
+            _fy_dec("2025-12-31", 10, "2026-02-01")]}},
+        "Revenues": {"units": {"USD": [
+            _fy_dec("2025-12-31", 11, "2026-02-01"),
+            _fy_dec("2024-12-31", 9, "2025-02-01"),
+            _fy_dec("2023-12-31", 8, "2024-02-01")]}},
+    }}}
+    rev = ep.summarise_facts(facts, 999)["fields"]["revenue"]
+    assert rev["concept"] == "us-gaap:Revenues"  # same latest end, more years
+    # Equal latest end AND year count: preference order wins.
+    facts["facts"]["us-gaap"]["Revenues"]["units"]["USD"] = [
+        _fy_dec("2025-12-31", 11, "2026-02-01")]
+    rev = ep.summarise_facts(facts, 999)["fields"]["revenue"]
+    assert rev["concept"] == \
+        "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+
+
+def test_stale_guard_flags_series_ending_over_2y_before_latest_filing():
+    # Only a stale revenue concept exists; entity still files (net
+    # income filed 2026), so revenue must be flagged, not current.
+    facts = {"entityName": "Stale Only Co", "facts": {"us-gaap": {
+        "SalesRevenueNet": {"units": {"USD": [
+            _fy_dec("2012-12-31", 10, "2013-02-01")]}},
+        "NetIncomeLoss": {"units": {"USD": [
+            _fy_dec("2025-12-31", 5, "2026-02-01")]}},
+    }}}
+    s = ep.summarise_facts(facts, 999)
+    assert s["fields"]["revenue"]["stale"] is True
+    assert s["fields"]["revenue"]["years"][0]["period_end"] == "2012-12-31"
+    assert s["fields"]["net_income"]["stale"] is False
+    # Boundary: ending exactly 2 years before latest filing year is
+    # not stale; 3 years is.
+    facts["facts"]["us-gaap"]["SalesRevenueNet"]["units"]["USD"] = [
+        _fy_dec("2024-12-31", 10, "2025-02-01")]
+    assert ep.summarise_facts(facts, 999)["fields"]["revenue"]["stale"] is False
+    facts["facts"]["us-gaap"]["SalesRevenueNet"]["units"]["USD"] = [
+        _fy_dec("2023-12-31", 10, "2024-02-01")]
+    assert ep.summarise_facts(facts, 999)["fields"]["revenue"]["stale"] is True
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):

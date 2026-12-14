@@ -154,18 +154,36 @@ def probe_sedar():
 # ─────────────────────────────────────────────────────────────────────
 # Tier A — EDGAR companyfacts for dual-listed names (40-F aware)
 # ─────────────────────────────────────────────────────────────────────
+# Preference order only breaks ties — recency picks the series, see
+# summarise_facts. Candidate lists widened Dec 15, 2026 after live
+# checks showed current series under concepts not listed here:
+# BCE/SU/STN revenue (ifrs RevenueFromContractsWithCustomers; plain
+# ifrs Revenue ended 2017–2019), IFRS per-share dividends, us-gaap
+# ProfitLoss for dual-listed US filers.
 FACT_FIELDS = [
     ("revenue", [("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
+                 ("us-gaap", "RevenueFromContractWithCustomerIncludingAssessedTax"),
                  ("us-gaap", "Revenues"), ("us-gaap", "SalesRevenueNet"),
-                 ("ifrs-full", "Revenue")]),
+                 ("us-gaap", "RegulatedAndUnregulatedOperatingRevenue"),
+                 ("ifrs-full", "Revenue"),
+                 ("ifrs-full", "RevenueFromContractsWithCustomers")]),
     ("net_income", [("us-gaap", "NetIncomeLoss"),
+                    ("us-gaap", "ProfitLoss"),
                     ("ifrs-full", "ProfitLoss")]),
     ("eps_diluted", [("us-gaap", "EarningsPerShareDiluted"),
                      ("ifrs-full", "DilutedEarningsLossPerShare")]),
+    # Per-share concepts only. ifrs-full
+    # DividendsPaidClassifiedAsFinancingActivities is TOTAL cash paid,
+    # not per-share — removed Dec 15, 2026: under recency-based
+    # concept picking it could outrank a per-share series and ship
+    # totals labelled as per-share. No per-share series = honest null
+    # (ABX/STN have none current in companyfacts; ABX's 2010 series
+    # ships stale-flagged, STN null).
     ("dividend_per_share_declared",
      [("us-gaap", "CommonStockDividendsPerShareDeclared"),
       ("us-gaap", "CommonStockDividendsPerShareCashPaid"),
-      ("ifrs-full", "DividendsPaidClassifiedAsFinancingActivities")]),
+      ("ifrs-full", "DividendsRecognisedAsDistributionsToOwnersPerShare"),
+      ("ifrs-full", "DividendsPaidOrdinarySharesPerShare")]),
 ]
 ANNUAL_FORMS = ("10-K", "20-F", "40-F")
 
@@ -187,34 +205,71 @@ def _annual_points(points):
     return [by_end[e] for e in sorted(by_end, reverse=True)]
 
 
+def _latest_filing_year(facts):
+    """Most recent `filed` year anywhere in the entity's companyfacts —
+    the reference point for the staleness guard."""
+    latest = None
+    for namespace in facts.values():
+        if not isinstance(namespace, dict):
+            continue
+        for concept in namespace.values():
+            if not isinstance(concept, dict):
+                continue
+            for points in concept.get("units", {}).values():
+                for p in points:
+                    filed = str(p.get("filed") or "")
+                    if len(filed) >= 4 and filed[:4].isdigit():
+                        year = int(filed[:4])
+                        if latest is None or year > latest:
+                            latest = year
+    return latest
+
+
 def summarise_facts(facts_json, cik):
     facts = facts_json.get("facts", {})
+    latest_filing_year = _latest_filing_year(facts)
     fields = {}
     for field, candidates in FACT_FIELDS:
-        chosen = None
-        for ns, concept in candidates:
+        # Evaluate EVERY candidate concept/unit and pick the series
+        # whose latest annual period_end is most recent (tie-break:
+        # more year-values, then preference order, then CAD before
+        # USD). First-match picking shipped stale series when an
+        # issuer migrated concepts (e.g. ABX net income 2008–2010,
+        # AEM revenue ending 2009 — Dec 14, 2026).
+        options = []
+        for pref, (ns, concept) in enumerate(candidates):
             units = facts.get(ns, {}).get(concept, {}).get("units", {})
-            # Prefer CAD (reporting currency for most TSX issuers), then USD.
-            for unit in sorted(units, key=lambda u: (u != "CAD", u != "USD")):
-                annual = _annual_points(units[unit])
+            for unit, points in units.items():
+                annual = _annual_points(points)
                 if annual:
-                    chosen = (ns, concept, unit, annual[:3])
-                    break
-            if chosen:
-                break
-        if not chosen:
+                    # CAD is the reporting currency for most TSX issuers.
+                    unit_rank = {"CAD": 0, "USD": 1}.get(unit, 2)
+                    options.append((annual[0]["end"], len(annual), -pref,
+                                    -unit_rank, ns, concept, unit, annual))
+        if not options:
             fields[field] = None
             continue
-        ns, concept, unit, annual = chosen
+        _, _, _, _, ns, concept, unit, annual = max(
+            options, key=lambda o: o[:4])
+        latest_end = annual[0]["end"]
+        # Staleness guard: a series ending >2 years before the entity's
+        # latest filing year is flagged, never presented as current.
+        stale = (latest_filing_year is not None
+                 and latest_filing_year - int(latest_end[:4]) > 2)
         fields[field] = {
-            "concept": f"{ns}:{concept}", "unit": unit,
+            "concept": f"{ns}:{concept}", "unit": unit, "stale": stale,
+            "candidates_considered": [
+                {"concept": f"{o[4]}:{o[5]}", "unit": o[6],
+                 "latest_period_end": o[0], "year_count": o[1]}
+                for o in sorted(options, key=lambda o: o[:4],
+                                reverse=True)],
             "years": [{"period_end": p["end"], "value": p["val"],
                        "filed": p.get("filed"), "form": p.get("form"),
-                       "accession": p.get("accn")} for p in annual],
+                       "accession": p.get("accn")} for p in annual[:3]],
         }
     return {"entity_name": facts_json.get("entityName"),
             "source_url": f"{SEC_DATA}/api/xbrl/companyfacts/CIK{cik:010d}.json",
-            "fields": fields}
+            "latest_filing_year": latest_filing_year, "fields": fields}
 
 
 # CIK overrides where the SEC ticker now belongs to another issuer.

@@ -94,6 +94,70 @@ def test_tier_a_failure_falls_back_to_tier_b():
     assert "403" in summary["sec_ticker_map"]["error"]
 
 
+def _fy(end, val, filed, form="40-F"):
+    return {"start": f"{end[:4]}-01-01", "end": end, "val": val,
+            "filed": filed, "form": form, "fp": "FY", "accn": "x"}
+
+
+def test_concept_pick_prefers_current_series_over_stale_first_match():
+    # Dec 14, 2026 defect (ABX): first candidate concept's series ended
+    # 2010 while a later candidate was current; first-match shipped it.
+    facts = {"entityName": "Barrick-like Co", "facts": {
+        "us-gaap": {"NetIncomeLoss": {"units": {"USD": [
+            _fy("2010-12-31", 10, "2011-03-01"),
+            _fy("2009-12-31", 9, "2010-03-01"),
+            _fy("2008-12-31", 8, "2009-03-01"),
+        ]}}},
+        "ifrs-full": {"ProfitLoss": {"units": {"CAD": [
+            _fy("2025-12-31", 50, "2026-02-15"),
+            _fy("2024-12-31", 45, "2025-02-15"),
+        ]}}},
+    }}
+    s = sp.summarise_facts(facts, 756894)
+    ni = s["fields"]["net_income"]
+    assert ni["concept"] == "ifrs-full:ProfitLoss", ni
+    assert ni["unit"] == "CAD"
+    assert ni["years"][0]["period_end"] == "2025-12-31"
+    assert ni["stale"] is False
+    assert s["latest_filing_year"] == 2026
+    considered = {c["concept"]: c for c in ni["candidates_considered"]}
+    assert considered["us-gaap:NetIncomeLoss"]["latest_period_end"] == \
+        "2010-12-31"
+
+
+def test_concept_pick_cad_wins_unit_tie_and_stale_guard():
+    # Same concept, same latest end/year count in CAD and USD: CAD wins
+    # (TSX reporting currency), as before the fix.
+    pts_cad = [_fy("2025-12-31", 5, "2026-02-15")]
+    pts_usd = [_fy("2025-12-31", 4, "2026-02-15")]
+    facts = {"entityName": "Tie Co", "facts": {"ifrs-full": {
+        "Revenue": {"units": {"USD": pts_usd, "CAD": pts_cad}}}}}
+    rev = sp.summarise_facts(facts, 123)["fields"]["revenue"]
+    assert rev["unit"] == "CAD" and rev["stale"] is False
+    # Only a stale series + recent filings elsewhere: flagged stale.
+    facts = {"entityName": "Stale Co", "facts": {
+        "us-gaap": {
+            "SalesRevenueNet": {"units": {"USD": [
+                _fy("2009-12-31", 10, "2010-03-01", form="10-K")]}},
+            "NetIncomeLoss": {"units": {"USD": [
+                _fy("2025-12-31", 5, "2026-02-01", form="10-K")]}},
+        }}}
+    s = sp.summarise_facts(facts, 123)
+    assert s["fields"]["revenue"]["stale"] is True
+    assert s["fields"]["net_income"]["stale"] is False
+
+
+def test_dividend_never_total_cash_paid():
+    # ifrs-full DividendsPaidClassifiedAsFinancingActivities is total
+    # cash, not per-share: it must not fill dividend_per_share_declared
+    # even when it is the only/current dividend-ish series.
+    facts = {"entityName": "Div Co", "facts": {"ifrs-full": {
+        "DividendsPaidClassifiedAsFinancingActivities": {"units": {"CAD": [
+            _fy("2025-12-31", 900_000_000, "2026-02-15")]}}}}}
+    s = sp.summarise_facts(facts, 123)
+    assert s["fields"]["dividend_per_share_declared"] is None
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):
