@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-14T22:25:01+00:00",
+ "fetched_at": "2026-12-14T23:19:39+00:00",
  "source": "TSX filings pipeline (SEC dual-listed + issuer IR PDFs; SEDAR+ blocked \u2014 see run_summary)",
  "user_agent": "Adejuwon Advisory john8ade@gmail.com",
  "count": 58,
@@ -7,6 +7,7 @@
   {
    "entity_name": "Brookfield Corp Ltd.",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002161815.json",
+   "latest_filing_year": 2026,
    "fields": {
     "revenue": null,
     "net_income": null,
@@ -29,10 +30,26 @@
   {
    "entity_name": "BROOKFIELD ASSET MANAGEMENT LTD.",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001937926.json",
+   "latest_filing_year": 2026,
    "fields": {
     "revenue": {
      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
      "unit": "USD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+       "unit": "USD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 3
+      },
+      {
+       "concept": "us-gaap:Revenues",
+       "unit": "USD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 3
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -60,6 +77,21 @@
     "net_income": {
      "concept": "us-gaap:NetIncomeLoss",
      "unit": "USD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:NetIncomeLoss",
+       "unit": "USD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 3
+      },
+      {
+       "concept": "us-gaap:ProfitLoss",
+       "unit": "USD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 3
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -87,6 +119,15 @@
     "eps_diluted": {
      "concept": "us-gaap:EarningsPerShareDiluted",
      "unit": "USD/shares",
+     "stale": true,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:EarningsPerShareDiluted",
+       "unit": "USD/shares",
+       "latest_period_end": "2023-12-31",
+       "year_count": 1
+      }
+     ],
      "years": [
       {
        "period_end": "2023-12-31",
@@ -100,6 +141,15 @@
     "dividend_per_share_declared": {
      "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
      "unit": "USD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
+       "unit": "USD/shares",
+       "latest_period_end": "2024-12-31",
+       "year_count": 2
+      }
+     ],
      "years": [
       {
        "period_end": "2024-12-31",
@@ -127,38 +177,98 @@
   {
    "entity_name": "FORTIS INC.",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001666175.json",
+   "latest_filing_year": 2026,
    "fields": {
     "revenue": {
-     "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+     "concept": "us-gaap:Revenues",
      "unit": "CAD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:Revenues",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 11
+      },
+      {
+       "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 9
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
-       "value": 11900000000,
+       "value": 12170000000,
        "filed": "2026-02-12",
        "form": "40-F",
        "accession": "0001666175-26-000013"
       },
       {
        "period_end": "2024-12-31",
-       "value": 11243000000,
+       "value": 11508000000,
        "filed": "2026-02-12",
        "form": "40-F",
        "accession": "0001666175-26-000013"
       },
       {
        "period_end": "2023-12-31",
-       "value": 11163000000,
+       "value": 11517000000,
        "filed": "2025-02-14",
        "form": "40-F",
        "accession": "0001666175-25-000017"
       }
      ]
     },
-    "net_income": null,
+    "net_income": {
+     "concept": "us-gaap:ProfitLoss",
+     "unit": "CAD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:ProfitLoss",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 11
+      }
+     ],
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 1961000000,
+       "filed": "2026-02-12",
+       "form": "40-F",
+       "accession": "0001666175-26-000013"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 1828000000,
+       "filed": "2026-02-12",
+       "form": "40-F",
+       "accession": "0001666175-26-000013"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 1710000000,
+       "filed": "2025-02-14",
+       "form": "40-F",
+       "accession": "0001666175-25-000017"
+      }
+     ]
+    },
     "eps_diluted": {
      "concept": "us-gaap:EarningsPerShareDiluted",
      "unit": "CAD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:EarningsPerShareDiluted",
+       "unit": "CAD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 11
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -186,6 +296,15 @@
     "dividend_per_share_declared": {
      "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
      "unit": "CAD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
+       "unit": "CAD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 11
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -220,10 +339,32 @@
   {
    "entity_name": "Algonquin Power & Utilities Corp.",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001174169.json",
+   "latest_filing_year": 2026,
    "fields": {
     "revenue": {
      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
      "unit": "USD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+       "unit": "USD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 9
+      },
+      {
+       "concept": "us-gaap:Revenues",
+       "unit": "USD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 9
+      },
+      {
+       "concept": "us-gaap:Revenues",
+       "unit": "CAD",
+       "latest_period_end": "2017-12-31",
+       "year_count": 8
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -250,82 +391,139 @@
     },
     "net_income": {
      "concept": "us-gaap:NetIncomeLoss",
-     "unit": "CAD",
+     "unit": "USD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:NetIncomeLoss",
+       "unit": "USD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 9
+      },
+      {
+       "concept": "us-gaap:ProfitLoss",
+       "unit": "USD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 9
+      },
+      {
+       "concept": "us-gaap:NetIncomeLoss",
+       "unit": "CAD",
+       "latest_period_end": "2017-12-31",
+       "year_count": 8
+      },
+      {
+       "concept": "us-gaap:ProfitLoss",
+       "unit": "CAD",
+       "latest_period_end": "2017-12-31",
+       "year_count": 8
+      }
+     ],
      "years": [
       {
-       "period_end": "2017-12-31",
-       "value": 193094000,
-       "filed": "2018-03-08",
+       "period_end": "2025-12-31",
+       "value": 180800000,
+       "filed": "2026-03-06",
        "form": "40-F",
-       "accession": "0001628280-18-002905"
+       "accession": "0001174169-26-000015"
       },
       {
-       "period_end": "2016-12-31",
-       "value": 130924000,
-       "filed": "2018-03-08",
+       "period_end": "2024-12-31",
+       "value": -1380500000,
+       "filed": "2026-03-06",
        "form": "40-F",
-       "accession": "0001628280-18-002905"
+       "accession": "0001174169-26-000015"
       },
       {
-       "period_end": "2015-12-31",
-       "value": 117480000,
-       "filed": "2017-03-10",
+       "period_end": "2023-12-31",
+       "value": 28674000,
+       "filed": "2025-03-07",
        "form": "40-F",
-       "accession": "0001628280-17-002474"
+       "accession": "0001174169-25-000020"
       }
      ]
     },
     "eps_diluted": {
      "concept": "us-gaap:EarningsPerShareDiluted",
-     "unit": "CAD/shares",
+     "unit": "USD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:EarningsPerShareDiluted",
+       "unit": "USD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 8
+      },
+      {
+       "concept": "us-gaap:EarningsPerShareDiluted",
+       "unit": "CAD/shares",
+       "latest_period_end": "2017-12-31",
+       "year_count": 8
+      }
+     ],
      "years": [
       {
-       "period_end": "2017-12-31",
-       "value": 0.47,
-       "filed": "2018-03-08",
+       "period_end": "2025-12-31",
+       "value": 0.22,
+       "filed": "2026-03-06",
        "form": "40-F",
-       "accession": "0001628280-18-002905"
+       "accession": "0001174169-26-000015"
       },
       {
-       "period_end": "2016-12-31",
-       "value": 0.44,
-       "filed": "2018-03-08",
+       "period_end": "2024-12-31",
+       "value": -1.9,
+       "filed": "2026-03-06",
        "form": "40-F",
-       "accession": "0001628280-18-002905"
+       "accession": "0001174169-26-000015"
       },
       {
-       "period_end": "2015-12-31",
-       "value": 0.42,
-       "filed": "2017-03-10",
+       "period_end": "2023-12-31",
+       "value": 0.03,
+       "filed": "2025-03-07",
        "form": "40-F",
-       "accession": "0001628280-17-002474"
+       "accession": "0001174169-25-000020"
       }
      ]
     },
     "dividend_per_share_declared": {
      "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
-     "unit": "CAD/shares",
+     "unit": "USD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
+       "unit": "USD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 9
+      },
+      {
+       "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
+       "unit": "CAD/shares",
+       "latest_period_end": "2017-12-31",
+       "year_count": 7
+      }
+     ],
      "years": [
       {
-       "period_end": "2017-12-31",
-       "value": 0.6084,
-       "filed": "2018-03-08",
+       "period_end": "2025-12-31",
+       "value": 0.26,
+       "filed": "2026-03-06",
        "form": "40-F",
-       "accession": "0001628280-18-002905"
+       "accession": "0001174169-26-000015"
       },
       {
-       "period_end": "2016-12-31",
-       "value": 0.5452,
-       "filed": "2018-03-08",
+       "period_end": "2024-12-31",
+       "value": 0.347,
+       "filed": "2026-03-06",
        "form": "40-F",
-       "accession": "0001628280-18-002905"
+       "accession": "0001174169-26-000015"
       },
       {
-       "period_end": "2015-12-31",
-       "value": 0.4867,
-       "filed": "2017-03-10",
+       "period_end": "2023-12-31",
+       "value": 0.434,
+       "filed": "2025-03-07",
        "form": "40-F",
-       "accession": "0001628280-17-002474"
+       "accession": "0001174169-25-000020"
       }
      ]
     }
@@ -351,37 +549,62 @@
   {
    "entity_name": "STANTEC INC.",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001131383.json",
+   "latest_filing_year": 2026,
    "fields": {
     "revenue": {
-     "concept": "ifrs-full:Revenue",
+     "concept": "ifrs-full:RevenueFromContractsWithCustomers",
      "unit": "CAD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:RevenueFromContractsWithCustomers",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 6
+      },
+      {
+       "concept": "ifrs-full:Revenue",
+       "unit": "CAD",
+       "latest_period_end": "2019-12-31",
+       "year_count": 4
+      }
+     ],
      "years": [
       {
-       "period_end": "2019-12-31",
-       "value": 4827300000,
-       "filed": "2020-02-27",
+       "period_end": "2025-12-31",
+       "value": 8144200000,
+       "filed": "2026-02-25",
        "form": "40-F",
-       "accession": "0001193125-20-050359"
+       "accession": "0001131383-26-000007"
       },
       {
-       "period_end": "2018-12-31",
-       "value": 4283800000,
-       "filed": "2020-02-27",
+       "period_end": "2024-12-31",
+       "value": 7500000000,
+       "filed": "2026-02-25",
        "form": "40-F",
-       "accession": "0001193125-20-050359"
+       "accession": "0001131383-26-000007"
       },
       {
-       "period_end": "2017-12-31",
-       "value": 4028700000,
-       "filed": "2019-03-01",
-       "form": "40-F/A",
-       "accession": "0001193125-19-061188"
+       "period_end": "2023-12-31",
+       "value": 6479600000,
+       "filed": "2025-02-25",
+       "form": "40-F",
+       "accession": "0001131383-25-000009"
       }
      ]
     },
     "net_income": {
      "concept": "ifrs-full:ProfitLoss",
      "unit": "CAD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:ProfitLoss",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -409,6 +632,15 @@
     "eps_diluted": {
      "concept": "ifrs-full:DilutedEarningsLossPerShare",
      "unit": "CAD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:DilutedEarningsLossPerShare",
+       "unit": "CAD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 9
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -433,33 +665,7 @@
       }
      ]
     },
-    "dividend_per_share_declared": {
-     "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
-     "unit": "CAD",
-     "years": [
-      {
-       "period_end": "2025-12-31",
-       "value": 101000000,
-       "filed": "2026-02-25",
-       "form": "40-F",
-       "accession": "0001131383-26-000007"
-      },
-      {
-       "period_end": "2024-12-31",
-       "value": 94000000,
-       "filed": "2026-02-25",
-       "form": "40-F",
-       "accession": "0001131383-26-000007"
-      },
-      {
-       "period_end": "2023-12-31",
-       "value": 84900000,
-       "filed": "2025-02-25",
-       "form": "40-F",
-       "accession": "0001131383-25-000009"
-      }
-     ]
-    }
+    "dividend_per_share_declared": null
    },
    "ticker": "STN.TO",
    "cik": 1131383,
@@ -476,37 +682,74 @@
   {
    "entity_name": "TC ENERGY CORPORATION",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001232384.json",
+   "latest_filing_year": 2026,
    "fields": {
     "revenue": {
-     "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+     "concept": "us-gaap:Revenues",
      "unit": "CAD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:Revenues",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      },
+      {
+       "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+       "unit": "CAD",
+       "latest_period_end": "2024-12-31",
+       "year_count": 7
+      },
+      {
+       "concept": "us-gaap:SalesRevenueNet",
+       "unit": "CAD",
+       "latest_period_end": "2017-12-31",
+       "year_count": 8
+      }
+     ],
      "years": [
       {
-       "period_end": "2024-12-31",
-       "value": 13062000000,
-       "filed": "2025-02-14",
+       "period_end": "2025-12-31",
+       "value": 15239000000,
+       "filed": "2026-02-13",
        "form": "40-F",
-       "accession": "0001232384-25-000018"
+       "accession": "0001232384-26-000015"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 13771000000,
+       "filed": "2026-02-13",
+       "form": "40-F",
+       "accession": "0001232384-26-000015"
       },
       {
        "period_end": "2023-12-31",
-       "value": 12511000000,
-       "filed": "2025-02-14",
+       "value": 13267000000,
+       "filed": "2026-02-13",
        "form": "40-F",
-       "accession": "0001232384-25-000018"
-      },
-      {
-       "period_end": "2022-12-31",
-       "value": 12125000000,
-       "filed": "2025-02-14",
-       "form": "40-F",
-       "accession": "0001232384-25-000018"
+       "accession": "0001232384-26-000015"
       }
      ]
     },
     "net_income": {
      "concept": "us-gaap:NetIncomeLoss",
      "unit": "CAD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:NetIncomeLoss",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 16
+      },
+      {
+       "concept": "us-gaap:ProfitLoss",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 16
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -534,6 +777,15 @@
     "eps_diluted": {
      "concept": "us-gaap:EarningsPerShareDiluted",
      "unit": "CAD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:EarningsPerShareDiluted",
+       "unit": "CAD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 14
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -561,6 +813,21 @@
     "dividend_per_share_declared": {
      "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
      "unit": "CAD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
+       "unit": "CAD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 16
+      },
+      {
+       "concept": "us-gaap:CommonStockDividendsPerShareCashPaid",
+       "unit": "CAD/shares",
+       "latest_period_end": "2013-12-31",
+       "year_count": 4
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -595,10 +862,32 @@
   {
    "entity_name": "Magna International Inc.",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000749098.json",
+   "latest_filing_year": 2026,
    "fields": {
     "revenue": {
      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
      "unit": "USD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+       "unit": "USD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 9
+      },
+      {
+       "concept": "us-gaap:Revenues",
+       "unit": "USD",
+       "latest_period_end": "2016-12-31",
+       "year_count": 6
+      },
+      {
+       "concept": "us-gaap:SalesRevenueNet",
+       "unit": "USD",
+       "latest_period_end": "2012-12-31",
+       "year_count": 4
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -626,6 +915,21 @@
     "net_income": {
      "concept": "us-gaap:NetIncomeLoss",
      "unit": "USD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:NetIncomeLoss",
+       "unit": "USD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 17
+      },
+      {
+       "concept": "us-gaap:ProfitLoss",
+       "unit": "USD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 17
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -653,6 +957,15 @@
     "eps_diluted": {
      "concept": "us-gaap:EarningsPerShareDiluted",
      "unit": "USD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:EarningsPerShareDiluted",
+       "unit": "USD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 17
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -680,6 +993,15 @@
     "dividend_per_share_declared": {
      "concept": "us-gaap:CommonStockDividendsPerShareCashPaid",
      "unit": "USD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:CommonStockDividendsPerShareCashPaid",
+       "unit": "USD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 17
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -738,30 +1060,62 @@
   {
    "entity_name": "BCE INC.",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000718940.json",
+   "latest_filing_year": 2026,
    "fields": {
     "revenue": {
-     "concept": "ifrs-full:Revenue",
+     "concept": "ifrs-full:RevenueFromContractsWithCustomers",
      "unit": "CAD",
-     "years": [
+     "stale": false,
+     "candidates_considered": [
       {
-       "period_end": "2017-12-31",
-       "value": 22719000000,
-       "filed": "2018-03-14",
-       "form": "40-F",
-       "accession": "0000718940-18-000012"
+       "concept": "ifrs-full:RevenueFromContractsWithCustomers",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 9
       },
       {
-       "period_end": "2016-12-31",
-       "value": 21719000000,
-       "filed": "2018-03-14",
+       "concept": "ifrs-full:Revenue",
+       "unit": "CAD",
+       "latest_period_end": "2017-12-31",
+       "year_count": 2
+      }
+     ],
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 24468000000,
+       "filed": "2026-03-06",
        "form": "40-F",
-       "accession": "0000718940-18-000012"
+       "accession": "0001193125-26-095004"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 24409000000,
+       "filed": "2026-03-06",
+       "form": "40-F",
+       "accession": "0001193125-26-095004"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 24673000000,
+       "filed": "2025-03-07",
+       "form": "40-F",
+       "accession": "0001193125-25-049950"
       }
      ]
     },
     "net_income": {
      "concept": "ifrs-full:ProfitLoss",
      "unit": "CAD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:ProfitLoss",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -789,6 +1143,15 @@
     "eps_diluted": {
      "concept": "ifrs-full:DilutedEarningsLossPerShare",
      "unit": "CAD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:DilutedEarningsLossPerShare",
+       "unit": "CAD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 8
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -813,7 +1176,42 @@
       }
      ]
     },
-    "dividend_per_share_declared": null
+    "dividend_per_share_declared": {
+     "concept": "ifrs-full:DividendsRecognisedAsDistributionsToOwnersPerShare",
+     "unit": "CAD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:DividendsRecognisedAsDistributionsToOwnersPerShare",
+       "unit": "CAD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      }
+     ],
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 2.31,
+       "filed": "2026-03-06",
+       "form": "40-F",
+       "accession": "0001193125-26-095004"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 3.99,
+       "filed": "2026-03-06",
+       "form": "40-F",
+       "accession": "0001193125-26-095004"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 3.87,
+       "filed": "2025-03-07",
+       "form": "40-F",
+       "accession": "0001193125-25-049950"
+      }
+     ]
+    }
    },
    "ticker": "BCE.TO",
    "cik": 718940,
@@ -824,11 +1222,56 @@
   {
    "entity_name": "GFL Environmental Inc.",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001780232.json",
+   "latest_filing_year": 2026,
    "fields": {
-    "revenue": null,
+    "revenue": {
+     "concept": "ifrs-full:RevenueFromContractsWithCustomers",
+     "unit": "CAD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:RevenueFromContractsWithCustomers",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 7
+      }
+     ],
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 6615900000,
+       "filed": "2026-02-18",
+       "form": "40-F",
+       "accession": "0001104659-26-016748"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 6138800000,
+       "filed": "2026-02-18",
+       "form": "40-F",
+       "accession": "0001104659-26-016748"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 7515500000,
+       "filed": "2025-02-27",
+       "form": "40-F",
+       "accession": "0001104659-25-017743"
+      }
+     ]
+    },
     "net_income": {
      "concept": "ifrs-full:ProfitLoss",
      "unit": "CAD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:ProfitLoss",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 7
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -856,6 +1299,15 @@
     "eps_diluted": {
      "concept": "ifrs-full:DilutedEarningsLossPerShare",
      "unit": "CAD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:DilutedEarningsLossPerShare",
+       "unit": "CAD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 6
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -880,33 +1332,7 @@
       }
      ]
     },
-    "dividend_per_share_declared": {
-     "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
-     "unit": "CAD",
-     "years": [
-      {
-       "period_end": "2025-12-31",
-       "value": 31100000,
-       "filed": "2026-02-18",
-       "form": "40-F",
-       "accession": "0001104659-26-016748"
-      },
-      {
-       "period_end": "2024-12-31",
-       "value": 28200000,
-       "filed": "2026-02-18",
-       "form": "40-F",
-       "accession": "0001104659-26-016748"
-      },
-      {
-       "period_end": "2023-12-31",
-       "value": 25000000,
-       "filed": "2025-02-27",
-       "form": "40-F",
-       "accession": "0001104659-25-017743"
-      }
-     ]
-    }
+    "dividend_per_share_declared": null
    },
    "ticker": "GFL.TO",
    "cik": 1780232,
@@ -923,28 +1349,44 @@
   {
    "entity_name": "ENBRIDGE INC",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000895728.json",
+   "latest_filing_year": 2026,
    "fields": {
     "revenue": {
-     "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+     "concept": "us-gaap:Revenues",
      "unit": "CAD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:Revenues",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 16
+      },
+      {
+       "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 8
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
-       "value": 29329000000,
+       "value": 65194000000,
        "filed": "2026-02-13",
        "form": "10-K",
        "accession": "0001193125-26-049810"
       },
       {
        "period_end": "2024-12-31",
-       "value": 25888000000,
+       "value": 53473000000,
        "filed": "2026-02-13",
        "form": "10-K",
        "accession": "0001193125-26-049810"
       },
       {
        "period_end": "2023-12-31",
-       "value": 24097000000,
+       "value": 43649000000,
        "filed": "2026-02-13",
        "form": "10-K",
        "accession": "0001193125-26-049810"
@@ -954,6 +1396,21 @@
     "net_income": {
      "concept": "us-gaap:NetIncomeLoss",
      "unit": "CAD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:NetIncomeLoss",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 16
+      },
+      {
+       "concept": "us-gaap:ProfitLoss",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 16
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -981,6 +1438,15 @@
     "eps_diluted": {
      "concept": "us-gaap:EarningsPerShareDiluted",
      "unit": "CAD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:EarningsPerShareDiluted",
+       "unit": "CAD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 16
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -1008,6 +1474,15 @@
     "dividend_per_share_declared": {
      "concept": "us-gaap:CommonStockDividendsPerShareCashPaid",
      "unit": "CAD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:CommonStockDividendsPerShareCashPaid",
+       "unit": "CAD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 16
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -1042,10 +1517,20 @@
   {
    "entity_name": "BARRICK MINING CORP",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000756894.json",
+   "latest_filing_year": 2026,
    "fields": {
     "revenue": {
      "concept": "ifrs-full:Revenue",
      "unit": "USD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:Revenue",
+       "unit": "USD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -1071,62 +1556,107 @@
      ]
     },
     "net_income": {
-     "concept": "us-gaap:NetIncomeLoss",
+     "concept": "ifrs-full:ProfitLoss",
      "unit": "USD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:ProfitLoss",
+       "unit": "USD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      },
+      {
+       "concept": "us-gaap:NetIncomeLoss",
+       "unit": "USD",
+       "latest_period_end": "2010-12-31",
+       "year_count": 5
+      },
+      {
+       "concept": "us-gaap:ProfitLoss",
+       "unit": "USD",
+       "latest_period_end": "2010-12-31",
+       "year_count": 4
+      }
+     ],
      "years": [
       {
-       "period_end": "2010-12-31",
-       "value": 3274000000,
-       "filed": "2011-04-05",
-       "form": "40-F/A",
-       "accession": "0001104659-11-018754"
+       "period_end": "2025-12-31",
+       "value": 7154000000,
+       "filed": "2026-02-27",
+       "form": "40-F",
+       "accession": "0001193125-26-079253"
       },
       {
-       "period_end": "2009-12-31",
-       "value": -4274000000,
-       "filed": "2011-04-05",
-       "form": "40-F/A",
-       "accession": "0001104659-11-018754"
+       "period_end": "2024-12-31",
+       "value": 3088000000,
+       "filed": "2026-02-27",
+       "form": "40-F",
+       "accession": "0001193125-26-079253"
       },
       {
-       "period_end": "2008-12-31",
-       "value": 785000000,
-       "filed": "2011-04-05",
-       "form": "40-F/A",
-       "accession": "0001104659-11-018754"
+       "period_end": "2023-12-31",
+       "value": 1953000000,
+       "filed": "2025-03-14",
+       "form": "40-F",
+       "accession": "0001193125-25-054500"
       }
      ]
     },
     "eps_diluted": {
-     "concept": "us-gaap:EarningsPerShareDiluted",
+     "concept": "ifrs-full:DilutedEarningsLossPerShare",
      "unit": "USD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:DilutedEarningsLossPerShare",
+       "unit": "USD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      },
+      {
+       "concept": "us-gaap:EarningsPerShareDiluted",
+       "unit": "USD/shares",
+       "latest_period_end": "2010-12-31",
+       "year_count": 4
+      }
+     ],
      "years": [
       {
-       "period_end": "2010-12-31",
-       "value": 3.28,
-       "filed": "2011-04-05",
-       "form": "40-F/A",
-       "accession": "0001104659-11-018754"
+       "period_end": "2025-12-31",
+       "value": 2.93,
+       "filed": "2026-02-27",
+       "form": "40-F",
+       "accession": "0001193125-26-079253"
       },
       {
-       "period_end": "2009-12-31",
-       "value": -4.73,
-       "filed": "2011-04-05",
-       "form": "40-F/A",
-       "accession": "0001104659-11-018754"
+       "period_end": "2024-12-31",
+       "value": 1.22,
+       "filed": "2026-02-27",
+       "form": "40-F",
+       "accession": "0001193125-26-079253"
       },
       {
-       "period_end": "2008-12-31",
-       "value": 0.89,
-       "filed": "2011-04-05",
-       "form": "40-F/A",
-       "accession": "0001104659-11-018754"
+       "period_end": "2023-12-31",
+       "value": 0.72,
+       "filed": "2025-03-14",
+       "form": "40-F",
+       "accession": "0001193125-25-054500"
       }
      ]
     },
     "dividend_per_share_declared": {
      "concept": "us-gaap:CommonStockDividendsPerShareCashPaid",
      "unit": "USD/shares",
+     "stale": true,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:CommonStockDividendsPerShareCashPaid",
+       "unit": "USD/shares",
+       "latest_period_end": "2010-12-31",
+       "year_count": 3
+      }
+     ],
      "years": [
       {
        "period_end": "2010-12-31",
@@ -1167,37 +1697,74 @@
   {
    "entity_name": "AGNICO EAGLE MINES LIMITED",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002809.json",
+   "latest_filing_year": 2026,
    "fields": {
     "revenue": {
-     "concept": "us-gaap:Revenues",
+     "concept": "ifrs-full:Revenue",
      "unit": "USD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:Revenue",
+       "unit": "USD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      },
+      {
+       "concept": "ifrs-full:RevenueFromContractsWithCustomers",
+       "unit": "USD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 8
+      },
+      {
+       "concept": "us-gaap:Revenues",
+       "unit": "USD",
+       "latest_period_end": "2009-12-31",
+       "year_count": 3
+      }
+     ],
      "years": [
       {
-       "period_end": "2009-12-31",
-       "value": 640076000,
-       "filed": "2010-03-26",
-       "form": "20-F",
-       "accession": "0001047469-10-002778"
+       "period_end": "2025-12-31",
+       "value": 11907851000,
+       "filed": "2026-03-19",
+       "form": "40-F",
+       "accession": "0001104659-26-032153"
       },
       {
-       "period_end": "2008-12-31",
-       "value": 406285000,
-       "filed": "2010-03-26",
-       "form": "20-F",
-       "accession": "0001047469-10-002778"
+       "period_end": "2024-12-31",
+       "value": 8285753000,
+       "filed": "2026-03-19",
+       "form": "40-F",
+       "accession": "0001104659-26-032153"
       },
       {
-       "period_end": "2007-12-31",
-       "value": 461435000,
-       "filed": "2010-03-26",
-       "form": "20-F",
-       "accession": "0001047469-10-002778"
+       "period_end": "2023-12-31",
+       "value": 6626909000,
+       "filed": "2025-02-27",
+       "form": "40-F",
+       "accession": "0001104659-25-017551"
       }
      ]
     },
     "net_income": {
      "concept": "ifrs-full:ProfitLoss",
      "unit": "USD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:ProfitLoss",
+       "unit": "USD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      },
+      {
+       "concept": "us-gaap:ProfitLoss",
+       "unit": "USD",
+       "latest_period_end": "2013-12-31",
+       "year_count": 7
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -1223,56 +1790,86 @@
      ]
     },
     "eps_diluted": {
-     "concept": "us-gaap:EarningsPerShareDiluted",
+     "concept": "ifrs-full:DilutedEarningsLossPerShare",
      "unit": "USD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:DilutedEarningsLossPerShare",
+       "unit": "USD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      },
+      {
+       "concept": "us-gaap:EarningsPerShareDiluted",
+       "unit": "USD/shares",
+       "latest_period_end": "2013-12-31",
+       "year_count": 7
+      }
+     ],
      "years": [
       {
-       "period_end": "2013-12-31",
-       "value": -2.35,
-       "filed": "2014-03-26",
+       "period_end": "2025-12-31",
+       "value": 8.86,
+       "filed": "2026-03-19",
        "form": "40-F",
-       "accession": "0001047469-14-003006"
+       "accession": "0001104659-26-032153"
       },
       {
-       "period_end": "2012-12-31",
-       "value": 1.81,
-       "filed": "2014-03-26",
+       "period_end": "2024-12-31",
+       "value": 3.78,
+       "filed": "2026-03-19",
        "form": "40-F",
-       "accession": "0001047469-14-003006"
+       "accession": "0001104659-26-032153"
       },
       {
-       "period_end": "2011-12-31",
-       "value": -3.36,
-       "filed": "2014-03-26",
+       "period_end": "2023-12-31",
+       "value": 3.95,
+       "filed": "2025-02-27",
        "form": "40-F",
-       "accession": "0001047469-14-003006"
+       "accession": "0001104659-25-017551"
       }
      ]
     },
     "dividend_per_share_declared": {
-     "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
+     "concept": "ifrs-full:DividendsPaidOrdinarySharesPerShare",
      "unit": "USD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:DividendsPaidOrdinarySharesPerShare",
+       "unit": "USD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      },
+      {
+       "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
+       "unit": "USD/shares",
+       "latest_period_end": "2013-12-31",
+       "year_count": 7
+      }
+     ],
      "years": [
       {
-       "period_end": "2013-12-31",
-       "value": 0.66,
-       "filed": "2014-03-26",
+       "period_end": "2025-12-31",
+       "value": 1.6,
+       "filed": "2026-03-19",
        "form": "40-F",
-       "accession": "0001047469-14-003006"
+       "accession": "0001104659-26-032153"
       },
       {
-       "period_end": "2012-12-31",
-       "value": 1.02,
-       "filed": "2014-03-26",
+       "period_end": "2024-12-31",
+       "value": 1.6,
+       "filed": "2026-03-19",
        "form": "40-F",
-       "accession": "0001047469-14-003006"
+       "accession": "0001104659-26-032153"
       },
       {
-       "period_end": "2011-12-31",
-       "value": 0,
-       "filed": "2012-03-29",
-       "form": "20-F",
-       "accession": "0001047469-12-003484"
+       "period_end": "2023-12-31",
+       "value": 1.6,
+       "filed": "2025-02-27",
+       "form": "40-F",
+       "accession": "0001104659-25-017551"
       }
      ]
     }
@@ -1304,30 +1901,62 @@
   {
    "entity_name": "SUNCOR ENERGY INC",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000311337.json",
+   "latest_filing_year": 2026,
    "fields": {
     "revenue": {
-     "concept": "ifrs-full:Revenue",
+     "concept": "ifrs-full:RevenueFromContractsWithCustomers",
      "unit": "CAD",
-     "years": [
+     "stale": false,
+     "candidates_considered": [
       {
-       "period_end": "2017-12-31",
-       "value": 32176000000,
-       "filed": "2018-03-02",
-       "form": "40-F",
-       "accession": "0001047469-18-001219"
+       "concept": "ifrs-full:RevenueFromContractsWithCustomers",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 9
       },
       {
-       "period_end": "2016-12-31",
-       "value": 26968000000,
-       "filed": "2018-03-02",
+       "concept": "ifrs-full:Revenue",
+       "unit": "CAD",
+       "latest_period_end": "2017-12-31",
+       "year_count": 2
+      }
+     ],
+     "years": [
+      {
+       "period_end": "2025-12-31",
+       "value": 52377000000,
+       "filed": "2026-02-26",
        "form": "40-F",
-       "accession": "0001047469-18-001219"
+       "accession": "0001104659-26-020411"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 54881000000,
+       "filed": "2026-02-26",
+       "form": "40-F",
+       "accession": "0001104659-26-020411"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 52206000000,
+       "filed": "2025-02-27",
+       "form": "40-F",
+       "accession": "0001558370-25-001644"
       }
      ]
     },
     "net_income": {
      "concept": "ifrs-full:ProfitLoss",
      "unit": "CAD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:ProfitLoss",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -1355,6 +1984,15 @@
     "eps_diluted": {
      "concept": "ifrs-full:DilutedEarningsLossPerShare",
      "unit": "CAD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:DilutedEarningsLossPerShare",
+       "unit": "CAD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 9
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -1380,26 +2018,41 @@
      ]
     },
     "dividend_per_share_declared": {
-     "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
-     "unit": "CAD",
+     "concept": "ifrs-full:DividendsPaidOrdinarySharesPerShare",
+     "unit": "CAD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:DividendsPaidOrdinarySharesPerShare",
+       "unit": "CAD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      },
+      {
+       "concept": "ifrs-full:DividendsRecognisedAsDistributionsToOwnersPerShare",
+       "unit": "CAD/shares",
+       "latest_period_end": "2024-12-31",
+       "year_count": 2
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
-       "value": 2809000000,
+       "value": 2.31,
        "filed": "2026-02-26",
        "form": "40-F",
        "accession": "0001104659-26-020411"
       },
       {
        "period_end": "2024-12-31",
-       "value": 2803000000,
+       "value": 2.22,
        "filed": "2026-02-26",
        "form": "40-F",
        "accession": "0001104659-26-020411"
       },
       {
        "period_end": "2023-12-31",
-       "value": 2749000000,
+       "value": 2.11,
        "filed": "2025-02-27",
        "form": "40-F",
        "accession": "0001558370-25-001644"
@@ -1416,10 +2069,20 @@
   {
    "entity_name": "WHEATON PRECIOUS METALS CORP.",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001323404.json",
+   "latest_filing_year": 2026,
    "fields": {
     "revenue": {
      "concept": "ifrs-full:Revenue",
      "unit": "USD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:Revenue",
+       "unit": "USD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -1447,6 +2110,15 @@
     "net_income": {
      "concept": "ifrs-full:ProfitLoss",
      "unit": "USD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:ProfitLoss",
+       "unit": "USD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -1474,6 +2146,15 @@
     "eps_diluted": {
      "concept": "ifrs-full:DilutedEarningsLossPerShare",
      "unit": "USD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:DilutedEarningsLossPerShare",
+       "unit": "USD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -1498,33 +2179,7 @@
       }
      ]
     },
-    "dividend_per_share_declared": {
-     "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
-     "unit": "USD",
-     "years": [
-      {
-       "period_end": "2025-12-31",
-       "value": 296367000,
-       "filed": "2026-03-31",
-       "form": "40-F",
-       "accession": "0001193125-26-134908"
-      },
-      {
-       "period_end": "2024-12-31",
-       "value": 279050000,
-       "filed": "2026-03-31",
-       "form": "40-F",
-       "accession": "0001193125-26-134908"
-      },
-      {
-       "period_end": "2023-12-31",
-       "value": 265109000,
-       "filed": "2025-03-31",
-       "form": "40-F",
-       "accession": "0001193125-25-068900"
-      }
-     ]
-    }
+    "dividend_per_share_declared": null
    },
    "ticker": "WPM.TO",
    "cik": 1323404,
@@ -1559,10 +2214,20 @@
   {
    "entity_name": "CANADIAN NATURAL RESOURCES LIMITED",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001017413.json",
+   "latest_filing_year": 2026,
    "fields": {
     "revenue": {
      "concept": "ifrs-full:Revenue",
      "unit": "CAD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:Revenue",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 11
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -1590,6 +2255,15 @@
     "net_income": {
      "concept": "ifrs-full:ProfitLoss",
      "unit": "CAD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:ProfitLoss",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 11
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -1617,6 +2291,15 @@
     "eps_diluted": {
      "concept": "ifrs-full:DilutedEarningsLossPerShare",
      "unit": "CAD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:DilutedEarningsLossPerShare",
+       "unit": "CAD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 11
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -1641,33 +2324,7 @@
       }
      ]
     },
-    "dividend_per_share_declared": {
-     "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
-     "unit": "CAD",
-     "years": [
-      {
-       "period_end": "2025-12-31",
-       "value": 4871000000,
-       "filed": "2026-03-26",
-       "form": "40-F",
-       "accession": "0001017413-26-000018"
-      },
-      {
-       "period_end": "2024-12-31",
-       "value": 4429000000,
-       "filed": "2026-03-26",
-       "form": "40-F",
-       "accession": "0001017413-26-000018"
-      },
-      {
-       "period_end": "2023-12-31",
-       "value": 3891000000,
-       "filed": "2026-03-26",
-       "form": "40-F",
-       "accession": "0001017413-26-000018"
-      }
-     ]
-    }
+    "dividend_per_share_declared": null
    },
    "ticker": "CNQ.TO",
    "cik": 1017413,
@@ -1684,10 +2341,20 @@
   {
    "entity_name": "TORONTO DOMINION BANK",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000947263.json",
+   "latest_filing_year": 2026,
    "fields": {
     "revenue": {
      "concept": "ifrs-full:Revenue",
      "unit": "CAD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:Revenue",
+       "unit": "CAD",
+       "latest_period_end": "2025-10-31",
+       "year_count": 10
+      }
+     ],
      "years": [
       {
        "period_end": "2025-10-31",
@@ -1715,6 +2382,15 @@
     "net_income": {
      "concept": "ifrs-full:ProfitLoss",
      "unit": "CAD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:ProfitLoss",
+       "unit": "CAD",
+       "latest_period_end": "2025-10-31",
+       "year_count": 10
+      }
+     ],
      "years": [
       {
        "period_end": "2025-10-31",
@@ -1742,6 +2418,15 @@
     "eps_diluted": {
      "concept": "ifrs-full:DilutedEarningsLossPerShare",
      "unit": "CAD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:DilutedEarningsLossPerShare",
+       "unit": "CAD/shares",
+       "latest_period_end": "2025-10-31",
+       "year_count": 10
+      }
+     ],
      "years": [
       {
        "period_end": "2025-10-31",
@@ -1767,26 +2452,35 @@
      ]
     },
     "dividend_per_share_declared": {
-     "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
-     "unit": "CAD",
+     "concept": "ifrs-full:DividendsPaidOrdinarySharesPerShare",
+     "unit": "CAD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:DividendsPaidOrdinarySharesPerShare",
+       "unit": "CAD/shares",
+       "latest_period_end": "2025-10-31",
+       "year_count": 10
+      }
+     ],
      "years": [
       {
        "period_end": "2025-10-31",
-       "value": 7663000000,
+       "value": 4.2,
        "filed": "2025-12-04",
        "form": "40-F",
        "accession": "0001562762-25-000289"
       },
       {
        "period_end": "2024-10-31",
-       "value": 7160000000,
+       "value": 4.08,
        "filed": "2025-12-04",
        "form": "40-F",
        "accession": "0001562762-25-000289"
       },
       {
        "period_end": "2023-10-31",
-       "value": 5825000000,
+       "value": 3.84,
        "filed": "2024-12-06",
        "form": "40-F",
        "accession": "0001562762-24-000281"
@@ -1809,10 +2503,26 @@
   {
    "entity_name": "OPEN TEXT CORP",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001002638.json",
+   "latest_filing_year": 2026,
    "fields": {
     "revenue": {
      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
      "unit": "USD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+       "unit": "USD",
+       "latest_period_end": "2026-06-30",
+       "year_count": 10
+      },
+      {
+       "concept": "us-gaap:Revenues",
+       "unit": "USD",
+       "latest_period_end": "2018-06-30",
+       "year_count": 12
+      }
+     ],
      "years": [
       {
        "period_end": "2026-06-30",
@@ -1840,6 +2550,21 @@
     "net_income": {
      "concept": "us-gaap:NetIncomeLoss",
      "unit": "USD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:NetIncomeLoss",
+       "unit": "USD",
+       "latest_period_end": "2026-06-30",
+       "year_count": 20
+      },
+      {
+       "concept": "us-gaap:ProfitLoss",
+       "unit": "USD",
+       "latest_period_end": "2026-06-30",
+       "year_count": 15
+      }
+     ],
      "years": [
       {
        "period_end": "2026-06-30",
@@ -1867,6 +2592,15 @@
     "eps_diluted": {
      "concept": "us-gaap:EarningsPerShareDiluted",
      "unit": "USD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:EarningsPerShareDiluted",
+       "unit": "USD/shares",
+       "latest_period_end": "2026-06-30",
+       "year_count": 20
+      }
+     ],
      "years": [
       {
        "period_end": "2026-06-30",
@@ -1894,6 +2628,15 @@
     "dividend_per_share_declared": {
      "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
      "unit": "USD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
+       "unit": "USD/shares",
+       "latest_period_end": "2026-06-30",
+       "year_count": 16
+      }
+     ],
      "years": [
       {
        "period_end": "2026-06-30",
@@ -1952,10 +2695,26 @@
   {
    "entity_name": "MANULIFE FINANCIAL CORPORATION",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001086888.json",
+   "latest_filing_year": 2026,
    "fields": {
     "revenue": {
      "concept": "ifrs-full:Revenue",
      "unit": "CAD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:Revenue",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      },
+      {
+       "concept": "ifrs-full:RevenueFromContractsWithCustomers",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 9
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -1983,6 +2742,15 @@
     "net_income": {
      "concept": "ifrs-full:ProfitLoss",
      "unit": "CAD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:ProfitLoss",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -2010,6 +2778,15 @@
     "eps_diluted": {
      "concept": "ifrs-full:DilutedEarningsLossPerShare",
      "unit": "CAD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:DilutedEarningsLossPerShare",
+       "unit": "CAD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -2035,15 +2812,38 @@
      ]
     },
     "dividend_per_share_declared": {
-     "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
-     "unit": "CAD",
+     "concept": "ifrs-full:DividendsPaidOrdinarySharesPerShare",
+     "unit": "CAD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:DividendsPaidOrdinarySharesPerShare",
+       "unit": "CAD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      }
+     ],
      "years": [
       {
-       "period_end": "2023-12-31",
-       "value": 0,
-       "filed": "2024-02-14",
+       "period_end": "2025-12-31",
+       "value": 1.76,
+       "filed": "2026-02-11",
        "form": "40-F",
-       "accession": "0001193125-24-036601"
+       "accession": "0001086888-26-000003"
+      },
+      {
+       "period_end": "2024-12-31",
+       "value": 1.6,
+       "filed": "2026-02-11",
+       "form": "40-F",
+       "accession": "0001086888-26-000003"
+      },
+      {
+       "period_end": "2023-12-31",
+       "value": 1.46,
+       "filed": "2025-02-19",
+       "form": "40-F",
+       "accession": "0001086888-25-000054"
       }
      ]
     }
@@ -2063,11 +2863,56 @@
   {
    "entity_name": "LIGHTSPEED COMMERCE INC.",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001823306.json",
+   "latest_filing_year": 2025,
    "fields": {
-    "revenue": null,
+    "revenue": {
+     "concept": "ifrs-full:RevenueFromContractsWithCustomers",
+     "unit": "USD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:RevenueFromContractsWithCustomers",
+       "unit": "USD",
+       "latest_period_end": "2025-03-31",
+       "year_count": 6
+      }
+     ],
+     "years": [
+      {
+       "period_end": "2025-03-31",
+       "value": 1076826000,
+       "filed": "2025-05-22",
+       "form": "40-F",
+       "accession": "0001823306-25-000030"
+      },
+      {
+       "period_end": "2024-03-31",
+       "value": 909270000,
+       "filed": "2025-05-22",
+       "form": "40-F",
+       "accession": "0001823306-25-000030"
+      },
+      {
+       "period_end": "2023-03-31",
+       "value": 730506000,
+       "filed": "2024-05-16",
+       "form": "40-F",
+       "accession": "0001823306-24-000025"
+      }
+     ]
+    },
     "net_income": {
      "concept": "ifrs-full:ProfitLoss",
      "unit": "USD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:ProfitLoss",
+       "unit": "USD",
+       "latest_period_end": "2025-03-31",
+       "year_count": 6
+      }
+     ],
      "years": [
       {
        "period_end": "2025-03-31",
@@ -2095,6 +2940,15 @@
     "eps_diluted": {
      "concept": "ifrs-full:DilutedEarningsLossPerShare",
      "unit": "USD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:DilutedEarningsLossPerShare",
+       "unit": "USD/shares",
+       "latest_period_end": "2025-03-31",
+       "year_count": 6
+      }
+     ],
      "years": [
       {
        "period_end": "2025-03-31",
@@ -2166,10 +3020,20 @@
   {
    "entity_name": "SUN LIFE FINANCIAL INC",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001097362.json",
+   "latest_filing_year": 2026,
    "fields": {
     "revenue": {
      "concept": "ifrs-full:Revenue",
      "unit": "CAD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:Revenue",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -2197,6 +3061,15 @@
     "net_income": {
      "concept": "ifrs-full:ProfitLoss",
      "unit": "CAD",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:ProfitLoss",
+       "unit": "CAD",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -2224,6 +3097,15 @@
     "eps_diluted": {
      "concept": "ifrs-full:DilutedEarningsLossPerShare",
      "unit": "CAD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:DilutedEarningsLossPerShare",
+       "unit": "CAD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
@@ -2249,26 +3131,35 @@
      ]
     },
     "dividend_per_share_declared": {
-     "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
-     "unit": "CAD",
+     "concept": "ifrs-full:DividendsPaidOrdinarySharesPerShare",
+     "unit": "CAD/shares",
+     "stale": false,
+     "candidates_considered": [
+      {
+       "concept": "ifrs-full:DividendsPaidOrdinarySharesPerShare",
+       "unit": "CAD/shares",
+       "latest_period_end": "2025-12-31",
+       "year_count": 10
+      }
+     ],
      "years": [
       {
        "period_end": "2025-12-31",
-       "value": 2064000000,
+       "value": 3.52,
        "filed": "2026-02-12",
        "form": "40-F",
        "accession": "0001097362-26-000010"
       },
       {
        "period_end": "2024-12-31",
-       "value": 1962000000,
+       "value": 3.24,
        "filed": "2026-02-12",
        "form": "40-F",
        "accession": "0001097362-26-000010"
       },
       {
        "period_end": "2023-12-31",
-       "value": 1882000000,
+       "value": 3,
        "filed": "2025-02-13",
        "form": "40-F",
        "accession": "0001097362-25-000008"
