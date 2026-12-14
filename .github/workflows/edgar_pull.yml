@@ -46,7 +46,10 @@ jobs:
       - name: Run EDGAR pull (scored universe)
         run: python edgar_pull.py --out data/edgar
 
+      # always(): a failed pull must still commit its run_summary so the
+      # record shows what broke (run #1 failed with no output at all).
       - name: Commit EDGAR data
+        if: always()
         run: |
           git config --global user.name "InvestOS Bot"
           git config --global user.email "investos-bot@users.noreply.github.com"
