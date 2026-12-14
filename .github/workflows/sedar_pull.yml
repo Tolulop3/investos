@@ -1,0 +1,47 @@
+name: TSX Filings Pull
+
+# TSX depth data (Vett §02). SEDAR+ is bot-protected with no public bulk
+# API — sedar_pull.py probes it each run and records the block; data
+# comes from SEC dual-listed filers + issuer IR PDFs (dual-read).
+# Weekly is plenty: annual statements change once a year. $0.
+on:
+  schedule:
+    - cron: '23 4 * * 1'   # Mondays 04:23 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: investos-main-commit
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  sedar-pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4.2.2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5.4.0
+        with:
+          python-version: '3.11'
+
+      - name: Install pypdf (Tier B issuer-PDF extraction only)
+        run: pip install pypdf
+
+      - name: Run TSX filings pull (scored TSX universe)
+        run: python sedar_pull.py --out data/sedar
+
+      - name: Commit TSX filings data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sedar
+          git diff --cached --quiet || git commit -m "TSX filings data $(date -u +%F)"
+          git push
