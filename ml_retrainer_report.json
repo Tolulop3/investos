@@ -1,23 +1,23 @@
 {
-  "retrained_at": "2026-12-08T00:27:13.669854",
-  "n_rows": 3691,
+  "retrained_at": "2026-12-15T08:26:35.608990",
+  "n_rows": 3742,
   "n_train": 1827,
-  "n_val": 1864,
+  "n_val": 1915,
   "holdout_cutoff_date": "2026-06-19",
-  "holdout_auc": 0.4885,
-  "cv_auc_mean": 0.5574,
-  "cv_auc_std": 0.1076,
+  "holdout_auc": 0.4722,
+  "cv_auc_mean": 0.5566,
+  "cv_auc_std": 0.1188,
   "feature_importance": {
-    "earn_growth": 0.2228,
-    "profit_margin": 0.2192,
-    "momentum_6m": 0.1772,
-    "vol_adj_momentum": 0.1221,
-    "div_yield": 0.1114,
-    "momentum_12m": 0.0573,
-    "rev_growth": 0.0293,
-    "roe": 0.0239,
-    "fcf_yield": 0.0185,
-    "rs_rating": 0.0184,
+    "earn_growth": 0.311,
+    "profit_margin": 0.2549,
+    "div_yield": 0.1348,
+    "vol_adj_momentum": 0.1329,
+    "momentum_6m": 0.04,
+    "momentum_12m": 0.0366,
+    "rev_growth": 0.0298,
+    "roe": 0.0245,
+    "fcf_yield": 0.0239,
+    "rs_rating": 0.0114,
     "earnings_yield": 0.0,
     "volatility_90d": 0.0,
     "beta": 0.0,
@@ -30,29 +30,29 @@
   },
   "calibration_check": {
     "Q1": {
-      "mean_pred_prob": 0.372,
-      "actual_win_rate": 0.401,
-      "count": 739
+      "mean_pred_prob": 0.376,
+      "actual_win_rate": 0.41,
+      "count": 749
     },
     "Q2": {
-      "mean_pred_prob": 0.487,
-      "actual_win_rate": 0.477,
-      "count": 738
+      "mean_pred_prob": 0.495,
+      "actual_win_rate": 0.497,
+      "count": 748
     },
     "Q3": {
-      "mean_pred_prob": 0.538,
-      "actual_win_rate": 0.497,
-      "count": 738
+      "mean_pred_prob": 0.531,
+      "actual_win_rate": 0.495,
+      "count": 748
     },
     "Q4": {
-      "mean_pred_prob": 0.623,
-      "actual_win_rate": 0.481,
-      "count": 738
+      "mean_pred_prob": 0.615,
+      "actual_win_rate": 0.436,
+      "count": 748
     },
     "Q5": {
-      "mean_pred_prob": 0.765,
-      "actual_win_rate": 0.642,
-      "count": 738
+      "mean_pred_prob": 0.774,
+      "actual_win_rate": 0.657,
+      "count": 749
     }
   },
   "features_used": [
@@ -78,5 +78,5 @@
   ],
   "label_definition": "actual_return > median(actual_return)",
   "deployed": false,
-  "rejected_reason": "holdout_auc 0.4885 < minimum 0.53"
+  "rejected_reason": "holdout_auc 0.4722 < minimum 0.53"
 }
