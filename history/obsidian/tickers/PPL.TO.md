@@ -2,8 +2,8 @@
 ticker: PPL.TO
 updated: 2026-12-15
 streak_days: 5
-score_now: 98.8
-velocity: 10.6
+score_now: 98.6
+velocity: 10.3
 pf_30d: 0.22
 picks_30d: 6
 tags: [investos, ticker, pattern]
@@ -13,12 +13,12 @@ tags: [investos, ticker, pattern]
 
 ## Streak
 Appeared in picks **5 of last 7 days**.
-Avg score: 98.8
+Avg score: 98.6
 Dates: 2026-12-08, 2026-12-08, 2026-12-09, 2026-12-09, 2026-12-15
 
 ## Score Velocity
-📈 **RISING** at +10.6 pts/day
-Score: 72.6 → 93.8 (Δ +21.2 over 3 days)
+📈 **RISING** at +10.3 pts/day
+Score: 72.6 → 93.2 (Δ +20.6 over 3 days)
 
 ## Recent Performance (last 30d)
 Profit Factor: **0.22** 🔴  |  n=6 picks
