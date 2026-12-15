@@ -9,61 +9,61 @@
   },
   "system_locked": false,
   "stress_test": {
-    "run_at": "2026-12-15T12:19:42.112904",
+    "run_at": "2026-12-15T15:20:56.862338",
     "scenarios": {
       "double_costs": {
         "name": "Double Transaction Costs",
-        "normal_count": 14,
-        "survived": 8,
-        "survival_pct": 57.1,
+        "normal_count": 15,
+        "survived": 9,
+        "survival_pct": 60.0,
         "verdict": "\u26a0\ufe0f FRAGILE",
         "note": "6 picks unviable after doubling costs"
       },
       "execution_delay": {
         "name": "2-Day Execution Delay",
-        "normal_count": 14,
-        "survived": 9,
-        "survival_pct": 64.3,
+        "normal_count": 15,
+        "survived": 10,
+        "survival_pct": 66.7,
         "verdict": "\u26a0\ufe0f FRAGILE",
         "note": "~0.6% slippage from 2-day delay on avg"
       },
       "ml_noise": {
         "name": "10% ML Prediction Noise",
-        "normal_count": 14,
-        "survived": 11,
-        "survival_pct": 78.6,
-        "avg_score_change": 2.6,
+        "normal_count": 15,
+        "survived": 12,
+        "survival_pct": 80.0,
+        "avg_score_change": 2.8,
         "verdict": "\u2705 ROBUST",
-        "note": "Avg score change: \u00b12.6 pts with 10% noise"
+        "note": "Avg score change: \u00b12.8 pts with 10% noise"
       },
       "remove_top5": {
         "name": "Remove Top 5 Stocks",
-        "normal_avg": 67.5,
-        "stressed_avg": 59.3,
-        "score_drop": 8.2,
+        "normal_avg": 69.8,
+        "stressed_avg": 60.7,
+        "score_drop": 9.1,
         "removed": [
-          "TRP.TO",
-          "VZ",
           "PPL.TO",
           "BAM.TO",
+          "ENB.TO",
+          "GD",
           "AQN.TO"
         ],
         "verdict": "\u26a0\ufe0f FRAGILE",
-        "note": "Score drops 8.2 pts without top 5 \u2014 system depth check"
+        "note": "Score drops 9.1 pts without top 5 \u2014 system depth check"
       },
       "momentum_decay": {
         "name": "Momentum Factor -30%",
-        "normal_count": 14,
+        "normal_count": 15,
         "survived": 13,
-        "survival_pct": 92.9,
-        "avg_score_drop": 1.2,
+        "survival_pct": 86.7,
+        "avg_score_drop": 1.1,
         "verdict": "\u2705 ROBUST",
-        "note": "If momentum stops working: avg score drops 1.2 pts"
+        "note": "If momentum stops working: avg score drops 1.1 pts"
       }
     },
     "summary": {
-      "normal_picks": 14,
-      "normal_avg_score": 67.5,
+      "normal_picks": 15,
+      "normal_avg_score": 69.8,
       "scenarios_robust": 2,
       "scenarios_fragile": 3,
       "scenarios_broken": 0,
@@ -85,24 +85,24 @@
       "note": "Sharpe from 852 resolved picks (2026-09-16 \u2192 2026-12-15) \u00b7 90d window \u00b7 weekly horizon \u00b7 capped at 4.0"
     },
     "benchmark": {
-      "ret_7d": -4.28,
-      "ret_30d": -7.38,
-      "ret_90d": -9.97,
-      "ann_ret": -27.9,
+      "ret_7d": -3.51,
+      "ret_30d": -7.93,
+      "ret_90d": -10.11,
+      "ann_ret": -28.3,
       "ann_vol": 17.9,
-      "sharpe": -1.56,
+      "sharpe": -1.58,
       "symbol": "^GSPC"
     },
-    "alpha": 1.271,
-    "sharpe_diff": 1.271,
+    "alpha": 1.291,
+    "sharpe_diff": 1.291,
     "alpha_basis": "our rolling Sharpe minus SPX Sharpe (not return alpha)",
     "neg_alpha_days": 0,
     "momentum_health": {
       "verdict": "\u2705 HEALTHY \u2014 Momentum factor working",
       "decaying": false,
-      "alignment_pct": 85.2,
-      "momentum_picks": 27,
-      "note": "23/27 rising-score picks also rose in price"
+      "alignment_pct": 80.8,
+      "momentum_picks": 26,
+      "note": "21/26 rising-score picks also rose in price"
     },
     "alerts": [
       {
