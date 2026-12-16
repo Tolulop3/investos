@@ -6,8 +6,8 @@ tags: [investos, patterns, weekly]
 # InvestOS Pattern Summary — 2026-12-16
 
 ## Regime Drift
-- ⚠️ Breadth declining -2.2%/day — watch for regime shift if sustained
-- Breadth (200MA): 52.4%  (-2.19%/day)
+- ⚠️ Breadth declining -2.7%/day — watch for regime shift if sustained
+- Breadth (200MA): 48.9%  (-2.69%/day)
 - Sharpe: -0.354  (-0.020/day)
 
 ## Ticker Streaks (appeared 3+ days in picks)
@@ -21,28 +21,28 @@ tags: [investos, patterns, weekly]
 - 📉 **MS** -19.8 pts/day  (100.0 → 60.5)
 - 📈 **BTSG** +19.6 pts/day  (50.0 → 89.3)
 - 📉 **NMIH** -17.5 pts/day  (85.0 → 50.0)
-- 📈 **PPL.TO** +17.4 pts/day  (65.2 → 100.0)
 - 📈 **BKNG** +17.1 pts/day  (50.0 → 84.2)
 - 📉 **GE** -16.6 pts/day  (94.1 → 60.8)
 - 📉 **GS** -15.0 pts/day  (92.0 → 62.0)
 - 📉 **UNP** -15.0 pts/day  (76.9 → 46.9)
+- 📈 **PPL.TO** +13.8 pts/day  (65.2 → 92.7)
 
 ## ⚠️ Sector Concentration Risk
-- **UNKNOWN**: 77.8% of recent picks (7 picks) — HIGH_CONCENTRATION
+- **UNKNOWN**: 88.9% of recent picks (8 picks) — HIGH_CONCENTRATION
 
 ## Signal Watchlist (top 10)
 | Ticker | Action | Streak | Velocity | PF |
 |--------|--------|--------|----------|----|
-| PPL.TO | 🟢 CONSIDER | 5d | +17.4 | 0.14 |
+| PPL.TO | 🟢 CONSIDER | 5d | +13.8 | 0.14 |
 | MS | 🟡 WATCH | 0d | -19.8 | — |
 | BTSG | 🟡 WATCH | 0d | +19.6 | — |
-| CNQ.TO | 🟢 CONSIDER | 4d | +10.1 | — |
-| SU.TO | 🟢 CONSIDER | 4d | +10.1 | 1.27 |
 | NMIH | 🟡 WATCH | 0d | -17.5 | — |
 | BKNG | 🟡 WATCH | 0d | +17.1 | — |
 | GE | 🟡 WATCH | 0d | -16.6 | — |
-| UNP | 🟡 WATCH | 0d | -15.0 | — |
 | GS | 🟡 WATCH | 0d | -15.0 | — |
+| UNP | 🟡 WATCH | 0d | -15.0 | — |
+| CNQ.TO | 🟢 CONSIDER | 4d | +6.5 | — |
+| SU.TO | 🟢 CONSIDER | 4d | +6.5 | 1.27 |
 
 ## 📉 Alpha Half-Life Monitor (90–100 tier, monthly WR)
 - Status: **🚨 ALERT** (flag if 2 consecutive months < 45.0%)
