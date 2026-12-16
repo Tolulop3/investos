@@ -9,64 +9,64 @@
   },
   "system_locked": false,
   "stress_test": {
-    "run_at": "2026-12-16T09:29:10.671466",
+    "run_at": "2026-12-16T20:15:59.498717",
     "scenarios": {
       "double_costs": {
         "name": "Double Transaction Costs",
-        "normal_count": 16,
+        "normal_count": 15,
         "survived": 9,
-        "survival_pct": 56.2,
+        "survival_pct": 60.0,
         "verdict": "\u26a0\ufe0f FRAGILE",
-        "note": "7 picks unviable after doubling costs"
+        "note": "6 picks unviable after doubling costs"
       },
       "execution_delay": {
         "name": "2-Day Execution Delay",
-        "normal_count": 16,
-        "survived": 10,
-        "survival_pct": 62.5,
+        "normal_count": 15,
+        "survived": 11,
+        "survival_pct": 73.3,
         "verdict": "\u26a0\ufe0f FRAGILE",
         "note": "~0.6% slippage from 2-day delay on avg"
       },
       "ml_noise": {
         "name": "10% ML Prediction Noise",
-        "normal_count": 16,
+        "normal_count": 15,
         "survived": 13,
-        "survival_pct": 81.2,
-        "avg_score_change": 3.7,
+        "survival_pct": 86.7,
+        "avg_score_change": 3.1,
         "verdict": "\u2705 ROBUST",
-        "note": "Avg score change: \u00b13.7 pts with 10% noise"
+        "note": "Avg score change: \u00b13.1 pts with 10% noise"
       },
       "remove_top5": {
         "name": "Remove Top 5 Stocks",
-        "normal_avg": 76.2,
-        "stressed_avg": 66.4,
-        "score_drop": 9.8,
+        "normal_avg": 69.4,
+        "stressed_avg": 59.1,
+        "score_drop": 10.3,
         "removed": [
-          "SU.TO",
+          "NXPI",
           "PPL.TO",
-          "HLT",
+          "BAM.TO",
           "AQN.TO",
-          "TRP.TO"
+          "ENTG"
         ],
-        "verdict": "\u26a0\ufe0f FRAGILE",
-        "note": "Score drops 9.8 pts without top 5 \u2014 system depth check"
+        "verdict": "\u274c CONCENTRATED",
+        "note": "Score drops 10.3 pts without top 5 \u2014 system depth check"
       },
       "momentum_decay": {
         "name": "Momentum Factor -30%",
-        "normal_count": 16,
-        "survived": 15,
-        "survival_pct": 93.8,
-        "avg_score_drop": 1.2,
+        "normal_count": 15,
+        "survived": 14,
+        "survival_pct": 93.3,
+        "avg_score_drop": 1.6,
         "verdict": "\u2705 ROBUST",
-        "note": "If momentum stops working: avg score drops 1.2 pts"
+        "note": "If momentum stops working: avg score drops 1.6 pts"
       }
     },
     "summary": {
-      "normal_picks": 16,
-      "normal_avg_score": 76.2,
+      "normal_picks": 15,
+      "normal_avg_score": 69.4,
       "scenarios_robust": 2,
-      "scenarios_fragile": 3,
-      "scenarios_broken": 0,
+      "scenarios_fragile": 2,
+      "scenarios_broken": 1,
       "overall_verdict": "\u26a0\ufe0f MODERATE \u2014 Monitor closely"
     },
     "verdict": "\u26a0\ufe0f MODERATE \u2014 Monitor closely"
@@ -85,24 +85,24 @@
       "note": "Sharpe from 849 resolved picks (2026-09-17 \u2192 2026-12-16) \u00b7 90d window \u00b7 weekly horizon \u00b7 capped at 4.0"
     },
     "benchmark": {
-      "ret_7d": -4.28,
-      "ret_30d": -7.38,
-      "ret_90d": -9.97,
-      "ann_ret": -27.9,
-      "ann_vol": 17.9,
-      "sharpe": -1.56,
+      "ret_7d": -3.76,
+      "ret_30d": -9.16,
+      "ret_90d": -9.63,
+      "ann_ret": -27.0,
+      "ann_vol": 18.2,
+      "sharpe": -1.48,
       "symbol": "^GSPC"
     },
-    "alpha": 1.206,
-    "sharpe_diff": 1.206,
+    "alpha": 1.126,
+    "sharpe_diff": 1.126,
     "alpha_basis": "our rolling Sharpe minus SPX Sharpe (not return alpha)",
     "neg_alpha_days": 0,
     "momentum_health": {
       "verdict": "\u2705 HEALTHY \u2014 Momentum factor working",
       "decaying": false,
-      "alignment_pct": 77.8,
-      "momentum_picks": 27,
-      "note": "21/27 rising-score picks also rose in price"
+      "alignment_pct": 78.6,
+      "momentum_picks": 28,
+      "note": "22/28 rising-score picks also rose in price"
     },
     "alerts": [
       {
