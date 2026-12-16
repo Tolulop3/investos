@@ -1,6 +1,6 @@
 ---
 ticker: NA.TO
-updated: 2026-12-15
+updated: 2026-12-16
 streak_days: 6
 score_now: 80.5
 velocity: 0

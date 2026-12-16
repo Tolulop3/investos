@@ -1,6 +1,6 @@
 ---
 ticker: BAM.TO
-updated: 2026-12-15
+updated: 2026-12-16
 streak_days: 4
 score_now: 99.0
 velocity: 0

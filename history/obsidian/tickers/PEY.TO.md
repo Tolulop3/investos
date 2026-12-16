@@ -1,6 +1,6 @@
 ---
 ticker: PEY.TO
-updated: 2026-12-15
+updated: 2026-12-16
 streak_days: 5
 score_now: 84.8
 velocity: 0

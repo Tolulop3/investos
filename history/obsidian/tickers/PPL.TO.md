@@ -1,6 +1,6 @@
 ---
 ticker: PPL.TO
-updated: 2026-12-15
+updated: 2026-12-16
 streak_days: 5
 score_now: 98.6
 velocity: 10.3

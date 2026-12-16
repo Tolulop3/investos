@@ -1,6 +1,6 @@
 ---
 ticker: SU.TO
-updated: 2026-12-15
+updated: 2026-12-16
 streak_days: 5
 score_now: 81.0
 velocity: -5.95

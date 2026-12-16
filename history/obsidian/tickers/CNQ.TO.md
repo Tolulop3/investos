@@ -1,6 +1,6 @@
 ---
 ticker: CNQ.TO
-updated: 2026-12-15
+updated: 2026-12-16
 streak_days: 4
 score_now: 77.8
 velocity: 0
