@@ -1,5 +1,5 @@
 {
-  "date": "December 16, 2026",
+  "date": "December 17, 2026",
   "drawdown_lock": {
     "locked": false,
     "drawdown_pct": 0.0,
@@ -9,80 +9,80 @@
   },
   "system_locked": false,
   "stress_test": {
-    "run_at": "2026-12-16T22:50:57.700879",
+    "run_at": "2026-12-17T01:46:03.806455",
     "scenarios": {
       "double_costs": {
         "name": "Double Transaction Costs",
-        "normal_count": 15,
-        "survived": 9,
-        "survival_pct": 60.0,
+        "normal_count": 14,
+        "survived": 8,
+        "survival_pct": 57.1,
         "verdict": "\u26a0\ufe0f FRAGILE",
         "note": "6 picks unviable after doubling costs"
       },
       "execution_delay": {
         "name": "2-Day Execution Delay",
-        "normal_count": 15,
-        "survived": 11,
-        "survival_pct": 73.3,
+        "normal_count": 14,
+        "survived": 10,
+        "survival_pct": 71.4,
         "verdict": "\u26a0\ufe0f FRAGILE",
         "note": "~0.6% slippage from 2-day delay on avg"
       },
       "ml_noise": {
         "name": "10% ML Prediction Noise",
-        "normal_count": 15,
-        "survived": 13,
-        "survival_pct": 86.7,
-        "avg_score_change": 3.1,
-        "verdict": "\u2705 ROBUST",
-        "note": "Avg score change: \u00b13.1 pts with 10% noise"
+        "normal_count": 14,
+        "survived": 8,
+        "survival_pct": 57.1,
+        "avg_score_change": 2.4,
+        "verdict": "\u26a0\ufe0f FRAGILE",
+        "note": "Avg score change: \u00b12.4 pts with 10% noise"
       },
       "remove_top5": {
         "name": "Remove Top 5 Stocks",
-        "normal_avg": 69.5,
-        "stressed_avg": 59.3,
-        "score_drop": 10.2,
+        "normal_avg": 62.8,
+        "stressed_avg": 51.3,
+        "score_drop": 11.5,
         "removed": [
+          "AEP",
           "AQN.TO",
-          "PPL.TO",
-          "ENTG",
-          "NXPI",
-          "BAM.TO"
+          "GD",
+          "BAM.TO",
+          "ENTG"
         ],
         "verdict": "\u274c CONCENTRATED",
-        "note": "Score drops 10.2 pts without top 5 \u2014 system depth check"
+        "note": "Score drops 11.5 pts without top 5 \u2014 system depth check"
       },
       "momentum_decay": {
         "name": "Momentum Factor -30%",
-        "normal_count": 15,
-        "survived": 14,
-        "survival_pct": 93.3,
-        "avg_score_drop": 1.5,
+        "normal_count": 14,
+        "survived": 11,
+        "survival_pct": 78.6,
+        "avg_score_drop": 1.1,
         "verdict": "\u2705 ROBUST",
-        "note": "If momentum stops working: avg score drops 1.5 pts"
+        "note": "If momentum stops working: avg score drops 1.1 pts"
       }
     },
     "summary": {
-      "normal_picks": 15,
-      "normal_avg_score": 69.5,
-      "scenarios_robust": 2,
-      "scenarios_fragile": 2,
+      "normal_picks": 14,
+      "normal_avg_score": 62.8,
+      "scenarios_robust": 1,
+      "scenarios_fragile": 3,
       "scenarios_broken": 1,
       "overall_verdict": "\u26a0\ufe0f MODERATE \u2014 Monitor closely"
     },
     "verdict": "\u26a0\ufe0f MODERATE \u2014 Monitor closely"
   },
   "decay_monitor": {
-    "date": "December 16, 2026",
+    "date": "December 17, 2026",
     "robustness_score": 65,
     "rolling_sharpe": {
-      "sharpe": -0.354,
-      "avg_ret_pct": -0.21,
-      "std_ret_pct": 4.19,
-      "picks_used": 849,
-      "date_from": "2026-09-17",
+      "sharpe": -0.399,
+      "avg_ret_pct": -0.23,
+      "std_ret_pct": 4.21,
+      "picks_used": 835,
+      "date_from": "2026-09-18",
       "date_to": "2026-12-16",
       "source": "resolved_returns",
-      "note": "Sharpe from 849 resolved picks (2026-09-17 \u2192 2026-12-16) \u00b7 90d window \u00b7 weekly horizon \u00b7 capped at 4.0"
+      "note": "Sharpe from 835 resolved picks (2026-09-18 \u2192 2026-12-16) \u00b7 90d window \u00b7 weekly horizon \u00b7 capped at 4.0"
     },
     "benchmark": {
       "ret_7d": -3.9,
@@ -93,21 +93,21 @@
       "sharpe": -1.51,
       "symbol": "^GSPC"
     },
-    "alpha": 1.156,
-    "sharpe_diff": 1.156,
+    "alpha": 1.111,
+    "sharpe_diff": 1.111,
     "alpha_basis": "our rolling Sharpe minus SPX Sharpe (not return alpha)",
     "neg_alpha_days": 0,
     "momentum_health": {
       "verdict": "\u2705 HEALTHY \u2014 Momentum factor working",
       "decaying": false,
-      "alignment_pct": 78.6,
-      "momentum_picks": 28,
-      "note": "22/28 rising-score picks also rose in price"
+      "alignment_pct": 76.9,
+      "momentum_picks": 26,
+      "note": "20/26 rising-score picks also rose in price"
     },
     "alerts": [
       {
         "level": "\u26a0\ufe0f WARNING",
-        "message": "Rolling Sharpe -0.35 below 0.3 minimum threshold. Reduce position sizes until Sharpe recovers."
+        "message": "Rolling Sharpe -0.40 below 0.3 minimum threshold. Reduce position sizes until Sharpe recovers."
       }
     ],
     "survivorship_note": "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSURVIVORSHIP BIAS DISCLOSURE\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nThis system screens from a CURRENT watchlist. Stocks that\nexist today survived \u2014 stocks that failed, got delisted,\nor went bankrupt between 2008\u20132026 are INVISIBLE to the\nbacktest.\n\nEstimated impact on historical performance:\n  \u2022 Studies show survivorship bias inflates backtest\n    returns by 1\u20133% annually on average\n  \u2022 In crisis periods (2008, 2020), the inflation is\n    higher because most failures happen during crashes\n  \u2022 Your estimated 13\u201321% annual return range should\n    be mentally discounted by ~1.5\u20132% for this bias\n\nWhat this system does to partially mitigate it:\n  \u2022 Walk-forward validation (no full-history optimization)\n  \u2022 Conservative XGBoost (shallow trees, regularized)\n  \u2022 Bootstrap data based on known factor relationships\n    not cherry-picked winning stocks\n\nWhat you should do:\n  \u2022 After 90 days of live data, compare live Sharpe\n    to backtested Sharpe. Live < backtested = normal.\n  \u2022 If live Sharpe < 0.3, investigate factor decay.\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",

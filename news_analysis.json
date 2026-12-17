@@ -1,10 +1,10 @@
 {
-  "timestamp": "2026-12-16T22:48:42.721790",
-  "date": "December 16, 2026",
-  "articles_fetched": 142,
+  "timestamp": "2026-12-17T01:43:34.306917",
+  "date": "December 17, 2026",
+  "articles_fetched": 141,
   "feeds_online": 11,
   "feeds_total": 12,
-  "signals_detected": 5,
+  "signals_detected": 6,
   "active_signals": {
     "middle_east_tension": {
       "confidence": 100,
@@ -21,6 +21,10 @@
     "russia_ukraine": {
       "confidence": 100,
       "note": "Russia/Ukraine ongoing \u2014 defense and gold remain supported"
+    },
+    "oil_price_drop": {
+      "confidence": 50,
+      "note": "Oil drop = Canadian energy stocks under pressure"
     },
     "war_escalation": {
       "confidence": 50,
@@ -48,9 +52,9 @@
     },
     "CANADIAN_ENERGY": {
       "bullish_score": 200,
-      "bearish_score": 200,
-      "net_score": 0,
-      "sentiment": "NEUTRAL",
+      "bearish_score": 275.0,
+      "net_score": -75.0,
+      "sentiment": "BEARISH",
       "signals": [
         {
           "name": "middle_east_tension",
@@ -61,6 +65,11 @@
           "name": "trump_tariff_negative",
           "direction": "bearish",
           "confidence": 100
+        },
+        {
+          "name": "oil_price_drop",
+          "direction": "bearish",
+          "confidence": 50
         }
       ]
     },
@@ -111,9 +120,9 @@
       ]
     },
     "AIRLINES": {
-      "bullish_score": 0,
+      "bullish_score": 75.0,
       "bearish_score": 400,
-      "net_score": -400,
+      "net_score": -325.0,
       "sentiment": "BEARISH",
       "signals": [
         {
@@ -125,6 +134,11 @@
           "name": "health_outbreak",
           "direction": "bearish",
           "confidence": 100
+        },
+        {
+          "name": "oil_price_drop",
+          "direction": "bullish",
+          "confidence": 50
         }
       ]
     },
@@ -367,6 +381,58 @@
         }
       ]
     },
+    "CONSUMER": {
+      "bullish_score": 75.0,
+      "bearish_score": 0,
+      "net_score": 75.0,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "oil_price_drop",
+          "direction": "bullish",
+          "confidence": 50
+        }
+      ]
+    },
+    "TRANSPORT": {
+      "bullish_score": 75.0,
+      "bearish_score": 0,
+      "net_score": 75.0,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "oil_price_drop",
+          "direction": "bullish",
+          "confidence": 50
+        }
+      ]
+    },
+    "TSX_ENERGY": {
+      "bullish_score": 0,
+      "bearish_score": 75.0,
+      "net_score": -75.0,
+      "sentiment": "BEARISH",
+      "signals": [
+        {
+          "name": "oil_price_drop",
+          "direction": "bearish",
+          "confidence": 50
+        }
+      ]
+    },
+    "PIPELINES": {
+      "bullish_score": 0,
+      "bearish_score": 75.0,
+      "net_score": -75.0,
+      "sentiment": "BEARISH",
+      "signals": [
+        {
+          "name": "oil_price_drop",
+          "direction": "bearish",
+          "confidence": 50
+        }
+      ]
+    },
     "CYBERSECURITY": {
       "bullish_score": 100,
       "bearish_score": 0,
@@ -409,40 +475,55 @@
   },
   "ticker_adjustments": {
     "ENB.TO": {
-      "adjustment": 0.0,
-      "reasons": [],
-      "news_sentiment": "NEUTRAL",
-      "causing_magnitude": "LOW"
+      "adjustment": -10.0,
+      "reasons": [
+        "\ud83d\udcc9 CANADIAN_ENERGY (BEARISH)",
+        "\ud83d\udcc9 PIPELINES (BEARISH)"
+      ],
+      "news_sentiment": "BEARISH",
+      "causing_magnitude": "HIGH"
     },
     "TRP.TO": {
-      "adjustment": 0.0,
-      "reasons": [],
-      "news_sentiment": "NEUTRAL",
-      "causing_magnitude": "LOW"
+      "adjustment": -10.0,
+      "reasons": [
+        "\ud83d\udcc9 CANADIAN_ENERGY (BEARISH)",
+        "\ud83d\udcc9 PIPELINES (BEARISH)"
+      ],
+      "news_sentiment": "BEARISH",
+      "causing_magnitude": "HIGH"
     },
     "CNQ.TO": {
-      "adjustment": 0.0,
-      "reasons": [],
+      "adjustment": -5.0,
+      "reasons": [
+        "\ud83d\udcc9 CANADIAN_ENERGY (BEARISH)"
+      ],
       "news_sentiment": "NEUTRAL",
-      "causing_magnitude": "LOW"
+      "causing_magnitude": "HIGH"
     },
     "SU.TO": {
-      "adjustment": 0.0,
-      "reasons": [],
+      "adjustment": -5.0,
+      "reasons": [
+        "\ud83d\udcc9 CANADIAN_ENERGY (BEARISH)"
+      ],
       "news_sentiment": "NEUTRAL",
-      "causing_magnitude": "LOW"
+      "causing_magnitude": "HIGH"
     },
     "CVE.TO": {
-      "adjustment": 0.0,
-      "reasons": [],
+      "adjustment": -5.0,
+      "reasons": [
+        "\ud83d\udcc9 CANADIAN_ENERGY (BEARISH)"
+      ],
       "news_sentiment": "NEUTRAL",
-      "causing_magnitude": "LOW"
+      "causing_magnitude": "HIGH"
     },
     "PPL.TO": {
-      "adjustment": 0.0,
-      "reasons": [],
-      "news_sentiment": "NEUTRAL",
-      "causing_magnitude": "LOW"
+      "adjustment": -10.0,
+      "reasons": [
+        "\ud83d\udcc9 CANADIAN_ENERGY (BEARISH)",
+        "\ud83d\udcc9 PIPELINES (BEARISH)"
+      ],
+      "news_sentiment": "BEARISH",
+      "causing_magnitude": "HIGH"
     },
     "LMT": {
       "adjustment": 20,
@@ -886,6 +967,16 @@
         "articles": [
           "Over $200m worth of stolen Nvidia chips found in two trucks in California",
           "Trump\u2019s side hustles turn G20 into deal-making bazaar focused on US interests"
+        ]
+      },
+      {
+        "signal": "Oil Price Drop",
+        "magnitude": "MODERATE",
+        "confidence": 50,
+        "bars": "\u2588\u2588",
+        "note": "Oil drop = Canadian energy stocks under pressure",
+        "articles": [
+          "Oil Glut Forecasts Face a Major Wild Card in 2027"
         ]
       },
       {
