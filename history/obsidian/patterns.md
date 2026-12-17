@@ -6,9 +6,9 @@ tags: [investos, patterns, weekly]
 # InvestOS Pattern Summary — 2026-12-17
 
 ## Regime Drift
-- ⚠️ Breadth declining -2.8%/day — watch for regime shift if sustained
-- Breadth (200MA): 48.0%  (-2.81%/day)
-- Sharpe: -0.399  (-0.026/day)
+- ⚠️ Breadth declining -1.9%/day — watch for regime shift if sustained
+- Breadth (200MA): 54.6%  (-1.87%/day)
+- Sharpe: -0.487  (-0.038/day)
 
 ## Ticker Streaks (appeared 3+ days in picks)
 - **NA.TO** — 5d streak, avg score 78.2
@@ -17,7 +17,6 @@ tags: [investos, patterns, weekly]
 - **SU.TO** — 3d streak, avg score 74.7
 - **CNQ.TO** — 3d streak, avg score 79.8
 - **PEY.TO** — 3d streak, avg score 82.1
-- **AEP** — 3d streak, avg score 63.3
 
 ## Score Velocity (rising/falling fast)
 - 📉 **MS** -19.8 pts/day  (100.0 → 60.5)
@@ -25,12 +24,12 @@ tags: [investos, patterns, weekly]
 - 📉 **NMIH** -17.5 pts/day  (85.0 → 50.0)
 - 📈 **BKNG** +17.1 pts/day  (50.0 → 84.2)
 - 📉 **GE** -16.6 pts/day  (94.1 → 60.8)
-- 📉 **GS** -15.0 pts/day  (92.0 → 62.0)
 - 📉 **UNP** -15.0 pts/day  (76.9 → 46.9)
 - 📈 **RTX** +13.1 pts/day  (50.0 → 76.1)
+- 📉 **MMM** -12.2 pts/day  (74.3 → 50.0)
 
 ## ⚠️ Sector Concentration Risk
-- **UNKNOWN**: 80.0% of recent picks (8 picks) — HIGH_CONCENTRATION
+- **UNKNOWN**: 72.7% of recent picks (8 picks) — HIGH_CONCENTRATION
 
 ## Signal Watchlist (top 10)
 | Ticker | Action | Streak | Velocity | PF |
@@ -40,11 +39,11 @@ tags: [investos, patterns, weekly]
 | NMIH | 🟡 WATCH | 0d | -17.5 | — |
 | BKNG | 🟡 WATCH | 0d | +17.1 | — |
 | GE | 🟡 WATCH | 0d | -16.6 | — |
-| PPL.TO | 🔴 AVOID | 3d | -10.2 | 0.1 |
 | UNP | 🟡 WATCH | 0d | -15.0 | — |
-| GS | 🟡 WATCH | 0d | -15.0 | — |
 | RTX | 🟡 WATCH | 0d | +13.1 | — |
 | MMM | 🟡 WATCH | 0d | -12.2 | — |
+| TOST | 🟡 WATCH | 0d | +12.1 | — |
+| RCI-B.TO | 🟡 WATCH | 0d | -10.2 | — |
 
 ## 📉 Alpha Half-Life Monitor (90–100 tier, monthly WR)
 - Status: **🚨 ALERT** (flag if 2 consecutive months < 45.0%)
