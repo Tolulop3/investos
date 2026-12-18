@@ -6,16 +6,15 @@ tags: [investos, patterns, weekly]
 # InvestOS Pattern Summary — 2026-12-18
 
 ## Regime Drift
-- ⚠️ Breadth declining -1.1%/day — watch for regime shift if sustained
+- ⚠️ Breadth declining -1.2%/day — watch for regime shift if sustained
 - ⚠️ Sharpe deteriorating -0.052/day — monitor position sizing
-- Breadth (200MA): 60.4%  (-1.10%/day)
+- Breadth (200MA): 59.5%  (-1.23%/day)
 - Sharpe: -0.548  (-0.052/day)
 
 ## Ticker Streaks (appeared 3+ days in picks)
 - **NA.TO** — 4d streak, avg score 76.9
 - **AQN.TO** — 4d streak, avg score 90.8
 - **META** — 3d streak, avg score 89.1
-- **ENTG** — 3d streak, avg score 93.6
 
 ## Score Velocity (rising/falling fast)
 - 📉 **MS** -19.8 pts/day  (100.0 → 60.5)
@@ -28,18 +27,18 @@ tags: [investos, patterns, weekly]
 - 📈 **RTX** +13.1 pts/day  (50.0 → 76.1)
 
 ## ⚠️ Sector Concentration Risk
-- **UNKNOWN**: 58.3% of recent picks (7 picks) — HIGH_CONCENTRATION
+- **UNKNOWN**: 63.6% of recent picks (7 picks) — HIGH_CONCENTRATION
 
 ## Signal Watchlist (top 10)
 | Ticker | Action | Streak | Velocity | PF |
 |--------|--------|--------|----------|----|
 | MS | 🟡 WATCH | 0d | -19.8 | — |
 | BTSG | 🟡 WATCH | 0d | +19.6 | — |
+| META | 🟢 CONSIDER | 3d | +11.8 | — |
 | NXPI | 🟡 WATCH | 0d | -17.8 | — |
 | NMIH | 🟡 WATCH | 0d | -17.5 | — |
 | BKNG | 🟡 WATCH | 0d | +17.1 | — |
 | GE | 🟡 WATCH | 0d | -16.6 | — |
-| META | 🟢 CONSIDER | 3d | +10.3 | — |
 | UNP | 🟡 WATCH | 0d | -15.0 | — |
 | RTX | 🟡 WATCH | 0d | +13.1 | — |
 | MMM | 🟡 WATCH | 0d | -12.2 | — |
