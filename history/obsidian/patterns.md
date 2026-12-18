@@ -6,13 +6,15 @@ tags: [investos, patterns, weekly]
 # InvestOS Pattern Summary — 2026-12-18
 
 ## Regime Drift
-- ⚠️ Breadth declining -1.9%/day — watch for regime shift if sustained
-- Breadth (200MA): 54.6%  (-1.93%/day)
-- Sharpe: -0.531  (-0.050/day)
+- ⚠️ Breadth declining -1.1%/day — watch for regime shift if sustained
+- ⚠️ Sharpe deteriorating -0.052/day — monitor position sizing
+- Breadth (200MA): 60.4%  (-1.10%/day)
+- Sharpe: -0.548  (-0.052/day)
 
 ## Ticker Streaks (appeared 3+ days in picks)
-- **AQN.TO** — 5d streak, avg score 92.7
 - **NA.TO** — 4d streak, avg score 76.9
+- **AQN.TO** — 4d streak, avg score 90.8
+- **META** — 3d streak, avg score 89.1
 - **ENTG** — 3d streak, avg score 93.6
 
 ## Score Velocity (rising/falling fast)
@@ -37,10 +39,10 @@ tags: [investos, patterns, weekly]
 | NMIH | 🟡 WATCH | 0d | -17.5 | — |
 | BKNG | 🟡 WATCH | 0d | +17.1 | — |
 | GE | 🟡 WATCH | 0d | -16.6 | — |
+| META | 🟢 CONSIDER | 3d | +10.3 | — |
 | UNP | 🟡 WATCH | 0d | -15.0 | — |
 | RTX | 🟡 WATCH | 0d | +13.1 | — |
 | MMM | 🟡 WATCH | 0d | -12.2 | — |
-| TOST | 🟡 WATCH | 0d | +12.1 | — |
 
 ## 📉 Alpha Half-Life Monitor (90–100 tier, monthly WR)
 - Status: **🚨 ALERT** (flag if 2 consecutive months < 45.0%)
