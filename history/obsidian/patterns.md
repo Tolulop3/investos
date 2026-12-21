@@ -13,13 +13,13 @@ tags: [investos, patterns, weekly]
 ## Ticker Streaks (appeared 3+ days in picks)
 - **META** — 6d streak, avg score 92.5
 - **AQN.TO** — 5d streak, avg score 90.3
+- **GD** — 4d streak, avg score 90.0
 - **NXPI** — 4d streak, avg score 91.9
-- **GD** — 3d streak, avg score 92.0
 
 ## Score Velocity (rising/falling fast)
+- 📈 **NXPI** +20.6 pts/day  (50.0 → 91.2)
 - 📉 **MS** -19.8 pts/day  (100.0 → 60.5)
 - 📈 **BTSG** +19.6 pts/day  (50.0 → 89.3)
-- 📈 **NXPI** +18.8 pts/day  (50.0 → 87.6)
 - 📉 **NMIH** -17.5 pts/day  (85.0 → 50.0)
 - 📈 **BKNG** +17.1 pts/day  (50.0 → 84.2)
 - 📉 **GE** -16.6 pts/day  (94.1 → 60.8)
@@ -27,12 +27,12 @@ tags: [investos, patterns, weekly]
 - 📈 **RTX** +13.1 pts/day  (50.0 → 76.1)
 
 ## ⚠️ Sector Concentration Risk
-- **UNKNOWN**: 61.5% of recent picks (8 picks) — HIGH_CONCENTRATION
+- **UNKNOWN**: 64.3% of recent picks (9 picks) — HIGH_CONCENTRATION
 
 ## Signal Watchlist (top 10)
 | Ticker | Action | Streak | Velocity | PF |
 |--------|--------|--------|----------|----|
-| NXPI | 🟢 CONSIDER | 4d | +18.8 | — |
+| NXPI | 🟢 CONSIDER | 4d | +20.6 | — |
 | MS | 🟡 WATCH | 0d | -19.8 | — |
 | BTSG | 🟡 WATCH | 0d | +19.6 | — |
 | NMIH | 🟡 WATCH | 0d | -17.5 | — |
