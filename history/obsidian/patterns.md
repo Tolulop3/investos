@@ -7,17 +7,17 @@ tags: [investos, patterns, weekly]
 
 ## Regime Drift
 - ✅ Regime stable — no drift signals
-- Breadth (200MA): 61.4%  (+1.34%/day)
-- Sharpe: -0.511  (-0.032/day)
+- Breadth (200MA): 60.9%  (+1.27%/day)
+- Sharpe: -0.451  (-0.023/day)
 
 ## Ticker Streaks (appeared 3+ days in picks)
-- **AQN.TO** — 6d streak, avg score 92.0
+- **META** — 7d streak, avg score 98.2
+- **GD** — 6d streak, avg score 93.3
+- **AQN.TO** — 6d streak, avg score 89.9
 - **NXPI** — 6d streak, avg score 94.6
-- **META** — 6d streak, avg score 95.9
-- **GD** — 5d streak, avg score 88.6
 
 ## Score Velocity (rising/falling fast)
-- 📈 **NXPI** +20.6 pts/day  (50.0 → 91.2)
+- 📈 **NXPI** +20.1 pts/day  (50.0 → 90.3)
 - 📉 **MS** -19.8 pts/day  (100.0 → 60.5)
 - 📈 **BTSG** +19.6 pts/day  (50.0 → 89.3)
 - 📉 **NMIH** -17.5 pts/day  (85.0 → 50.0)
@@ -27,12 +27,12 @@ tags: [investos, patterns, weekly]
 - 📈 **RTX** +13.1 pts/day  (50.0 → 76.1)
 
 ## ⚠️ Sector Concentration Risk
-- **UNKNOWN**: 61.1% of recent picks (11 picks) — HIGH_CONCENTRATION
+- **UNKNOWN**: 55.0% of recent picks (11 picks) — HIGH_CONCENTRATION
 
 ## Signal Watchlist (top 10)
 | Ticker | Action | Streak | Velocity | PF |
 |--------|--------|--------|----------|----|
-| NXPI | 🟢 CONSIDER | 6d | +20.6 | — |
+| NXPI | 🟢 CONSIDER | 6d | +20.1 | — |
 | MS | 🟡 WATCH | 0d | -19.8 | — |
 | BTSG | 🟡 WATCH | 0d | +19.6 | — |
 | NMIH | 🟡 WATCH | 0d | -17.5 | — |
@@ -40,8 +40,8 @@ tags: [investos, patterns, weekly]
 | GE | 🟡 WATCH | 0d | -16.6 | — |
 | UNP | 🟡 WATCH | 0d | -15.0 | — |
 | AQN.TO | 🟡 WATCH | 6d | — | 2.88 |
+| META | 🟡 WATCH | 7d | — | — |
 | RTX | 🟡 WATCH | 0d | +13.1 | — |
-| MMM | 🟡 WATCH | 0d | -12.2 | — |
 
 ## 📉 Alpha Half-Life Monitor (90–100 tier, monthly WR)
 - Status: **🚨 ALERT** (flag if 2 consecutive months < 45.0%)
