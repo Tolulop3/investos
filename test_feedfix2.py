@@ -13,6 +13,9 @@ Review 3:
   6. Price-date guard: info price dated by regularMarketTime,
      never paired with an older history bar's date.
   1. layer_deltas published on feed rows + log blocks.
+Cap fix (2026-12-23, Tolulope "ok fix"):
+  Public score applies no account SWING sizing cap and no velocity
+  off all-50.0 placeholder score_history; account path unchanged.
 """
 
 import datetime as _dt
@@ -155,6 +158,8 @@ def test_change_point_split_on_methodology_tag_not_date(tmp_path):
     assert len(groups[PUBLIC_SCORE_METHODOLOGY]) == 1
     cps = {c.get("methodology") for c in log["change_points"]}
     assert PUBLIC_SCORE_METHODOLOGY in cps
+    assert "capfix-2026-12-23" in cps
+    assert "review3-2026-12-23" in cps
     assert "feedfix2-2026-12-23" in cps
 
 
@@ -181,3 +186,51 @@ def test_lookup_majors_present():
     from stock_screener import LOOKUP_ONLY_TICKERS
     for t in ("AMD", "NFLX", "COIN", "GME", "GOOG", "DIS", "BA", "AMC"):
         assert t in LOOKUP_ONLY_TICKERS
+
+
+def _swing_pick(ticker, score):
+    return {"ticker": ticker, "score": score,
+            "data": {"sector": "Technology"},
+            "pick": {"category": "SWING"},
+            "reasons": [], "flags": [], "conviction_signals": []}
+
+
+def test_public_score_no_sizing_cap_account_unchanged():
+    """MPWR class: SWING + RS 89 must not cap the public score at
+    50 (or 85); the account function still caps by default."""
+    from intelligence_layers import apply_rs_to_picks
+    rs = {"MPWR": {"rs_rating": 89}, "AAA": {"rs_rating": 50}}
+    pub = compute_public_scores(
+        {"MPWR": {"score": 85.8, "sector": "Technology"},
+         "AAA": {"score": 90.0, "sector": "Technology"}},
+        {"MPWR": _swing_pick("MPWR", 62),
+         "AAA": _swing_pick("AAA", 90)},
+        rs_ratings=rs)
+    # RS adjustment only: +5 (RS>=80), -3 (RS 40-59); no 50/85 cap.
+    assert pub["MPWR"]["score_public"] == 90.8
+    assert pub["MPWR"]["layer_deltas"] == {"rs": 5}
+    assert pub["AAA"]["score_public"] == 87.0
+    # Account path unchanged: default still applies both caps.
+    acct = apply_rs_to_picks([_swing_pick("MPWR", 85.8),
+                              _swing_pick("AAA", 90.0)], rs)
+    by_ticker = {p["ticker"]: p["score"] for p in acct}
+    assert by_ticker == {"MPWR": 50, "AAA": 85}
+
+
+def test_no_velocity_off_placeholder_history():
+    """BBIO class: 3 records all 50.0 = placeholder, no boost.
+    Genuine moving history still gets velocity."""
+    today = _dt.date.today()
+    def rec(days_ago, score):
+        return {"date": (today - _dt.timedelta(days=days_ago))
+                .isoformat(), "score": score, "price": 88.78}
+    pub = compute_public_scores(
+        {"BBIO": {"score": 80.3, "sector": "Healthcare"},
+         "REAL": {"score": 80.0, "sector": "Healthcare"}},
+        {},
+        score_history={
+            "BBIO": [rec(2, 50.0), rec(1, 50.0), rec(0, 50.0)],
+            "REAL": [rec(2, 50.0), rec(1, 55.0), rec(0, 60.0)]})
+    assert "velocity" not in pub["BBIO"]["layer_deltas"]
+    assert pub["BBIO"]["score_public"] == 80.3
+    assert pub["REAL"]["layer_deltas"].get("velocity", 0) > 0

@@ -180,7 +180,15 @@ def calculate_relative_strength(stock_data_list, period_days=90):
         }
     return rs_ratings
 
-def apply_rs_to_picks(picks, rs_ratings):
+def apply_rs_to_picks(picks, rs_ratings, apply_sizing_caps=True):
+    """Apply RS adjustment; account sizing caps by default.
+
+    Cap fix (2026-12-23): the public-score path passes
+    apply_sizing_caps=False — the SWING caps below are account
+    position-sizing guards, not a public quality reading, and must
+    not distort the published score. Account callers keep the
+    default and are unchanged.
+    """
     enhanced = []
     for pick in picks:
         ticker = pick["ticker"]; rs = rs_ratings.get(ticker,{})
@@ -234,9 +242,9 @@ def apply_rs_to_picks(picks, rs_ratings):
         # and below-60 honestly absorbs the population that was previously
         # hidden inside higher tiers with false confidence.
         category = get_pick_category(pick)
-        if category == "SWING" and rs_rating >= 80:
+        if apply_sizing_caps and category == "SWING" and rs_rating >= 80:
             pick["score"] = min(pick["score"], 50)
-        elif category == "SWING":
+        elif apply_sizing_caps and category == "SWING":
             pick["score"] = min(pick["score"], 85)
         if rs_rating >= 70:
             pick.setdefault("reasons",[]).append(f"💪 RS Rating: {rs_rating} — {rs_signal}")

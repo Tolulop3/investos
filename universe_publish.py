@@ -92,7 +92,7 @@ PUBLIC_SCORE_CHANGE_POINT = {
              "before this date are not comparable with scores from "
              "this date on."),
 }
-PUBLIC_SCORE_METHODOLOGY = "review3-2026-12-23"
+PUBLIC_SCORE_METHODOLOGY = "capfix-2026-12-23"
 # Review 3 (2026-12-23): the split key is the methodology TAG stamped
 # by the code that produced the block, never the calendar date. The
 # Dec 23 01:09 UTC run checked out pre-feedfix2 code yet its block
@@ -101,13 +101,30 @@ PUBLIC_SCORE_METHODOLOGY = "review3-2026-12-23"
 # LEGACY_METHODOLOGY.
 LEGACY_METHODOLOGY = "pre-feedfix2"
 REVIEW3_CHANGE_POINT = {
-    "methodology": PUBLIC_SCORE_METHODOLOGY,
+    "methodology": "review3-2026-12-23",
     "date": "2026-12-23",
     "note": ("Review 3: ETF names the ETF engine did not score publish "
              "facts only (price/date, no score, no verdict band); "
              "layer_deltas published per name so a public-score swing "
              "is explainable from the feed; methodology tag (not date) "
              "is the record split key. Scores before this tag are not "
+             "comparable with scores under it."),
+}
+
+
+# Cap fix (2026-12-23, Tolulope: "ok fix"): account sizing caps and
+# placeholder-history velocity no longer distort the public score.
+# MPWR was capped 85.8 -> 50 -> 46 by the SWING+RS>=80 sizing guard;
+# BBIO was boosted ~+10 because its 3 score_history records are all
+# the 50.0 placeholder. Account picks/machinery unchanged.
+CAPFIX_CHANGE_POINT = {
+    "methodology": PUBLIC_SCORE_METHODOLOGY,
+    "date": "2026-12-23",
+    "note": ("Cap fix: public score no longer applies the account "
+             "SWING sizing caps (50 for SWING+RS>=80, 85 for SWING) "
+             "and no velocity boost/penalty is computed from "
+             "placeholder score_history (all records 50.0). Layer "
+             "deltas stay published. Scores before this tag are not "
              "comparable with scores under it."),
 }
 
@@ -388,7 +405,10 @@ def build_universe_na(screener, scored_map=None, public_scores=None,
 # The chain reuses the pipeline's own functions (apply_rs_to_picks,
 # apply_score_velocity_weight, apply_score_decay) on synthetic copies —
 # nothing here mutates a live pick object, and nothing feeds back
-# into scoring, the brief, or any gate.
+# into scoring, the brief, or any gate. Cap fix (2026-12-23): RS is
+# applied with apply_sizing_caps=False and velocity is skipped when
+# score_history is all-50.0 placeholder records — account sizing
+# guards and placeholder history are not public-score inputs.
 # ════════════════════════════════════════════════════════════════════
 
 # run_daily.apply_news_to_screener's yfinance-sector → macro-sector
@@ -425,6 +445,23 @@ def _news_sector_penalty(yf_sector, sector_sentiment):
 
 def _clamp100(x):
     return max(0.0, min(100.0, x))
+
+
+def _is_placeholder_history(recs):
+    """True when score_history is placeholder, not a real record.
+
+    BBIO class (2026-12-23): >=3 records, every score exactly 50.0
+    (cap/dedupe placeholder). Velocity off that anchor invents a
+    "rising fast" boost, so the public path skips velocity for it.
+    A genuine history that merely starts at 50.0 and then moves is
+    not placeholder and still gets velocity.
+    """
+    if not recs or len(recs) < 3:
+        return False
+    try:
+        return all(float(r.get("score")) == 50.0 for r in recs)
+    except (TypeError, ValueError, AttributeError):
+        return False
 
 
 def compute_public_scores(scored_map, canonical_picks=None, *,
@@ -508,7 +545,8 @@ def compute_public_scores(scored_map, canonical_picks=None, *,
         if rs_ratings is not None and ticker in rs_ratings:
             had_data["rs"] = True
             before = copy_pick["score"]
-            apply_rs_to_picks([copy_pick], rs_ratings)
+            apply_rs_to_picks([copy_pick], rs_ratings,
+                              apply_sizing_caps=False)
             d = round(copy_pick["score"] - before, 1)
             if d:
                 deltas["rs"] = d
@@ -518,13 +556,15 @@ def compute_public_scores(scored_map, canonical_picks=None, *,
         if score_history is not None:
             recs = score_history.get(ticker, []) or []
             if len(recs) >= 3:
-                had_data["velocity"] = True
-                before = copy_pick["score"]
-                apply_score_velocity_weight([copy_pick], score_history)
-                d = round(copy_pick["score"] - before, 1)
-                if d:
-                    deltas["velocity"] = d
-                running = copy_pick["score"]
+                if not _is_placeholder_history(recs):
+                    had_data["velocity"] = True
+                    before = copy_pick["score"]
+                    apply_score_velocity_weight([copy_pick],
+                                                score_history)
+                    d = round(copy_pick["score"] - before, 1)
+                    if d:
+                        deltas["velocity"] = d
+                    running = copy_pick["score"]
 
                 had_data["decay"] = True
                 before = copy_pick["score"]
@@ -591,7 +631,8 @@ def append_public_score_log(payload, path="public_score_log.json"):
     # Change point (feed fix 2, 2026-12-23): recorded once, in the
     # log itself, so no grader can silently compare pre/post scores.
     change_points = log.setdefault("change_points", [])
-    for cp_new in (PUBLIC_SCORE_CHANGE_POINT, REVIEW3_CHANGE_POINT):
+    for cp_new in (PUBLIC_SCORE_CHANGE_POINT, REVIEW3_CHANGE_POINT,
+                   CAPFIX_CHANGE_POINT):
         key = cp_new.get("methodology") or cp_new.get("date")
         if not any((cp.get("methodology") or cp.get("date")) == key
                    for cp in change_points if isinstance(cp, dict)):
