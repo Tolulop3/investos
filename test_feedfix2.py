@@ -4,7 +4,8 @@ Regression tests — feed fix 2 + review 3 (external review, 2026-12-23).
 Pytest functions (review 3 item 5: into CI, no sys.exit).
 
 Feed fix 2:
-  1. Earnings adjustment must lower the public score: bucket wins.
+  1. Earnings adjustment lowers via patched data; review 4:
+     neutral public_raw wins, bucket is fallback.
   2. Hard-filter reason kept as `caution` on scored names.
   3. ETF-engine score wins; stock layers never applied to ETFs.
 Review 3:
@@ -34,7 +35,7 @@ from universe_publish import (union_all_scores, build_universe_na,
                               LEGACY_METHODOLOGY)
 
 
-def test_bucket_wins_earnings_can_lower():
+def test_neutral_public_wins_bucket_fallback():
     merged = union_all_scores(
         bucket_entries=[("AAA", 70.0, "Tech"), ("AAA", 68.0, "Tech"),
                         ("BBB", 82.0, "Energy")],
@@ -42,7 +43,9 @@ def test_bucket_wins_earnings_can_lower():
             "AAA": {"score": 72.0, "sector": "Tech", "caution": None},
             "NVDA": {"score": 61.5, "sector": "Tech",
                      "caution": "Drawdown 44.56% exceeds 40.0% limit"}})
-    assert merged["AAA"]["score"] == 70.0
+    # Review 4: neutral-weight public_raw (72) wins over
+    # regime-weighted bucket (70); earnings already in data.
+    assert merged["AAA"]["score"] == 72.0
     assert merged["NVDA"]["score"] == 61.5
     assert "Drawdown" in merged["NVDA"]["caution"]
     assert merged["BBB"]["caution"] is None
@@ -230,7 +233,9 @@ def test_no_velocity_off_placeholder_history():
         {},
         score_history={
             "BBIO": [rec(2, 50.0), rec(1, 50.0), rec(0, 50.0)],
-            "REAL": [rec(2, 50.0), rec(1, 55.0), rec(0, 60.0)]})
+            "REAL": [rec(3, 50.0), rec(2, 52.0), rec(1, 55.0),
+                     rec(0, 60.0)]})  # review 4: 50.0 stripped,
+    # velocity off the 3 real records only
     assert "velocity" not in pub["BBIO"]["layer_deltas"]
     assert pub["BBIO"]["score_public"] == 80.3
     assert pub["REAL"]["layer_deltas"].get("velocity", 0) > 0

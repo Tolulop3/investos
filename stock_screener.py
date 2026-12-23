@@ -1454,18 +1454,27 @@ def run_full_screen(max_tickers=None, verbose=True, strategy_profile=None):
     # along as "caution" so the feed + lookup page keep the reason
     # beside the score (NVDA drawdown, TSLA/SHOP P/E); the frozen
     # card does not read it.
+    # Review 4 (2026-12-23): the public score uses FIXED NEUTRAL
+    # weights for every name. Bucket scores carry the regime
+    # strategy profile (run_daily checks FULL_EXPOSURE before
+    # CAUTIOUS, so weights flipped DEFENSIVE->RISK_ON while the
+    # public regime read NEUTRAL both days — verdicts moved on a
+    # label nobody saw). strategy_profile=None = all pillar
+    # weights 1.0, no momentum curve, every day. Earnings
+    # surprise patched into d above still applies, so the
+    # adjustment can lower the public score. Regime ships as a
+    # context field on the feed, never as a weight. Account
+    # buckets/picks keep the regime profile untouched.
     public_raw = {}
     for d in raw_data:
         _t = d.get("ticker")
-        if not _t or _t in _final_tickers:
-            continue  # bucket score wins — no raw entry to inflate it
-        _ts = _pass_info.get(_t, (None,) * 6)[5]
-        if _ts is None:
-            try:
-                _ts = score_stock(d, "TFSA_core",
-                                  strategy_profile=strategy_profile)[0]
-            except Exception:
-                continue  # true no-data: stays unscored, reason stands
+        if not _t:
+            continue
+        try:
+            _ts = score_stock(d, "TFSA_core",
+                              strategy_profile=None)[0]
+        except Exception:
+            continue  # true no-data: stays unscored, reason stands
         _tfsa_ok, _tfsa_reason = _pass_info.get(
             _t, (None, None, None, None, None, None))[3:5]
         public_raw[_t] = {
@@ -1492,7 +1501,7 @@ def run_full_screen(max_tickers=None, verbose=True, strategy_profile=None):
                     try:
                         _ls = score_stock(
                             _ld, "TFSA_core",
-                            strategy_profile=strategy_profile)[0]
+                            strategy_profile=None)[0]  # neutral, review 4
                     except Exception:
                         continue
                     _lok, _lreason = passes_hard_filters(_ld, "TFSA")

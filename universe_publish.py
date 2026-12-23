@@ -92,7 +92,28 @@ PUBLIC_SCORE_CHANGE_POINT = {
              "before this date are not comparable with scores from "
              "this date on."),
 }
-PUBLIC_SCORE_METHODOLOGY = "capfix-2026-12-23"
+PUBLIC_SCORE_METHODOLOGY = "review4-2026-12-23"
+# Review 4 (2026-12-23, external review, verified on records):
+# (1) fixed neutral weights for the public score — regime strategy
+# profile flipped DEFENSIVE->RISK_ON via the FULL_EXPOSURE check
+# ahead of CAUTIOUS while public regime read NEUTRAL both days;
+# regime now ships as context only. (3) placeholder 50.0 records
+# stripped from velocity history (REGN/THC +10 leak; MSFT/VEEV
+# age loss). (4) decay/age penalty removed from public score
+# (90/277 names hit, 79 at the -18 cap — account signal-age
+# machinery, not a public verdict input). Dividend-yield unit
+# bug verified separately, NOT in this change (live picks,
+# Tolulope approval pending). Score freeze: no further public
+# methodology changes for 2 weeks from this tag.
+REVIEW4_CHANGE_POINT = {
+    "methodology": PUBLIC_SCORE_METHODOLOGY,
+    "date": "2026-12-23",
+    "note": ("Review 4: public score on fixed neutral weights "
+             "(regime is context, not a weight); placeholder "
+             "50.0 history stripped from velocity; decay/age "
+             "penalty removed. Scores before this tag are not "
+             "comparable with scores under it."),
+}
 # Review 3 (2026-12-23): the split key is the methodology TAG stamped
 # by the code that produced the block, never the calendar date. The
 # Dec 23 01:09 UTC run checked out pre-feedfix2 code yet its block
@@ -118,7 +139,7 @@ REVIEW3_CHANGE_POINT = {
 # BBIO was boosted ~+10 because its 3 score_history records are all
 # the 50.0 placeholder. Account picks/machinery unchanged.
 CAPFIX_CHANGE_POINT = {
-    "methodology": PUBLIC_SCORE_METHODOLOGY,
+    "methodology": "capfix-2026-12-23",
     "date": "2026-12-23",
     "note": ("Cap fix: public score no longer applies the account "
              "SWING sizing caps (50 for SWING+RS>=80, 85 for SWING) "
@@ -151,8 +172,10 @@ def union_all_scores(bucket_entries, public_raw_scores):
                            "sector": sector or "Unknown",
                            "caution": None}
     for ticker, v in (public_raw_scores or {}).items():
-        if ticker in out:
-            continue  # bucket score wins — never inflated by raw
+        # Review 4: neutral-weight public_raw wins over the
+        # regime-weighted bucket score (earnings surprise is
+        # already patched into the scored data, so the
+        # adjustment can still lower it). Bucket = fallback.
         if not isinstance(v, dict) or v.get("score") is None:
             continue
         score = round(float(v["score"]), 1)
@@ -223,7 +246,8 @@ def _row(ticker, market, scored, score=None, band=None, sector=None,
 
 
 def build_universe_na(screener, scored_map=None, public_scores=None,
-                      etf_scored=None, known_etf_tickers=None):
+                      etf_scored=None, known_etf_tickers=None,
+                      regime_context=None):
     """Full NA universe export from the run's own screener results.
 
     Scored set = all_scores.json's own map when the caller passes it
@@ -385,6 +409,9 @@ def build_universe_na(screener, scored_map=None, public_scores=None,
     return {
         "market":        "NA",
         "generated_at":  datetime.now().isoformat(),
+        # Review 4: regime is context beside the score, never a
+        # weight inside it.
+        "regime_context": regime_context,
         "universe_size": len(rows),
         "scored_count":  sum(1 for r in rows if r["scored_today"]),
         "unscored_count": sum(1 for r in rows if not r["scored_today"]),
@@ -478,7 +505,7 @@ def compute_public_scores(scored_map, canonical_picks=None, *,
     layer_state, engine_source, layer_deltas}}.
     """
     from pick_utils import get_pick_sector, get_pick_category
-    from intelligence_layers import apply_rs_to_picks, apply_score_decay
+    from intelligence_layers import apply_rs_to_picks
     from risk_engine import apply_score_velocity_weight
 
     canonical_picks = canonical_picks or {}
@@ -552,26 +579,25 @@ def compute_public_scores(scored_map, canonical_picks=None, *,
                 deltas["rs"] = d
             running = copy_pick["score"]
 
-        # ── Stages 4–5: velocity + decay (history-bound layers) ──
+        # ── Stage 4: velocity on cleaned history (review 4) ──
+        # Placeholder 50.0 records (dedupe overwrite) are stripped
+        # wherever they sit — partial histories leaked REGN/THC
+        # +10 velocity boosts off a 50.0 anchor. Decay/age
+        # penalty REMOVED from the public score (review 4): it
+        # hit 90/277 names, 79 at the -18 cap, purely for time
+        # in system. Account path keeps decay untouched.
         if score_history is not None:
-            recs = score_history.get(ticker, []) or []
+            recs = [r for r in (score_history.get(ticker, []) or [])
+                    if not (isinstance(r, dict)
+                            and r.get("score") == 50.0)]
             if len(recs) >= 3:
-                if not _is_placeholder_history(recs):
-                    had_data["velocity"] = True
-                    before = copy_pick["score"]
-                    apply_score_velocity_weight([copy_pick],
-                                                score_history)
-                    d = round(copy_pick["score"] - before, 1)
-                    if d:
-                        deltas["velocity"] = d
-                    running = copy_pick["score"]
-
-                had_data["decay"] = True
+                had_data["velocity"] = True
                 before = copy_pick["score"]
-                apply_score_decay([copy_pick], score_history)
+                apply_score_velocity_weight(
+                    [copy_pick], {ticker: recs})
                 d = round(copy_pick["score"] - before, 1)
                 if d:
-                    deltas["decay"] = d
+                    deltas["velocity"] = d
                 running = copy_pick["score"]
 
         public = round(_clamp100(running), 1)
@@ -632,7 +658,7 @@ def append_public_score_log(payload, path="public_score_log.json"):
     # log itself, so no grader can silently compare pre/post scores.
     change_points = log.setdefault("change_points", [])
     for cp_new in (PUBLIC_SCORE_CHANGE_POINT, REVIEW3_CHANGE_POINT,
-                   CAPFIX_CHANGE_POINT):
+                   CAPFIX_CHANGE_POINT, REVIEW4_CHANGE_POINT):
         key = cp_new.get("methodology") or cp_new.get("date")
         if not any((cp.get("methodology") or cp.get("date")) == key
                    for cp in change_points if isinstance(cp, dict)):

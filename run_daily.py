@@ -2419,7 +2419,13 @@ def run_daily(test_mode=False, dry_run=False):
             scored_map=_all_scored if "_all_scored" in locals() else None,
             public_scores=_pub,
             etf_scored=(etf_signals or {}).get("scored"),
-            known_etf_tickers=_known_etf)
+            known_etf_tickers=_known_etf,
+            regime_context={
+                "unified_regime": unified_regime,
+                "macro_regime": macro_regime,
+                "strategy_profile_account_only": strategy_name,
+                "note": "context only — public score uses fixed "
+                        "neutral weights (review 4)"})
         _wuf2(_una2, "universe_na.json")
         _apsl(_una2)
         print(f"  🌐 universe_na.json (public score): "
