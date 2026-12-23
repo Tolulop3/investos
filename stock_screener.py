@@ -1389,6 +1389,73 @@ def run_full_screen(max_tickers=None, verbose=True, strategy_profile=None):
             _names = sorted(t for t, v in dropped.items() if v["stage"] == _st)
             print(f"     {_st}: {_n} — {', '.join(_names[:6])}{' …' if len(_names) > 6 else ''}")
 
+    # ── Public lookup scores (feed fix, Tolulope ruling 2026-12-23) ──────
+    # "Keep verdict, fix the feed": sector cap, account hard filters,
+    # score floors and the earnings cut are PICK machinery — they must
+    # never decide whether a name has a public score. Every fetched name
+    # gets a raw public score (TFSA_core scoring, no filter/floor/cap);
+    # run_daily unions this under the bucket scores (max wins), so names
+    # already published keep their exact score and the rest stop reading
+    # as unscored. Buckets, picks and every account rule are untouched.
+    public_raw = {}
+    for d in raw_data:
+        _t = d.get("ticker")
+        if not _t:
+            continue
+        _ts = _pass_info.get(_t, (None,) * 6)[5]
+        if _ts is None:
+            try:
+                _ts = score_stock(d, "TFSA_core",
+                                  strategy_profile=strategy_profile)[0]
+            except Exception:
+                continue  # true no-data: stays unscored, reason stands
+        public_raw[_t] = {"score": round(float(_ts), 1),
+                          "sector": d.get("sector") or "Unknown"}
+
+    # Lookup-only majors: top hovered names the pick universe never
+    # carried (AMD/NFLX/COIN/GME missing outright, Dec 22 feed check).
+    # Fetched + scored for the public feed ONLY — never buckets, never
+    # breadth, never picks — so the live book's universe is unchanged.
+    LOOKUP_ONLY_TICKERS = [
+        "AMD", "NFLX", "COIN", "GME", "UNH", "XOM", "ORCL", "CRM",
+        "ADBE", "INTC", "MU", "ARM", "SMCI", "MSTR",
+    ]
+    lookup_prices = {}
+    _lookup_want = [t for t in LOOKUP_ONLY_TICKERS
+                    if t not in public_raw and t not in set(tickers)]
+    if _lookup_want and not max_tickers:
+        with ThreadPoolExecutor(max_workers=5) as pool:
+            _lf = {pool.submit(fetch_ticker_full, t): t
+                   for t in _lookup_want}
+            for _fut in as_completed(_lf):
+                _lt = _lf[_fut]
+                try:
+                    _ld = _fut.result()
+                except Exception:
+                    _ld = None
+                if _ld and _ld.get("status") == "ok":
+                    try:
+                        _ls = score_stock(
+                            _ld, "TFSA_core",
+                            strategy_profile=strategy_profile)[0]
+                    except Exception:
+                        continue
+                    public_raw[_lt] = {
+                        "score": round(float(_ls), 1),
+                        "sector": _ld.get("sector") or "Unknown"}
+                    lookup_prices[_lt] = {
+                        "price": _ld.get("price"),
+                        "price_date": _ld.get("price_date"),
+                        "day_chg_pct": _ld.get("day_chg_pct")}
+                else:
+                    dropped[_lt] = {
+                        "stage": "fetch",
+                        "reason": "yfinance returned no usable price history"}
+        if verbose:
+            print(f"  🌐 Lookup-only majors: "
+                  f"{len(lookup_prices)}/{len(_lookup_want)} scored "
+                  f"for the public feed")
+
     # Top picks
     results = {
         "generated_at":    datetime.now().isoformat(),
@@ -1402,10 +1469,16 @@ def run_full_screen(max_tickers=None, verbose=True, strategy_profile=None):
         # for every name that returned data, scored or not — so the
         # universe export can show a price for unscored names without a
         # second data pull. No scoring input changes.
-        "universe_prices": {d["ticker"]: {"price":      d.get("price"),
+        "universe_prices": {**{d["ticker"]: {"price":      d.get("price"),
                                           "price_date": d.get("price_date"),
                                           "day_chg_pct": d.get("day_chg_pct")}
                             for d in raw_data if d.get("ticker")},
+                            **lookup_prices},
+
+        # Public lookup raw scores (feed fix 2026-12-23): every fetched
+        # name + lookup-only majors, filter/floor/cap-free. Publishing
+        # only — run_daily unions under bucket scores for universe_na.
+        "public_raw_scores": public_raw,
 
         # TOP 5 per bucket — these are YOUR independent picks
         "FHSA_top5":         fhsa_candidates[:5],

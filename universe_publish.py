@@ -184,12 +184,15 @@ def build_universe_na(screener, scored_map=None, public_scores=None,
             ps = (public_scores or {}).get(ticker)
             if ps:
                 # Hybrid Public Score v1: the headline score is the
-                # public (layer-adjusted) number; band follows it.
-                # tier stays the raw all_scores tier.
+                # public (layer-adjusted) number; band AND tier derive
+                # from it (feed fix 2026-12-23 — one score source; the
+                # old raw-score tier contradicted the headline, e.g.
+                # GD public 97.1 carrying tier 75-89).
                 rows.append(_row(
                     ticker, market, True, score=ps["score_public"],
                     band=na_band(ps["score_public"]), sector=s["sector"],
-                    tier=s.get("tier"), price=price, price_date=pdate,
+                    tier=_na_tier(ps["score_public"]),
+                    price=price, price_date=pdate,
                     score_raw=ps["score_raw"],
                     score_public=ps["score_public"],
                     layer_state=ps["layer_state"],
@@ -198,7 +201,7 @@ def build_universe_na(screener, scored_map=None, public_scores=None,
                 rows.append(_row(
                     ticker, market, True, score=s["score"],
                     band=na_band(s["score"]), sector=s["sector"],
-                    tier=s.get("tier"), price=price, price_date=pdate,
+                    tier=_na_tier(s["score"]), price=price, price_date=pdate,
                     score_raw=s["score"], score_public=s["score"],
                     layer_state=None, engine_source="screener"))
         else:
