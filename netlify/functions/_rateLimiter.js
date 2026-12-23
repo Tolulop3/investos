@@ -32,11 +32,13 @@ function windowKeyFor(identity, now) {
 
 // store: a Netlify Blobs store (or any object exposing async get(key,{type})
 // and async set(key, value) -- injected so this is testable without real
-// Blobs). identity: 'dashboard' | 'vett'. now: Date.now() (ms).
-// Returns true if the request is allowed (and records it), false if over
-// the limit for this identity's current window.
+// Blobs). identity: '<class>:<hashed-client-ip>' (feed fix 2026-12-23 —
+// per-user buckets; bare 'dashboard'/'vett' still accepted). The class
+// prefix selects the limit; the full identity keys the window bucket.
+// now: Date.now() (ms). Returns true if allowed (and records it).
 async function checkRateLimit(store, identity, now) {
-  const limit = RATE_LIMITS[identity] ?? RATE_LIMITS.dashboard;
+  const limit = RATE_LIMITS[String(identity).split(':')[0]]
+    ?? RATE_LIMITS.dashboard;
   const key = windowKeyFor(identity, now);
 
   const current = (await store.get(key, { type: 'json' })) || 0;

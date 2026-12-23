@@ -118,11 +118,20 @@ exports.handler = async function(event) {
     }
   }
 
-  // ── Rate limit check — durable, per-identity (see _rateLimiter.js) ───────
-  // Identity: whichever credential matched. Origin-only callers (the
-  // dashboard, which sends no real key) bucket under 'dashboard' same as a
-  // dashboard-key match would.
-  const rateIdentity = vettKeyMatch ? 'vett' : 'dashboard';
+  // ── Rate limit check — durable, per-USER (see _rateLimiter.js) ──────────
+  // Feed fix 2026-12-23: the old identity was just 'vett'/'dashboard', so
+  // every Vett user shared ONE 60/10min bucket (open since Dec 10) — the
+  // first busy user 429'd everyone else. Identity is now caller class +
+  // hashed client IP, so the limit binds per user. IP is hashed, never
+  // stored raw in the limiter key.
+  const clientIp = (event.headers && (
+    event.headers['x-nf-client-connection-ip'] ||
+    (event.headers['x-forwarded-for'] || '').split(',')[0].trim() ||
+    event.headers['client-ip']
+  )) || 'unknown';
+  const ipHash = require('crypto').createHash('sha256')
+    .update(clientIp).digest('hex').slice(0, 16);
+  const rateIdentity = (vettKeyMatch ? 'vett:' : 'dashboard:') + ipHash;
   // FIX (2026-10-25): getStore() throws MissingBlobsEnvironmentError on this
   // site — the function runtime provides no Blobs context (verified across
   // two full production redeploys, incl. clear-cache). Unhandled, that 502'd
@@ -131,12 +140,21 @@ exports.handler = async function(event) {
   // down with it; if a Blobs context ever becomes available, the durable
   // store is used again automatically.
   let allowed;
+  let rateStore = 'blobs';
   try {
     allowed = await checkRateLimit(getStore('ticker-ratelimit'), rateIdentity, Date.now());
   } catch (blobsErr) {
-    console.warn('Blobs rate store unavailable (' + (blobsErr && blobsErr.name) + ') — in-memory fallback');
+    // No SILENT fallback (feed fix 2026-12-23): per-user limiting still
+    // enforces in-memory, but the degraded store is logged as an error
+    // and named on the response header until the site's Blobs context
+    // is fixed — durability must never be assumed while this fires.
+    rateStore = 'memory-fallback';
+    console.error('RATE LIMIT STORE DEGRADED: Blobs unavailable (' +
+      (blobsErr && blobsErr.name) + ') — per-user limit enforcing ' +
+      'in-memory only, not durable across instances');
     allowed = await checkRateLimit(_memoryRateStore, rateIdentity, Date.now());
   }
+  cors['X-RateLimit-Store'] = rateStore;
   if (!allowed) {
     return {
       statusCode: 429,
@@ -229,8 +247,14 @@ exports.handler = async function(event) {
                   regularMarketDayHigh: fh.h,
                   regularMarketDayLow: fh.l,
                   regularMarketOpen: fh.o,
-                  fiftyTwoWeekHigh: fh.h,
-                  fiftyTwoWeekLow: fh.l,
+                  // Feed fix 2026-12-23: Finnhub /quote carries only
+                  // TODAY's high/low — filling the 52-week fields with
+                  // them fabricated a yearly range (wk52Pos pinned at
+                  // an extreme). Null = honestly unknown; consumers
+                  // already null-guard (extension ?? null, dashboard
+                  // falls back to closes).
+                  fiftyTwoWeekHigh: null,
+                  fiftyTwoWeekLow: null,
                   dataSource: 'finnhub_fallback',
                 },
                 timestamp: [now],
