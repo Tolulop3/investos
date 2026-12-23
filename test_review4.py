@@ -47,5 +47,7 @@ def test_placeholder_partial_no_velocity_no_decay():
     assert out["MSFT"]["score_public"]==59.1
 
 def test_methodology_tag():
-    from universe_publish import PUBLIC_SCORE_METHODOLOGY
-    assert PUBLIC_SCORE_METHODOLOGY=="review4-2026-12-23"
+    from universe_publish import REVIEW4_CHANGE_POINT
+    # Literal tag: PUBLIC_SCORE_METHODOLOGY bumps (divfix, newsout)
+    # must not relabel the review4 split point (QA sweep 2026-12-23).
+    assert REVIEW4_CHANGE_POINT["methodology"]=="review4-2026-12-23"

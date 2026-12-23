@@ -1518,6 +1518,8 @@ def run_full_screen(max_tickers=None, verbose=True, strategy_profile=None):
     # Lookup-only majors are fetched below (LOOKUP_ONLY_TICKERS,
     # module level) for the public feed only.
     lookup_prices = {}
+    _lookup_fetched = set()
+    _lookup_scored = set()
     _lookup_want = [t for t in LOOKUP_ONLY_TICKERS
                     if t not in public_raw and t not in set(tickers)]
     if _lookup_want and not max_tickers:
@@ -1531,6 +1533,7 @@ def run_full_screen(max_tickers=None, verbose=True, strategy_profile=None):
                 except Exception:
                     _ld = None
                 if _ld and _ld.get("status") == "ok":
+                    _lookup_fetched.add(_lt)
                     try:
                         _ls = score_stock(
                             _ld, "TFSA_core",
@@ -1542,6 +1545,7 @@ def run_full_screen(max_tickers=None, verbose=True, strategy_profile=None):
                         "score": round(float(_ls), 1),
                         "sector": _ld.get("sector") or "Unknown",
                         "caution": None if _lok else _lreason}
+                    _lookup_scored.add(_lt)
                     lookup_prices[_lt] = {
                         "price": _ld.get("price"),
                         "price_date": _ld.get("price_date"),
@@ -1554,6 +1558,38 @@ def run_full_screen(max_tickers=None, verbose=True, strategy_profile=None):
             print(f"  🌐 Lookup-only majors: "
                   f"{len(lookup_prices)}/{len(_lookup_want)} scored "
                   f"for the public feed")
+
+    # ── Screen funnel arithmetic (Head QA sweep 2026-12-23) ─────────
+    # Three populations were conflated: the pick universe (233 on
+    # Dec 23), lookup-only majors fetched for the public feed only
+    # (14 then, 18 now), and bucket drops (names reaching no bucket,
+    # most of which now carry a public score). scored (247) therefore
+    # exceeded universe (233) and scored+drops double-counted. The
+    # funnel below keeps every population separate and explicit:
+    # total_attempted = pick_universe + lookup_only_attempted is the
+    # denominator scored is drawn from; bucket drops are pick-funnel
+    # accounting only, never a subtraction from scored.
+    # drop_counts is recomputed here because lookup fetch failures
+    # join `dropped` above, after the first drop_counts pass.
+    drop_counts = {}
+    for _dv in dropped.values():
+        drop_counts[_dv["stage"]] = drop_counts.get(_dv["stage"], 0) + 1
+    _lookup_attempted = len(_lookup_want) if not max_tickers else 0
+    _funnel = {
+        "pick_universe":          len(tickers),
+        "pick_fetched":           len(raw_data),
+        "pick_fetch_failed":      len(failed),
+        "lookup_only_attempted":  _lookup_attempted,
+        "lookup_only_fetched":    len(_lookup_fetched),
+        "lookup_only_scored":     len(_lookup_scored),
+        "lookup_only_failed":     _lookup_attempted - len(_lookup_scored),
+        "total_attempted":        len(tickers) + _lookup_attempted,
+        "public_raw_scored":      len(public_raw),
+        "bucket_scored":          len(_final_tickers),
+        "no_bucket_pick":         sum(1 for _t in dropped
+                                      if _t in set(tickers)),
+        "dropped_total":          len(dropped),
+    }
 
     # Top picks
     results = {
@@ -1579,6 +1615,12 @@ def run_full_screen(max_tickers=None, verbose=True, strategy_profile=None):
         # majors, filter/floor/cap-free, hard-filter reason kept as
         # caution. Publishing only — run_daily unions bucket-first.
         "public_raw_scores": public_raw,
+
+        # Explicit screen funnel (Head QA 2026-12-23): pick universe
+        # vs lookup-only majors vs bucket drops, never conflated.
+        "funnel": _funnel,
+        "lookup_only_failed": sorted(
+            set(_lookup_want) - _lookup_scored) if not max_tickers else [],
 
         # TOP 5 per bucket — these are YOUR independent picks
         "FHSA_top5":         fhsa_candidates[:5],

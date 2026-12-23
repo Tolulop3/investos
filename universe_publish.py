@@ -184,6 +184,49 @@ CAPFIX_CHANGE_POINT = {
 }
 
 
+def build_screen_drops(screener, all_scored):
+    """screen_drops.json payload with funnel arithmetic that closes.
+
+    Head QA sweep 2026-12-23: scored (247) exceeded universe (233)
+    because lookup-only majors are scored for the public feed but
+    were never in the pick universe, and bucket drops (129) were
+    added to scored as if disjoint when most dropped names now
+    carry a public score. Here `universe` is total attempted
+    (pick universe + lookup-only attempted) — the population
+    `scored` is drawn from, so scored <= universe always and
+    unscored = universe - scored. Bucket drops stay as pick-funnel
+    accounting beside it, with dropped_but_public_scored named.
+    """
+    screener = screener or {}
+    funnel = screener.get("funnel") or {}
+    dropped = screener.get("dropped", {}) or {}
+    scored_tickers = set((all_scored or {}).keys())
+    pick_universe = funnel.get("pick_universe",
+                               screener.get("universe_size") or 0)
+    lookup_attempted = funnel.get("lookup_only_attempted", 0)
+    universe = funnel.get("total_attempted",
+                          pick_universe + lookup_attempted)
+    fetched = (funnel.get("pick_fetched", screener.get("screened") or 0)
+               + funnel.get("lookup_only_fetched", 0))
+    scored = len(scored_tickers)
+    return {
+        "generated_at": datetime.now().isoformat(),
+        "universe": universe,
+        "pick_universe": pick_universe,
+        "lookup_only_attempted": lookup_attempted,
+        "lookup_only_scored": funnel.get("lookup_only_scored", 0),
+        "lookup_only_failed": funnel.get("lookup_only_failed", 0),
+        "fetched": fetched,
+        "scored": scored,
+        "unscored": universe - scored,
+        "bucket_scored": funnel.get("bucket_scored"),
+        "dropped_but_public_scored": len(set(dropped) & scored_tickers),
+        "funnel": funnel,
+        "drop_counts": screener.get("drop_counts", {}),
+        "dropped": dropped,
+    }
+
+
 def union_all_scores(bucket_entries, public_raw_scores):
     """Merge bucket scores + public lookup raw scores into all_scores.
 
@@ -713,6 +756,19 @@ def append_public_score_log(payload, path="public_score_log.json"):
                    CAPFIX_CHANGE_POINT, REVIEW4_CHANGE_POINT,
                    DIVFIX_CHANGE_POINT, NEWSOUT_CHANGE_POINT):
         key = cp_new.get("methodology") or cp_new.get("date")
+        # Legacy feedfix2 entry (Head QA 2026-12-23): the first
+        # change point was logged with date+note but no methodology
+        # tag, so key-matching appended a duplicate feedfix2 point
+        # beside it. Upgrade that entry in place instead.
+        legacy = next(
+            (cp for cp in change_points if isinstance(cp, dict)
+             and not cp.get("methodology")
+             and cp.get("date") == cp_new.get("date")
+             and str(cp.get("note", "")).startswith("Feed fix 2")),
+            None)
+        if legacy is not None and key == "feedfix2-2026-12-23":
+            legacy["methodology"] = key
+            continue
         if not any((cp.get("methodology") or cp.get("date")) == key
                    for cp in change_points if isinstance(cp, dict)):
             change_points.append(dict(cp_new))

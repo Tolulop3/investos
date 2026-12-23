@@ -102,7 +102,12 @@ def test_etf_engine_score_wins_no_stock_layers():
                            "sector_sentiment": {}},
         exclude_tickers={"VOO"})
     assert "VOO" not in pub
-    assert pub["AAA"]["score_public"] == 75.0
+    # News-out (2026-12-23): news no longer moves the public score;
+    # the +5 adjustment ships as context beside it (QA sweep fix
+    # of this stale pre-newsout assertion).
+    assert pub["AAA"]["score_public"] == 70.0
+    assert "news" not in pub["AAA"]["layer_deltas"]
+    assert pub["AAA"]["news_context"]["news_pressure"] == 5
 
 
 def test_etf_engine_unscored_facts_only_no_verdict():

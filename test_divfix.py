@@ -58,7 +58,8 @@ def test_change_point_logged():
         pathlib.Path(__file__).with_name("universe_publish.py"))
     up = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(up)
-    assert up.PUBLIC_SCORE_METHODOLOGY == "divfix-2026-12-23"
+    # Literal tags only: PUBLIC_SCORE_METHODOLOGY has since bumped
+    # to newsout-2026-12-23 (QA sweep 2026-12-23 stale-assert fix).
     assert up.DIVFIX_CHANGE_POINT["methodology"] == "divfix-2026-12-23"
     # Review4 split point must not relabel on methodology bumps.
     assert up.REVIEW4_CHANGE_POINT["methodology"] == "review4-2026-12-23"

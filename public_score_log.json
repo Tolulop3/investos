@@ -2,7 +2,33 @@
   "change_points": [
     {
       "date": "2026-12-23",
-      "note": "Feed fix 2: bucket score wins where present (earnings adjustment can lower the public score); public_raw only for names without a bucket score; ETF-engine score wins for ETFs, stock layers never applied; hard-filter reason kept as caution on scored names. Public scores before this date are not comparable with scores from this date on."
+      "note": "Feed fix 2: bucket score wins where present (earnings adjustment can lower the public score); public_raw only for names without a bucket score; ETF-engine score wins for ETFs, stock layers never applied; hard-filter reason kept as caution on scored names. Public scores before this date are not comparable with scores from this date on.",
+      "methodology": "feedfix2-2026-12-23"
+    },
+    {
+      "methodology": "review3-2026-12-23",
+      "date": "2026-12-23",
+      "note": "Review 3: ETF names the ETF engine did not score publish facts only (price/date, no score, no verdict band); layer_deltas published per name so a public-score swing is explainable from the feed; methodology tag (not date) is the record split key. Scores before this tag are not comparable with scores under it."
+    },
+    {
+      "methodology": "capfix-2026-12-23",
+      "date": "2026-12-23",
+      "note": "Cap fix: public score no longer applies the account SWING sizing caps (50 for SWING+RS>=80, 85 for SWING) and no velocity boost/penalty is computed from placeholder score_history (all records 50.0). Layer deltas stay published. Scores before this tag are not comparable with scores under it."
+    },
+    {
+      "methodology": "review4-2026-12-23",
+      "date": "2026-12-23",
+      "note": "Review 4: public score on fixed neutral weights (regime is context, not a weight); placeholder 50.0 history stripped from velocity; decay/age penalty removed. Scores before this tag are not comparable with scores under it."
+    },
+    {
+      "methodology": "divfix-2026-12-23",
+      "date": "2026-12-23",
+      "note": "Divfix: dividend yield unit corrected (percent-form; rate/price ground truth). META 30.0 -> ~0.29, HWM 23.0 -> ~0.23; false >3%/>5% v4.2 bonus removed for affected names. Scores before this tag are not comparable with scores under it."
+    },
+    {
+      "methodology": "newsout-2026-12-23",
+      "date": "2026-12-23",
+      "note": "News-out: ticker news adjustment + sector headwind no longer move the public score; news_context beside the score carries sentiment/reasons/headwind as context only. layer_deltas carries no news key. Scores before this tag are not comparable with scores under it."
     }
   ],
   "entries": [

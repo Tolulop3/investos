@@ -1021,14 +1021,13 @@ def run_daily(test_mode=False, dry_run=False):
         # bucket, with its stage + reason — the permanent, inspectable
         # counterpart to all_scores. See stock_screener drop tracking.
         try:
+            from universe_publish import build_screen_drops as _bsd
             with open("screen_drops.json", "w") as _sdf:
-                _asj.dump({"generated_at": datetime.now().isoformat(),
-                           "universe":   screener.get("universe_size"),
-                           "fetched":    screener.get("screened"),
-                           "scored":     len(_all_scored),
-                           "drop_counts": screener.get("drop_counts", {}),
-                           "dropped":     screener.get("dropped", {})},
-                          _sdf, indent=2)
+                # Funnel arithmetic (Head QA 2026-12-23): universe =
+                # pick universe + lookup-only attempted, the
+                # population scored is drawn from (was pick-only
+                # 233 vs scored 247 incl. lookup majors).
+                _asj.dump(_bsd(screener, _all_scored), _sdf, indent=2)
             print(f"  📉 screen_drops.json: "
                   f"{sum(screener.get('drop_counts', {}).values())} dropped names recorded "
                   f"{screener.get('drop_counts', {})}")
@@ -2115,12 +2114,19 @@ def run_daily(test_mode=False, dry_run=False):
         "screen_stats":   screener["stats"] | {
             "universe": screener["universe_size"],
             "screened": screener["screened"],
-            # scored = names that reached a bucket (= all_scores size);
-            # dropped = names lost per funnel stage. Added 2026-10-25 so
-            # "screened" (fetched OK) is never again read as coverage.
-            "scored": len({p["ticker"] for _b in ["FHSA_all", "TFSA_core_all",
+            # scored = public-scored names (all_scores size: pick
+            # universe + lookup-only majors); bucket_scored = names
+            # that reached a bucket. Head QA 2026-12-23: these were
+            # conflated (bucket count labelled scored, manifest
+            # all_scores_count read screened=233 vs all_scores 247).
+            "scored": len(_all_scored) if "_all_scored" in locals() else
+                      (screener.get("funnel") or {}).get("public_raw_scored", 0),
+            "bucket_scored": len({p["ticker"] for _b in ["FHSA_all", "TFSA_core_all",
                         "TFSA_income_all", "TFSA_swing_all"]
                         for p in screener.get(_b, []) if isinstance(p, dict)}),
+            "total_attempted": (screener.get("funnel") or {}).get("total_attempted"),
+            "lookup_only_attempted": (screener.get("funnel") or {}).get("lookup_only_attempted", 0),
+            "lookup_only_scored": (screener.get("funnel") or {}).get("lookup_only_scored", 0),
             "drop_counts": screener.get("drop_counts", {})
         },
         "breadth":         screener.get("breadth"),
@@ -2585,7 +2591,11 @@ def run_daily(test_mode=False, dry_run=False):
             "unified_regime":       unified_regime,
             "substitution_tickers": ml_results.get("substitution_tickers", []) if ml_results else [],
             "pre_gate_excluded":    ml_results.get("pre_gate_excluded", []) if ml_results else [],
-            "all_scores_count":     brief.get("screen_stats", {}).get("screened", 0),
+            # all_scores_count is the all_scores population (public
+            # scored incl. lookup majors), not screened/fetch count
+            # (Head QA 2026-12-23: manifest said 233, file held 247).
+            "all_scores_count":     brief.get("screen_stats", {}).get(
+                "scored", brief.get("screen_stats", {}).get("screened", 0)),
         }
         with open("run_manifest.json", "w") as _mf:
             json.dump(_manifest, _mf, indent=2)
