@@ -3874,6 +3874,17 @@ def test_run_ml_engine_routes_by_nested_pick_category(monkeypatch, tmp_path):
     # Avoid live network calls (Yahoo Finance chart data) and avoid
     # writing to the real tracked ml_score_smooth.json.
     monkeypatch.setattr(me, "_SMOOTH_CACHE_FILE", str(tmp_path / "smooth_cache.json"))
+    # Hermetic vs live model-health state (2026-12-23): run_ml_engine
+    # reads the real model_health.json, and when SWING+GENERAL both
+    # read "degraded" (win rates 36%/18% < 40% floor that day) the
+    # SWING pick correctly falls back to rules_based -- intended
+    # live auto-demotion, but it made this routing test fail on
+    # live state instead of wiring. Pin health healthy and category
+    # readiness off so the test measures dispatch only.
+    import outcome_tracker as _ot
+    monkeypatch.setattr(_ot, "load_model_health", lambda *a, **k: {})
+    monkeypatch.setattr(me, "category_is_data_ready",
+                        lambda *a, **k: False)
     monkeypatch.setattr(
         me, "build_features_for_stock",
         lambda ticker, stock_data, rs=50, **_kw: {"momentum_6m": 0.05, "roe": 0.1, "rs_rating": 0.6}
@@ -4483,17 +4494,29 @@ def test_category_is_data_ready_matches_known_live_categories():
     decision, not something the detector forces by failing CI. WATCH is
     therefore asserted ready here, and the not-ready loop covers the
     remaining rules_based categories. If WATCH is ever promoted out of
-    RULES_BASED_CATEGORIES, revisit this test."""
+    RULES_BASED_CATEGORIES, revisit this test.
+
+    UPDATED 2026-12-23: GROWTH CORE (218 true-horizon rows, ~21%
+    coverage) and FHSA Conservative Growth (1,127 rows, ~14%) crossed
+    the same bar on the same schedule. Same deliberate divergence as
+    WATCH: asserted ready here, still hardcoded rules_based in
+    ml_engine.py, promotion stays a human decision -- this test fix
+    changes NO model selection and NO live pick routing. (The
+    pre-existing auto-promotion training hook is unchanged; no
+    category model is deployed.)"""
     from outcome_tracker import category_is_data_ready, load_outcomes
     from ml_engine import RULES_BASED_CATEGORIES
 
     outcomes = load_outcomes()
     assert category_is_data_ready("SWING", outcomes=outcomes) is True
-    assert category_is_data_ready("WATCH", outcomes=outcomes) is True, (
-        "WATCH crossed the data-readiness bar (rows + feature coverage) -- "
-        "if this fails, WATCH data regressed below the bar"
-    )
-    for cat in RULES_BASED_CATEGORIES - {"WATCH"}:
+    _ready = {"WATCH", "GROWTH CORE", "FHSA Conservative Growth"}
+    for cat in sorted(_ready):
+        assert category_is_data_ready(cat, outcomes=outcomes) is True, (
+            f"{cat} crossed the data-readiness bar (rows + feature "
+            "coverage) -- if this fails, its data regressed below "
+            "the bar"
+        )
+    for cat in RULES_BASED_CATEGORIES - _ready:
         assert category_is_data_ready(cat, outcomes=outcomes) is False, (
             f"{cat} is hardcoded rules_based today -- category_is_data_ready "
             f"must agree it isn't ready, or the two would silently disagree"
