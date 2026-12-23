@@ -157,6 +157,16 @@ EXCLUDED_TICKERS = {
 }
 ALL_TICKERS = [t for t in ALL_TICKERS if t not in EXCLUDED_TICKERS]
 
+# Lookup-only majors (feed fix 2026-12-23; GOOG/DIS/BA/AMC added in
+# feed fix 2, external review 2026-12-23): top hovered names the pick
+# universe never carried. Fetched + scored for the public feed ONLY —
+# never buckets, never breadth, never picks.
+LOOKUP_ONLY_TICKERS = [
+    "AMD", "NFLX", "COIN", "GME", "UNH", "XOM", "ORCL", "CRM",
+    "ADBE", "INTC", "MU", "ARM", "SMCI", "MSTR",
+    "GOOG", "DIS", "BA", "AMC",
+]
+
 # ── Scout universe expansion (written weekly by scout_agent.py) ───────────
 # universe_current.json = 175-name static base + momentum scouts from ETF holdings.
 # Merges dynamic tickers into the daily screening universe automatically.
@@ -1389,19 +1399,28 @@ def run_full_screen(max_tickers=None, verbose=True, strategy_profile=None):
             _names = sorted(t for t, v in dropped.items() if v["stage"] == _st)
             print(f"     {_st}: {_n} — {', '.join(_names[:6])}{' …' if len(_names) > 6 else ''}")
 
-    # ── Public lookup scores (feed fix, Tolulope ruling 2026-12-23) ──────
+    # ── Public lookup scores (feed fix, Tolulope ruling 2026-12-23;
+    #    feed fix 2, external review 2026-12-23) ─────────────────────
     # "Keep verdict, fix the feed": sector cap, account hard filters,
     # score floors and the earnings cut are PICK machinery — they must
-    # never decide whether a name has a public score. Every fetched name
-    # gets a raw public score (TFSA_core scoring, no filter/floor/cap);
-    # run_daily unions this under the bucket scores (max wins), so names
-    # already published keep their exact score and the rest stop reading
-    # as unscored. Buckets, picks and every account rule are untouched.
+    # never decide whether a name has a public score. A fetched name
+    # with NO bucket score gets a raw public score (TFSA_core scoring,
+    # no filter/floor/cap) so it stops reading as unscored. A name
+    # WITH a bucket score gets no public_raw entry at all: bucket
+    # scores are post earnings-surprise re-score, public_raw is not,
+    # and the old max-wins union inflated 35 names 1-2 pts by letting
+    # the pre-adjustment raw outrank an earnings-lowered bucket
+    # score. The earnings adjustment must be able to LOWER the
+    # public score. Buckets, picks and account rules are untouched.
+    # A hard-filter failure (drawdown / P/E / volume / price) rides
+    # along as "caution" so the feed + lookup page keep the reason
+    # beside the score (NVDA drawdown, TSLA/SHOP P/E); the frozen
+    # card does not read it.
     public_raw = {}
     for d in raw_data:
         _t = d.get("ticker")
-        if not _t:
-            continue
+        if not _t or _t in _final_tickers:
+            continue  # bucket score wins — no raw entry to inflate it
         _ts = _pass_info.get(_t, (None,) * 6)[5]
         if _ts is None:
             try:
@@ -1409,17 +1428,15 @@ def run_full_screen(max_tickers=None, verbose=True, strategy_profile=None):
                                   strategy_profile=strategy_profile)[0]
             except Exception:
                 continue  # true no-data: stays unscored, reason stands
-        public_raw[_t] = {"score": round(float(_ts), 1),
-                          "sector": d.get("sector") or "Unknown"}
+        _tfsa_ok, _tfsa_reason = _pass_info.get(
+            _t, (None, None, None, None, None, None))[3:5]
+        public_raw[_t] = {
+            "score": round(float(_ts), 1),
+            "sector": d.get("sector") or "Unknown",
+            "caution": None if _tfsa_ok else _tfsa_reason}
 
-    # Lookup-only majors: top hovered names the pick universe never
-    # carried (AMD/NFLX/COIN/GME missing outright, Dec 22 feed check).
-    # Fetched + scored for the public feed ONLY — never buckets, never
-    # breadth, never picks — so the live book's universe is unchanged.
-    LOOKUP_ONLY_TICKERS = [
-        "AMD", "NFLX", "COIN", "GME", "UNH", "XOM", "ORCL", "CRM",
-        "ADBE", "INTC", "MU", "ARM", "SMCI", "MSTR",
-    ]
+    # Lookup-only majors are fetched below (LOOKUP_ONLY_TICKERS,
+    # module level) for the public feed only.
     lookup_prices = {}
     _lookup_want = [t for t in LOOKUP_ONLY_TICKERS
                     if t not in public_raw and t not in set(tickers)]
@@ -1440,9 +1457,11 @@ def run_full_screen(max_tickers=None, verbose=True, strategy_profile=None):
                             strategy_profile=strategy_profile)[0]
                     except Exception:
                         continue
+                    _lok, _lreason = passes_hard_filters(_ld, "TFSA")
                     public_raw[_lt] = {
                         "score": round(float(_ls), 1),
-                        "sector": _ld.get("sector") or "Unknown"}
+                        "sector": _ld.get("sector") or "Unknown",
+                        "caution": None if _lok else _lreason}
                     lookup_prices[_lt] = {
                         "price": _ld.get("price"),
                         "price_date": _ld.get("price_date"),
@@ -1475,9 +1494,10 @@ def run_full_screen(max_tickers=None, verbose=True, strategy_profile=None):
                             for d in raw_data if d.get("ticker")},
                             **lookup_prices},
 
-        # Public lookup raw scores (feed fix 2026-12-23): every fetched
-        # name + lookup-only majors, filter/floor/cap-free. Publishing
-        # only — run_daily unions under bucket scores for universe_na.
+        # Public lookup raw scores (feed fix 2026-12-23, fix 2 same
+        # day): fetched names WITHOUT a bucket score + lookup-only
+        # majors, filter/floor/cap-free, hard-filter reason kept as
+        # caution. Publishing only — run_daily unions bucket-first.
         "public_raw_scores": public_raw,
 
         # TOP 5 per bucket — these are YOUR independent picks

@@ -73,6 +73,60 @@ def _na_tier(score):
     return "below-60"
 
 
+# ── Feed fix 2 (external review, 2026-12-23) ─────────────────────
+# Methodology change point: public scores before 2026-12-23 are NOT
+# comparable with scores from 2026-12-23 on. Pre-change, the union
+# took max(bucket, public_raw), so the pre-earnings-adjustment raw
+# score could outrank a bucket score the earnings adjustment had
+# legitimately lowered (35 names inflated 1-2 pts); ETF names could
+# carry a stock score + stock layers; hard-filter reasons vanished
+# once a name was scored. Graders must split the record here.
+PUBLIC_SCORE_CHANGE_POINT = {
+    "date": "2026-12-23",
+    "note": ("Feed fix 2: bucket score wins where present (earnings "
+             "adjustment can lower the public score); public_raw only "
+             "for names without a bucket score; ETF-engine score wins "
+             "for ETFs, stock layers never applied; hard-filter "
+             "reason kept as caution on scored names. Public scores "
+             "before this date are not comparable with scores from "
+             "this date on."),
+}
+PUBLIC_SCORE_METHODOLOGY = "feedfix2-2026-12-23"
+
+
+def union_all_scores(bucket_entries, public_raw_scores):
+    """Merge bucket scores + public lookup raw scores into all_scores.
+
+    bucket_entries: iterable of (ticker, score, sector) from the
+    ranked *_all buckets (post earnings-surprise re-score). Among
+    buckets the highest score wins, as before. public_raw_scores:
+    {ticker: {score, sector, caution}} from the screener — applied
+    ONLY to names with no bucket score (feed fix 2, 2026-12-23).
+    The old max-wins union let the pre-earnings raw score inflate
+    names whose bucket score the earnings adjustment had lowered;
+    a bucket score now always wins, up or down.
+    """
+    out = {}
+    for ticker, score, sector in bucket_entries or []:
+        if not ticker or score is None:
+            continue
+        score = round(float(score), 1)
+        if ticker not in out or score > out[ticker]["score"]:
+            out[ticker] = {"score": score, "tier": _na_tier(score),
+                           "sector": sector or "Unknown",
+                           "caution": None}
+    for ticker, v in (public_raw_scores or {}).items():
+        if ticker in out:
+            continue  # bucket score wins — never inflated by raw
+        if not isinstance(v, dict) or v.get("score") is None:
+            continue
+        score = round(float(v["score"]), 1)
+        out[ticker] = {"score": score, "tier": _na_tier(score),
+                       "sector": v.get("sector") or "Unknown",
+                       "caution": v.get("caution")}
+    return out
+
+
 def _sanitise_reason(text):
     """Strip every numeral from a drop-reason detail before it is
     published. The screener's reasons embed numbers — worst case the
@@ -96,7 +150,7 @@ def _sanitise_reason(text):
 def _row(ticker, market, scored, score=None, band=None, sector=None,
          price=None, price_date=None, reason_code=None, reason_detail=None,
          tier=None, score_raw=None, score_public=None, layer_state=None,
-         engine_source=None):
+         engine_source=None, caution=None):
     row = {
         "ticker":        ticker,
         "market":        market,
@@ -119,6 +173,12 @@ def _row(ticker, market, scored, score=None, band=None, sector=None,
             row["score_raw"]    = score_raw
             row["score_public"] = score_public
             row["layer_state"]  = layer_state
+        # Feed fix 2 (2026-12-23): a scored name that failed a hard
+        # filter (drawdown / P/E / volume / price) keeps that reason
+        # as a caution for the feed + lookup page. The frozen card
+        # does not read it. None when no filter fired / unscored
+        # (unscored rows carry reason_code/detail instead).
+        row["caution"] = caution if scored else None
         row["engine_source"] = engine_source
     return row
 
@@ -142,6 +202,7 @@ def build_universe_na(screener, scored_map=None, public_scores=None,
     if scored_map is not None:
         scored = {t: {"score":  round(float(v["score"]), 1),
                       "sector": v.get("sector") or "Unknown",
+                      "caution": v.get("caution"),
                       "tier":   v.get("tier") or _na_tier(float(v["score"]))}
                   for t, v in scored_map.items()
                   if isinstance(v, dict) and v.get("score") is not None}
@@ -161,6 +222,7 @@ def build_universe_na(screener, scored_map=None, public_scores=None,
                     scored[ticker] = {
                         "score":  round(score, 1),
                         "sector": get_pick_sector(pick) or "Unknown",
+                        "caution": None,
                         "tier":   _na_tier(score),
                     }
 
@@ -196,6 +258,7 @@ def build_universe_na(screener, scored_map=None, public_scores=None,
                     score_raw=ps["score_raw"],
                     score_public=ps["score_public"],
                     layer_state=ps["layer_state"],
+                    caution=s.get("caution"),
                     engine_source=ps.get("engine_source", "screener")))
             else:
                 rows.append(_row(
@@ -203,7 +266,8 @@ def build_universe_na(screener, scored_map=None, public_scores=None,
                     band=na_band(s["score"]), sector=s["sector"],
                     tier=_na_tier(s["score"]), price=price, price_date=pdate,
                     score_raw=s["score"], score_public=s["score"],
-                    layer_state=None, engine_source="screener"))
+                    layer_state=None, caution=s.get("caution"),
+                    engine_source="screener"))
         else:
             drop = dropped.get(ticker, {}) or {}
             stage = drop.get("stage") or ("fetch" if ticker in failed
@@ -214,22 +278,24 @@ def build_universe_na(screener, scored_map=None, public_scores=None,
                 reason_detail=_sanitise_reason(drop.get("reason")),
                 engine_source="screener"))
 
-    # ETF union: etf_signals.scored is a separate engine whose names
-    # mostly never enter all_scores (42 of 47 on 2026-12-08). An ETF
+    # ETF union: etf_signals.scored is a separate engine. An ETF
     # carries its ETF-engine score as its public score — the stock
     # layers are never run on ETFs — marked engine_source="etf_engine"
-    # with layer_state "none_available". A name the screener scored
-    # keeps its screener row; a name the screener DROPPED but the ETF
-    # engine scored has its unscored row upgraded to the ETF row (it
-    # was scored today — by the other engine).
+    # with layer_state "none_available". Feed fix 2 (2026-12-23):
+    # the ETF score WINS over any screener/public_raw row. Since the
+    # Dec 23 feed fix every fetched name gets a public_raw stock
+    # score, ETFs included (VOO/QQQ/XEQT.TO/VFV.TO exposed), so the
+    # old "screener-scored keeps its row" rule would have published
+    # a stock score + stock layers for ETFs. SIGNAL-category entries
+    # (XOM/CVX energy-confirmation stocks) never override.
     by_ticker = {r["ticker"]: r for r in rows}
     for entry in etf_scored or []:
         ticker = entry.get("ticker")
         if not ticker or ticker.upper().endswith(".LG"):
             continue
-        existing = by_ticker.get(ticker)
-        if existing is not None and existing["scored_today"]:
+        if entry.get("category") == "SIGNAL":
             continue
+        existing = by_ticker.get(ticker)
         try:
             esc = round(float(entry.get("score")), 1)
         except (TypeError, ValueError):
@@ -240,7 +306,8 @@ def build_universe_na(screener, scored_map=None, public_scores=None,
             sector=entry.get("sector_signal") or entry.get("sector"),
             price=entry.get("price"), price_date=entry.get("price_date"),
             tier=_na_tier(esc), score_raw=esc, score_public=esc,
-            layer_state="none_available", engine_source="etf_engine")
+            layer_state="none_available", engine_source="etf_engine",
+            caution=(existing or {}).get("caution"))
         if existing is not None:
             rows[rows.index(existing)] = etf_row
         else:
@@ -313,7 +380,8 @@ def _clamp100(x):
 
 def compute_public_scores(scored_map, canonical_picks=None, *,
                           news_analysis=None, insider_scores=None,
-                          rs_ratings=None, score_history=None):
+                          rs_ratings=None, score_history=None,
+                          exclude_tickers=None):
     """Public Score v1 for every scored NA name.
 
     scored_map: all_scores' own dict (ticker → {score, sector, tier});
@@ -331,8 +399,11 @@ def compute_public_scores(scored_map, canonical_picks=None, *,
     ticker_adj = (news_analysis or {}).get("ticker_adjustments", {}) or {}
     sector_sent = (news_analysis or {}).get("sector_sentiment", {}) or {}
 
+    exclude = set(exclude_tickers or ())
     out = {}
     for ticker, v in (scored_map or {}).items():
+        if ticker in exclude:
+            continue  # ETFs: stock layers never applied (feed fix 2)
         if not isinstance(v, dict) or v.get("score") is None:
             continue  # all_scores meta entries (generated_at, ...)
         raw = round(float(v["score"]), 1)
@@ -458,6 +529,8 @@ def append_public_score_log(payload, path="public_score_log.json"):
         "generated_at": payload.get("generated_at"),
         "scores":       scores,
     }
+    if block["date"] >= PUBLIC_SCORE_CHANGE_POINT["date"]:
+        block["methodology"] = PUBLIC_SCORE_METHODOLOGY
     try:
         with open(path) as f:
             log = json.load(f)
@@ -465,8 +538,16 @@ def append_public_score_log(payload, path="public_score_log.json"):
             log = {"entries": []}
     except Exception:
         log = {"entries": []}
+    # Change point (feed fix 2, 2026-12-23): recorded once, in the
+    # log itself, so no grader can silently compare pre/post scores.
+    change_points = log.setdefault("change_points", [])
+    if not any(cp.get("date") == PUBLIC_SCORE_CHANGE_POINT["date"]
+               for cp in change_points if isinstance(cp, dict)):
+        change_points.append(dict(PUBLIC_SCORE_CHANGE_POINT))
     if any(e.get("generated_at") == block["generated_at"]
            for e in log["entries"]):
+        with open(path, "w") as f:
+            json.dump(log, f, indent=2)
         return path
     log["entries"].append(block)
     with open(path, "w") as f:

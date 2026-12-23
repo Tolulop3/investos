@@ -989,31 +989,28 @@ def run_daily(test_mode=False, dry_run=False):
 
     # ── all_scores.json — full scored universe snapshot ─────────────────────
     # Union of all ranked bucket lists before news/insider/regime filters,
-    # PLUS the screener's public lookup raw scores (feed fix 2026-12-23:
-    # sector cap / account filters / floors are pick machinery and must
-    # not decide who has a public score). Deduplicated by ticker; highest
-    # score wins, so already-published names keep their exact score.
+    # PLUS the screener's public lookup raw scores for names with no
+    # bucket score (feed fix 2026-12-23: sector cap / account filters /
+    # floors are pick machinery and must not decide who has a public
+    # score). Feed fix 2 (external review, same day): the bucket score
+    # WINS where present — bucket scores are post earnings-surprise
+    # re-score and the earnings adjustment must be able to lower the
+    # public score; the old max-wins union inflated 35 names 1-2 pts.
+    # Hard-filter reasons ride along as "caution" on raw-scored names.
     # universe_na.json is the canonical public feed Vett reads; this file
     # remains the internal snapshot + scored_map source for that export.
     try:
         import json as _asj
-        _all_scored = {}
-        def _union_score(_t, _sc, _sec):
-            if _t and (_t not in _all_scored or _sc > _all_scored[_t]["score"]):
-                if   _sc >= 90: _tier = "90-100"
-                elif _sc >= 75: _tier = "75-89"
-                elif _sc >= 60: _tier = "60-74"
-                else:           _tier = "below-60"
-                _all_scored[_t] = {"score": round(_sc, 1), "tier": _tier, "sector": _sec}
+        from universe_publish import union_all_scores as _union_all
+        _bucket_entries = []
         for _bkt in ["FHSA_all", "TFSA_core_all", "TFSA_income_all", "TFSA_swing_all"]:
             for _p in screener.get(_bkt, []):
-                _union_score(_p.get("ticker"),
-                             float(_p.get("score", 0) or 0),
-                             get_pick_sector(_p) or "Unknown")
-        for _t, _v in (screener.get("public_raw_scores") or {}).items():
-            if isinstance(_v, dict) and _v.get("score") is not None:
-                _union_score(_t, float(_v["score"]),
-                             _v.get("sector") or "Unknown")
+                _bucket_entries.append(
+                    (_p.get("ticker"),
+                     float(_p.get("score", 0) or 0),
+                     get_pick_sector(_p) or "Unknown"))
+        _all_scored = _union_all(
+            _bucket_entries, screener.get("public_raw_scores") or {})
         _as_out = {"generated_at": datetime.now().isoformat(),
                    "universe_size": len(_all_scored)}
         _as_out.update(_all_scored)
@@ -2388,12 +2385,20 @@ def run_daily(test_mode=False, dry_run=False):
                 _t = _p.get("ticker")
                 if _t and _t not in _canon:
                     _canon[_t] = _p
+        # Feed fix 2: stock layers never applied to ETFs — the
+        # ETF-engine score wins in build_universe_na, and ETF names
+        # are excluded here so no layer delta is even computed.
+        _etf_tickers = {e.get("ticker")
+                        for e in (etf_signals or {}).get("scored") or []
+                        if e.get("ticker")
+                        and e.get("category") != "SIGNAL"}
         _pub = _cps(_all_scored if "_all_scored" in locals() else {},
                     _canon,
                     news_analysis=news,
                     insider_scores=screener.get("insider_scores"),
                     rs_ratings=(intel or {}).get("rs_ratings"),
-                    score_history=(intel or {}).get("history"))
+                    score_history=(intel or {}).get("history"),
+                    exclude_tickers=_etf_tickers)
         _una2 = _buna2(
             screener,
             scored_map=_all_scored if "_all_scored" in locals() else None,
