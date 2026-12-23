@@ -1493,18 +1493,25 @@ def run_full_screen(max_tickers=None, verbose=True, strategy_profile=None):
     # CAUTIOUS, so weights flipped DEFENSIVE->RISK_ON while the
     # public regime read NEUTRAL both days — verdicts moved on a
     # label nobody saw). strategy_profile=None = all pillar
-    # weights 1.0, no momentum curve, every day. Earnings
-    # surprise patched into d above still applies, so the
-    # adjustment can lower the public score. Regime ships as a
+    # weights 1.0, no momentum curve, every day. Regime ships as a
     # context field on the feed, never as a weight. Account
     # buckets/picks keep the regime profile untouched.
+    # Final fix (2026-12-23): earnings surprise OUT of the public
+    # score. Enrichment above patches surprise into only the
+    # top-50 names ranked by REGIME-WEIGHTED bucket scores, so
+    # which names carried the ±6 surprise bonus depended on the
+    # regime label (16/251 public scores, 1 verdict) — a regime
+    # leak into a neutral score. Score a copy with surprise
+    # stripped; d itself (account path) keeps it untouched.
     public_raw = {}
     for d in raw_data:
         _t = d.get("ticker")
         if not _t:
             continue
         try:
-            _ts = score_stock(d, "TFSA_core",
+            _pd = dict(d)
+            _pd["earnings_surprise_pct"] = None
+            _ts = score_stock(_pd, "TFSA_core",
                               strategy_profile=None)[0]
         except Exception:
             continue  # true no-data: stays unscored, reason stands

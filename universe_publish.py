@@ -92,14 +92,38 @@ PUBLIC_SCORE_CHANGE_POINT = {
              "before this date are not comparable with scores from "
              "this date on."),
 }
-PUBLIC_SCORE_METHODOLOGY = "newsout-2026-12-23"
+PUBLIC_SCORE_METHODOLOGY = "finalfix-2026-12-23"
+# Final fix (2026-12-23, Tolulope: "Fix velocity + regime + CI,
+# then run workflow"): ONE final methodology tag for the day.
+# (1) Velocity OFF in the public score until ~10 days of clean
+# neutral history exist (41/213 names affected, 7 verdicts, off
+# account score_history that is regime-weighted + placeholder-
+# scarred). Gate: >=10 distinct dates whose records are tagged
+# with a neutral public methodology (finalfix onward); today's
+# untagged account history can never open it. Account velocity
+# untouched. (2) Earnings surprise OUT of the public score: the
+# top-50 enrichment selection ranks regime-weighted bucket
+# scores, so which names carried the surprise bonus depended on
+# the regime label (16/251 scores, 1 verdict) — a regime leak
+# into a neutral score. Public score is now earnings-free;
+# account buckets keep the surprise adjustment untouched.
+FINALFIX_CHANGE_POINT = {
+    "methodology": "finalfix-2026-12-23",  # literal, never follows bumps
+    "date": "2026-12-23",
+    "note": ("Final fix: velocity off in public score until "
+             ">=10 days clean neutral (methodology-tagged) "
+             "history; earnings surprise removed from public "
+             "score (top-50 selection was regime-ranked, a "
+             "regime leak). Scores before this tag are not "
+             "comparable with scores under it."),
+}
 # News-out (2026-12-23, Tolulope approved): news delta REMOVED from
 # the live public score; news ships as news_context beside the
 # score. A material-news shadow model is graded offline first
 # (~/workspace/investos/news_shadow/) and may only enter the score
 # after grading + Tolulope's tap. Account path keeps news untouched.
 NEWSOUT_CHANGE_POINT = {
-    "methodology": PUBLIC_SCORE_METHODOLOGY,
+    "methodology": "newsout-2026-12-23",  # literal: must not follow bumps
     "date": "2026-12-23",
     "note": ("News-out: ticker news adjustment + sector headwind no "
              "longer move the public score; news_context beside the "
@@ -250,9 +274,10 @@ def union_all_scores(bucket_entries, public_raw_scores):
                            "caution": None}
     for ticker, v in (public_raw_scores or {}).items():
         # Review 4: neutral-weight public_raw wins over the
-        # regime-weighted bucket score (earnings surprise is
-        # already patched into the scored data, so the
-        # adjustment can still lower it). Bucket = fallback.
+        # regime-weighted bucket score. Final fix: public_raw
+        # is earnings-free (surprise stripped at scoring), so
+        # no regime-ranked selection can move it. Bucket =
+        # fallback only.
         if not isinstance(v, dict) or v.get("score") is None:
             continue
         score = round(float(v["score"]), 1)
@@ -572,6 +597,29 @@ def _is_placeholder_history(recs):
         return False
 
 
+# Final fix: velocity needs ~10 days of CLEAN NEUTRAL history —
+# records produced by the neutral public methodology itself
+# (tagged finalfix onward), never the account score_history
+# (regime-weighted bucket scores, placeholder 50.0 scars). Until
+# a tagged history is fed in, velocity is off by construction.
+VELOCITY_MIN_CLEAN_NEUTRAL_DAYS = 10
+_NEUTRAL_METHODOLOGIES = {"finalfix-2026-12-23"}
+
+
+def _clean_neutral_velocity_recs(recs):
+    """Tagged-neutral, non-placeholder records, or [] until the
+    ~10-day bar is met. Untagged/legacy records never count."""
+    clean = [r for r in (recs or [])
+             if isinstance(r, dict)
+             and r.get("methodology") in _NEUTRAL_METHODOLOGIES
+             and r.get("score") != 50.0
+             and r.get("date")]
+    if len({str(r["date"])[:10] for r in clean}) \
+            < VELOCITY_MIN_CLEAN_NEUTRAL_DAYS:
+        return []
+    return clean
+
+
 def compute_public_scores(scored_map, canonical_picks=None, *,
                           news_analysis=None, insider_scores=None,
                           rs_ratings=None, score_history=None,
@@ -673,17 +721,18 @@ def compute_public_scores(scored_map, canonical_picks=None, *,
                 deltas["rs"] = d
             running = copy_pick["score"]
 
-        # ── Stage 4: velocity on cleaned history (review 4) ──
-        # Placeholder 50.0 records (dedupe overwrite) are stripped
-        # wherever they sit — partial histories leaked REGN/THC
-        # +10 velocity boosts off a 50.0 anchor. Decay/age
-        # penalty REMOVED from the public score (review 4): it
-        # hit 90/277 names, 79 at the -18 cap, purely for time
-        # in system. Account path keeps decay untouched.
+        # ── Stage 4: velocity OFF until clean neutral history ──
+        # Final fix (2026-12-23): velocity off account
+        # score_history moved 41/213 scores / 7 verdicts — that
+        # history is regime-weighted and placeholder-scarred, not
+        # a neutral record. Only >=10 distinct days tagged with
+        # the neutral public methodology open the gate (see
+        # _clean_neutral_velocity_recs); today's untagged history
+        # never does. Decay/age penalty stays removed (review 4).
+        # Account path keeps velocity + decay untouched.
         if score_history is not None:
-            recs = [r for r in (score_history.get(ticker, []) or [])
-                    if not (isinstance(r, dict)
-                            and r.get("score") == 50.0)]
+            recs = _clean_neutral_velocity_recs(
+                score_history.get(ticker, []) or [])
             if len(recs) >= 3:
                 had_data["velocity"] = True
                 before = copy_pick["score"]
@@ -754,7 +803,8 @@ def append_public_score_log(payload, path="public_score_log.json"):
     change_points = log.setdefault("change_points", [])
     for cp_new in (PUBLIC_SCORE_CHANGE_POINT, REVIEW3_CHANGE_POINT,
                    CAPFIX_CHANGE_POINT, REVIEW4_CHANGE_POINT,
-                   DIVFIX_CHANGE_POINT, NEWSOUT_CHANGE_POINT):
+                   DIVFIX_CHANGE_POINT, NEWSOUT_CHANGE_POINT,
+                   FINALFIX_CHANGE_POINT):
         key = cp_new.get("methodology") or cp_new.get("date")
         # Legacy feedfix2 entry (Head QA 2026-12-23): the first
         # change point was logged with date+note but no methodology

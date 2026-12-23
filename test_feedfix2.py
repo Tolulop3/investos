@@ -227,7 +227,8 @@ def test_public_score_no_sizing_cap_account_unchanged():
 
 def test_no_velocity_off_placeholder_history():
     """BBIO class: 3 records all 50.0 = placeholder, no boost.
-    Genuine moving history still gets velocity."""
+    Final fix: genuine but UNTAGGED account history also gets no
+    velocity -- only >=10 days clean neutral tagged history does."""
     today = _dt.date.today()
     def rec(days_ago, score):
         return {"date": (today - _dt.timedelta(days=days_ago))
@@ -243,4 +244,5 @@ def test_no_velocity_off_placeholder_history():
     # velocity off the 3 real records only
     assert "velocity" not in pub["BBIO"]["layer_deltas"]
     assert pub["BBIO"]["score_public"] == 80.3
-    assert pub["REAL"]["layer_deltas"].get("velocity", 0) > 0
+    assert "velocity" not in pub["REAL"]["layer_deltas"]
+    assert pub["REAL"]["score_public"] == 80.0
