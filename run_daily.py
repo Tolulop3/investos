@@ -2368,7 +2368,8 @@ def run_daily(test_mode=False, dry_run=False):
     # ── Hybrid Public Score v1 — universe_na enrichment + log ─────
     # Parallel published read (universe_publish.compute_public_scores):
     # the raw all_scores snapshot plus this run's own layer effects
-    # (news / insider / RS / velocity / decay), account machinery
+    # (insider / RS / velocity; news is context beside the score
+    # since news-out 2026-12-23), account machinery
     # excluded. Rewrites universe_na.json with the public-score fields
     # and appends the run's public scores to public_score_log.json so
     # the hybrid record can be graded like picks. Publishing only —

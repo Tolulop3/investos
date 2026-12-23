@@ -92,7 +92,21 @@ PUBLIC_SCORE_CHANGE_POINT = {
              "before this date are not comparable with scores from "
              "this date on."),
 }
-PUBLIC_SCORE_METHODOLOGY = "divfix-2026-12-23"
+PUBLIC_SCORE_METHODOLOGY = "newsout-2026-12-23"
+# News-out (2026-12-23, Tolulope approved): news delta REMOVED from
+# the live public score; news ships as news_context beside the
+# score. A material-news shadow model is graded offline first
+# (~/workspace/investos/news_shadow/) and may only enter the score
+# after grading + Tolulope's tap. Account path keeps news untouched.
+NEWSOUT_CHANGE_POINT = {
+    "methodology": PUBLIC_SCORE_METHODOLOGY,
+    "date": "2026-12-23",
+    "note": ("News-out: ticker news adjustment + sector headwind no "
+             "longer move the public score; news_context beside the "
+             "score carries sentiment/reasons/headwind as context "
+             "only. layer_deltas carries no news key. Scores before "
+             "this tag are not comparable with scores under it."),
+}
 # Divfix (2026-12-23, Tolulope approved: "we want it to read the
 # right thing, and be accurate"): dividendYield is percent-form;
 # the screener's <=0.30 -> x100 rule logged META 0.29% as 30.0
@@ -103,7 +117,7 @@ PUBLIC_SCORE_METHODOLOGY = "divfix-2026-12-23"
 # scores either side of this tag are not comparable. Supersedes
 # the review4 2-week methodology freeze for this accuracy fix only.
 DIVFIX_CHANGE_POINT = {
-    "methodology": PUBLIC_SCORE_METHODOLOGY,
+    "methodology": "divfix-2026-12-23",  # literal: must not follow bumps
     "date": "2026-12-23",
     "note": ("Divfix: dividend yield unit corrected (percent-form; "
              "rate/price ground truth). META 30.0 -> ~0.29, HWM "
@@ -228,7 +242,8 @@ def _sanitise_reason(text):
 def _row(ticker, market, scored, score=None, band=None, sector=None,
          price=None, price_date=None, reason_code=None, reason_detail=None,
          tier=None, score_raw=None, score_public=None, layer_state=None,
-         engine_source=None, caution=None, layer_deltas=None):
+         engine_source=None, caution=None, layer_deltas=None,
+         news_context=None):
     row = {
         "ticker":        ticker,
         "market":        market,
@@ -255,6 +270,8 @@ def _row(ticker, market, scored, score=None, band=None, sector=None,
             # (MPWR 87.5->46 on an unchanged price) must be
             # explainable from published data, not traced in code.
             row["layer_deltas"] = layer_deltas or {}
+            # News-out (2026-12-23): news beside the score, never in it.
+            row["news_context"] = news_context
         # Feed fix 2 (2026-12-23): a scored name that failed a hard
         # filter (drawdown / P/E / volume / price) keeps that reason
         # as a caution for the feed + lookup page. The frozen card
@@ -343,6 +360,7 @@ def build_universe_na(screener, scored_map=None, public_scores=None,
                     layer_state=ps["layer_state"],
                     caution=s.get("caution"),
                     layer_deltas=ps.get("layer_deltas"),
+                    news_context=ps.get("news_context"),
                     engine_source=ps.get("engine_source", "screener")))
             else:
                 rows.append(_row(
@@ -421,7 +439,7 @@ def build_universe_na(screener, scored_map=None, public_scores=None,
                 "engine_source": "etf_engine",
             })
             for k in ("score_raw", "score_public", "layer_state",
-                      "layer_deltas"):
+                      "layer_deltas", "news_context"):
                 r.pop(k, None)
 
     rows.sort(key=lambda r: (not r["scored_today"],
@@ -545,22 +563,35 @@ def compute_public_scores(scored_map, canonical_picks=None, *,
         category = get_pick_category(pick) if pick else ""
 
         deltas = {}
-        had_data = {"news": False, "insider": False, "rs": False,
+        had_data = {"insider": False, "rs": False,
                     "velocity": False, "decay": False}
         running = raw
 
-        # ── Stage 1: news (ticker adjustment + sector headwind) ──
+        # ── News: CONTEXT ONLY (news-out, 2026-12-23) ──
+        # Tolulope approved: news delta removed from the live public
+        # score, shown beside it. The would-be adjustment + sector
+        # headwind ride as news_context; running is untouched, so a
+        # flipped news snapshot cannot flip a score or band.
+        news_context = None
         if news_analysis is not None:
-            had_data["news"] = True
             adj = pick.get("news_adjustment")
+            tadj = ticker_adj.get(ticker, {}) or {}
             if adj is None:
-                adj = (ticker_adj.get(ticker, {}) or {}).get(
-                    "adjustment", 0) or 0
-                adj = max(-15, min(15, adj))
-            d = adj + _news_sector_penalty(yf_sector, sector_sent)
-            if d:
-                deltas["news"] = d
-            running = _clamp100(running + d)
+                adj = max(-15, min(15, tadj.get("adjustment", 0) or 0))
+            headwind = _news_sector_penalty(yf_sector, sector_sent)
+            sentiment = (pick.get("news_sentiment")
+                         or tadj.get("news_sentiment"))
+            reasons = (pick.get("news_reasons")
+                       or tadj.get("reasons") or [])
+            if adj or headwind or sentiment not in (None, "NEUTRAL") \
+                    or reasons:
+                news_context = {
+                    "sentiment": sentiment or "NEUTRAL",
+                    "news_pressure": adj + headwind,
+                    "sector_headwind": headwind,
+                    "reasons": list(reasons)[:2],
+                    "note": "context only — not in score",
+                }
 
         # ── Stage 2: insider (engine's own cap, ±10) ──
         if insider_scores is not None and ticker in insider_scores:
@@ -640,6 +671,7 @@ def compute_public_scores(scored_map, canonical_picks=None, *,
             "layer_state": state,
             "engine_source": "screener",
             "layer_deltas": deltas,
+            "news_context": news_context,
         }
     return out
 
@@ -679,7 +711,7 @@ def append_public_score_log(payload, path="public_score_log.json"):
     change_points = log.setdefault("change_points", [])
     for cp_new in (PUBLIC_SCORE_CHANGE_POINT, REVIEW3_CHANGE_POINT,
                    CAPFIX_CHANGE_POINT, REVIEW4_CHANGE_POINT,
-                   DIVFIX_CHANGE_POINT):
+                   DIVFIX_CHANGE_POINT, NEWSOUT_CHANGE_POINT):
         key = cp_new.get("methodology") or cp_new.get("date")
         if not any((cp.get("methodology") or cp.get("date")) == key
                    for cp in change_points if isinstance(cp, dict)):
