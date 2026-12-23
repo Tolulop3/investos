@@ -92,7 +92,25 @@ PUBLIC_SCORE_CHANGE_POINT = {
              "before this date are not comparable with scores from "
              "this date on."),
 }
-PUBLIC_SCORE_METHODOLOGY = "review4-2026-12-23"
+PUBLIC_SCORE_METHODOLOGY = "divfix-2026-12-23"
+# Divfix (2026-12-23, Tolulope approved: "we want it to read the
+# right thing, and be accurate"): dividendYield is percent-form;
+# the screener's <=0.30 -> x100 rule logged META 0.29% as 30.0
+# (HWM 0.23% as 23.0; ENTG/HLT/DOL.TO same class) from Dec 18,
+# and the false yield fed the live v4.2 score bonus (>3% +10,
+# >5% +15). Yield now reads dividendRate/price, percent-form
+# fallback. This corrects a v4.2 scoring INPUT (no rule change);
+# scores either side of this tag are not comparable. Supersedes
+# the review4 2-week methodology freeze for this accuracy fix only.
+DIVFIX_CHANGE_POINT = {
+    "methodology": PUBLIC_SCORE_METHODOLOGY,
+    "date": "2026-12-23",
+    "note": ("Divfix: dividend yield unit corrected (percent-form; "
+             "rate/price ground truth). META 30.0 -> ~0.29, HWM "
+             "23.0 -> ~0.23; false >3%/>5% v4.2 bonus removed "
+             "for affected names. Scores before this tag are not "
+             "comparable with scores under it."),
+}
 # Review 4 (2026-12-23, external review, verified on records):
 # (1) fixed neutral weights for the public score — regime strategy
 # profile flipped DEFENSIVE->RISK_ON via the FULL_EXPOSURE check
@@ -106,7 +124,9 @@ PUBLIC_SCORE_METHODOLOGY = "review4-2026-12-23"
 # Tolulope approval pending). Score freeze: no further public
 # methodology changes for 2 weeks from this tag.
 REVIEW4_CHANGE_POINT = {
-    "methodology": PUBLIC_SCORE_METHODOLOGY,
+    # Literal tag (divfix): must not follow PUBLIC_SCORE_METHODOLOGY
+    # bumps or the review4 split point relabels itself.
+    "methodology": "review4-2026-12-23",
     "date": "2026-12-23",
     "note": ("Review 4: public score on fixed neutral weights "
              "(regime is context, not a weight); placeholder "
@@ -658,7 +678,8 @@ def append_public_score_log(payload, path="public_score_log.json"):
     # log itself, so no grader can silently compare pre/post scores.
     change_points = log.setdefault("change_points", [])
     for cp_new in (PUBLIC_SCORE_CHANGE_POINT, REVIEW3_CHANGE_POINT,
-                   CAPFIX_CHANGE_POINT, REVIEW4_CHANGE_POINT):
+                   CAPFIX_CHANGE_POINT, REVIEW4_CHANGE_POINT,
+                   DIVFIX_CHANGE_POINT):
         key = cp_new.get("methodology") or cp_new.get("date")
         if not any((cp.get("methodology") or cp.get("date")) == key
                    for cp in change_points if isinstance(cp, dict)):

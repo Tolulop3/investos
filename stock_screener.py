@@ -377,6 +377,40 @@ def resolve_price_date(info, hist_last_date, price, last_close):
     return hist_last_date
 
 
+def normalize_div_yield_pct(raw_dy, div_rate=None, price=None):
+    """Dividend yield in PERCENT, unit-safe (divfix, 2026-12-23).
+
+    Yahoo/yfinance dividendYield is percent-form (0.29 means 0.29%),
+    verified on records: META logged 0.32 while raw was 0.32, then
+    price rose, raw fell to <=0.30, and the old rule (<=0.30 -> x100,
+    cap 30) logged 30.0 from 2026-12-18; HWM 0.23 -> 23.0, ENTG/HLT/
+    DOL.TO same class. That false yield also fed the v4.2 score bonus
+    (>3% +10, >5% +15), so low-yield names scored as high-yield.
+
+    Ground truth first: dividendRate / price is unambiguous whenever
+    both are present (META 2.10/723.15 = 0.29%; HWM 0.56/243.89 =
+    0.23%). Fallback bands when no rate: >0.30 is percent as-is;
+    (0.01, 0.30] is percent (current Yahoo form — the old x100 here
+    was the bug); <=0.01 can only be fraction-form (0.01% is not a
+    real yield) -> x100. Cap 30 stands as a sanity bound only.
+    """
+    try:
+        rate = float(div_rate) if div_rate else 0.0
+        px = float(price) if price else 0.0
+    except (TypeError, ValueError):
+        rate, px = 0.0, 0.0
+    if rate > 0 and px > 0:
+        return min(round(rate / px * 100, 2), 30.0)
+    try:
+        raw = float(raw_dy) if raw_dy else 0.0
+    except (TypeError, ValueError):
+        return 0.0
+    if raw <= 0:
+        return 0.0
+    pct = raw * 100 if raw <= 0.01 else raw
+    return min(round(pct, 2), 30.0)
+
+
 def fetch_ticker_full(ticker, retries=2):
     """
     Pull everything needed to score a stock.
@@ -469,11 +503,10 @@ def fetch_ticker_full(ticker, retries=2):
 
             # --- Dividend / calendar ---
             raw_dy = info.get("dividendYield") or 0
-            # yfinance inconsistency: some tickers return already-percent (e.g. 2.89),
-            # others return decimal (e.g. 0.0289). If raw > 0.30, treat as already %.
-            div_yield  = round(raw_dy if raw_dy > 0.30 else raw_dy * 100, 2)
-            div_yield  = min(div_yield, 30.0)  # hard cap — no stock yields >30% sustainably
             div_rate   = info.get("dividendRate") or 0
+            # Divfix 2026-12-23: raw is percent-form; <=0.30 must NOT
+            # be x100 (META 0.29% logged 30.0). Rate/price is truth.
+            div_yield  = normalize_div_yield_pct(raw_dy, div_rate, price)
 
             ex_div_date    = "N/A"
             days_to_ex_div = 999

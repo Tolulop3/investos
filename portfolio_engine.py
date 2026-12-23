@@ -171,7 +171,18 @@ def fetch_dividend_info(ticker):
         div_rate     = summary.get('dividendRate', {}).get('raw', 0) or 0
         ex_div_date  = summary.get('exDividendDate', {}).get('fmt', 'N/A') or 'N/A'
         payout_ratio = summary.get('payoutRatio', {}).get('raw', 0) or 0
-        return {"dividend_yield_pct": round(div_yield*100,2), "annual_dividend": round(div_rate,2),
+        # Divfix 2026-12-23: dividendYield is percent-form (0.29 =
+        # 0.29%); unconditional x100 logged META at ~30%. Rate/price
+        # is ground truth; fallback bands mirror stock_screener.
+        prev_close = summary.get('previousClose', {}).get('raw', 0) or 0
+        if div_rate > 0 and prev_close > 0:
+            yield_pct = min(round(div_rate / prev_close * 100, 2), 30.0)
+        elif div_yield > 0:
+            yield_pct = min(round(div_yield * 100 if div_yield <= 0.01
+                                  else div_yield, 2), 30.0)
+        else:
+            yield_pct = 0
+        return {"dividend_yield_pct": yield_pct, "annual_dividend": round(div_rate,2),
                 "ex_dividend_date": ex_div_date, "payout_ratio_pct": round(payout_ratio*100,1)}
     except:
         return {"dividend_yield_pct":0,"annual_dividend":0,"ex_dividend_date":"N/A","payout_ratio_pct":0}
