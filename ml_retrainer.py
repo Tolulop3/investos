@@ -230,6 +230,11 @@ def load_resolved_outcomes():
     except Exception as e:
         print(f"  ⚠️  Failed to read {OUTCOMES_FILE}: {e}")
         return []
+    from yield_audit import grading_partition
+    raw, _yield_excluded, _yield_summary = grading_partition(raw)
+    if _yield_excluded:
+        print(f"  Yield audit: {len(_yield_excluded)} unverifiable-yield "
+              f"picks excluded from training (see yield_audit.py)")
     resolved = [o for o in raw
                 if o.get("resolved") is True
                 and o.get("actual_return") is not None
@@ -719,6 +724,8 @@ def _load_category_true_horizon_outcomes(category):
             raw = json.load(f)
     except Exception:
         return []
+    from yield_audit import grading_partition
+    raw, _yield_excluded, _yield_summary = grading_partition(raw)
     out = []
     for o in raw:
         if o.get("category") != category or not o.get("true_horizon_resolved"):

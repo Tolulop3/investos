@@ -43,7 +43,7 @@ def test_news_context_beside_score():
     assert quiet["AAA"]["news_context"] is None
 
 def test_methodology_tag_and_change_point():
-    assert PUBLIC_SCORE_METHODOLOGY == "finalfix-2026-12-23"
+    assert PUBLIC_SCORE_METHODOLOGY == "locked-2026-12-23"
     # Literal: newsout tag must not follow the finalfix bump.
     assert NEWSOUT_CHANGE_POINT["methodology"] == "newsout-2026-12-23"
     assert DIVFIX_CHANGE_POINT["methodology"] == "divfix-2026-12-23"

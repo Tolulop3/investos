@@ -106,6 +106,10 @@ def build_receipts_pack(outcomes, window_end):
     resolution landed) falls inside it."""
     start = window_end - timedelta(days=6)
     s_str, e_str = start.isoformat(), window_end.isoformat()
+    # Locked shape: unverifiable-yield picks excluded from grading,
+    # count disclosed in data_quality (yield_audit.py).
+    from yield_audit import grading_partition
+    outcomes, _yield_excluded, _yield_summary = grading_partition(outcomes)
     in_window = [o for o in outcomes
                  if o.get("true_horizon_resolved")
                  and s_str <= str(o.get("true_horizon_date") or "") <= e_str]
@@ -142,6 +146,7 @@ def build_receipts_pack(outcomes, window_end):
         "overall_book": _stats([o for o in outcomes
                                 if o.get("true_horizon_resolved")]),
         "data_quality": {
+            "yield_audit": _yield_summary,
             "non_finite_returns_in_window": non_finite,
             "note": ("Non-finite (NaN) returns in the window -- historical "
                      "FLAT rows from before the 2026-10-27 ingestion fix -- "

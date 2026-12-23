@@ -16,7 +16,7 @@ from universe_publish import append_public_score_log, build_screen_drops
 EXPECTED_METHODOLOGIES = [
     "feedfix2-2026-12-23", "review3-2026-12-23", "capfix-2026-12-23",
     "review4-2026-12-23", "divfix-2026-12-23", "newsout-2026-12-23",
-    "finalfix-2026-12-23",
+    "finalfix-2026-12-23", "locked-2026-12-23",
 ]
 
 
@@ -92,4 +92,4 @@ def test_change_points_complete_no_duplicate_idempotent(tmp_path):
     assert len(log["entries"]) == 1        # same run not double-logged
     append_public_score_log(payload, path=str(path))
     log = json.loads(path.read_text())
-    assert len(log["change_points"]) == 7  # idempotent, no duplicates
+    assert len(log["change_points"]) == 8  # idempotent, no duplicates

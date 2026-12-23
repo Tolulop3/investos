@@ -129,6 +129,10 @@ def compute_true_horizon_summary(outcomes=None):
     """
     if outcomes is None:
         outcomes = load_outcomes()
+    # Locked shape: unverifiable-yield picks excluded from grading,
+    # count disclosed (yield_audit.py; no yield-magnitude filter).
+    from yield_audit import grading_partition
+    outcomes, _yield_excluded, _yield_summary = grading_partition(outcomes)
 
     def _stats(rows):
         n = len(rows)
@@ -184,7 +188,9 @@ def compute_true_horizon_summary(outcomes=None):
         "categories (FHSA / GROWTH CORE 180d, income 365d) stay at ~0 resolved "
         "until late 2026+, so the 7-day headline remains a proxy for most picks."
     )
-    return {"overall": overall, "by_category": by_category, "coverage": coverage}
+    overall["yield_audit"] = _yield_summary
+    return {"overall": overall, "by_category": by_category,
+            "coverage": coverage, "yield_audit": _yield_summary}
 
 
 def category_is_data_ready(category, min_rows=MIN_TRUE_HORIZON_ROWS_FOR_ML, outcomes=None):
@@ -1006,6 +1012,8 @@ def compute_win_rate():
     Positive expectancy = real edge.
     """
     outcomes = load_outcomes()
+    from yield_audit import grading_partition
+    outcomes, _yield_excluded, _yield_summary = grading_partition(outcomes)
     resolved = [o for o in outcomes if o.get("resolved") and o.get("outcome")]
 
     if len(resolved) < 3:
@@ -1016,6 +1024,7 @@ def compute_win_rate():
             "by_score_tier": {}, "by_ml_prob_bucket": {}, "by_category": {}, "recent_10": [],
             "streak": 0, "streak_type": None, "time_weighted": None,
             "true_horizon": compute_true_horizon_summary(outcomes),
+            "yield_audit": _yield_summary,
         }
 
     wins   = [o for o in resolved if o["outcome"] == "WIN"]
@@ -1428,6 +1437,7 @@ def compute_win_rate():
         # Finding 22 (2026-08-29 audit): the headline above is a 7-day proxy;
         # this is the parallel read on real CATEGORY_HORIZONS. Additive only.
         "true_horizon":   compute_true_horizon_summary(outcomes),
+        "yield_audit":    _yield_summary,
         "message":        (f"7d proxy — current era (since {CURRENT_ERA_START}): "
                            f"{_era_wr if _era_wr is not None else '—'}% WR, "
                            f"exp {_era_exp if _era_exp is not None else '—'}%, n={_era_n}  |  "

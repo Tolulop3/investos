@@ -31,12 +31,20 @@ import re
 from datetime import datetime
 
 # Vett's published score bands (landing + extension card).
+# Locked shape (Tolulope, 2026-12-23): cutoffs reset once to
+# Investigate >=85, Watch 60-84.9, Pass <60, then frozen. The score
+# is a research priority, not a forecast.
+NA_INVESTIGATE_MIN = 85.0
+NA_WATCH_MIN = 60.0
+RESEARCH_PRIORITY_NOTE = "research priority, not a forecast"
+
+
 def na_band(score):
     if score is None:
         return None
-    if score >= 75:
+    if score >= NA_INVESTIGATE_MIN:
         return "Investigate"
-    if score >= 50:
+    if score >= NA_WATCH_MIN:
         return "Watch"
     return "Pass"
 
@@ -63,13 +71,11 @@ _NA_REASON_CODES = {
 
 
 def _na_tier(score):
-    """all_scores.json's tier cut points."""
-    if score >= 90:
-        return "90-100"
-    if score >= 75:
-        return "75-89"
-    if score >= 60:
-        return "60-74"
+    """Public-feed tier, aligned to the locked verdict cutoffs."""
+    if score >= NA_INVESTIGATE_MIN:
+        return "85-100"
+    if score >= NA_WATCH_MIN:
+        return "60-84"
     return "below-60"
 
 
@@ -92,7 +98,7 @@ PUBLIC_SCORE_CHANGE_POINT = {
              "before this date are not comparable with scores from "
              "this date on."),
 }
-PUBLIC_SCORE_METHODOLOGY = "finalfix-2026-12-23"
+PUBLIC_SCORE_METHODOLOGY = "locked-2026-12-23"
 # Final fix (2026-12-23, Tolulope: "Fix velocity + regime + CI,
 # then run workflow"): ONE final methodology tag for the day.
 # (1) Velocity OFF in the public score until ~10 days of clean
@@ -116,6 +122,36 @@ FINALFIX_CHANGE_POINT = {
              "score (top-50 selection was regime-ranked, a "
              "regime leak). Scores before this tag are not "
              "comparable with scores under it."),
+}
+# Locked shape (2026-12-23, Tolulope: "okay build"): ONE final tag,
+# then freeze. RS + insider adjustments OUT of the public score
+# (computed for 85/204 and 14/204 scored stocks on the Dec 23 feed —
+# not every stock, so off entirely, not beside the score either;
+# the coverage gate in compute_public_scores enforces this).
+# Cutoffs reset once: Investigate >=85, Watch 60-84.9, Pass <60,
+# band shares published in the feed. Every ETF facts-only, no
+# verdict. Verdict = research priority, not a forecast. Stability
+# bar pre-set before the freeze runs: two same-code runs ~15 min
+# apart, PASS <=4/204 verdict changes; FAIL = no score touch,
+# verdict daily after-close only (stability_check.py).
+LOCKED_CHANGE_POINT = {
+    "methodology": "locked-2026-12-23",  # literal, never follows bumps
+    "date": "2026-12-23",
+    "note": ("Locked shape: RS and insider adjustments removed from "
+             "the public score (not computed for every stock, so off "
+             "entirely); cutoffs Investigate >=85, Watch 60-84.9, "
+             "Pass <60 with band shares published; every ETF "
+             "facts-only, no verdict; verdict is a research "
+             "priority, not a forecast. Methodology frozen under "
+             "this tag. Scores before this tag are not comparable "
+             "with scores under it."),
+}
+STABILITY_BAR = {
+    "runs": "two same-code runs ~15 minutes apart",
+    "pass_max_verdict_changes": 4,
+    "denominator_scored_stocks": 204,
+    "fail_action": ("no score touch; verdict computed daily "
+                    "after-close only"),
 }
 # News-out (2026-12-23, Tolulope approved): news delta REMOVED from
 # the live public score; news ships as news_context beside the
@@ -311,7 +347,7 @@ def _row(ticker, market, scored, score=None, band=None, sector=None,
          price=None, price_date=None, reason_code=None, reason_detail=None,
          tier=None, score_raw=None, score_public=None, layer_state=None,
          engine_source=None, caution=None, layer_deltas=None,
-         news_context=None):
+         news_context=None, rs_context=None, insider_context=None):
     row = {
         "ticker":        ticker,
         "market":        market,
@@ -340,6 +376,13 @@ def _row(ticker, market, scored, score=None, band=None, sector=None,
             row["layer_deltas"] = layer_deltas or {}
             # News-out (2026-12-23): news beside the score, never in it.
             row["news_context"] = news_context
+            # Locked shape: RS/insider beside the score ONLY when
+            # computed for every scored stock; otherwise the keys
+            # are absent entirely (off, not partial context).
+            if rs_context is not None:
+                row["rs_context"] = rs_context
+            if insider_context is not None:
+                row["insider_context"] = insider_context
         # Feed fix 2 (2026-12-23): a scored name that failed a hard
         # filter (drawdown / P/E / volume / price) keeps that reason
         # as a caution for the feed + lookup page. The frozen card
@@ -429,6 +472,8 @@ def build_universe_na(screener, scored_map=None, public_scores=None,
                     caution=s.get("caution"),
                     layer_deltas=ps.get("layer_deltas"),
                     news_context=ps.get("news_context"),
+                    rs_context=ps.get("rs_context"),
+                    insider_context=ps.get("insider_context"),
                     engine_source=ps.get("engine_source", "screener")))
             else:
                 rows.append(_row(
@@ -448,73 +493,79 @@ def build_universe_na(screener, scored_map=None, public_scores=None,
                 reason_detail=_sanitise_reason(drop.get("reason")),
                 engine_source="screener"))
 
-    # ETF union: etf_signals.scored is a separate engine. An ETF
-    # carries its ETF-engine score as its public score — the stock
-    # layers are never run on ETFs — marked engine_source="etf_engine"
-    # with layer_state "none_available". Feed fix 2 (2026-12-23):
-    # the ETF score WINS over any screener/public_raw row. Since the
-    # Dec 23 feed fix every fetched name gets a public_raw stock
-    # score, ETFs included (VOO/QQQ/XEQT.TO/VFV.TO exposed), so the
-    # old "screener-scored keeps its row" rule would have published
-    # a stock score + stock layers for ETFs. SIGNAL-category entries
-    # (XOM/CVX energy-confirmation stocks) never override.
+    # Locked shape (2026-12-23): EVERY ETF is facts-only — price,
+    # date, sector; no score, no verdict band, no tier, whether or
+    # not the ETF engine scored it. A stock-model or fund-model
+    # verdict on a fund is not published. ETF-engine entries still
+    # contribute their facts (price/date/sector) for names the
+    # screener did not carry. SIGNAL-category entries (XOM/CVX
+    # energy-confirmation stocks) are not ETFs and never enter here.
     by_ticker = {r["ticker"]: r for r in rows}
+    _etf_facts = {}
     for entry in etf_scored or []:
         ticker = entry.get("ticker")
         if not ticker or ticker.upper().endswith(".LG"):
             continue
         if entry.get("category") == "SIGNAL":
             continue
-        existing = by_ticker.get(ticker)
-        try:
-            esc = round(float(entry.get("score")), 1)
-        except (TypeError, ValueError):
-            continue
-        market = "TSX" if ticker.upper().endswith(".TO") else "US"
-        etf_row = _row(
-            ticker, market, True, score=esc, band=na_band(esc),
-            sector=entry.get("sector_signal") or entry.get("sector"),
-            price=entry.get("price"), price_date=entry.get("price_date"),
-            tier=_na_tier(esc), score_raw=esc, score_public=esc,
-            layer_state="none_available", engine_source="etf_engine",
-            caution=(existing or {}).get("caution"))
-        if existing is not None:
-            rows[rows.index(existing)] = etf_row
-        else:
-            rows.append(etf_row)
-        by_ticker[ticker] = etf_row
-
-    # Review 3: an ETF the ETF engine did not score (SPY/VOO gap —
-    # 24 names fresh-counted 2026-12-23) publishes FACTS ONLY: price
-    # and date, no score, no verdict band, no tier. A stock-model
-    # verdict on a fund is a false claim. Known-ETF detection: caller
-    # set (ETF_UNIVERSE) union sector labels starting "ETF".
-    _etf_scored_t = {e.get("ticker") for e in etf_scored or []
-                     if e.get("ticker") and e.get("category") != "SIGNAL"}
-    _known_etf = set(known_etf_tickers or ())
+        _etf_facts[ticker] = entry
+        if ticker not in by_ticker:
+            market = "TSX" if ticker.upper().endswith(".TO") else "US"
+            row = _row(
+                ticker, market, False,
+                sector=entry.get("sector_signal") or entry.get("sector"),
+                price=entry.get("price"),
+                price_date=entry.get("price_date"),
+                engine_source="etf_engine")
+            rows.append(row)
+            by_ticker[ticker] = row
+    _known_etf = set(known_etf_tickers or ()) | set(_etf_facts)
     for r in rows:
-        if r["ticker"] in _etf_scored_t:
-            continue
         sector = str(r.get("sector") or "")
         if r["ticker"] in _known_etf or sector.upper().startswith("ETF"):
+            entry = _etf_facts.get(r["ticker"]) or {}
             r.update({
                 "scored_today": False, "score": None, "band": None,
-                "tier": None, "reason_code": "etf_not_scored",
-                "reason_detail": ("ETF — the ETF engine did not score "
-                                  "it today, so no verdict is shown"),
-                "caution": ("ETF: facts only today — no score, "
-                            "no verdict"),
+                "tier": None, "reason_code": "etf_facts_only",
+                "reason_detail": ("ETF — facts only, no score and "
+                                  "no verdict is shown"),
+                "caution": "ETF: facts only — no score, no verdict",
                 "engine_source": "etf_engine",
             })
+            if r.get("price") is None and entry.get("price") is not None:
+                r["price"] = entry.get("price")
+                r["price_date"] = entry.get("price_date")
             for k in ("score_raw", "score_public", "layer_state",
-                      "layer_deltas", "news_context"):
+                      "layer_deltas", "news_context", "rs_context",
+                      "insider_context"):
                 r.pop(k, None)
 
     rows.sort(key=lambda r: (not r["scored_today"],
                              -(r["score"] or 0), r["ticker"]))
+    _scored_rows = [r for r in rows if r["scored_today"]]
+    _band_counts = {b: sum(1 for r in _scored_rows if r["band"] == b)
+                    for b in ("Investigate", "Watch", "Pass")}
+    _n_scored = len(_scored_rows)
     return {
         "market":        "NA",
         "generated_at":  datetime.now().isoformat(),
+        "methodology":   PUBLIC_SCORE_METHODOLOGY,
+        "methodology_note": (
+            "Verdict bands: Investigate >=85, Watch 60-84.9, "
+            "Pass <60. The verdict is a " + RESEARCH_PRIORITY_NOTE
+            + ". RS and insider adjustments are not in the score. "
+            "Every ETF is facts-only, no verdict."),
+        "verdict_bands": {
+            "cutoffs": {"Investigate": ">=85", "Watch": "60-84.9",
+                        "Pass": "<60"},
+            "counts": _band_counts,
+            "shares_of_scored_pct": {
+                b: (round(c / _n_scored * 100, 1) if _n_scored else None)
+                for b, c in _band_counts.items()},
+            "scored_stocks": _n_scored,
+            "note": RESEARCH_PRIORITY_NOTE,
+        },
+        "stability_bar": STABILITY_BAR,
         # Review 4: regime is context beside the score, never a
         # weight inside it.
         "regime_context": regime_context,
@@ -634,7 +685,6 @@ def compute_public_scores(scored_map, canonical_picks=None, *,
     layer_state, engine_source, layer_deltas}}.
     """
     from pick_utils import get_pick_sector, get_pick_category
-    from intelligence_layers import apply_rs_to_picks
     from risk_engine import apply_score_velocity_weight
 
     canonical_picks = canonical_picks or {}
@@ -642,6 +692,17 @@ def compute_public_scores(scored_map, canonical_picks=None, *,
     sector_sent = (news_analysis or {}).get("sector_sentiment", {}) or {}
 
     exclude = set(exclude_tickers or ())
+    # Locked shape coverage gate: RS/insider may sit BESIDE the
+    # score only if computed for every scored stock in this run.
+    # Dec 23 feed: RS 85/204, insider 14/204 — neither qualifies,
+    # so both are off entirely (no adjustment, no context keys).
+    _eligible = {t for t, v in (scored_map or {}).items()
+                 if t not in exclude and isinstance(v, dict)
+                 and v.get("score") is not None}
+    _rs_full = bool(_eligible) and rs_ratings is not None and \
+        _eligible <= set(rs_ratings)
+    _insider_full = bool(_eligible) and insider_scores is not None and \
+        _eligible <= set(insider_scores)
     out = {}
     for ticker, v in (scored_map or {}).items():
         if ticker in exclude:
@@ -684,15 +745,8 @@ def compute_public_scores(scored_map, canonical_picks=None, *,
                     "note": "context only — not in score",
                 }
 
-        # ── Stage 2: insider (engine's own cap, ±10) ──
-        if insider_scores is not None and ticker in insider_scores:
-            had_data["insider"] = True
-            raw_adj = (insider_scores.get(ticker) or {}).get(
-                "adjustment", 0) or 0
-            d = max(-10, min(10, raw_adj))
-            if d:
-                deltas["insider"] = d
-            running = _clamp100(running + d)
+        # ── Insider: OUT of the public score (locked shape) ──
+        # Beside-score context only at full coverage (gate above).
 
         # ── Stages 3–5 on a synthetic copy (live objects untouched) ──
         # reasons / conviction_signals are copied from the real pick:
@@ -710,16 +764,9 @@ def compute_public_scores(scored_map, canonical_picks=None, *,
                                        or []),
         }
 
-        # ── Stage 3: RS — the pipeline's own function ──
-        if rs_ratings is not None and ticker in rs_ratings:
-            had_data["rs"] = True
-            before = copy_pick["score"]
-            apply_rs_to_picks([copy_pick], rs_ratings,
-                              apply_sizing_caps=False)
-            d = round(copy_pick["score"] - before, 1)
-            if d:
-                deltas["rs"] = d
-            running = copy_pick["score"]
+        # ── RS: OUT of the public score (locked shape) ──
+        # Beside-score context only at full coverage (gate above).
+        # Account picks keep RS + sizing caps untouched.
 
         # ── Stage 4: velocity OFF until clean neutral history ──
         # Final fix (2026-12-23): velocity off account
@@ -764,6 +811,16 @@ def compute_public_scores(scored_map, canonical_picks=None, *,
             "engine_source": "screener",
             "layer_deltas": deltas,
             "news_context": news_context,
+            "rs_context": (
+                {"rs_rating": (rs_ratings.get(ticker) or {}).get(
+                    "rs_rating"),
+                 "note": "context only — not in score"}
+                if _rs_full else None),
+            "insider_context": (
+                {"adjustment": (insider_scores.get(ticker) or {}).get(
+                    "adjustment"),
+                 "note": "context only — not in score"}
+                if _insider_full else None),
         }
     return out
 
@@ -788,6 +845,8 @@ def append_public_score_log(payload, path="public_score_log.json"):
         "date":         (payload.get("generated_at") or "")[:10],
         "generated_at": payload.get("generated_at"),
         "scores":       scores,
+        "methodology_note": payload.get("methodology_note"),
+        "verdict_bands": payload.get("verdict_bands"),
     }
     # Tag from the producing code, unconditionally (review 3).
     block["methodology"] = PUBLIC_SCORE_METHODOLOGY
@@ -804,7 +863,7 @@ def append_public_score_log(payload, path="public_score_log.json"):
     for cp_new in (PUBLIC_SCORE_CHANGE_POINT, REVIEW3_CHANGE_POINT,
                    CAPFIX_CHANGE_POINT, REVIEW4_CHANGE_POINT,
                    DIVFIX_CHANGE_POINT, NEWSOUT_CHANGE_POINT,
-                   FINALFIX_CHANGE_POINT):
+                   FINALFIX_CHANGE_POINT, LOCKED_CHANGE_POINT):
         key = cp_new.get("methodology") or cp_new.get("date")
         # Legacy feedfix2 entry (Head QA 2026-12-23): the first
         # change point was logged with date+note but no methodology
@@ -1017,32 +1076,6 @@ def build_universe_ngx(ngx_result, full_table=None, history=None):
                              reason_detail=f"Only {len(series)} sessions of "
                                            "price history so far — a scored "
                                            "read needs 50"))
-
-    # Review 3: an ETF the ETF engine did not score (SPY/VOO gap —
-    # 24 names fresh-counted 2026-12-23) publishes FACTS ONLY: price
-    # and date, no score, no verdict band, no tier. A stock-model
-    # verdict on a fund is a false claim. Known-ETF detection: caller
-    # set (ETF_UNIVERSE) union sector labels starting "ETF".
-    _etf_scored_t = {e.get("ticker") for e in etf_scored or []
-                     if e.get("ticker") and e.get("category") != "SIGNAL"}
-    _known_etf = set(known_etf_tickers or ())
-    for r in rows:
-        if r["ticker"] in _etf_scored_t:
-            continue
-        sector = str(r.get("sector") or "")
-        if r["ticker"] in _known_etf or sector.upper().startswith("ETF"):
-            r.update({
-                "scored_today": False, "score": None, "band": None,
-                "tier": None, "reason_code": "etf_not_scored",
-                "reason_detail": ("ETF — the ETF engine did not score "
-                                  "it today, so no verdict is shown"),
-                "caution": ("ETF: facts only today — no score, "
-                            "no verdict"),
-                "engine_source": "etf_engine",
-            })
-            for k in ("score_raw", "score_public", "layer_state",
-                      "layer_deltas"):
-                r.pop(k, None)
 
     rows.sort(key=lambda r: (not r["scored_today"],
                              -(r["score"] or 0), r["ticker"]))

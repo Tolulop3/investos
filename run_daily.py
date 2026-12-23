@@ -2373,10 +2373,14 @@ def run_daily(test_mode=False, dry_run=False):
 
     # ── Hybrid Public Score v1 — universe_na enrichment + log ─────
     # Parallel published read (universe_publish.compute_public_scores):
-    # the raw all_scores snapshot plus this run's own layer effects
-    # (insider / RS / velocity; news is context beside the score
-    # since news-out 2026-12-23), account machinery
-    # excluded. Rewrites universe_na.json with the public-score fields
+    # locked shape 2026-12-23 — RS + insider adjustments OUT of the
+    # public score (beside it only if computed for every scored
+    # stock, else off entirely; Dec 23 coverage RS 85/204, insider
+    # 14/204, so off), news context beside the score, velocity off
+    # until clean neutral history, account machinery excluded.
+    # Cutoffs Investigate >=85 / Watch 60-84.9 / Pass <60, every
+    # ETF facts-only, verdict = research priority, not a forecast.
+    # Rewrites universe_na.json with the public-score fields
     # and appends the run's public scores to public_score_log.json so
     # the hybrid record can be graded like picks. Publishing only —
     # nothing here feeds back into scoring, the brief, or any gate.

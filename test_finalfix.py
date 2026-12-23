@@ -92,7 +92,7 @@ def test_earnings_surprise_out_of_public_score():
 
 
 def test_final_methodology_tag_and_literals():
-    assert PUBLIC_SCORE_METHODOLOGY == "finalfix-2026-12-23"
+    assert PUBLIC_SCORE_METHODOLOGY == "locked-2026-12-23"
     assert FINALFIX_CHANGE_POINT["methodology"] \
         == "finalfix-2026-12-23"
     assert NEWSOUT_CHANGE_POINT["methodology"] \

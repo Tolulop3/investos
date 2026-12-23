@@ -87,10 +87,11 @@ def test_etf_engine_score_wins_no_stock_layers():
                     {"ticker": "XOM", "score": 10.0, "category": "SIGNAL",
                      "sector_signal": "OIL_PRODUCERS", "price": 120.0}])
     rows = {r["ticker"]: r for r in payload["names"]}
-    assert rows["VOO"]["score"] == 24.0
+    # Locked shape: every ETF facts-only, even ETF-engine scored.
+    assert rows["VOO"]["score"] is None and rows["VOO"]["band"] is None
     assert rows["VOO"]["engine_source"] == "etf_engine"
-    assert rows["VOO"]["layer_state"] == "none_available"
-    assert rows["VOO"]["score_public"] == rows["VOO"]["score_raw"] == 24.0
+    assert rows["VOO"]["reason_code"] == "etf_facts_only"
+    assert "score_public" not in rows["VOO"]
     assert rows["XOM"]["score"] == 77.0
     assert rows["XOM"]["engine_source"] == "screener"
 
@@ -132,7 +133,7 @@ def test_etf_engine_unscored_facts_only_no_verdict():
     assert spy["tier"] is None
     assert "score_raw" not in spy and "score_public" not in spy
     assert spy["price"] == 728.7 and spy["price_date"] == "2026-12-22"
-    assert spy["reason_code"] == "etf_not_scored"
+    assert spy["reason_code"] == "etf_facts_only"
     assert "no verdict" in spy["caution"]
     assert rows["AAA"]["scored_today"] is True
     assert payload["scored_count"] == 1
@@ -214,10 +215,12 @@ def test_public_score_no_sizing_cap_account_unchanged():
         {"MPWR": _swing_pick("MPWR", 62),
          "AAA": _swing_pick("AAA", 90)},
         rs_ratings=rs)
-    # RS adjustment only: +5 (RS>=80), -3 (RS 40-59); no 50/85 cap.
-    assert pub["MPWR"]["score_public"] == 90.8
-    assert pub["MPWR"]["layer_deltas"] == {"rs": 5}
-    assert pub["AAA"]["score_public"] == 87.0
+    # Locked shape: RS out of the public score entirely; full
+    # coverage (2/2) puts it beside the score as context only.
+    assert pub["MPWR"]["score_public"] == 85.8
+    assert pub["MPWR"]["layer_deltas"] == {}
+    assert pub["MPWR"]["rs_context"]["rs_rating"] == 89
+    assert pub["AAA"]["score_public"] == 90.0
     # Account path unchanged: default still applies both caps.
     acct = apply_rs_to_picks([_swing_pick("MPWR", 85.8),
                               _swing_pick("AAA", 90.0)], rs)
