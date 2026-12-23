@@ -2,7 +2,7 @@
 ticker: GD
 updated: 2026-12-23
 streak_days: 6
-score_now: 91.0
+score_now: 93.3
 velocity: 0
 pf_30d: None
 picks_30d: 1
@@ -13,7 +13,7 @@ tags: [investos, ticker, pattern]
 
 ## Streak
 Appeared in picks **6 of last 7 days**.
-Avg score: 91.0
+Avg score: 93.3
 Dates: 2026-12-18, 2026-12-19, 2026-12-21, 2026-12-22, 2026-12-22, 2026-12-23
 
 ---
