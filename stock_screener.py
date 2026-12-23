@@ -341,6 +341,42 @@ def _earnings_date_status(cal, next_earnings):
         return "estimated" if next_earnings and next_earnings != "N/A" else None
 
 
+
+def resolve_price_date(info, hist_last_date, price, last_close):
+    """Date the published price actually belongs to (review 3).
+
+    Root cause of the Dec 22->21 slip (149 names): price came from
+    info["regularMarketPrice"] (the Dec 22 close) while price_date
+    came from the history frame's last bar, which Yahoo had not yet
+    rolled for 149 names at the 01:09 UTC run — price and date
+    described different sessions. Guard: when the info price is the
+    one used, date it by info["regularMarketTime"] (exchange-local);
+    fall back to the history bar only when the price IS the last
+    close. Never pair a price with an older bar's date.
+    """
+    info_price = (info or {}).get("regularMarketPrice") or \
+        (info or {}).get("currentPrice")
+    if info_price and price is not None and \
+            abs(float(price) - float(info_price)) < 0.005:
+        ts = (info or {}).get("regularMarketTime")
+        if ts:
+            try:
+                from zoneinfo import ZoneInfo
+                tz_name = (info or {}).get("exchangeTimezoneName") or \
+                    "America/New_York"
+                return datetime.fromtimestamp(
+                    float(ts), ZoneInfo(tz_name)).date().isoformat()
+            except Exception:
+                pass
+        # Info price with no timestamp: if it differs from the last
+        # history close it is a newer session than the frame shows —
+        # date unknown beats a wrong older date.
+        if last_close is not None and \
+                abs(float(price) - float(last_close)) >= 0.005:
+            return None
+    return hist_last_date
+
+
 def fetch_ticker_full(ticker, retries=2):
     """
     Pull everything needed to score a stock.
@@ -393,6 +429,8 @@ def fetch_ticker_full(ticker, retries=2):
                      (info.get("fundFamily") is not None)
 
             price      = info.get("regularMarketPrice") or info.get("currentPrice") or closes[-1]
+            price_date = resolve_price_date(info, price_date, price,
+                                            closes[-1] if closes else None)
             prev_close = info.get("previousClose") or (closes[-2] if len(closes) >= 2 else price)
             w52_high   = info.get("fiftyTwoWeekHigh")  or max(closes)
             w52_low    = info.get("fiftyTwoWeekLow")   or min(closes)

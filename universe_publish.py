@@ -82,6 +82,7 @@ def _na_tier(score):
 # carry a stock score + stock layers; hard-filter reasons vanished
 # once a name was scored. Graders must split the record here.
 PUBLIC_SCORE_CHANGE_POINT = {
+    "methodology": "feedfix2-2026-12-23",
     "date": "2026-12-23",
     "note": ("Feed fix 2: bucket score wins where present (earnings "
              "adjustment can lower the public score); public_raw only "
@@ -91,7 +92,24 @@ PUBLIC_SCORE_CHANGE_POINT = {
              "before this date are not comparable with scores from "
              "this date on."),
 }
-PUBLIC_SCORE_METHODOLOGY = "feedfix2-2026-12-23"
+PUBLIC_SCORE_METHODOLOGY = "review3-2026-12-23"
+# Review 3 (2026-12-23): the split key is the methodology TAG stamped
+# by the code that produced the block, never the calendar date. The
+# Dec 23 01:09 UTC run checked out pre-feedfix2 code yet its block
+# was date-tagged "feedfix2" — date-keying mislabels exactly the runs
+# a grader most needs to separate. Untagged legacy blocks read as
+# LEGACY_METHODOLOGY.
+LEGACY_METHODOLOGY = "pre-feedfix2"
+REVIEW3_CHANGE_POINT = {
+    "methodology": PUBLIC_SCORE_METHODOLOGY,
+    "date": "2026-12-23",
+    "note": ("Review 3: ETF names the ETF engine did not score publish "
+             "facts only (price/date, no score, no verdict band); "
+             "layer_deltas published per name so a public-score swing "
+             "is explainable from the feed; methodology tag (not date) "
+             "is the record split key. Scores before this tag are not "
+             "comparable with scores under it."),
+}
 
 
 def union_all_scores(bucket_entries, public_raw_scores):
@@ -150,7 +168,7 @@ def _sanitise_reason(text):
 def _row(ticker, market, scored, score=None, band=None, sector=None,
          price=None, price_date=None, reason_code=None, reason_detail=None,
          tier=None, score_raw=None, score_public=None, layer_state=None,
-         engine_source=None, caution=None):
+         engine_source=None, caution=None, layer_deltas=None):
     row = {
         "ticker":        ticker,
         "market":        market,
@@ -173,18 +191,22 @@ def _row(ticker, market, scored, score=None, band=None, sector=None,
             row["score_raw"]    = score_raw
             row["score_public"] = score_public
             row["layer_state"]  = layer_state
+            # Review 3: per-layer deltas on the feed row — a swing
+            # (MPWR 87.5->46 on an unchanged price) must be
+            # explainable from published data, not traced in code.
+            row["layer_deltas"] = layer_deltas or {}
         # Feed fix 2 (2026-12-23): a scored name that failed a hard
         # filter (drawdown / P/E / volume / price) keeps that reason
         # as a caution for the feed + lookup page. The frozen card
         # does not read it. None when no filter fired / unscored
         # (unscored rows carry reason_code/detail instead).
-        row["caution"] = caution if scored else None
+        row["caution"] = caution
         row["engine_source"] = engine_source
     return row
 
 
 def build_universe_na(screener, scored_map=None, public_scores=None,
-                      etf_scored=None):
+                      etf_scored=None, known_etf_tickers=None):
     """Full NA universe export from the run's own screener results.
 
     Scored set = all_scores.json's own map when the caller passes it
@@ -259,6 +281,7 @@ def build_universe_na(screener, scored_map=None, public_scores=None,
                     score_public=ps["score_public"],
                     layer_state=ps["layer_state"],
                     caution=s.get("caution"),
+                    layer_deltas=ps.get("layer_deltas"),
                     engine_source=ps.get("engine_source", "screener")))
             else:
                 rows.append(_row(
@@ -313,6 +336,32 @@ def build_universe_na(screener, scored_map=None, public_scores=None,
         else:
             rows.append(etf_row)
         by_ticker[ticker] = etf_row
+
+    # Review 3: an ETF the ETF engine did not score (SPY/VOO gap —
+    # 24 names fresh-counted 2026-12-23) publishes FACTS ONLY: price
+    # and date, no score, no verdict band, no tier. A stock-model
+    # verdict on a fund is a false claim. Known-ETF detection: caller
+    # set (ETF_UNIVERSE) union sector labels starting "ETF".
+    _etf_scored_t = {e.get("ticker") for e in etf_scored or []
+                     if e.get("ticker") and e.get("category") != "SIGNAL"}
+    _known_etf = set(known_etf_tickers or ())
+    for r in rows:
+        if r["ticker"] in _etf_scored_t:
+            continue
+        sector = str(r.get("sector") or "")
+        if r["ticker"] in _known_etf or sector.upper().startswith("ETF"):
+            r.update({
+                "scored_today": False, "score": None, "band": None,
+                "tier": None, "reason_code": "etf_not_scored",
+                "reason_detail": ("ETF — the ETF engine did not score "
+                                  "it today, so no verdict is shown"),
+                "caution": ("ETF: facts only today — no score, "
+                            "no verdict"),
+                "engine_source": "etf_engine",
+            })
+            for k in ("score_raw", "score_public", "layer_state",
+                      "layer_deltas"):
+                r.pop(k, None)
 
     rows.sort(key=lambda r: (not r["scored_today"],
                              -(r["score"] or 0), r["ticker"]))
@@ -523,14 +572,15 @@ def append_public_score_log(payload, path="public_score_log.json"):
         "score_raw":    r.get("score_raw"),
         "score_public": r.get("score_public"),
         "layer_state":  r.get("layer_state"),
+        "layer_deltas": r.get("layer_deltas") or {},
     } for r in payload.get("names", []) if r.get("scored_today")]
     block = {
         "date":         (payload.get("generated_at") or "")[:10],
         "generated_at": payload.get("generated_at"),
         "scores":       scores,
     }
-    if block["date"] >= PUBLIC_SCORE_CHANGE_POINT["date"]:
-        block["methodology"] = PUBLIC_SCORE_METHODOLOGY
+    # Tag from the producing code, unconditionally (review 3).
+    block["methodology"] = PUBLIC_SCORE_METHODOLOGY
     try:
         with open(path) as f:
             log = json.load(f)
@@ -541,9 +591,11 @@ def append_public_score_log(payload, path="public_score_log.json"):
     # Change point (feed fix 2, 2026-12-23): recorded once, in the
     # log itself, so no grader can silently compare pre/post scores.
     change_points = log.setdefault("change_points", [])
-    if not any(cp.get("date") == PUBLIC_SCORE_CHANGE_POINT["date"]
-               for cp in change_points if isinstance(cp, dict)):
-        change_points.append(dict(PUBLIC_SCORE_CHANGE_POINT))
+    for cp_new in (PUBLIC_SCORE_CHANGE_POINT, REVIEW3_CHANGE_POINT):
+        key = cp_new.get("methodology") or cp_new.get("date")
+        if not any((cp.get("methodology") or cp.get("date")) == key
+                   for cp in change_points if isinstance(cp, dict)):
+            change_points.append(dict(cp_new))
     if any(e.get("generated_at") == block["generated_at"]
            for e in log["entries"]):
         with open(path, "w") as f:
@@ -740,6 +792,32 @@ def build_universe_ngx(ngx_result, full_table=None, history=None):
                                            "price history so far — a scored "
                                            "read needs 50"))
 
+    # Review 3: an ETF the ETF engine did not score (SPY/VOO gap —
+    # 24 names fresh-counted 2026-12-23) publishes FACTS ONLY: price
+    # and date, no score, no verdict band, no tier. A stock-model
+    # verdict on a fund is a false claim. Known-ETF detection: caller
+    # set (ETF_UNIVERSE) union sector labels starting "ETF".
+    _etf_scored_t = {e.get("ticker") for e in etf_scored or []
+                     if e.get("ticker") and e.get("category") != "SIGNAL"}
+    _known_etf = set(known_etf_tickers or ())
+    for r in rows:
+        if r["ticker"] in _etf_scored_t:
+            continue
+        sector = str(r.get("sector") or "")
+        if r["ticker"] in _known_etf or sector.upper().startswith("ETF"):
+            r.update({
+                "scored_today": False, "score": None, "band": None,
+                "tier": None, "reason_code": "etf_not_scored",
+                "reason_detail": ("ETF — the ETF engine did not score "
+                                  "it today, so no verdict is shown"),
+                "caution": ("ETF: facts only today — no score, "
+                            "no verdict"),
+                "engine_source": "etf_engine",
+            })
+            for k in ("score_raw", "score_public", "layer_state",
+                      "layer_deltas"):
+                r.pop(k, None)
+
     rows.sort(key=lambda r: (not r["scored_today"],
                              -(r["score"] or 0), r["ticker"]))
     return {
@@ -757,3 +835,20 @@ def write_universe_file(payload, path):
     with open(path, "w") as f:
         json.dump(payload, f, indent=2)
     return path
+
+
+def split_by_methodology(log):
+    """Split public-score log blocks by methodology TAG (review 3).
+
+    Returns {methodology: [blocks]} in first-seen order. Untagged
+    legacy blocks group under LEGACY_METHODOLOGY. Graders must never
+    pool across tags; the calendar date is not a split key (a run can
+    check out older code and produce a new-date/old-method block).
+    """
+    out = {}
+    for block in (log or {}).get("entries", []) or []:
+        if not isinstance(block, dict):
+            continue
+        out.setdefault(block.get("methodology") or LEGACY_METHODOLOGY,
+                       []).append(block)
+    return out

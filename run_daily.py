@@ -2392,6 +2392,21 @@ def run_daily(test_mode=False, dry_run=False):
                         for e in (etf_signals or {}).get("scored") or []
                         if e.get("ticker")
                         and e.get("category") != "SIGNAL"}
+        # Review 3: known ETFs the ETF engine did not score get no
+        # stock layers either — facts only in the feed.
+        try:
+            from etf_engine import ETF_UNIVERSE as _ETF_UNI
+            _known_etf = {row[0] for row in _ETF_UNI
+                          if row[2] != "SIGNAL"}
+        except Exception:
+            _known_etf = set()
+        _etf_tickers |= _known_etf
+        _etf_tickers |= {t for t, v in
+                         (_all_scored if "_all_scored" in locals()
+                          else {}).items()
+                         if isinstance(v, dict) and str(
+                             v.get("sector") or "").upper()
+                         .startswith("ETF")}
         _pub = _cps(_all_scored if "_all_scored" in locals() else {},
                     _canon,
                     news_analysis=news,
@@ -2403,7 +2418,8 @@ def run_daily(test_mode=False, dry_run=False):
             screener,
             scored_map=_all_scored if "_all_scored" in locals() else None,
             public_scores=_pub,
-            etf_scored=(etf_signals or {}).get("scored"))
+            etf_scored=(etf_signals or {}).get("scored"),
+            known_etf_tickers=_known_etf)
         _wuf2(_una2, "universe_na.json")
         _apsl(_una2)
         print(f"  🌐 universe_na.json (public score): "
