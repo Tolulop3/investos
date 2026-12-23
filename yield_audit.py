@@ -34,10 +34,12 @@ evidence instead:
      paid a dividend, in which case the yield is recalculated from
      the evidence rate (missing-yield correction).
 
-Unverifiable picks are excluded from grading (outcome_tracker win
-rate / true-horizon summary, content_outputs receipts, ml_retrainer
-training rows) and the excluded count is disclosed wherever those
-numbers publish. Rows before 2026-06-15 and rows with no div_yield
+Daily-verdict ruling (Tolulope, 2026-12-23 evening): the public
+headline record keeps EVERY pick; the cleaned read (unverifiable
+picks set aside, count + reason + their own stats) publishes second,
+never instead. Unverifiable picks stay out of ml_retrainer training
+rows, and corrected picks train on the recalculated yield, not the
+logged false one. Rows before 2026-06-15 and rows with no div_yield
 field are outside this audit's scope and grade as before.
 """
 
@@ -222,8 +224,10 @@ def audit_outcomes(rows, dps_evidence=None):
         "note": ("Every logged div_yield from 2026-06-15 recalculated "
                  "against dividend-rate evidence (EDGAR/SEDAR DPS, "
                  "same-ticker decimal yields); no yield-magnitude "
-                 "filter. Unverifiable picks are excluded from "
-                 "grading and counted here."),
+                 "filter. Headline record keeps every pick; "
+                 "unverifiable picks are set aside only in the "
+                 "cleaned second read and in ML training, counted "
+                 "here with the reason."),
     }
     return annotations, summary
 
@@ -238,3 +242,21 @@ def grading_partition(rows, dps_evidence=None):
         else:
             gradeable.append(row)
     return gradeable, excluded, summary
+
+
+def apply_corrected_yields(rows, dps_evidence=None):
+    """(rows_copy, corrected_count): corrected picks carry the
+    recalculated yield_pct as div_yield (logged value preserved as
+    div_yield_logged). Originals never mutated. Training reads this
+    so a false logged yield (GOOGL/MU/HWM/HLT/ENTG/META class) never
+    trains as a feature."""
+    annotations, _summary = audit_outcomes(rows, dps_evidence)
+    out, corrected = [], 0
+    for row, ann in zip(rows or [], annotations):
+        if ann and ann["status"] == "corrected":
+            row = dict(row)
+            row["div_yield_logged"] = row.get("div_yield")
+            row["div_yield"] = ann["yield_pct"]
+            corrected += 1
+        out.append(row)
+    return out, corrected

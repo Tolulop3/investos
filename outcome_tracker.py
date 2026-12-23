@@ -129,10 +129,10 @@ def compute_true_horizon_summary(outcomes=None):
     """
     if outcomes is None:
         outcomes = load_outcomes()
-    # Locked shape: unverifiable-yield picks excluded from grading,
-    # count disclosed (yield_audit.py; no yield-magnitude filter).
+    # Daily-verdict ruling: headline keeps EVERY pick; cleaned read
+    # (unverifiable-yield picks set aside) publishes second.
     from yield_audit import grading_partition
-    outcomes, _yield_excluded, _yield_summary = grading_partition(outcomes)
+    _gradeable, _yield_excluded, _yield_summary = grading_partition(outcomes)
 
     def _stats(rows):
         n = len(rows)
@@ -189,8 +189,19 @@ def compute_true_horizon_summary(outcomes=None):
         "until late 2026+, so the 7-day headline remains a proxy for most picks."
     )
     overall["yield_audit"] = _yield_summary
+    _clean_th = [o for o in _gradeable if o.get("true_horizon_resolved")]
+    _excl_th = [o for o in _yield_excluded
+                if o.get("true_horizon_resolved")]
     return {"overall": overall, "by_category": by_category,
-            "coverage": coverage, "yield_audit": _yield_summary}
+            "coverage": coverage, "yield_audit": _yield_summary,
+            "cleaned_second": {
+                "reason": ("unverifiable logged div_yield set aside "
+                           "(yield_audit.py); headline above keeps "
+                           "every pick"),
+                "excluded_count": len(_yield_excluded),
+                "excluded_true_horizon": _stats(_excl_th),
+                "cleaned_true_horizon": _stats(_clean_th),
+            }}
 
 
 def category_is_data_ready(category, min_rows=MIN_TRUE_HORIZON_ROWS_FOR_ML, outcomes=None):
@@ -1013,7 +1024,8 @@ def compute_win_rate():
     """
     outcomes = load_outcomes()
     from yield_audit import grading_partition
-    outcomes, _yield_excluded, _yield_summary = grading_partition(outcomes)
+    _gradeable, _yield_excluded, _yield_summary = grading_partition(outcomes)
+    # Headline keeps EVERY pick (2026-12-23 ruling); cleaned second.
     resolved = [o for o in outcomes if o.get("resolved") and o.get("outcome")]
 
     if len(resolved) < 3:
@@ -1443,6 +1455,24 @@ def compute_win_rate():
                            f"exp {_era_exp if _era_exp is not None else '—'}%, n={_era_n}  |  "
                            f"all-time: {win_rate:.0f}% WR, exp {expectancy:+.3f}%"),
     }
+
+    def _sub_stats(rows):
+        r = [o for o in rows if o.get("resolved") and o.get("outcome")]
+        if not r:
+            return {"n": 0, "win_rate": None, "avg_return": None}
+        return {"n": len(r),
+                "win_rate": round(
+                    sum(o["outcome"] == "WIN" for o in r) / len(r) * 100, 1),
+                "avg_return": round(
+                    sum(o["actual_return"] for o in r) / len(r), 2)}
+    _cleaned_second = {
+        "reason": ("unverifiable logged div_yield set aside "
+                   "(yield_audit.py); headline keeps every pick"),
+        "excluded_count": len(_yield_excluded),
+        "excluded": _sub_stats(_yield_excluded),
+        "cleaned": _sub_stats(_gradeable),
+    }
+    result["cleaned_second"] = _cleaned_second
 
     with open(WIN_RATE_FILE, "w") as f:
         json.dump(result, f, indent=2)

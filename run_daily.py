@@ -2388,7 +2388,8 @@ def run_daily(test_mode=False, dry_run=False):
         from universe_publish import (build_universe_na as _buna2,
                                       write_universe_file as _wuf2,
                                       compute_public_scores as _cps,
-                                      append_public_score_log as _apsl)
+                                      append_public_score_log as _apsl,
+                                      apply_daily_verdict as _adv)
         _canon = {}
         for _bkt in ("FHSA_all", "TFSA_core_all", "TFSA_income_all",
                      "TFSA_swing_all"):
@@ -2437,6 +2438,7 @@ def run_daily(test_mode=False, dry_run=False):
                 "strategy_profile_account_only": strategy_name,
                 "note": "context only — public score uses fixed "
                         "neutral weights (review 4)"})
+        _adv(_una2)  # band held to daily after-close snapshot
         _wuf2(_una2, "universe_na.json")
         _apsl(_una2)
         print(f"  🌐 universe_na.json (public score): "
