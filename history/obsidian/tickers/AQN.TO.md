@@ -1,8 +1,8 @@
 ---
 ticker: AQN.TO
 updated: 2026-12-24
-streak_days: 4
-score_now: 89.5
+streak_days: 5
+score_now: 89.3
 velocity: 0
 pf_30d: 2.96
 picks_30d: 13
@@ -12,9 +12,9 @@ tags: [investos, ticker, pattern]
 # AQN.TO — Pattern Log
 
 ## Streak
-Appeared in picks **4 of last 7 days**.
-Avg score: 89.5
-Dates: 2026-12-17, 2026-12-17, 2026-12-21, 2026-12-22
+Appeared in picks **5 of last 7 days**.
+Avg score: 89.3
+Dates: 2026-12-17, 2026-12-17, 2026-12-21, 2026-12-22, 2026-12-24
 
 ## Recent Performance (last 30d)
 Profit Factor: **2.96** ✅  |  n=13 picks
