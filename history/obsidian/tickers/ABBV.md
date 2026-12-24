@@ -1,11 +1,11 @@
 ---
 ticker: ABBV
-updated: 2026-12-23
+updated: 2026-12-24
 streak_days: 3
 score_now: 79.0
 velocity: 0
 pf_30d: None
-picks_30d: 2
+picks_30d: 3
 tags: [investos, ticker, pattern]
 ---
 
