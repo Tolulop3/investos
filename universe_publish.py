@@ -364,8 +364,10 @@ def apply_daily_verdict(feed, snapshot_path=VERDICT_SNAPSHOT_FILE,
     holiday verdict); a late run after midnight publishes the
     prior price date. Each row carries verdict, verdict_score
     (the score at publication -- display this, not the live
-    intraday score), verdict_date and pending (True while the
-    row's price date has no published verdict yet). Every
+    intraday score), verdict_date and pending (True only if the
+    name has never had a published verdict; a held verdict is
+    carried intraday, with next_verdict_pending marking a newer
+    price date awaiting its own verdict). Every
     publication appends to the permanent verdict log
     (verdict_log.jsonl: date, ticker, verdict, verdict_score,
     methodology); the log is also the once-per-price-date guard
@@ -450,7 +452,7 @@ def apply_daily_verdict(feed, snapshot_path=VERDICT_SNAPSHOT_FILE,
         if not r.get("scored_today"):
             r.update(verdict=None, verdict_score=None,
                      verdict_date=None, verdict_as_of=None,
-                     pending=False)
+                     pending=False, next_verdict_pending=False)
             continue
         e = entries.get(r["ticker"]) or {}
         pd = str(r.get("price_date") or "")[:10]
@@ -460,13 +462,20 @@ def apply_daily_verdict(feed, snapshot_path=VERDICT_SNAPSHOT_FILE,
         r["verdict_score"] = e.get("verdict_score")
         r["verdict_date"] = e.get("verdict_date")
         r["verdict_as_of"] = e.get("verdict_as_of")
-        r["pending"] = bool(
-            pd and (not e.get("verdict_date")
-                    or e["verdict_date"] < pd))
+        # v1.0.3 (Tolulope 2026-12-24): pending means NEVER had a
+        # published verdict. A name with a held verdict carries
+        # verdict/verdict_score/verdict_date intraday with
+        # pending=False -- consumers must never blank it. The
+        # newer price date awaiting its own verdict is the
+        # separate next_verdict_pending flag.
+        r["pending"] = not e.get("verdict")
+        r["next_verdict_pending"] = bool(
+            pd and e.get("verdict_date")
+            and e["verdict_date"] < pd)
         if r["pending"]:
             r["verdict_pending"] = (
-                "verdict for this price date publishes once, "
-                ">=30 min after that market close")
+                "no published verdict yet; verdicts publish once "
+                "per price date, >=30 min after that market close")
         else:
             r.pop("verdict_pending", None)
     scored = [r for r in feed.get("names", []) if r.get("scored_today")]
@@ -481,6 +490,8 @@ def apply_daily_verdict(feed, snapshot_path=VERDICT_SNAPSHOT_FILE,
             for b, c in counts.items()},
         "scored_stocks": n,
         "verdict_pending": sum(1 for r in scored if r.get("pending")),
+        "next_verdict_pending": sum(
+            1 for r in scored if r.get("next_verdict_pending")),
         "note": RESEARCH_PRIORITY_NOTE,
     }
     vdates = [r["verdict_date"] for r in scored if r.get("verdict_date")]
@@ -491,6 +502,8 @@ def apply_daily_verdict(feed, snapshot_path=VERDICT_SNAPSHOT_FILE,
                  "live intraday score"),
         "verdict_date": max(vdates) if vdates else None,
         "pending": sum(1 for r in scored if r.get("pending")),
+        "next_verdict_pending": sum(
+            1 for r in scored if r.get("next_verdict_pending")),
         "score_as_of": feed.get("generated_at"),
     }
     note = (" Verdicts are dated by price date and publish once "

@@ -79,14 +79,18 @@ def test_intraday_holds_prior_verdict_pending_new():
     with tempfile.TemporaryDirectory() as d:
         _run(d, _feed(88.2, "2026-12-24", "2026-12-24T21:30:00+00:00"), ELIGIBLE)
         # Dec 28 intraday: new price date, live score crashed;
-        # held verdict + verdict_score shown, pending True.
+        # held verdict + verdict_score carried, pending False
+        # (v1.0.3: pending only if never had a verdict),
+        # next_verdict_pending True.
         f = _run(d, _feed(40.0, "2026-12-28", "2026-12-28T16:00:00+00:00"),
                  datetime(2026, 12, 28, 16, 0, tzinfo=timezone.utc))
         r = f["names"][0]
         assert (r["verdict"], r["verdict_score"], r["verdict_date"]) == \
             ("Investigate", 88.2, "2026-12-24")
-        assert r["pending"] is True
-        assert f["verdict_bands"]["verdict_pending"] == 1
+        assert r["pending"] is False
+        assert r["next_verdict_pending"] is True
+        assert f["verdict_bands"]["verdict_pending"] == 0
+        assert f["verdict_bands"]["next_verdict_pending"] == 1
         assert len(_log(d)) == 1
 
 def test_old_snapshot_migrates_with_provable_score_and_backfills_log():
@@ -106,7 +110,8 @@ def test_old_snapshot_migrates_with_provable_score_and_backfills_log():
         r = f["names"][0]
         assert (r["verdict"], r["verdict_score"], r["verdict_date"]) == \
             ("Watch", 79.0, "2026-12-23")
-        assert r["pending"] is True
+        assert r["pending"] is False
+        assert r["next_verdict_pending"] is True
         assert _log(d) == [{"date": "2026-12-23", "ticker": "AAA",
                             "verdict": "Watch", "verdict_score": 79.0,
                             "methodology": "locked-2026-12-23"}]
