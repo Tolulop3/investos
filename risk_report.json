@@ -9,7 +9,7 @@
   },
   "system_locked": false,
   "stress_test": {
-    "run_at": "2026-12-24T17:39:17.113703",
+    "run_at": "2026-12-24T20:58:05.338114",
     "scenarios": {
       "double_costs": {
         "name": "Double Transaction Costs",
@@ -22,8 +22,8 @@
       "execution_delay": {
         "name": "2-Day Execution Delay",
         "normal_count": 13,
-        "survived": 13,
-        "survival_pct": 100.0,
+        "survived": 12,
+        "survival_pct": 92.3,
         "verdict": "\u2705 ROBUST",
         "note": "~0.6% slippage from 2-day delay on avg"
       },
@@ -32,30 +32,30 @@
         "normal_count": 13,
         "survived": 11,
         "survival_pct": 84.6,
-        "avg_score_change": 3.5,
+        "avg_score_change": 3.4,
         "verdict": "\u2705 ROBUST",
-        "note": "Avg score change: \u00b13.5 pts with 10% noise"
+        "note": "Avg score change: \u00b13.4 pts with 10% noise"
       },
       "remove_top5": {
         "name": "Remove Top 5 Stocks",
-        "normal_avg": 83.0,
-        "stressed_avg": 72.4,
-        "score_drop": 10.6,
+        "normal_avg": 82.6,
+        "stressed_avg": 71.7,
+        "score_drop": 10.9,
         "removed": [
           "NXPI",
           "GD",
-          "THC",
           "AVGO",
+          "THC",
           "REGN"
         ],
         "verdict": "\u274c CONCENTRATED",
-        "note": "Score drops 10.6 pts without top 5 \u2014 system depth check"
+        "note": "Score drops 10.9 pts without top 5 \u2014 system depth check"
       },
       "momentum_decay": {
         "name": "Momentum Factor -30%",
         "normal_count": 13,
-        "survived": 10,
-        "survival_pct": 76.9,
+        "survived": 11,
+        "survival_pct": 84.6,
         "avg_score_drop": 3.6,
         "verdict": "\u2705 ROBUST",
         "note": "If momentum stops working: avg score drops 3.6 pts"
@@ -63,7 +63,7 @@
     },
     "summary": {
       "normal_picks": 13,
-      "normal_avg_score": 83.0,
+      "normal_avg_score": 82.6,
       "scenarios_robust": 4,
       "scenarios_fragile": 0,
       "scenarios_broken": 1,
@@ -85,10 +85,10 @@
       "note": "Sharpe from 832 resolved picks (2026-09-25 \u2192 2026-12-24) \u00b7 90d window \u00b7 weekly horizon \u00b7 capped at 4.0"
     },
     "benchmark": {
-      "ret_7d": 6.48,
-      "ret_30d": -2.19,
-      "ret_90d": -3.66,
-      "ann_ret": -10.2,
+      "ret_7d": 6.55,
+      "ret_30d": -2.13,
+      "ret_90d": -3.59,
+      "ann_ret": -10.1,
       "ann_vol": 19.2,
       "sharpe": -0.53,
       "symbol": "^GSPC"
