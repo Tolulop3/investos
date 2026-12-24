@@ -246,6 +246,12 @@ CAPFIX_CHANGE_POINT = {
 
 
 VERDICT_SNAPSHOT_FILE = "verdict_snapshot.json"
+VERDICT_LOG_FILE = "verdict_log.jsonl"
+# NA close 16:00 Toronto; a verdict for a price date may publish
+# only >=30 min after that close, so the 21:00 UTC run (16:00
+# Toronto, at the close) never sets a verdict on closing prints
+# that may still revise.
+VERDICT_PUBLISH_AFTER = (16, 30)
 
 
 def _toronto_now(now=None):
@@ -259,89 +265,212 @@ def _toronto_now(now=None):
 
 
 def _is_after_close(now=None):
-    """NA close 16:00 Toronto, weekdays. The 21:00 UTC cron is the
-    after-close run; intraday runs (11:00/16:00 UTC) never set the
-    day's verdict."""
+    """Legacy helper (seed check): weekday, >=16:00 Toronto."""
     t = _toronto_now(now)
     return t.weekday() < 5 and t.hour >= 16
 
 
-def apply_daily_verdict(feed, snapshot_path=VERDICT_SNAPSHOT_FILE,
-                        now=None, seed_path="universe_na.json"):
-    """Hold band/verdict to the daily after-close snapshot.
+def _verdict_eligible(price_date, now=None):
+    """True once >=30 min past the close of price_date (Toronto).
 
-    Tolulope 2026-12-23: verdicts publish once daily from the
-    after-close run; the intraday score may update but the band is
-    held, scored-at labelled honestly. Locked formula/cutoffs
-    untouched. First after-close run of a Toronto day writes the
-    snapshot (verdict_snapshot.json, committed by git add -A);
-    later runs that day and intraday runs after it hold those
-    bands. A scored name absent from the snapshot (new name
-    intraday) gets band None + verdict_pending until the next
-    after-close run -- never an intraday verdict. With no snapshot
-    yet, seed from the existing published feed if it was itself an
-    after-close run; otherwise bands stay pending, not invented.
+    Dating by price_date, not run date, is the Dec 24 fix: a
+    holiday run (Dec 25 / Jan 1, no new prices) can only ever
+    publish or hold the prior price date's verdict -- never a
+    false verdict dated the holiday -- and a late run after
+    midnight still publishes the prior price date.
     """
-    t = _toronto_now(now)
-    today = t.date().isoformat()
-    snap = None
+    try:
+        y, m, d = (int(x) for x in str(price_date)[:10].split("-"))
+    except Exception:
+        return False
+    from zoneinfo import ZoneInfo
+    close = datetime(y, m, d, *VERDICT_PUBLISH_AFTER,
+                     tzinfo=ZoneInfo("America/Toronto"))
+    return _toronto_now(now) >= close
+
+
+def _load_verdict_log(log_path):
+    """{(date, ticker): row} from the append-only verdict log."""
+    idx = {}
+    try:
+        with open(log_path) as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    r = json.loads(line)
+                except Exception:
+                    continue
+                if r.get("date") and r.get("ticker"):
+                    idx[(r["date"], r["ticker"])] = r
+    except Exception:
+        pass
+    return idx
+
+
+def _snapshot_entries(snapshot_path, score_log_path):
+    """Latest published verdict per ticker from the snapshot file.
+
+    Migrates the pre-Dec-24 format ({bands, tiers, verdict_date})
+    in place: verdict_score is filled only where provable, from
+    the public-score-log block generated at verdict_as_of (the
+    run that published those bands); otherwise None, never
+    guessed from a later score.
+    """
     try:
         with open(snapshot_path) as f:
             snap = json.load(f)
     except Exception:
-        snap = None
-    if _is_after_close(now) and not (snap and snap.get("verdict_date") == today):
-        snap = {
-            "verdict_date": today,
-            "verdict_as_of": feed.get("generated_at"),
-            "methodology": feed.get("methodology"),
-            "bands": {r["ticker"]: r["band"] for r in feed.get("names", [])
-                      if r.get("scored_today") and r.get("band")},
-            "tiers": {r["ticker"]: r.get("tier") for r in feed.get("names", [])
-                      if r.get("scored_today") and r.get("band")},
-        }
-        with open(snapshot_path, "w") as f:
-            json.dump(snap, f, indent=2)
-    if not snap and seed_path and os.path.exists(seed_path):
+        return {}
+    if isinstance(snap.get("entries"), dict):
+        return snap["entries"]
+    bands = snap.get("bands") or {}
+    if not bands:
+        return {}
+    scores = {}
+    try:
+        with open(score_log_path) as f:
+            for e in (json.load(f).get("entries") or []):
+                if e.get("generated_at") == snap.get("verdict_as_of"):
+                    raw = e.get("scores") or {}
+                    if isinstance(raw, list):
+                        scores = {r.get("ticker"): r.get("score_public")
+                                  for r in raw if isinstance(r, dict)}
+                    else:
+                        scores = raw
+    except Exception:
+        scores = {}
+    tiers = snap.get("tiers") or {}
+    return {t: {"verdict": b,
+                "verdict_score": scores.get(t),
+                "verdict_date": snap.get("verdict_date"),
+                "verdict_as_of": snap.get("verdict_as_of"),
+                "tier": tiers.get(t),
+                "methodology": snap.get("methodology")}
+            for t, b in bands.items()}
+
+
+def apply_daily_verdict(feed, snapshot_path=VERDICT_SNAPSHOT_FILE,
+                        now=None, seed_path="universe_na.json",
+                        log_path=VERDICT_LOG_FILE,
+                        score_log_path="public_score_log.json"):
+    """Publish/hold the daily verdict, dated by price_date.
+
+    Tolulope 2026-12-24 ("okay lets fix"), freeze untouched: a
+    verdict is dated by the price date it was scored on, published
+    once per price date, and only >=30 min after that market
+    close. Holiday runs hold the prior price date (no false
+    holiday verdict); a late run after midnight publishes the
+    prior price date. Each row carries verdict, verdict_score
+    (the score at publication -- display this, not the live
+    intraday score), verdict_date and pending (True while the
+    row's price date has no published verdict yet). Every
+    publication appends to the permanent verdict log
+    (verdict_log.jsonl: date, ticker, verdict, verdict_score,
+    methodology); the log is also the once-per-price-date guard
+    if the snapshot is lost. Backfill is provable-only: the
+    Dec 23 snapshot bands + their publishing run's scores.
+    """
+    entries = _snapshot_entries(snapshot_path, score_log_path)
+    log_idx = _load_verdict_log(log_path)
+    if not entries and seed_path and os.path.exists(seed_path):
         try:
             with open(seed_path) as f:
                 old = json.load(f)
-            gen = old.get("generated_at")
-            gen_dt = datetime.fromisoformat(gen) if gen else None
-            if gen_dt and _is_after_close(gen_dt):
-                snap = {
-                    "verdict_date": _toronto_now(gen_dt).date().isoformat(),
-                    "verdict_as_of": gen,
-                    "methodology": old.get("methodology"),
-                    "bands": {r["ticker"]: r["band"]
-                              for r in old.get("names", [])
-                              if r.get("scored_today") and r.get("band")},
-                    "tiers": {r["ticker"]: r.get("tier")
-                              for r in old.get("names", [])
-                              if r.get("scored_today") and r.get("band")},
-                    "seeded_from_published_feed": True,
-                }
-                with open(snapshot_path, "w") as f:
-                    json.dump(snap, f, indent=2)
+            for r in old.get("names", []):
+                if r.get("band") and r.get("verdict_date"):
+                    entries[r["ticker"]] = {
+                        "verdict": r["band"],
+                        "verdict_score": r.get("verdict_score"),
+                        "verdict_date": r["verdict_date"],
+                        "verdict_as_of": r.get("verdict_as_of"),
+                        "tier": r.get("tier"),
+                        "methodology": old.get("methodology")}
         except Exception:
-            snap = None
-    bands = (snap or {}).get("bands") or {}
-    tiers = (snap or {}).get("tiers") or {}
+            entries = {}
+    # Provable backfill: verdicts already published (snapshot)
+    # that the log does not carry yet.
+    to_append = []
+    for t, e in entries.items():
+        if e.get("verdict_date") and (e["verdict_date"], t) not in log_idx:
+            to_append.append({"date": e["verdict_date"], "ticker": t,
+                              "verdict": e.get("verdict"),
+                              "verdict_score": e.get("verdict_score"),
+                              "methodology": e.get("methodology")})
+    # Publish new verdicts: eligible price date, not yet published
+    # for that ticker+date (snapshot or log), newer than held.
+    for r in feed.get("names", []):
+        if not r.get("scored_today") or r.get("score") is None:
+            continue
+        pd = str(r.get("price_date") or "")[:10]
+        if not pd or not _verdict_eligible(pd, now):
+            continue
+        held = entries.get(r["ticker"]) or {}
+        if held.get("verdict_date") and held["verdict_date"] >= pd:
+            continue
+        logged = log_idx.get((pd, r["ticker"]))
+        if logged:  # published before; restore, never republish
+            entries[r["ticker"]] = {
+                "verdict": logged.get("verdict"),
+                "verdict_score": logged.get("verdict_score"),
+                "verdict_date": pd,
+                "verdict_as_of": feed.get("generated_at"),
+                "tier": _na_tier(logged.get("verdict_score"))
+                        if logged.get("verdict_score") is not None
+                        else None,
+                "methodology": logged.get("methodology")}
+            continue
+        verdict = na_band(r["score"])
+        entries[r["ticker"]] = {
+            "verdict": verdict,
+            "verdict_score": r["score"],
+            "verdict_date": pd,
+            "verdict_as_of": feed.get("generated_at"),
+            "tier": _na_tier(r["score"]),
+            "methodology": feed.get("methodology")}
+        to_append.append({"date": pd, "ticker": r["ticker"],
+                          "verdict": verdict,
+                          "verdict_score": r["score"],
+                          "methodology": feed.get("methodology")})
+    if to_append:
+        to_append.sort(key=lambda x: (x["date"], x["ticker"]))
+        with open(log_path, "a") as f:
+            for row in to_append:
+                f.write(json.dumps(row) + "\n")
+    if entries:
+        dates = [e["verdict_date"] for e in entries.values()
+                 if e.get("verdict_date")]
+        with open(snapshot_path, "w") as f:
+            json.dump({"verdict_date": max(dates) if dates else None,
+                       "methodology": feed.get("methodology"),
+                       "entries": entries}, f, indent=2)
     for r in feed.get("names", []):
         r["score_as_of"] = feed.get("generated_at")
         if not r.get("scored_today"):
-            r["verdict_as_of"] = None
+            r.update(verdict=None, verdict_score=None,
+                     verdict_date=None, verdict_as_of=None,
+                     pending=False)
             continue
-        held = bands.get(r["ticker"])
-        r["band"] = held
-        r["tier"] = tiers.get(r["ticker"]) if held else None
-        r["verdict_as_of"] = (snap or {}).get("verdict_as_of") if held else None
-        r["verdict_date"] = (snap or {}).get("verdict_date") if held else None
-        if not held:
-            r["verdict_pending"] = ("verdict publishes once daily from "
-                                    "the after-close run")
+        e = entries.get(r["ticker"]) or {}
+        pd = str(r.get("price_date") or "")[:10]
+        r["verdict"] = e.get("verdict")
+        r["band"] = e.get("verdict")
+        r["tier"] = e.get("tier") if e.get("verdict") else None
+        r["verdict_score"] = e.get("verdict_score")
+        r["verdict_date"] = e.get("verdict_date")
+        r["verdict_as_of"] = e.get("verdict_as_of")
+        r["pending"] = bool(
+            pd and (not e.get("verdict_date")
+                    or e["verdict_date"] < pd))
+        if r["pending"]:
+            r["verdict_pending"] = (
+                "verdict for this price date publishes once, "
+                ">=30 min after that market close")
+        else:
+            r.pop("verdict_pending", None)
     scored = [r for r in feed.get("names", []) if r.get("scored_today")]
-    counts = {b: sum(1 for r in scored if r.get("band") == b)
+    counts = {b: sum(1 for r in scored if r.get("verdict") == b)
               for b in ("Investigate", "Watch", "Pass")}
     n = len(scored)
     feed["verdict_bands"] = {
@@ -351,21 +480,25 @@ def apply_daily_verdict(feed, snapshot_path=VERDICT_SNAPSHOT_FILE,
             b: (round(c / n * 100, 1) if n else None)
             for b, c in counts.items()},
         "scored_stocks": n,
-        "verdict_pending": sum(1 for r in scored if not r.get("band")),
+        "verdict_pending": sum(1 for r in scored if r.get("pending")),
         "note": RESEARCH_PRIORITY_NOTE,
     }
+    vdates = [r["verdict_date"] for r in scored if r.get("verdict_date")]
     feed["verdict_publication"] = {
-        "rule": ("verdict publishes once daily from the after-close "
-                 "run; intraday score updates, band held"),
-        "verdict_date": (snap or {}).get("verdict_date"),
-        "verdict_as_of": (snap or {}).get("verdict_as_of"),
+        "rule": ("verdict dated by price_date, published once per "
+                 "price date, >=30 min after that market close; "
+                 "display verdict_score + verdict_date, not the "
+                 "live intraday score"),
+        "verdict_date": max(vdates) if vdates else None,
+        "pending": sum(1 for r in scored if r.get("pending")),
         "score_as_of": feed.get("generated_at"),
     }
-    feed["methodology_note"] = (
-        (feed.get("methodology_note") or "")
-        + " Verdicts publish once daily from the after-close run; "
-          "the intraday score may update while the band is held to "
-          "that snapshot (verdict_as_of on each row).")
+    note = (" Verdicts are dated by price date and publish once "
+            "per price date, >=30 min after that market close; "
+            "verdict_score is the score at publication.")
+    if note.strip() not in (feed.get("methodology_note") or ""):
+        feed["methodology_note"] = (feed.get("methodology_note")
+                                    or "") + note
     return feed
 
 
