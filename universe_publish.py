@@ -29,7 +29,9 @@ Pages alongside latest_brief.json.
 import json
 import os
 import re
-from datetime import datetime, timezone
+from datetime import date as _date, datetime, timedelta, timezone
+
+from exchange_calendar import close_time_et, is_trading_day, market_for
 
 # Vett's published score bands (landing + extension card).
 # Locked shape (Tolulope, 2026-12-23): cutoffs reset once to
@@ -247,11 +249,14 @@ CAPFIX_CHANGE_POINT = {
 
 VERDICT_SNAPSHOT_FILE = "verdict_snapshot.json"
 VERDICT_LOG_FILE = "verdict_log.jsonl"
-# NA close 16:00 Toronto; a verdict for a price date may publish
-# only >=30 min after that close, so the 21:00 UTC run (16:00
-# Toronto, at the close) never sets a verdict on closing prints
-# that may still revise.
-VERDICT_PUBLISH_AFTER = (16, 30)
+# A verdict for a price date may publish only >=30 min after that
+# session's close, read from the exchange calendar per market
+# (exchange_calendar.py, 2026-12-25) -- never from a fixed clock:
+# 21:00 UTC is at the normal 16:00 ET close in winter and an hour
+# after it in summer, and early closes (Dec 24, 13:00 ET) are
+# invisible to any fixed time. A price date that is not a trading
+# day for the ticker's market can never carry a verdict.
+VERDICT_PUBLISH_LAG_MIN = 30
 
 
 def _toronto_now(now=None):
@@ -264,29 +269,59 @@ def _toronto_now(now=None):
     return now.astimezone(tz)
 
 
-def _is_after_close(now=None):
-    """Legacy helper (seed check): weekday, >=16:00 Toronto."""
-    t = _toronto_now(now)
-    return t.weekday() < 5 and t.hour >= 16
+def _parse_date(s):
+    try:
+        y, m, d = (int(x) for x in str(s)[:10].split("-"))
+        return _date(y, m, d)
+    except Exception:
+        return None
 
 
-def _verdict_eligible(price_date, now=None):
-    """True once >=30 min past the close of price_date (Toronto).
+def _verdict_eligible(price_date, now=None, ticker=None):
+    """True once >=30 min past the close of price_date's session.
 
     Dating by price_date, not run date, is the Dec 24 fix: a
     holiday run (Dec 25 / Jan 1, no new prices) can only ever
     publish or hold the prior price date's verdict -- never a
     false verdict dated the holiday -- and a late run after
-    midnight still publishes the prior price date.
+    midnight still publishes the prior price date. Dec 25 fix:
+    the close itself comes from the exchange calendar for the
+    ticker's market (US vs TSX holidays and 13:00 ET early
+    closes), and a price date that is not a trading day for that
+    market is never eligible, whatever the clock says.
     """
-    try:
-        y, m, d = (int(x) for x in str(price_date)[:10].split("-"))
-    except Exception:
+    d = _parse_date(price_date)
+    if d is None:
+        return False
+    close_hm = close_time_et(market_for(ticker), d)
+    if close_hm is None:
         return False
     from zoneinfo import ZoneInfo
-    close = datetime(y, m, d, *VERDICT_PUBLISH_AFTER,
+    close = datetime(d.year, d.month, d.day, *close_hm,
                      tzinfo=ZoneInfo("America/Toronto"))
-    return _toronto_now(now) >= close
+    return _toronto_now(now) >= close + timedelta(
+        minutes=VERDICT_PUBLISH_LAG_MIN)
+
+
+def _holiday_verdicts(log_idx, entries):
+    """Published verdicts dated a non-trading day for their market.
+
+    Guardrail (Strategist Dec 25): any holiday verdict published
+    freezes publishes -- a verdict dated a day its market never
+    traded means the dating mechanism is broken, and no new
+    verdict may publish until a human clears it.
+    """
+    bad = []
+    for (dstr, t) in log_idx:
+        d = _parse_date(dstr)
+        if d is None or not is_trading_day(market_for(t), d):
+            bad.append({"date": dstr, "ticker": t})
+    for t, e in entries.items():
+        d = _parse_date(e.get("verdict_date"))
+        if e.get("verdict_date") and (
+                d is None or not is_trading_day(market_for(t), d)):
+            bad.append({"date": e.get("verdict_date"), "ticker": t})
+    return sorted(bad, key=lambda x: (str(x["date"]), x["ticker"]))
 
 
 def _load_verdict_log(log_path):
@@ -395,18 +430,26 @@ def apply_daily_verdict(feed, snapshot_path=VERDICT_SNAPSHOT_FILE,
     # that the log does not carry yet.
     to_append = []
     for t, e in entries.items():
-        if e.get("verdict_date") and (e["verdict_date"], t) not in log_idx:
+        _d = _parse_date(e.get("verdict_date"))
+        if (e.get("verdict_date") and _d is not None
+                and is_trading_day(market_for(t), _d)
+                and (e["verdict_date"], t) not in log_idx):
             to_append.append({"date": e["verdict_date"], "ticker": t,
                               "verdict": e.get("verdict"),
                               "verdict_score": e.get("verdict_score"),
                               "methodology": e.get("methodology")})
+    # Guardrail: a holiday-dated verdict already published freezes
+    # all new publication (held verdicts still display).
+    frozen = _holiday_verdicts(log_idx, entries)
     # Publish new verdicts: eligible price date, not yet published
     # for that ticker+date (snapshot or log), newer than held.
     for r in feed.get("names", []):
+        if frozen:
+            break
         if not r.get("scored_today") or r.get("score") is None:
             continue
         pd = str(r.get("price_date") or "")[:10]
-        if not pd or not _verdict_eligible(pd, now):
+        if not pd or not _verdict_eligible(pd, now, r.get("ticker")):
             continue
         held = entries.get(r["ticker"]) or {}
         if held.get("verdict_date") and held["verdict_date"] >= pd:
@@ -497,14 +540,21 @@ def apply_daily_verdict(feed, snapshot_path=VERDICT_SNAPSHOT_FILE,
     vdates = [r["verdict_date"] for r in scored if r.get("verdict_date")]
     feed["verdict_publication"] = {
         "rule": ("verdict dated by price_date, published once per "
-                 "price date, >=30 min after that market close; "
-                 "display verdict_score + verdict_date, not the "
-                 "live intraday score"),
+                 "price date, >=30 min after that session's close "
+                 "per the exchange calendar (US/TSX holidays and "
+                 "13:00 ET early closes); display verdict_score + "
+                 "verdict_date, not the live intraday score"),
         "verdict_date": max(vdates) if vdates else None,
         "pending": sum(1 for r in scored if r.get("pending")),
         "next_verdict_pending": sum(
             1 for r in scored if r.get("next_verdict_pending")),
         "score_as_of": feed.get("generated_at"),
+        "frozen": bool(frozen),
+        "frozen_reason": (
+            "holiday-dated verdict(s) already published; new "
+            "verdict publication frozen until cleared"
+            if frozen else None),
+        "holiday_verdicts": frozen[:20],
     }
     note = (" Verdicts are dated by price date and publish once "
             "per price date, >=30 min after that market close; "

@@ -22,18 +22,20 @@ def _log(d):
     p = os.path.join(d, "verdict_log.jsonl")
     return [json.loads(x) for x in open(p)] if os.path.exists(p) else []
 
-# Dec 24 21:00 UTC = 16:00 Toronto, at the close: too early.
-# Dec 24 21:30 UTC = 16:30 Toronto: eligible.
-AT_CLOSE = datetime(2026, 12, 24, 21, 0, tzinfo=timezone.utc)
-ELIGIBLE = datetime(2026, 12, 24, 21, 30, tzinfo=timezone.utc)
+# Dec 24 2026 is a 13:00 ET early close on both markets
+# (exchange_calendar.py): 18:00 UTC is at the close, too early;
+# 18:30 UTC is >=30 min after it, eligible. The old fixed
+# 16:30 Toronto clock waited 3 hours past this close.
+AT_CLOSE = datetime(2026, 12, 24, 18, 0, tzinfo=timezone.utc)
+ELIGIBLE = datetime(2026, 12, 24, 18, 30, tzinfo=timezone.utc)
 
 def test_not_before_30min_after_close_then_publishes():
     with tempfile.TemporaryDirectory() as d:
-        f = _run(d, _feed(88.2, "2026-12-24", "2026-12-24T21:00:00+00:00"), AT_CLOSE)
+        f = _run(d, _feed(88.2, "2026-12-24", "2026-12-24T18:00:00+00:00"), AT_CLOSE)
         r = f["names"][0]
         assert r["verdict"] is None and r["pending"] is True
         assert _log(d) == []
-        f = _run(d, _feed(88.2, "2026-12-24", "2026-12-24T21:30:00+00:00"), ELIGIBLE)
+        f = _run(d, _feed(88.2, "2026-12-24", "2026-12-24T18:30:00+00:00"), ELIGIBLE)
         r = f["names"][0]
         assert (r["verdict"], r["verdict_score"], r["verdict_date"], r["pending"]) == \
             ("Investigate", 88.2, "2026-12-24", False)
@@ -45,7 +47,7 @@ def test_not_before_30min_after_close_then_publishes():
 
 def test_holiday_dec25_no_false_verdict():
     with tempfile.TemporaryDirectory() as d:
-        _run(d, _feed(88.2, "2026-12-24", "2026-12-24T21:30:00+00:00"), ELIGIBLE)
+        _run(d, _feed(88.2, "2026-12-24", "2026-12-24T18:30:00+00:00"), ELIGIBLE)
         # Simulated Dec 25 evening run: prices still Dec 24, live
         # score moved; verdict must hold Dec 24, never date Dec 25.
         f = _run(d, _feed(40.0, "2026-12-24", "2026-12-25T21:00:00+00:00"),
@@ -77,7 +79,7 @@ def test_late_run_after_midnight_publishes_prior_price_date():
 
 def test_intraday_holds_prior_verdict_pending_new():
     with tempfile.TemporaryDirectory() as d:
-        _run(d, _feed(88.2, "2026-12-24", "2026-12-24T21:30:00+00:00"), ELIGIBLE)
+        _run(d, _feed(88.2, "2026-12-24", "2026-12-24T18:30:00+00:00"), ELIGIBLE)
         # Dec 28 intraday: new price date, live score crashed;
         # held verdict + verdict_score carried, pending False
         # (v1.0.3: pending only if never had a verdict),
