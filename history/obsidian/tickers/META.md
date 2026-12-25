@@ -1,11 +1,11 @@
 ---
 ticker: META
-updated: 2026-12-24
+updated: 2026-12-25
 streak_days: 7
 score_now: 98.2
 velocity: 0
 pf_30d: None
-picks_30d: 6
+picks_30d: 7
 tags: [investos, ticker, pattern]
 ---
 

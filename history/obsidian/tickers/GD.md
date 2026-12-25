@@ -1,11 +1,11 @@
 ---
 ticker: GD
-updated: 2026-12-24
+updated: 2026-12-25
 streak_days: 6
 score_now: 93.3
 velocity: 0
 pf_30d: None
-picks_30d: 2
+picks_30d: 3
 tags: [investos, ticker, pattern]
 ---
 
