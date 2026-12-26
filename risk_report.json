@@ -1,5 +1,5 @@
 {
-  "date": "December 25, 2026",
+  "date": "December 26, 2026",
   "drawdown_lock": {
     "locked": false,
     "drawdown_pct": 0.0,
@@ -9,7 +9,7 @@
   },
   "system_locked": false,
   "stress_test": {
-    "run_at": "2026-12-25T21:00:50.134335",
+    "run_at": "2026-12-26T01:01:19.235954",
     "scenarios": {
       "double_costs": {
         "name": "Double Transaction Costs",
@@ -30,26 +30,26 @@
       "ml_noise": {
         "name": "10% ML Prediction Noise",
         "normal_count": 15,
-        "survived": 10,
-        "survival_pct": 66.7,
-        "avg_score_change": 2.6,
-        "verdict": "\u2705 ROBUST",
-        "note": "Avg score change: \u00b12.6 pts with 10% noise"
+        "survived": 9,
+        "survival_pct": 60.0,
+        "avg_score_change": 2.4,
+        "verdict": "\u26a0\ufe0f FRAGILE",
+        "note": "Avg score change: \u00b12.4 pts with 10% noise"
       },
       "remove_top5": {
         "name": "Remove Top 5 Stocks",
-        "normal_avg": 63.7,
-        "stressed_avg": 52.8,
-        "score_drop": 10.9,
+        "normal_avg": 63.2,
+        "stressed_avg": 51.0,
+        "score_drop": 12.2,
         "removed": [
-          "HZN",
           "NEE",
           "BAM.TO",
           "AQN.TO",
+          "HZN",
           "XEL"
         ],
         "verdict": "\u274c CONCENTRATED",
-        "note": "Score drops 10.9 pts without top 5 \u2014 system depth check"
+        "note": "Score drops 12.2 pts without top 5 \u2014 system depth check"
       },
       "momentum_decay": {
         "name": "Momentum Factor -30%",
@@ -63,16 +63,16 @@
     },
     "summary": {
       "normal_picks": 15,
-      "normal_avg_score": 63.7,
-      "scenarios_robust": 2,
-      "scenarios_fragile": 2,
+      "normal_avg_score": 63.2,
+      "scenarios_robust": 1,
+      "scenarios_fragile": 3,
       "scenarios_broken": 1,
       "overall_verdict": "\u26a0\ufe0f MODERATE \u2014 Monitor closely"
     },
     "verdict": "\u26a0\ufe0f MODERATE \u2014 Monitor closely"
   },
   "decay_monitor": {
-    "date": "December 25, 2026",
+    "date": "December 26, 2026",
     "robustness_score": 55,
     "rolling_sharpe": {
       "sharpe": -0.245,
