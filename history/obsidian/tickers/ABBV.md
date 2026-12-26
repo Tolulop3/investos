@@ -1,6 +1,6 @@
 ---
 ticker: ABBV
-updated: 2026-12-25
+updated: 2026-12-26
 streak_days: 3
 score_now: 79.0
 velocity: 0
