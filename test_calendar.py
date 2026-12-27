@@ -32,6 +32,16 @@ def test_dec24_early_close_both_markets():
         assert close_time_et(m, date(2026, 12, 31)) == (16, 0)
 
 
+def test_sep30_tsx_open_banking_holiday_only():
+    # TMX notice Sep 2026: TSX/TSXV open Sep 30, non-settlement only.
+    assert is_trading_day("TSX", date(2026, 9, 30))
+    assert close_time_et("TSX", date(2026, 9, 30)) == (16, 0)
+    assert is_trading_day("TSX", date(2027, 9, 30))
+    assert date(2026, 9, 30) not in holidays("TSX", 2026)
+    # Remembrance Day likewise open.
+    assert is_trading_day("TSX", date(2026, 11, 11))
+
+
 def test_boxing_day_divergence():
     # Mon Dec 28 2026: TSX closed (Boxing Day in lieu), US open.
     assert not is_trading_day("TSX", date(2026, 12, 28))

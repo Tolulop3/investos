@@ -18,8 +18,10 @@ calendars, Dec 25 2026):
   close 13:00: Jul 3 and Dec 24 when both that day and the
   holiday are weekdays, and the day after Thanksgiving.
 - TSX: New Year, Family Day, Good Friday, Victoria Day, Canada
-  Day, Civic Holiday, Labour Day, Truth & Reconciliation
-  (Sep 30), Thanksgiving, Christmas, Boxing Day. Fixed-date
+  Day, Civic Holiday, Labour Day, Thanksgiving, Christmas,
+  Boxing Day. Sep 30 (Truth & Reconciliation) and Nov 11 are
+  banking holidays only -- TMX open for trading (TMX notice
+  Sep 2026, tsx.com trading-notices id=1187). Fixed-date
   holidays on a weekend close the next Monday (Christmas/Boxing
   bump past each other: Dec 25/26 Sat/Sun -> Mon/Tue in lieu).
   Early close 13:00: Dec 24 when it is a trading day. Dec 31 is
@@ -97,8 +99,7 @@ def holidays(market, year):
         out.update(d for d in fixed + floating if d)
     elif market == "TSX":
         fixed = [date(year, 1, 1), date(year, 7, 1),
-                 date(year, 9, 30), date(year, 12, 25),
-                 date(year, 12, 26)]
+                 date(year, 12, 25), date(year, 12, 26)]
         for d in fixed:
             obs = _tsx_observed(d)
             while obs in out or obs.weekday() >= 5:
