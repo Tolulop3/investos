@@ -1,6 +1,6 @@
 ---
 ticker: NXPI
-updated: 2026-12-26
+updated: 2026-12-28
 streak_days: 8
 score_now: 98.1
 velocity: 0

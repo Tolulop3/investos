@@ -1,6 +1,6 @@
 ---
 ticker: GD
-updated: 2026-12-26
+updated: 2026-12-28
 streak_days: 5
 score_now: 94.2
 velocity: 0

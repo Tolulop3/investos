@@ -1,6 +1,6 @@
 ---
 ticker: META
-updated: 2026-12-26
+updated: 2026-12-28
 streak_days: 5
 score_now: 97.5
 velocity: 0
