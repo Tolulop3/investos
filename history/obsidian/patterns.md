@@ -8,7 +8,7 @@ tags: [investos, patterns, weekly]
 ## Regime Drift
 - ✅ Regime stable — no drift signals
 - Breadth (200MA): 70.9%  (+1.43%/day)
-- Sharpe: -0.167  (+0.041/day)
+- Sharpe: -0.141  (+0.044/day)
 
 ## Ticker Streaks (appeared 3+ days in picks)
 - **NXPI** — 6d streak, avg score 97.4
