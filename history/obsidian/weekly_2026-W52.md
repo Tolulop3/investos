@@ -21,7 +21,8 @@ tags: [investos, weekly, performance]
 ## Regime Timeline (recent)
 | Regime | Period | Duration | Avg Sharpe |
 |--------|--------|----------|------------|
-| FULL_EXPOSURE | 2026-06-17 → 2026-12-29 | 164d | -0.28 |
+| FULL_EXPOSURE | 2026-06-17 → 2026-12-28 | 163d | -0.281 |
+| CAUTIOUS_EXPOSURE | 2026-12-29 → 2026-12-29 | 1d | -0.141 |
 
 ## Sharpe Trajectory (last 7 days)
 | Date | Sharpe | 7d Avg | Direction |
