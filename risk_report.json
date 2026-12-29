@@ -9,15 +9,15 @@
   },
   "system_locked": false,
   "stress_test": {
-    "run_at": "2026-12-29T18:43:51.472422",
+    "run_at": "2026-12-29T22:00:06.420542",
     "scenarios": {
       "double_costs": {
         "name": "Double Transaction Costs",
         "normal_count": 10,
-        "survived": 6,
-        "survival_pct": 60.0,
-        "verdict": "\u26a0\ufe0f FRAGILE",
-        "note": "4 picks unviable after doubling costs"
+        "survived": 7,
+        "survival_pct": 70.0,
+        "verdict": "\u2705 ROBUST",
+        "note": "3 picks unviable after doubling costs"
       },
       "execution_delay": {
         "name": "2-Day Execution Delay",
@@ -42,10 +42,10 @@
         "stressed_avg": 58.1,
         "score_drop": 11.2,
         "removed": [
-          "EOG",
           "PEY.TO",
-          "NXPI",
           "COP",
+          "EOG",
+          "NXPI",
           "BAM.TO"
         ],
         "verdict": "\u274c CONCENTRATED",
@@ -64,8 +64,8 @@
     "summary": {
       "normal_picks": 10,
       "normal_avg_score": 69.3,
-      "scenarios_robust": 2,
-      "scenarios_fragile": 2,
+      "scenarios_robust": 3,
+      "scenarios_fragile": 1,
       "scenarios_broken": 1,
       "overall_verdict": "\u26a0\ufe0f MODERATE \u2014 Monitor closely"
     },
@@ -85,16 +85,16 @@
       "note": "Sharpe from 825 resolved picks (2026-09-30 \u2192 2026-12-29) \u00b7 90d window \u00b7 weekly horizon \u00b7 capped at 4.0"
     },
     "benchmark": {
-      "ret_7d": 1.05,
-      "ret_30d": -0.52,
-      "ret_90d": -3.86,
-      "ann_ret": -10.8,
+      "ret_7d": 1.26,
+      "ret_30d": -0.31,
+      "ret_90d": -3.66,
+      "ann_ret": -10.3,
       "ann_vol": 19.1,
-      "sharpe": -0.56,
+      "sharpe": -0.54,
       "symbol": "^GSPC"
     },
-    "alpha": 0.419,
-    "sharpe_diff": 0.419,
+    "alpha": 0.399,
+    "sharpe_diff": 0.399,
     "alpha_basis": "our rolling Sharpe minus SPX Sharpe (not return alpha)",
     "neg_alpha_days": 0,
     "momentum_health": {
