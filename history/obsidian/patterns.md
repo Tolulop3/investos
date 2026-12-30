@@ -7,18 +7,17 @@ tags: [investos, patterns, weekly]
 
 ## Regime Drift
 - ✅ Regime stable — no drift signals
-- Breadth (200MA): 71.3%  (+0.93%/day)
-- Sharpe: -0.120  (+0.029/day)
+- Breadth (200MA): 63.7%  (-0.16%/day)
+- Sharpe: -0.095  (+0.033/day)
 
 ## Ticker Streaks (appeared 3+ days in picks)
-- **BAM.TO** — 8d streak, avg score 93.6
-- **NXPI** — 6d streak, avg score 92.4
+- **BAM.TO** — 8d streak, avg score 92.6
+- **NXPI** — 6d streak, avg score 91.1
 - **XEL** — 3d streak, avg score 95.2
 - **AQN.TO** — 3d streak, avg score 87.5
-- **EOG** — 3d streak, avg score 76.1
-- **COP** — 3d streak, avg score 72.9
-- **PEY.TO** — 3d streak, avg score 74.8
-- **SU.TO** — 3d streak, avg score 64.5
+- **EOG** — 3d streak, avg score 76.0
+- **COP** — 3d streak, avg score 73.1
+- **SU.TO** — 3d streak, avg score 67.5
 
 ## Score Velocity (rising/falling fast)
 - 📉 **REGN** -25.0 pts/day  (100.0 → 50.0)

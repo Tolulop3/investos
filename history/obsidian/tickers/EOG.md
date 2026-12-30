@@ -2,7 +2,7 @@
 ticker: EOG
 updated: 2026-12-30
 streak_days: 3
-score_now: 76.1
+score_now: 76.0
 velocity: 0
 pf_30d: None
 picks_30d: 1
@@ -13,7 +13,7 @@ tags: [investos, ticker, pattern]
 
 ## Streak
 Appeared in picks **3 of last 7 days**.
-Avg score: 76.1
+Avg score: 76.0
 Dates: 2026-12-28, 2026-12-29, 2026-12-30
 
 ---

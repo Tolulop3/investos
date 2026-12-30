@@ -2,8 +2,8 @@
 ticker: SU.TO
 updated: 2026-12-30
 streak_days: 3
-score_now: 64.5
-velocity: 0
+score_now: 67.5
+velocity: 7.5
 pf_30d: 0.52
 picks_30d: 11
 tags: [investos, ticker, pattern]
@@ -13,8 +13,12 @@ tags: [investos, ticker, pattern]
 
 ## Streak
 Appeared in picks **3 of last 7 days**.
-Avg score: 64.5
+Avg score: 67.5
 Dates: 2026-12-28, 2026-12-29, 2026-12-30
+
+## Score Velocity
+📈 **RISING** at +7.5 pts/day
+Score: 73.8 → 88.8 (Δ +15.0 over 3 days)
 
 ## Recent Performance (last 30d)
 Profit Factor: **0.52** 🔴  |  n=11 picks

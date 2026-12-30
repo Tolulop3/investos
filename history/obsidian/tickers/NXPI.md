@@ -2,7 +2,7 @@
 ticker: NXPI
 updated: 2026-12-30
 streak_days: 6
-score_now: 92.4
+score_now: 91.1
 velocity: 0
 pf_30d: 0.75
 picks_30d: 8
@@ -13,7 +13,7 @@ tags: [investos, ticker, pattern]
 
 ## Streak
 Appeared in picks **6 of last 7 days**.
-Avg score: 92.4
+Avg score: 91.1
 Dates: 2026-12-23, 2026-12-23, 2026-12-24, 2026-12-24, 2026-12-30, 2026-12-30
 
 ## Recent Performance (last 30d)
