@@ -1,11 +1,11 @@
 ---
 ticker: XEL
-updated: 2026-12-29
+updated: 2026-12-30
 streak_days: 3
 score_now: 95.2
 velocity: 0
 pf_30d: None
-picks_30d: 0
+picks_30d: 1
 tags: [investos, ticker, pattern]
 ---
 
