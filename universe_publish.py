@@ -515,6 +515,71 @@ def apply_daily_verdict(feed, snapshot_path=VERDICT_SNAPSHOT_FILE,
         with open(log_path, "a") as f:
             for row in to_append:
                 f.write(json.dumps(row) + "\n")
+        for row in to_append:
+            log_idx[(row["date"], row["ticker"])] = row
+    # Retained verdict names (2026-12-30): the site promises every
+    # published verdict is graded, but scout rotation dropped
+    # THC/GWO.TO/QCOM from the universe after their Dec 23/24
+    # verdicts, so a lookup found no score and no verdict. Any
+    # ticker with a verdict_log row that is no longer in today's
+    # feed stays published as a retained row -- facts + held
+    # verdict, scored_today False, no live score invented -- until
+    # a grading design resolves it (a ticker listed in
+    # verdict_graded.jsonl beside the log is resolved and drops
+    # out). No scoring change; freeze untouched.
+    graded = set()
+    try:
+        with open(os.path.join(os.path.dirname(log_path) or ".",
+                               "verdict_graded.jsonl")) as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    graded.add(json.loads(line).get("ticker"))
+    except Exception:
+        pass
+    latest_log = {}
+    for (dstr, t), row in log_idx.items():
+        if t not in latest_log or dstr > latest_log[t]["date"]:
+            latest_log[t] = row
+    in_feed = {r.get("ticker") for r in feed.get("names", [])}
+    retained = []
+    for t in sorted(latest_log):
+        if t in in_feed or t in graded or t.upper().endswith(".LG"):
+            continue
+        row = latest_log[t]
+        e = entries.get(t) or {}
+        if not e.get("verdict"):
+            e = {"verdict": row.get("verdict"),
+                 "verdict_score": row.get("verdict_score"),
+                 "verdict_date": row.get("date"),
+                 "verdict_as_of": None,
+                 "tier": _na_tier(row["verdict_score"])
+                         if row.get("verdict_score") is not None
+                         else None,
+                 "methodology": row.get("methodology")}
+            entries[t] = e
+        retained.append({
+            "ticker": t,
+            "market": "TSX" if t.upper().endswith(".TO") else "US",
+            "scored_today": False, "score": None,
+            "band": e.get("verdict"), "tier": e.get("tier"),
+            "sector": None, "price": None, "price_date": None,
+            "reason_code": "verdict_retained_until_graded",
+            "reason_detail": ("No longer scored today; last "
+                              "published verdict held until graded"),
+            "caution": None, "engine_source": "verdict_log",
+            "retained_until_graded": True})
+    if retained:
+        feed.setdefault("names", []).extend(retained)
+        feed["universe_size"] = len(feed["names"])
+        feed["unscored_count"] = sum(
+            1 for r in feed["names"] if not r.get("scored_today"))
+    feed["verdict_retained"] = {
+        "count": len(retained),
+        "tickers": [r["ticker"] for r in retained],
+        "rule": ("names with a published verdict stay in the "
+                 "published universe, verdict held, until graded"),
+    }
     if entries:
         dates = [e["verdict_date"] for e in entries.values()
                  if e.get("verdict_date")]
@@ -524,7 +589,8 @@ def apply_daily_verdict(feed, snapshot_path=VERDICT_SNAPSHOT_FILE,
                        "entries": entries}, f, indent=2)
     for r in feed.get("names", []):
         r["score_as_of"] = feed.get("generated_at")
-        if not r.get("scored_today"):
+        if not r.get("scored_today") and not r.get(
+                "retained_until_graded"):
             r.update(verdict=None, verdict_score=None,
                      verdict_date=None, verdict_as_of=None,
                      pending=False, next_verdict_pending=False)
