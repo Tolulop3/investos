@@ -149,6 +149,38 @@ LOCKED_CHANGE_POINT = {
              "this tag. Scores before this tag are not comparable "
              "with scores under it."),
 }
+# Verdict-timing change points (Head QA sweep 2026-12-30): the Dec 24
+# verdict-date fix, Dec 25 exchange calendar and Dec 27 Sep-30 TSX
+# correction changed WHEN a verdict publishes, never the score formula
+# or cutoffs (locked-2026-12-23 freeze untouched). Logged here so no
+# grader reads Dec 24-26 verdict dates as same-rule with Dec 23.
+VERDICTDATE_CHANGE_POINT = {
+    "methodology": "verdictdate-2026-12-24",  # literal
+    "date": "2026-12-24",
+    "note": ("Verdict-date: verdict dated by price_date, published "
+             "once per price date, only >=30 min after that market's "
+             "close; intraday feed carries the last published "
+             "verdict/verdict_score/verdict_date (pending only if "
+             "never published); append-only verdict_log.jsonl. Score "
+             "formula and cutoffs unchanged (locked freeze); verdict "
+             "timing/dating before this tag is not comparable."),
+}
+CALENDAR_CHANGE_POINT = {
+    "methodology": "calendar-2026-12-25",  # literal
+    "date": "2026-12-25",
+    "note": ("Exchange calendar: US/TSX holidays and 13:00 ET early "
+             "closes gate verdict eligibility per market (.TO = TSX); "
+             "a non-trading price date is never verdict-eligible; a "
+             "holiday-dated verdict in log/snapshot freezes new "
+             "publication. Score formula and cutoffs unchanged."),
+}
+SEP30_CHANGE_POINT = {
+    "methodology": "sep30-2026-12-27",  # literal
+    "date": "2026-12-27",
+    "note": ("Sep-30 correction: Sep 30 is a normal TSX trading day "
+             "(banking holiday only, TMX notice) and was removed from "
+             "TSX closures. Score formula and cutoffs unchanged."),
+}
 STABILITY_BAR = {
     "runs": "two same-code runs ~15 minutes apart",
     "pass_max_verdict_changes": 4,
@@ -1184,7 +1216,9 @@ def append_public_score_log(payload, path="public_score_log.json"):
     for cp_new in (PUBLIC_SCORE_CHANGE_POINT, REVIEW3_CHANGE_POINT,
                    CAPFIX_CHANGE_POINT, REVIEW4_CHANGE_POINT,
                    DIVFIX_CHANGE_POINT, NEWSOUT_CHANGE_POINT,
-                   FINALFIX_CHANGE_POINT, LOCKED_CHANGE_POINT):
+                   FINALFIX_CHANGE_POINT, LOCKED_CHANGE_POINT,
+                   VERDICTDATE_CHANGE_POINT, CALENDAR_CHANGE_POINT,
+                   SEP30_CHANGE_POINT):
         key = cp_new.get("methodology") or cp_new.get("date")
         # Legacy feedfix2 entry (Head QA 2026-12-23): the first
         # change point was logged with date+note but no methodology

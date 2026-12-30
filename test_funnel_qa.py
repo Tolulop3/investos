@@ -17,6 +17,8 @@ EXPECTED_METHODOLOGIES = [
     "feedfix2-2026-12-23", "review3-2026-12-23", "capfix-2026-12-23",
     "review4-2026-12-23", "divfix-2026-12-23", "newsout-2026-12-23",
     "finalfix-2026-12-23", "locked-2026-12-23",
+    "verdictdate-2026-12-24", "calendar-2026-12-25",
+    "sep30-2026-12-27",
 ]
 
 
@@ -92,4 +94,4 @@ def test_change_points_complete_no_duplicate_idempotent(tmp_path):
     assert len(log["entries"]) == 1        # same run not double-logged
     append_public_score_log(payload, path=str(path))
     log = json.loads(path.read_text())
-    assert len(log["change_points"]) == 8  # idempotent, no duplicates
+    assert len(log["change_points"]) == 11  # idempotent, no duplicates
