@@ -41,8 +41,11 @@ def test_not_before_30min_after_close_then_publishes():
             ("Investigate", 88.2, "2026-12-24", False)
         assert f["names"][1]["verdict"] is None  # ETF facts-only
         rows = _log(d)
+        # Fixture feed carries no price, so close_price is None
+        # (2026-12-31 verdict-price field; never guessed).
         assert rows == [{"date": "2026-12-24", "ticker": "AAA",
                          "verdict": "Investigate", "verdict_score": 88.2,
+                         "close_price": None,
                          "methodology": "locked-2026-12-23"}]
 
 def test_holiday_dec25_no_false_verdict():
@@ -116,4 +119,5 @@ def test_old_snapshot_migrates_with_provable_score_and_backfills_log():
         assert r["next_verdict_pending"] is True
         assert _log(d) == [{"date": "2026-12-23", "ticker": "AAA",
                             "verdict": "Watch", "verdict_score": 79.0,
+                            "close_price": None,
                             "methodology": "locked-2026-12-23"}]
