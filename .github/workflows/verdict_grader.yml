@@ -1,0 +1,63 @@
+name: Verdict Grader
+
+# Weekly grading of published Vett verdicts (Tolulope order,
+# 2026-12-31): 20 trading days, split-and-dividend adjusted
+# closes both ends, excess vs SPY / XIC.TO, repeats collapsed.
+# Saturday run grades every episode whose exit traded that week.
+on:
+  schedule:
+    - cron: '0 15 * * 6'   # Saturday 15:00 UTC, after Friday close
+  workflow_dispatch:
+
+# Same group as the other repo-committing workflows so pushes
+# serialise instead of racing (see daily_run.yml).
+concurrency:
+  group: investos-main-commit
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5.4.0
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Grade verdicts
+        run: python verdict_grader.py --out verdict_grades.json
+
+      - name: Commit grades
+        run: |
+          git config --global user.name "InvestOS Grader"
+          git config --global user.email "investos@bot.local"
+          git add verdict_grades.json
+          git diff --cached --quiet || git commit -m "Verdict grades $(date -u '+%Y-%m-%d')"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push origin main; then
+              break
+            fi
+            echo "Push rejected (attempt $i/5) — retrying after rebase..."
+            sleep $((RANDOM % 10 + 5))
+            if [ "$i" -eq 5 ]; then
+              echo "::error::Push failed after 5 attempts"
+              exit 1
+            fi
+          done
