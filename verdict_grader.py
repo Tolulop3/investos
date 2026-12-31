@@ -8,13 +8,19 @@ Frozen rule, stated before any grade exists:
   run. A band change (Watch included) starts a new episode.
 - Only Investigate and Pass episodes are graded. Watch is
   reported as a count, never graded.
-- Entry is the close_price saved with the verdict. Exit is the
-  close on the 20th trading day. Benchmark is the market over
-  the same two dates: SPY for US names, XIC.TO for TSX names.
+- Returns use split-and-dividend adjusted closes at BOTH ends
+  for stock and benchmark alike. Entry is the adjusted close on
+  the verdict date, exit the adjusted close on the 20th trading
+  day; benchmark SPY (US) / XIC.TO (TSX) over the same two
+  dates. The raw close_price saved with the verdict is kept in
+  the report for audit only and is never a return input --
+  mixing a raw entry with an adjusted exit would book a split
+  as a crash. If the adjusted entry close is unavailable the
+  episode stays pending; there is no raw-price fallback.
 - Investigate is correct when the stock beats the market
   (excess return > 0); Pass is correct when it trails the
   market (excess < 0). Excess == 0 is flat, neither.
-- Returns are price returns. A net-of-cost sensitivity at
+- Returns are adjusted (total) returns. A net-of-cost sensitivity at
   0.20pp round trip is reported beside the gross figure;
   the headline verdict uses gross excess, as frozen here.
 
@@ -81,7 +87,8 @@ def grade(rows, prices, today=None):
         exit_date = add_trading_days(market, entry_date,
                                      HORIZON_TRADING_DAYS)
         bench = BENCHMARK[market]
-        entry = e.get("close_price")
+        entry_raw = e.get("close_price")
+        entry = (prices.get(e["ticker"]) or {}).get(e["date"])
         exit_px = (prices.get(e["ticker"]) or {}).get(
             exit_date.isoformat())
         bench_entry = (prices.get(bench) or {}).get(e["date"])
@@ -90,14 +97,16 @@ def grade(rows, prices, today=None):
         rec = {"ticker": e["ticker"], "verdict": e["verdict"],
                "verdict_date": e["date"],
                "verdict_score": e.get("verdict_score"),
-               "entry_close": entry, "exit_date": exit_date.isoformat(),
+               "entry_close": entry_raw,
+               "entry_close_adjusted": entry,
+               "exit_date": exit_date.isoformat(),
                "exit_close": exit_px, "benchmark": bench,
                "benchmark_entry_close": bench_entry,
                "benchmark_exit_close": bench_exit}
         if entry is None or exit_px is None or \
                 bench_entry is None or bench_exit is None:
             rec["pending_reason"] = (
-                "entry close missing" if entry is None else
+                "adjusted entry close missing" if entry is None else
                 "exit/benchmark close not available yet")
             pending.append(rec)
             continue
@@ -133,7 +142,8 @@ def grade(rows, prices, today=None):
         }
 
     return {
-        "rule": ("20 trading days, entry close saved with verdict, "
+        "rule": ("20 trading days, split-and-dividend adjusted "
+                 "closes both ends (stock and benchmark), "
                  "excess vs SPY (US) / XIC.TO (TSX); Investigate "
                  "correct if excess > 0, Pass correct if excess "
                  "< 0; repeats collapsed to one episode; Watch "
