@@ -452,6 +452,7 @@ def apply_daily_verdict(feed, snapshot_path=VERDICT_SNAPSHOT_FILE,
                     entries[r["ticker"]] = {
                         "verdict": r["band"],
                         "verdict_score": r.get("verdict_score"),
+                        "verdict_close_price": r.get("verdict_close_price"),
                         "verdict_date": r["verdict_date"],
                         "verdict_as_of": r.get("verdict_as_of"),
                         "tier": r.get("tier"),
@@ -469,6 +470,7 @@ def apply_daily_verdict(feed, snapshot_path=VERDICT_SNAPSHOT_FILE,
             to_append.append({"date": e["verdict_date"], "ticker": t,
                               "verdict": e.get("verdict"),
                               "verdict_score": e.get("verdict_score"),
+                              "close_price": e.get("verdict_close_price"),
                               "methodology": e.get("methodology")})
     # Guardrail: a holiday-dated verdict already published freezes
     # all new publication (held verdicts still display).
@@ -491,6 +493,7 @@ def apply_daily_verdict(feed, snapshot_path=VERDICT_SNAPSHOT_FILE,
             entries[r["ticker"]] = {
                 "verdict": logged.get("verdict"),
                 "verdict_score": logged.get("verdict_score"),
+                "verdict_close_price": logged.get("close_price"),
                 "verdict_date": pd,
                 "verdict_as_of": feed.get("generated_at"),
                 "tier": _na_tier(logged.get("verdict_score"))
@@ -499,9 +502,15 @@ def apply_daily_verdict(feed, snapshot_path=VERDICT_SNAPSHOT_FILE,
                 "methodology": logged.get("methodology")}
             continue
         verdict = na_band(r["score"])
+        # Closing price saved with the verdict (2026-12-31): the
+        # feed price on the verdict's own price date, so grading
+        # never reconstructs the entry. None if dates differ.
+        close_price = r.get("price") if str(
+            r.get("price_date") or "")[:10] == pd else None
         entries[r["ticker"]] = {
             "verdict": verdict,
             "verdict_score": r["score"],
+            "verdict_close_price": close_price,
             "verdict_date": pd,
             "verdict_as_of": feed.get("generated_at"),
             "tier": _na_tier(r["score"]),
@@ -509,6 +518,7 @@ def apply_daily_verdict(feed, snapshot_path=VERDICT_SNAPSHOT_FILE,
         to_append.append({"date": pd, "ticker": r["ticker"],
                           "verdict": verdict,
                           "verdict_score": r["score"],
+                          "close_price": close_price,
                           "methodology": feed.get("methodology")})
     if to_append:
         to_append.sort(key=lambda x: (x["date"], x["ticker"]))
@@ -551,6 +561,7 @@ def apply_daily_verdict(feed, snapshot_path=VERDICT_SNAPSHOT_FILE,
         if not e.get("verdict"):
             e = {"verdict": row.get("verdict"),
                  "verdict_score": row.get("verdict_score"),
+                 "verdict_close_price": row.get("close_price"),
                  "verdict_date": row.get("date"),
                  "verdict_as_of": None,
                  "tier": _na_tier(row["verdict_score"])
@@ -592,6 +603,7 @@ def apply_daily_verdict(feed, snapshot_path=VERDICT_SNAPSHOT_FILE,
         if not r.get("scored_today") and not r.get(
                 "retained_until_graded"):
             r.update(verdict=None, verdict_score=None,
+                     verdict_close_price=None,
                      verdict_date=None, verdict_as_of=None,
                      pending=False, next_verdict_pending=False)
             continue
@@ -601,6 +613,7 @@ def apply_daily_verdict(feed, snapshot_path=VERDICT_SNAPSHOT_FILE,
         r["band"] = e.get("verdict")
         r["tier"] = e.get("tier") if e.get("verdict") else None
         r["verdict_score"] = e.get("verdict_score")
+        r["verdict_close_price"] = e.get("verdict_close_price")
         r["verdict_date"] = e.get("verdict_date")
         r["verdict_as_of"] = e.get("verdict_as_of")
         # v1.0.3 (Tolulope 2026-12-24): pending means NEVER had a
