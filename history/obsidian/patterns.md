@@ -6,18 +6,18 @@ tags: [investos, patterns, weekly]
 # InvestOS Pattern Summary — 2026-12-31
 
 ## Regime Drift
-- ✅ Regime stable — no drift signals
-- Breadth (200MA): 67.1%  (-0.29%/day)
-- Sharpe: -0.077  (+0.031/day)
+- ⚠️ Breadth declining -1.3%/day — watch for regime shift if sustained
+- Breadth (200MA): 59.9%  (-1.31%/day)
+- Sharpe: -0.083  (+0.030/day)
 
 ## Ticker Streaks (appeared 3+ days in picks)
-- **BAM.TO** — 10d streak, avg score 93.2
-- **NXPI** — 6d streak, avg score 88.3
+- **BAM.TO** — 9d streak, avg score 90.9
 - **AQN.TO** — 4d streak, avg score 88.0
-- **COP** — 4d streak, avg score 78.1
+- **NXPI** — 4d streak, avg score 90.5
+- **COP** — 4d streak, avg score 78.0
 - **PEY.TO** — 4d streak, avg score 74.8
-- **SU.TO** — 4d streak, avg score 79.0
-- **EOG** — 3d streak, avg score 81.7
+- **SU.TO** — 4d streak, avg score 80.6
+- **GD** — 3d streak, avg score 86.7
 
 ## Score Velocity (rising/falling fast)
 - 📉 **REGN** -25.0 pts/day  (100.0 → 50.0)
@@ -30,21 +30,21 @@ tags: [investos, patterns, weekly]
 - 📈 **MPWR** +15.8 pts/day  (50.0 → 81.7)
 
 ## ⚠️ Sector Concentration Risk
-- **UNKNOWN**: 75.0% of recent picks (18 picks) — HIGH_CONCENTRATION
+- **UNKNOWN**: 77.3% of recent picks (17 picks) — HIGH_CONCENTRATION
 
 ## Signal Watchlist (top 10)
 | Ticker | Action | Streak | Velocity | PF |
 |--------|--------|--------|----------|----|
 | REGN | 🔴 AVOID | 0d | -25.0 | 0.29 |
 | THC | 🟡 WATCH | 0d | -23.2 | — |
-| BAM.TO | 🟡 WATCH | 10d | — | — |
 | MS | 🟡 WATCH | 0d | -19.8 | — |
 | BTSG | 🟡 WATCH | 0d | +19.6 | — |
+| BAM.TO | 🟡 WATCH | 9d | — | — |
 | NMIH | 🟡 WATCH | 0d | -17.5 | — |
 | BKNG | 🟡 WATCH | 0d | +17.1 | — |
+| SU.TO | 🟢 CONSIDER | 4d | +9.1 | 0.52 |
 | GE | 🟡 WATCH | 0d | -16.6 | — |
 | MPWR | 🟡 WATCH | 0d | +15.8 | — |
-| UNP | 🟡 WATCH | 0d | -15.0 | — |
 
 ## 📉 Alpha Half-Life Monitor (90–100 tier, monthly WR)
 - Status: **🚨 ALERT** (flag if 2 consecutive months < 45.0%)

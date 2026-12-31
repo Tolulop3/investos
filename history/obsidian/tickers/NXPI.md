@@ -1,8 +1,8 @@
 ---
 ticker: NXPI
 updated: 2026-12-31
-streak_days: 6
-score_now: 88.3
+streak_days: 4
+score_now: 90.5
 velocity: 0
 pf_30d: 0.67
 picks_30d: 9
@@ -12,9 +12,9 @@ tags: [investos, ticker, pattern]
 # NXPI — Pattern Log
 
 ## Streak
-Appeared in picks **6 of last 7 days**.
-Avg score: 88.3
-Dates: 2026-12-24, 2026-12-24, 2026-12-30, 2026-12-30, 2026-12-31, 2026-12-31
+Appeared in picks **4 of last 7 days**.
+Avg score: 90.5
+Dates: 2026-12-24, 2026-12-24, 2026-12-30, 2026-12-30
 
 ## Recent Performance (last 30d)
 Profit Factor: **0.67** 🔴  |  n=9 picks
