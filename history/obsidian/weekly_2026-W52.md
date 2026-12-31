@@ -1,8 +1,8 @@
 ---
 week: 2026-W52
-generated: 2026-12-30
-oos_n: 1239
-oos_wr: 41.5
+generated: 2026-12-31
+oos_n: 1246
+oos_wr: 41.3
 oos_pf: 0.83
 pre_oos_pf: 1.06
 tags: [investos, weekly, performance]
@@ -14,7 +14,7 @@ tags: [investos, weekly, performance]
 | Period | n | WR | Avg Return | PF |
 |--------|---|----|------------|-----|
 | Pre-OOS (in-sample) | 2645 | 47.0% | 0.1% | 1.06 |
-| **Post-OOS (live test)** | **1239** | **41.5%** | **-0.29%** | **0.83** |
+| **Post-OOS (live test)** | **1246** | **41.3%** | **-0.29%** | **0.83** |
 
 > OOS picks are made under frozen v4.1 rules — no tuning since 2026-08-15.
 
@@ -22,24 +22,24 @@ tags: [investos, weekly, performance]
 | Regime | Period | Duration | Avg Sharpe |
 |--------|--------|----------|------------|
 | FULL_EXPOSURE | 2026-06-17 → 2026-12-28 | 163d | -0.281 |
-| CAUTIOUS_EXPOSURE | 2026-12-29 → 2026-12-30 | 2d | -0.118 |
+| CAUTIOUS_EXPOSURE | 2026-12-29 → 2026-12-31 | 3d | -0.104 |
 
 ## Sharpe Trajectory (last 7 days)
 | Date | Sharpe | 7d Avg | Direction |
 |------|--------|--------|-----------|
-| 2026-12-23 | -0.325 | -0.462 | improving |
 | 2026-12-24 | -0.295 | -0.453 | improving |
 | 2026-12-25 | -0.245 | -0.419 | improving |
 | 2026-12-26 | -0.245 | -0.376 | improving |
 | 2026-12-28 | -0.21 | -0.327 | improving |
 | 2026-12-29 | -0.141 | -0.273 | improving |
 | 2026-12-30 | -0.095 | -0.222 | improving |
+| 2026-12-31 | -0.077 | -0.187 | improving |
 
 ## Pick Quality by Macro Signal (min 5 picks)
 | Signal | n | WR | PF | Status |
 |--------|---|----|----|--------|
 | NO_DATA | 1587 | 53.9% | 1.13 | ⚠️ |
-| NO_SIGNALS | 1821 | 49.5% | 0.85 | 🔴 |
+| NO_SIGNALS | 1826 | 49.5% | 0.85 | 🔴 |
 
 ## Notes
 _Add weekly observations here_
