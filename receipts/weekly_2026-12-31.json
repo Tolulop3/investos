@@ -1,0 +1,123 @@
+{
+  "pack": "investos_receipts_weekly",
+  "window": {
+    "start": "2026-12-25",
+    "end": "2026-12-31"
+  },
+  "basis": "True-horizon resolutions from outcomes_log only (Data Dictionary semantics). Net = gross - 0.20% round-trip cost. Paper/tracked record -- not investment advice.",
+  "week": {
+    "n": 92,
+    "wins": 25,
+    "win_rate": 27.2,
+    "avg_return_gross": -7.717,
+    "avg_return_net": -7.917,
+    "profit_factor": 0.25
+  },
+  "best_pick": {
+    "ticker": "TGT",
+    "category": "FHSA Conservative Growth",
+    "horizon_days": 180,
+    "entry_date": "2026-06-30",
+    "exit_date": "2026-12-28",
+    "entry_price": 133.85,
+    "exit_price_derived": 162.17,
+    "return_gross": 21.16,
+    "return_net": 20.96,
+    "outcome": "WIN"
+  },
+  "worst_pick": {
+    "ticker": "GRT-UN.TO",
+    "category": "FHSA Conservative Growth",
+    "horizon_days": 180,
+    "entry_date": "2026-07-04",
+    "exit_date": "2026-12-31",
+    "entry_price": 97.22,
+    "exit_price_derived": 29.88,
+    "return_gross": -69.27,
+    "return_net": -69.47,
+    "outcome": "LOSS"
+  },
+  "by_category": {
+    "FHSA Conservative Growth": {
+      "n": 54,
+      "wins": 14,
+      "win_rate": 25.9,
+      "avg_return_gross": -10.615,
+      "avg_return_net": -10.815,
+      "profit_factor": 0.19
+    },
+    "GROWTH CORE": {
+      "n": 19,
+      "wins": 4,
+      "win_rate": 21.1,
+      "avg_return_gross": -5.407,
+      "avg_return_net": -5.607,
+      "profit_factor": 0.32
+    },
+    "SWING": {
+      "n": 8,
+      "wins": 3,
+      "win_rate": 37.5,
+      "avg_return_gross": -1.565,
+      "avg_return_net": -1.765,
+      "profit_factor": 0.56
+    },
+    "WATCH": {
+      "n": 11,
+      "wins": 4,
+      "win_rate": 36.4,
+      "avg_return_gross": -1.956,
+      "avg_return_net": -2.156,
+      "profit_factor": 0.66
+    }
+  },
+  "underwater_categories": [
+    "FHSA Conservative Growth",
+    "GROWTH CORE",
+    "SWING",
+    "WATCH"
+  ],
+  "overall_book": {
+    "n": 2619,
+    "wins": 1134,
+    "win_rate": 43.3,
+    "avg_return_gross": -0.101,
+    "avg_return_net": -0.301,
+    "profit_factor": 0.98
+  },
+  "data_quality": {
+    "yield_audit": {
+      "audit_start_date": "2026-06-15",
+      "audited": 2241,
+      "verified": 2076,
+      "corrected": 108,
+      "unverifiable_excluded_from_grading": 57,
+      "excluded_by_ticker": {
+        "CSU.TO": 20,
+        "DOL.TO": 13,
+        "GEV": 6,
+        "LUN.TO": 5,
+        "FTI": 5,
+        "MRVL": 5,
+        "LRCX": 1,
+        "CNR.TO": 1,
+        "CRS": 1
+      },
+      "note": "Every logged div_yield from 2026-06-15 recalculated against dividend-rate evidence (EDGAR/SEDAR DPS, same-ticker decimal yields); no yield-magnitude filter. Headline record keeps every pick; unverifiable picks are set aside only in the cleaned second read and in ML training, counted here with the reason."
+    },
+    "cleaned_second": {
+      "reason": "unverifiable logged div_yield set aside; headline keeps every pick",
+      "excluded_count": 57,
+      "cleaned_overall_book": {
+        "n": 2604,
+        "wins": 1126,
+        "win_rate": 43.2,
+        "avg_return_gross": -0.05,
+        "avg_return_net": -0.25,
+        "profit_factor": 0.99
+      }
+    },
+    "non_finite_returns_in_window": 0,
+    "note": "Clean window: every return finite."
+  }
+}
