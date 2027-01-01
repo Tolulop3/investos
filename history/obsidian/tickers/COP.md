@@ -2,7 +2,7 @@
 ticker: COP
 updated: 2027-01-01
 streak_days: 5
-score_now: 76.9
+score_now: 81.0
 velocity: 0
 pf_30d: None
 picks_30d: 3
@@ -13,7 +13,7 @@ tags: [investos, ticker, pattern]
 
 ## Streak
 Appeared in picks **5 of last 7 days**.
-Avg score: 76.9
+Avg score: 81.0
 Dates: 2026-12-28, 2026-12-29, 2026-12-30, 2026-12-31, 2027-01-01
 
 ---

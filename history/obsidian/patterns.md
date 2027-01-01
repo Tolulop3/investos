@@ -6,14 +6,14 @@ tags: [investos, patterns, weekly]
 # InvestOS Pattern Summary — 2027-01-01
 
 ## Regime Drift
-- ⚠️ Breadth declining -1.0%/day — watch for regime shift if sustained
-- Breadth (200MA): 62.0%  (-1.01%/day)
-- Sharpe: -0.087  (+0.023/day)
+- ⚠️ Breadth declining -1.2%/day — watch for regime shift if sustained
+- Breadth (200MA): 60.8%  (-1.19%/day)
+- Sharpe: -0.109  (+0.019/day)
 
 ## Ticker Streaks (appeared 3+ days in picks)
 - **BAM.TO** — 10d streak, avg score 89.6
-- **COP** — 5d streak, avg score 76.9
-- **PEY.TO** — 5d streak, avg score 74.8
+- **COP** — 5d streak, avg score 81.0
+- **PEY.TO** — 5d streak, avg score 77.7
 - **SU.TO** — 5d streak, avg score 84.5
 - **AQN.TO** — 3d streak, avg score 87.8
 - **CNQ.TO** — 3d streak, avg score 90.8

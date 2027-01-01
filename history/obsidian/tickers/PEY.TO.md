@@ -2,7 +2,7 @@
 ticker: PEY.TO
 updated: 2027-01-01
 streak_days: 5
-score_now: 74.8
+score_now: 77.7
 velocity: 0
 pf_30d: 0.21
 picks_30d: 8
@@ -13,7 +13,7 @@ tags: [investos, ticker, pattern]
 
 ## Streak
 Appeared in picks **5 of last 7 days**.
-Avg score: 74.8
+Avg score: 77.7
 Dates: 2026-12-28, 2026-12-29, 2026-12-30, 2026-12-31, 2027-01-01
 
 ## Recent Performance (last 30d)
