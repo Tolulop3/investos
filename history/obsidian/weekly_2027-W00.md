@@ -22,7 +22,7 @@ tags: [investos, weekly, performance]
 | Regime | Period | Duration | Avg Sharpe |
 |--------|--------|----------|------------|
 | FULL_EXPOSURE | 2026-06-17 → 2026-12-28 | 163d | -0.281 |
-| CAUTIOUS_EXPOSURE | 2026-12-29 → 2027-01-01 | 4d | -0.102 |
+| CAUTIOUS_EXPOSURE | 2026-12-29 → 2027-01-01 | 4d | -0.107 |
 
 ## Sharpe Trajectory (last 7 days)
 | Date | Sharpe | 7d Avg | Direction |
@@ -33,7 +33,7 @@ tags: [investos, weekly, performance]
 | 2026-12-29 | -0.141 | -0.273 | improving |
 | 2026-12-30 | -0.095 | -0.222 | improving |
 | 2026-12-31 | -0.083 | -0.188 | improving |
-| 2027-01-01 | -0.087 | -0.158 | improving |
+| 2027-01-01 | -0.109 | -0.161 | declining |
 
 ## Pick Quality by Macro Signal (min 5 picks)
 | Signal | n | WR | PF | Status |

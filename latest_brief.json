@@ -1,12 +1,12 @@
 {
   "date": "January 01, 2027",
-  "generated_at": "2027-01-01T01:48:58.072456",
-  "run_duration_sec": 155.1,
+  "generated_at": "2027-01-01T18:47:10.975837",
+  "run_duration_sec": 170.7,
   "macro": {
     "regime": "RISK_OFF",
     "regime_note": "Multiple risk signals in today's macro news",
-    "signals_detected": 6,
-    "articles_read": 148,
+    "signals_detected": 7,
+    "articles_read": 150,
     "active_signals": {
       "trump_tariff_negative": {
         "confidence": 100,
@@ -16,8 +16,12 @@
         "confidence": 100,
         "note": "Middle East tension = Canadian energy stocks benefit (ENB, CNQ, SU)"
       },
+      "peace_deal": {
+        "confidence": 76,
+        "note": "Peace = risk-on. Growth and consumer stocks benefit."
+      },
       "war_escalation": {
-        "confidence": 94,
+        "confidence": 97,
         "note": "War = risk-off. Boost gold, defense, energy. Reduce growth exposure."
       },
       "health_outbreak": {
@@ -29,7 +33,7 @@
         "note": "Oil spike = TSX energy stocks surge (ENB, CNQ, SU, CVE)"
       },
       "russia_ukraine": {
-        "confidence": 75,
+        "confidence": 62,
         "note": "Russia/Ukraine ongoing \u2014 defense and gold remain supported"
       }
     },
@@ -110,9 +114,9 @@
         ]
       },
       "OIL": {
-        "bullish_score": 388,
+        "bullish_score": 394,
         "bearish_score": 0,
-        "net_score": 388,
+        "net_score": 394,
         "sentiment": "BULLISH",
         "signals": [
           {
@@ -123,14 +127,14 @@
           {
             "name": "war_escalation",
             "direction": "bullish",
-            "confidence": 94
+            "confidence": 97
           }
         ]
       },
       "DEFENSE": {
-        "bullish_score": 500.0,
-        "bearish_score": 0,
-        "net_score": 500.0,
+        "bullish_score": 487.0,
+        "bearish_score": 114.0,
+        "net_score": 373.0,
         "sentiment": "BULLISH",
         "signals": [
           {
@@ -139,21 +143,26 @@
             "confidence": 100
           },
           {
+            "name": "peace_deal",
+            "direction": "bearish",
+            "confidence": 76
+          },
+          {
             "name": "war_escalation",
             "direction": "bullish",
-            "confidence": 94
+            "confidence": 97
           },
           {
             "name": "russia_ukraine",
             "direction": "bullish",
-            "confidence": 75
+            "confidence": 62
           }
         ]
       },
       "GOLD": {
-        "bullish_score": 500.0,
-        "bearish_score": 0,
-        "net_score": 500.0,
+        "bullish_score": 487.0,
+        "bearish_score": 114.0,
+        "net_score": 373.0,
         "sentiment": "BULLISH",
         "signals": [
           {
@@ -162,14 +171,19 @@
             "confidence": 100
           },
           {
+            "name": "peace_deal",
+            "direction": "bearish",
+            "confidence": 76
+          },
+          {
             "name": "war_escalation",
             "direction": "bullish",
-            "confidence": 94
+            "confidence": 97
           },
           {
             "name": "russia_ukraine",
             "direction": "bullish",
-            "confidence": 75
+            "confidence": 62
           }
         ]
       },
@@ -209,29 +223,21 @@
           }
         ]
       },
-      "CYBERSECURITY": {
-        "bullish_score": 188,
-        "bearish_score": 0,
-        "net_score": 188,
-        "sentiment": "BULLISH",
-        "signals": [
-          {
-            "name": "war_escalation",
-            "direction": "bullish",
-            "confidence": 94
-          }
-        ]
-      },
       "TRAVEL": {
-        "bullish_score": 0,
-        "bearish_score": 388,
-        "net_score": -388,
+        "bullish_score": 114.0,
+        "bearish_score": 394,
+        "net_score": -280.0,
         "sentiment": "BEARISH",
         "signals": [
           {
+            "name": "peace_deal",
+            "direction": "bullish",
+            "confidence": 76
+          },
+          {
             "name": "war_escalation",
             "direction": "bearish",
-            "confidence": 94
+            "confidence": 97
           },
           {
             "name": "health_outbreak",
@@ -240,29 +246,78 @@
           }
         ]
       },
-      "CONSUMER_DISCRETIONARY": {
-        "bullish_score": 0,
-        "bearish_score": 188,
-        "net_score": -188,
-        "sentiment": "BEARISH",
+      "CONSUMER": {
+        "bullish_score": 114.0,
+        "bearish_score": 100,
+        "net_score": 14.0,
+        "sentiment": "NEUTRAL",
         "signals": [
           {
-            "name": "war_escalation",
+            "name": "peace_deal",
+            "direction": "bullish",
+            "confidence": 76
+          },
+          {
+            "name": "oil_price_spike",
             "direction": "bearish",
-            "confidence": 94
+            "confidence": 50
           }
         ]
       },
       "EMERGING_MARKETS": {
+        "bullish_score": 114.0,
+        "bearish_score": 194,
+        "net_score": -80.0,
+        "sentiment": "BEARISH",
+        "signals": [
+          {
+            "name": "peace_deal",
+            "direction": "bullish",
+            "confidence": 76
+          },
+          {
+            "name": "war_escalation",
+            "direction": "bearish",
+            "confidence": 97
+          }
+        ]
+      },
+      "INDUSTRIALS": {
+        "bullish_score": 114.0,
+        "bearish_score": 0,
+        "net_score": 114.0,
+        "sentiment": "BULLISH",
+        "signals": [
+          {
+            "name": "peace_deal",
+            "direction": "bullish",
+            "confidence": 76
+          }
+        ]
+      },
+      "CYBERSECURITY": {
+        "bullish_score": 194,
+        "bearish_score": 0,
+        "net_score": 194,
+        "sentiment": "BULLISH",
+        "signals": [
+          {
+            "name": "war_escalation",
+            "direction": "bullish",
+            "confidence": 97
+          }
+        ]
+      },
+      "CONSUMER_DISCRETIONARY": {
         "bullish_score": 0,
-        "bearish_score": 188,
-        "net_score": -188,
+        "bearish_score": 194,
+        "net_score": -194,
         "sentiment": "BEARISH",
         "signals": [
           {
             "name": "war_escalation",
             "direction": "bearish",
-            "confidence": 94
+            "confidence": 97
           }
         ]
       },
@@ -396,19 +451,6 @@
           }
         ]
       },
-      "CONSUMER": {
-        "bullish_score": 0,
-        "bearish_score": 100,
-        "net_score": -100,
-        "sentiment": "BEARISH",
-        "signals": [
-          {
-            "name": "oil_price_spike",
-            "direction": "bearish",
-            "confidence": 50
-          }
-        ]
-      },
       "TRANSPORT": {
         "bullish_score": 0,
         "bearish_score": 100,
@@ -423,54 +465,54 @@
         ]
       },
       "EUROPEAN_ENERGY": {
-        "bullish_score": 112.0,
+        "bullish_score": 93.0,
         "bearish_score": 0,
-        "net_score": 112.0,
+        "net_score": 93.0,
         "sentiment": "BULLISH",
         "signals": [
           {
             "name": "russia_ukraine",
             "direction": "bullish",
-            "confidence": 75
+            "confidence": 62
           }
         ]
       },
       "AGRICULTURE": {
-        "bullish_score": 112.0,
+        "bullish_score": 93.0,
         "bearish_score": 0,
-        "net_score": 112.0,
+        "net_score": 93.0,
         "sentiment": "BULLISH",
         "signals": [
           {
             "name": "russia_ukraine",
             "direction": "bullish",
-            "confidence": 75
+            "confidence": 62
           }
         ]
       },
       "EUROPEAN_STOCKS": {
         "bullish_score": 0,
-        "bearish_score": 112.0,
-        "net_score": -112.0,
+        "bearish_score": 93.0,
+        "net_score": -93.0,
         "sentiment": "BEARISH",
         "signals": [
           {
             "name": "russia_ukraine",
             "direction": "bearish",
-            "confidence": 75
+            "confidence": 62
           }
         ]
       },
       "NATURAL_GAS": {
         "bullish_score": 0,
-        "bearish_score": 112.0,
-        "net_score": -112.0,
+        "bearish_score": 93.0,
+        "net_score": -93.0,
         "sentiment": "BEARISH",
         "signals": [
           {
             "name": "russia_ukraine",
             "direction": "bearish",
-            "confidence": 75
+            "confidence": 62
           }
         ]
       }
@@ -485,7 +527,7 @@
           "note": "Tariffs hurt Canadian exporters and US cross-border freight carriers \u2014 reduce exposure",
           "articles": [
             "Trump hikes Canada auto tariffs to 35%",
-            "Copper prices jump the most since July 2025 after Trump\u2019s 15% tariff"
+            "Will the Iran war end in 2027? Why experts see a prolonged standoff"
           ]
         },
         {
@@ -495,8 +537,8 @@
           "bars": "\u2588\u2588\u2588\u2588\u2588",
           "note": "Middle East tension = Canadian energy stocks benefit (ENB, CNQ, SU)",
           "articles": [
-            "Houthis deploy mines at oil chokepoint in southern Red Sea, Saudi military says",
-            "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes"
+            "Will the Iran war end in 2027? Why experts see a prolonged standoff",
+            "Houthis deploy mines at oil chokepoint in southern Red Sea, Saudi military says"
           ]
         },
         {
@@ -513,32 +555,32 @@
         {
           "signal": "War Escalation",
           "magnitude": "HIGH",
-          "confidence": 94,
+          "confidence": 97,
           "bars": "\u2588\u2588\u2588\u2588",
           "note": "War = risk-off. Boost gold, defense, energy. Reduce growth exposure.",
           "articles": [
-            "She spent 30 years rewilding Patagonia. Can Kris Tompkins save her legacy from a big tech invasion?",
-            "Europe\u2019s New Russia Sanctions Reveal a Deeper Security Fear"
+            "Iran plans regional meeting as fears rise of new US military strikes",
+            "She spent 30 years rewilding Patagonia. Can Kris Tompkins save her legacy from a big tech invasion?"
+          ]
+        },
+        {
+          "signal": "Peace Deal",
+          "magnitude": "MODERATE",
+          "confidence": 76,
+          "bars": "\u2588\u2588\u2588",
+          "note": "Peace = risk-on. Growth and consumer stocks benefit.",
+          "articles": [
+            "Will the Iran war end in 2027? Why experts see a prolonged standoff"
           ]
         },
         {
           "signal": "Russia Ukraine",
           "magnitude": "MODERATE",
-          "confidence": 75,
+          "confidence": 62,
           "bars": "\u2588\u2588\u2588",
           "note": "Russia/Ukraine ongoing \u2014 defense and gold remain supported",
           "articles": [
             "Europe\u2019s New Russia Sanctions Reveal a Deeper Security Fear"
-          ]
-        },
-        {
-          "signal": "Oil Price Spike",
-          "magnitude": "HIGH",
-          "confidence": 50,
-          "bars": "\u2588\u2588",
-          "note": "Oil spike = TSX energy stocks surge (ENB, CNQ, SU, CVE)",
-          "articles": [
-            "Central Asia Courts Global Investors as Its Energy Crisis Deepens"
           ]
         }
       ],
@@ -600,7 +642,7 @@
     "pct": 0.5,
     "label": "DEFENSIVE",
     "reason": "M:+0.3 N:-1.0 \u2192 -0.15 (health/Sharpe H:-0.5 is sizing-only, not regime-weighted)",
-    "sharpe": -0.09,
+    "sharpe": -0.11,
     "unified_score": -0.155,
     "unified_regime": "DEFENSIVE",
     "confidence": 0.11,
@@ -668,7 +710,7 @@
             "w52_low": 58.8,
             "drawdown_high": -11.68,
             "recovery_pct": 69.42,
-            "avg_volume": 5712314,
+            "avg_volume": 5713410,
             "volatility": 1.54,
             "rsi_approx": 51.5,
             "div_yield": 2.65,
@@ -729,7 +771,7 @@
             "pct_from_20d_high": -0.03,
             "above_ma50": true,
             "above_ma200": true,
-            "momentum_12m_real": 0.6226
+            "momentum_12m_real": 0.6353
           },
           "pillars": {
             "momentum": 2.4,
@@ -753,9 +795,7 @@
             "\ud83d\udcf0 News +13.3pts: \ud83d\udcc8 CANADIAN_ENERGY (BULLISH)",
             "\ud83d\udcf0 News +13.3pts: \ud83d\udcc8 CANADIAN_ENERGY (BULLISH)"
           ],
-          "flags": [
-            "\ud83d\udd01 Pattern CONSIDER: +3pts \u2014 Pattern: 4d streak + rising velocity"
-          ],
+          "flags": [],
           "pick": {
             "category": "FHSA Conservative Growth",
             "venue": "STOCK_ACCOUNT",
@@ -784,9 +824,9 @@
             "\ud83d\udcc8 OIL_PRODUCERS (BULLISH)"
           ],
           "sector_canonical": "ENERGY",
-          "ml_prob": 0.7374,
-          "ml_prob_raw": 0.737115,
-          "ml_prob_xgb": 0.737115,
+          "ml_prob": 0.7388,
+          "ml_prob_raw": 0.74088,
+          "ml_prob_xgb": 0.74088,
           "ml_prob_source": "rules_based",
           "scored_by_model_trained_at": null,
           "ml_signal": "\ud83d\udd25 STRONG BUY",
@@ -828,15 +868,15 @@
             "w52_low": 41.68,
             "drawdown_high": -14.22,
             "recovery_pct": 61.76,
-            "avg_volume": 25493506,
+            "avg_volume": 25493530,
             "volatility": 2.41,
             "rsi_approx": 49.6,
             "div_yield": 3.71,
             "div_rate": 2.5,
             "ex_div_date": "Dec 15, 2026",
             "days_to_ex_div": -18,
-            "pe_ratio": 10.1,
-            "peg_ratio": 0.44,
+            "pe_ratio": 9.9,
+            "peg_ratio": 0.45,
             "profit_margin": 29.5,
             "rev_growth": 34.4,
             "earn_growth": 404.6,
@@ -889,7 +929,7 @@
             "pct_from_20d_high": -0.16,
             "above_ma50": false,
             "above_ma200": true,
-            "momentum_12m_real": 0.4371
+            "momentum_12m_real": 0.4502
           },
           "pillars": {
             "momentum": 1.4,
@@ -904,8 +944,8 @@
             "\ud83d\udcca Revenue growth: +34.4%",
             "\ud83d\udcca Earnings growth: +404.6%",
             "\ud83d\udcaa Strong ROE: 32.4%",
-            "\ud83d\udc8e Very cheap: P/E 10.1",
-            "\ud83d\udc8e PEG < 1: 0.44 (undervalued vs growth)",
+            "\ud83d\udc8e Very cheap: P/E 9.9",
+            "\ud83d\udc8e PEG < 1: 0.45 (undervalued vs growth)",
             "\ud83d\udcc8 Volume accumulation \u2014 up-day volume dominates",
             "\u2705 Analyst consensus: buy",
             "\ud83d\udcc8 Strong earnings beat: +17.4% vs est. (strong_beat)",
@@ -914,7 +954,7 @@
           ],
           "flags": [
             "\u26a0\ufe0f Approaching FHSA limit: 14.22% drawdown",
-            "\u26a0\ufe0f RS Rating: 27 \u2014 lagging the market"
+            "\u26a0\ufe0f RS Rating: 30 \u2014 lagging the market"
           ],
           "pick": {
             "category": "FHSA Conservative Growth",
@@ -944,9 +984,9 @@
             "\ud83d\udcc8 OIL_PRODUCERS (BULLISH)"
           ],
           "sector_canonical": "ENERGY",
-          "ml_prob": 0.715,
-          "ml_prob_raw": 0.714675,
-          "ml_prob_xgb": 0.714675,
+          "ml_prob": 0.7166,
+          "ml_prob_raw": 0.7190449999999999,
+          "ml_prob_xgb": 0.7190449999999999,
           "ml_prob_source": "rules_based",
           "scored_by_model_trained_at": null,
           "ml_signal": "\ud83d\udd25 STRONG BUY",
@@ -966,7 +1006,7 @@
             "evidence_text": "1427 similar setups (1238 in same regime) | WR: 42.6% | Avg: -0.3% | Expected alpha: -6.0% vs SPX",
             "rule_note": "\u26a0\ufe0f  High Score Confirmation Rule: 1427 historical setups at this score level produced only 42.6% WR. ML confirmation required before BUY."
           },
-          "rs_rating": 27,
+          "rs_rating": 30,
           "rs_signal": "\u26a0\ufe0f BELOW AVERAGE",
           "rs_adj": -8,
           "score_velocity": -0.13559322033898305,
@@ -988,15 +1028,15 @@
             "w52_low": 58.09,
             "drawdown_high": -7.68,
             "recovery_pct": 26.18,
-            "avg_volume": 1410828,
+            "avg_volume": 1410850,
             "volatility": 1.8,
             "rsi_approx": 37.9,
             "div_yield": 3.96,
             "div_rate": 2.9,
             "ex_div_date": "Nov 30, 2026",
             "days_to_ex_div": -33,
-            "pe_ratio": 18.2,
-            "peg_ratio": 0.09,
+            "pe_ratio": 17.9,
+            "peg_ratio": 0.08,
             "profit_margin": 71.2,
             "rev_growth": 71.6,
             "earn_growth": 272.7,
@@ -1049,7 +1089,7 @@
             "pct_from_20d_high": -7.29,
             "above_ma50": true,
             "above_ma200": true,
-            "momentum_12m_real": 0.0363
+            "momentum_12m_real": 0.0195
           },
           "pillars": {
             "momentum": 2.2,
@@ -1066,7 +1106,8 @@
             "\ud83d\udcca Revenue growth: +71.6%",
             "\ud83d\udcca Earnings growth: +272.7%",
             "\ud83d\udcaa Strong ROE: 42.3%",
-            "\ud83d\udc8e PEG < 1: 0.09 (undervalued vs growth)",
+            "\u2705 Fair value: P/E 17.9",
+            "\ud83d\udc8e PEG < 1: 0.08 (undervalued vs growth)",
             "\ud83d\udcca Good liquidity",
             "\ud83d\udcc8 Volume accumulation \u2014 up-day volume dominates"
           ],
@@ -1094,27 +1135,27 @@
           },
           "sector": "INFRA",
           "sector_canonical": "INFRA",
-          "ml_prob": 0.6899,
-          "ml_prob_raw": 0.6888399999999999,
-          "ml_prob_xgb": 0.6888399999999999,
+          "ml_prob": 0.6868,
+          "ml_prob_raw": 0.68216,
+          "ml_prob_xgb": 0.68216,
           "ml_prob_source": "rules_based",
           "scored_by_model_trained_at": null,
           "ml_signal": "\u2705 BUY",
           "evidence": {
-            "count": 1158,
+            "count": 1161,
             "regime_count": 1009,
-            "win_rate": 47.8,
+            "win_rate": 47.6,
             "regime_win_rate": 49.9,
-            "avg_return": -0.09,
+            "avg_return": -0.1,
             "regime_avg_return": 0.06,
-            "median_return": 0.33,
+            "median_return": 0.32,
             "max_drawdown": -35.96,
-            "regime_match_pct": 87.1,
+            "regime_match_pct": 86.9,
             "expected_alpha": -5.65,
             "confidence": "HIGH",
             "score_band": "83-99",
-            "evidence_text": "1158 similar setups (1009 in same regime) | WR: 49.9% | Avg: +0.1% | Expected alpha: -5.7% vs SPX",
-            "rule_note": "\u26a0\ufe0f  High Score Confirmation Rule: 1158 historical setups at this score level produced only 49.9% WR. ML confirmation required before BUY."
+            "evidence_text": "1161 similar setups (1009 in same regime) | WR: 49.9% | Avg: +0.1% | Expected alpha: -5.7% vs SPX",
+            "rule_note": "\u26a0\ufe0f  High Score Confirmation Rule: 1161 historical setups at this score level produced only 49.9% WR. ML confirmation required before BUY."
           },
           "rs_rating": 65,
           "rs_signal": "\ud83d\udcca ABOVE AVERAGE",
@@ -1127,28 +1168,155 @@
           "stale_label": "DEGRADING"
         },
         {
+          "ticker": "PEY.TO",
+          "score": 89.1,
+          "data": {
+            "ticker": "PEY.TO",
+            "price": 24.94,
+            "price_date": "2026-12-31",
+            "day_chg_pct": 0.81,
+            "perf_30d": 0.32,
+            "perf_90d": 10.67,
+            "w52_high": 29.22,
+            "w52_low": 21.0,
+            "drawdown_high": -14.65,
+            "recovery_pct": 18.76,
+            "avg_volume": 774230,
+            "volatility": 1.59,
+            "rsi_approx": 47.5,
+            "div_yield": 6.26,
+            "div_rate": 1.56,
+            "ex_div_date": "Dec 31, 2026",
+            "days_to_ex_div": -2,
+            "pe_ratio": 9.3,
+            "peg_ratio": 0.38,
+            "profit_margin": 42.9,
+            "rev_growth": 33.5,
+            "earn_growth": 64.4,
+            "debt_equity": 32.4,
+            "roe": 19.0,
+            "current_ratio": 1.28,
+            "target_price": 27.62,
+            "upside_target": 10.7,
+            "analyst_rec": "buy",
+            "sector": "Energy",
+            "industry": "Oil & Gas E&P",
+            "next_earnings": "Mar 09, 2027",
+            "earnings_date_status": "confirmed",
+            "short_pct_float": 0,
+            "vol_accum_score": 6,
+            "earnings_surprise_pct": 2.0,
+            "status": "ok",
+            "closes_30d": [
+              24.3334,
+              24.0465,
+              24.1949,
+              23.6111,
+              23.9079,
+              24.3532,
+              24.4225,
+              24.5808,
+              24.8594,
+              25.0683,
+              25.0583,
+              25.118,
+              24.6007,
+              24.541,
+              24.929,
+              25.1678,
+              25.3568,
+              24.2725,
+              24.5709,
+              24.0138,
+              23.9243,
+              24.173,
+              24.6604,
+              24.8196,
+              24.8494,
+              24.4913,
+              24.5311,
+              25.0185,
+              24.74,
+              24.94
+            ],
+            "pct_from_20d_high": -1.64,
+            "above_ma50": true,
+            "above_ma200": true,
+            "momentum_12m_real": 0.0982
+          },
+          "pillars": {
+            "momentum": 3.2,
+            "dividend_income": 15,
+            "growth": 16.0,
+            "value": 16,
+            "safety": 12.6,
+            "volume_liquidity": 10.0
+          },
+          "reasons": [
+            "\ud83d\udcc8 Good 90d: +10.67%",
+            "\ud83d\udcc9 Pullback entry: -1.6% from 20d high (trend intact)",
+            "\ud83d\udcb0 Exceptional yield: 6.26%",
+            "\ud83d\udcca Revenue growth: +33.5%",
+            "\ud83d\udcca Earnings growth: +64.4%",
+            "\ud83d\udc8e Very cheap: P/E 9.3",
+            "\ud83d\udc8e PEG < 1: 0.38 (undervalued vs growth)",
+            "\ud83d\udcc8 Volume accumulation \u2014 up-day volume dominates",
+            "\u2705 Analyst consensus: buy"
+          ],
+          "flags": [
+            "\u26a0\ufe0f Approaching FHSA limit: 14.65% drawdown"
+          ],
+          "pick": {
+            "category": "FHSA Conservative Growth",
+            "venue": "STOCK_ACCOUNT",
+            "tag": "[FHSA]",
+            "hold_days": 180,
+            "risk_label": "LOW",
+            "amount": 50,
+            "action": "Suggested: $50 | Core hold \u2014 review in 180 days",
+            "exit_note": "FHSA stop: $20.95 (16% rule). Review if drawdown hits 12%.",
+            "exp_low": 8.5,
+            "exp_high": 32.0,
+            "exp_prob": 68,
+            "options_eligible": false,
+            "suggested_play": "none",
+            "est_premium_pct": 0.0,
+            "short_interest": 0,
+            "next_earnings": "Mar 09, 2027",
+            "earnings_date_status": "confirmed"
+          },
+          "sector": "Energy",
+          "ml_prob": 0.6421,
+          "ml_prob_raw": 0.642415,
+          "ml_prob_xgb": 0.642415,
+          "ml_prob_source": "rules_based",
+          "scored_by_model_trained_at": null,
+          "ml_signal": "\u2705 BUY",
+          "signal_age_note": "\ud83d\udd04 FRESH \u2014 score +6.7 pts over 7 days"
+        },
+        {
           "ticker": "COP",
-          "score": 72.2,
+          "score": 92.9,
           "data": {
             "ticker": "COP",
             "price": 139.42,
             "price_date": "2026-12-31",
             "day_chg_pct": 0.74,
-            "perf_30d": -0.06,
-            "perf_90d": 11.05,
+            "perf_30d": -0.41,
+            "perf_90d": 12.14,
             "w52_high": 154.28,
             "w52_low": 93.13,
             "drawdown_high": -9.63,
             "recovery_pct": 49.7,
-            "avg_volume": 6581115,
+            "avg_volume": 6585280,
             "volatility": 2.21,
-            "rsi_approx": 53.7,
+            "rsi_approx": 56.8,
             "div_yield": 2.67,
             "div_rate": 3.72,
             "ex_div_date": "Nov 16, 2026",
             "days_to_ex_div": -47,
-            "pe_ratio": 14.7,
-            "peg_ratio": 0.63,
+            "pe_ratio": 14.4,
+            "peg_ratio": 0.64,
             "profit_margin": 16.8,
             "rev_growth": 29.3,
             "earn_growth": 141.9,
@@ -1167,7 +1335,6 @@
             "earnings_surprise_pct": 7.3,
             "status": "ok",
             "closes_30d": [
-              139.48,
               134.4,
               134.99,
               136.12,
@@ -1196,15 +1363,16 @@
               136.24,
               137.63,
               139.56,
-              138.39
+              138.39,
+              139.42
             ],
-            "pct_from_20d_high": -1.63,
+            "pct_from_20d_high": -0.1,
             "above_ma50": true,
             "above_ma200": true,
-            "momentum_12m_real": 0.4784
+            "momentum_12m_real": 0.4894
           },
           "pillars": {
-            "momentum": 2.7,
+            "momentum": 1.8,
             "dividend_income": 15,
             "growth": 14.4,
             "value": 16,
@@ -1212,13 +1380,12 @@
             "volume_liquidity": 10.0
           },
           "reasons": [
-            "\ud83d\udcc8 Good 90d: +11.05%",
-            "\ud83d\udcc9 Pullback entry: -1.6% from 20d high (trend intact)",
+            "\ud83d\udcc8 Good 90d: +12.14%",
             "\ud83d\udcb0 Good yield: 2.67%",
             "\ud83d\udcca Revenue growth: +29.3%",
             "\ud83d\udcca Earnings growth: +141.9%",
-            "\u2705 Fair value: P/E 14.7",
-            "\ud83d\udc8e PEG < 1: 0.63 (undervalued vs growth)",
+            "\u2705 Fair value: P/E 14.4",
+            "\ud83d\udc8e PEG < 1: 0.64 (undervalued vs growth)",
             "\u2705 Analyst consensus: buy",
             "\ud83d\udcc8 Earnings beat: +7.3% vs est. (earnings_beat)"
           ],
@@ -1230,10 +1397,10 @@
             "hold_days": 180,
             "risk_label": "LOW",
             "amount": 50,
-            "action": "Suggested: $50 | Core hold \u2014 review in 180 days | \u23f3 50d old (earnings t\u00bd=30d) \u221215pts",
+            "action": "Suggested: $50 | Core hold \u2014 review in 180 days",
             "exit_note": "FHSA stop: $117.11 (16% rule). Review if drawdown hits 12%.",
-            "exp_low": 8.8,
-            "exp_high": 33.2,
+            "exp_low": 9.7,
+            "exp_high": 36.4,
             "exp_prob": 68,
             "options_eligible": false,
             "suggested_play": "none",
@@ -1244,167 +1411,34 @@
           },
           "sector": "Energy",
           "sector_canonical": "ENERGY",
-          "ml_prob": 0.7204,
-          "ml_prob_raw": 0.72007,
-          "ml_prob_xgb": 0.72007,
+          "ml_prob": 0.7218,
+          "ml_prob_raw": 0.723845,
+          "ml_prob_xgb": 0.723845,
           "ml_prob_source": "rules_based",
           "scored_by_model_trained_at": null,
           "ml_signal": "\ud83d\udd25 STRONG BUY",
           "evidence": {
-            "count": 1158,
-            "regime_count": 1007,
-            "win_rate": 47.8,
-            "regime_win_rate": 49.9,
-            "avg_return": -0.09,
+            "count": 1187,
+            "regime_count": 1032,
+            "win_rate": 47.9,
+            "regime_win_rate": 50.0,
+            "avg_return": -0.1,
             "regime_avg_return": 0.05,
             "median_return": 0.34,
             "max_drawdown": -35.96,
-            "regime_match_pct": 87.0,
+            "regime_match_pct": 86.9,
             "expected_alpha": -5.66,
             "confidence": "HIGH",
             "score_band": "82-98",
-            "evidence_text": "1158 similar setups (1007 in same regime) | WR: 49.9% | Avg: +0.1% | Expected alpha: -5.7% vs SPX",
-            "rule_note": "\u26a0\ufe0f  High Score Confirmation Rule: 1158 historical setups at this score level produced only 49.9% WR. ML confirmation required before BUY."
+            "evidence_text": "1187 similar setups (1032 in same regime) | WR: 50.0% | Avg: +0.1% | Expected alpha: -5.7% vs SPX",
+            "rule_note": null
           },
-          "rs_rating": 59,
-          "rs_signal": "\ud83d\ude10 AVERAGE",
-          "rs_adj": -3,
-          "score_velocity": -0.645454545454545,
+          "rs_rating": 62,
+          "rs_signal": "\ud83d\udcca ABOVE AVERAGE",
+          "rs_adj": 3,
+          "score_velocity": -0.1272727272727265,
           "velocity_boost": 0,
-          "decay_penalty": 15,
-          "decay_half_life": 30,
-          "signal_age_note": "\u23f3 50d old (earnings t\u00bd=30d) \u221215pts",
-          "stale_label": "DEGRADING"
-        },
-        {
-          "ticker": "PEY.TO",
-          "score": 74.9,
-          "data": {
-            "ticker": "PEY.TO",
-            "price": 24.94,
-            "price_date": "2026-12-31",
-            "day_chg_pct": 0.81,
-            "perf_30d": -0.2,
-            "perf_90d": 10.09,
-            "w52_high": 29.22,
-            "w52_low": 21.0,
-            "drawdown_high": -14.65,
-            "recovery_pct": 18.76,
-            "avg_volume": 774146,
-            "volatility": 1.59,
-            "rsi_approx": 45.9,
-            "div_yield": 6.26,
-            "div_rate": 1.56,
-            "ex_div_date": "Dec 31, 2026",
-            "days_to_ex_div": -2,
-            "pe_ratio": 9.3,
-            "peg_ratio": 0.37,
-            "profit_margin": 42.9,
-            "rev_growth": 33.5,
-            "earn_growth": 64.4,
-            "debt_equity": 32.4,
-            "roe": 19.0,
-            "current_ratio": 1.28,
-            "target_price": 27.62,
-            "upside_target": 10.7,
-            "analyst_rec": "buy",
-            "sector": "Energy",
-            "industry": "Oil & Gas E&P",
-            "next_earnings": "Mar 09, 2027",
-            "earnings_date_status": "confirmed",
-            "short_pct_float": 0,
-            "vol_accum_score": 6,
-            "earnings_surprise_pct": 2.0,
-            "status": "ok",
-            "closes_30d": [
-              24.4613,
-              24.1728,
-              24.322,
-              23.7351,
-              24.0336,
-              24.4812,
-              24.5508,
-              24.71,
-              24.99,
-              25.2,
-              25.19,
-              25.25,
-              24.73,
-              24.67,
-              25.06,
-              25.3,
-              25.49,
-              24.4,
-              24.7,
-              24.14,
-              24.05,
-              24.3,
-              24.79,
-              24.95,
-              24.98,
-              24.62,
-              24.66,
-              25.15,
-              24.87,
-              24.94
-            ],
-            "pct_from_20d_high": -2.16,
-            "above_ma50": true,
-            "above_ma200": true,
-            "momentum_12m_real": 0.0951
-          },
-          "pillars": {
-            "momentum": 2.7,
-            "dividend_income": 15,
-            "growth": 16.0,
-            "value": 16,
-            "safety": 12.6,
-            "volume_liquidity": 10.0
-          },
-          "reasons": [
-            "\ud83d\udcc8 Good 90d: +10.09%",
-            "\ud83d\udcc9 Pullback entry: -2.2% from 20d high (trend intact)",
-            "\ud83d\udcb0 Exceptional yield: 6.26%",
-            "\ud83d\udcca Revenue growth: +33.5%",
-            "\ud83d\udcca Earnings growth: +64.4%",
-            "\ud83d\udc8e Very cheap: P/E 9.3",
-            "\ud83d\udc8e PEG < 1: 0.37 (undervalued vs growth)",
-            "\ud83d\udcc8 Volume accumulation \u2014 up-day volume dominates",
-            "\u2705 Analyst consensus: buy"
-          ],
-          "flags": [
-            "\u26a0\ufe0f Approaching FHSA limit: 14.65% drawdown"
-          ],
-          "pick": {
-            "category": "FHSA Conservative Growth",
-            "venue": "STOCK_ACCOUNT",
-            "tag": "[FHSA]",
-            "hold_days": 180,
-            "risk_label": "LOW",
-            "amount": 50,
-            "action": "Suggested: $50 | Core hold \u2014 review in 180 days | \u23f3 46d old (earnings t\u00bd=30d) \u221214pts",
-            "exit_note": "FHSA stop: $20.95 (16% rule). Review if drawdown hits 12%.",
-            "exp_low": 8.1,
-            "exp_high": 30.3,
-            "exp_prob": 68,
-            "options_eligible": false,
-            "suggested_play": "none",
-            "est_premium_pct": 0.0,
-            "short_interest": 0,
-            "next_earnings": "Mar 09, 2027",
-            "earnings_date_status": "confirmed"
-          },
-          "sector": "Energy",
-          "ml_prob": 0.6419,
-          "ml_prob_raw": 0.641345,
-          "ml_prob_xgb": 0.641345,
-          "ml_prob_source": "rules_based",
-          "scored_by_model_trained_at": null,
-          "ml_signal": "\u2705 BUY",
-          "decay_penalty": 14,
-          "decay_half_life": 30,
-          "signal_age_note": "\u23f3 46d old (earnings t\u00bd=30d) \u221214pts",
-          "stale_label": "DEGRADING"
+          "signal_age_note": "\ud83d\udd04 FRESH \u2014 score +6.2 pts over 7 days"
         }
       ],
       "projection": {
@@ -1498,7 +1532,7 @@
             "w52_low": 58.8,
             "drawdown_high": -11.68,
             "recovery_pct": 69.42,
-            "avg_volume": 5712314,
+            "avg_volume": 5713410,
             "volatility": 1.54,
             "rsi_approx": 51.5,
             "div_yield": 2.65,
@@ -1559,7 +1593,7 @@
             "pct_from_20d_high": -0.03,
             "above_ma50": true,
             "above_ma200": true,
-            "momentum_12m_real": 0.6226
+            "momentum_12m_real": 0.6353
           },
           "pillars": {
             "momentum": 2.4,
@@ -1583,9 +1617,7 @@
             "\ud83d\udcf0 News +13.3pts: \ud83d\udcc8 CANADIAN_ENERGY (BULLISH)",
             "\ud83d\udcf0 News +13.3pts: \ud83d\udcc8 CANADIAN_ENERGY (BULLISH)"
           ],
-          "flags": [
-            "\ud83d\udd01 Pattern CONSIDER: +3pts \u2014 Pattern: 4d streak + rising velocity"
-          ],
+          "flags": [],
           "pick": {
             "category": "WATCH",
             "venue": "STOCK_ACCOUNT",
@@ -1613,9 +1645,9 @@
             "\ud83d\udcc8 CANADIAN_ENERGY (BULLISH)",
             "\ud83d\udcc8 OIL_PRODUCERS (BULLISH)"
           ],
-          "ml_prob": 0.7374,
-          "ml_prob_raw": 0.737115,
-          "ml_prob_xgb": 0.737115,
+          "ml_prob": 0.7388,
+          "ml_prob_raw": 0.74088,
+          "ml_prob_xgb": 0.74088,
           "ml_prob_source": "rules_based",
           "scored_by_model_trained_at": null,
           "ml_signal": "\ud83d\udd25 STRONG BUY",
@@ -1635,15 +1667,15 @@
             "w52_low": 41.68,
             "drawdown_high": -14.22,
             "recovery_pct": 61.76,
-            "avg_volume": 25493506,
+            "avg_volume": 25493530,
             "volatility": 2.41,
             "rsi_approx": 49.6,
             "div_yield": 3.71,
             "div_rate": 2.5,
             "ex_div_date": "Dec 15, 2026",
             "days_to_ex_div": -18,
-            "pe_ratio": 10.1,
-            "peg_ratio": 0.44,
+            "pe_ratio": 9.9,
+            "peg_ratio": 0.45,
             "profit_margin": 29.5,
             "rev_growth": 34.4,
             "earn_growth": 404.6,
@@ -1696,7 +1728,7 @@
             "pct_from_20d_high": -0.16,
             "above_ma50": false,
             "above_ma200": true,
-            "momentum_12m_real": 0.4371
+            "momentum_12m_real": 0.4502
           },
           "pillars": {
             "momentum": 1.4,
@@ -1711,8 +1743,8 @@
             "\ud83d\udcca Revenue growth: +34.4%",
             "\ud83d\udcca Earnings growth: +404.6%",
             "\ud83d\udcaa Strong ROE: 32.4%",
-            "\ud83d\udc8e Very cheap: P/E 10.1",
-            "\ud83d\udc8e PEG < 1: 0.44 (undervalued vs growth)",
+            "\ud83d\udc8e Very cheap: P/E 9.9",
+            "\ud83d\udc8e PEG < 1: 0.45 (undervalued vs growth)",
             "\ud83d\udcc8 Volume accumulation \u2014 up-day volume dominates",
             "\u2705 Analyst consensus: buy",
             "\ud83d\udcc8 Strong earnings beat: +17.4% vs est. (strong_beat)",
@@ -1747,9 +1779,9 @@
             "\ud83d\udcc8 CANADIAN_ENERGY (BULLISH)",
             "\ud83d\udcc8 OIL_PRODUCERS (BULLISH)"
           ],
-          "ml_prob": 0.715,
-          "ml_prob_raw": 0.714675,
-          "ml_prob_xgb": 0.714675,
+          "ml_prob": 0.7166,
+          "ml_prob_raw": 0.7190449999999999,
+          "ml_prob_xgb": 0.7190449999999999,
           "ml_prob_source": "rules_based",
           "scored_by_model_trained_at": null,
           "ml_signal": "\ud83d\udd25 STRONG BUY",
@@ -1759,27 +1791,27 @@
       "income_picks": [
         {
           "ticker": "PEY.TO",
-          "score": 72.9,
+          "score": 93.1,
           "data": {
             "ticker": "PEY.TO",
             "price": 24.94,
             "price_date": "2026-12-31",
             "day_chg_pct": 0.81,
-            "perf_30d": -0.2,
-            "perf_90d": 10.09,
+            "perf_30d": 0.32,
+            "perf_90d": 10.67,
             "w52_high": 29.22,
             "w52_low": 21.0,
             "drawdown_high": -14.65,
             "recovery_pct": 18.76,
-            "avg_volume": 774146,
+            "avg_volume": 774230,
             "volatility": 1.59,
-            "rsi_approx": 45.9,
+            "rsi_approx": 47.5,
             "div_yield": 6.26,
             "div_rate": 1.56,
             "ex_div_date": "Dec 31, 2026",
             "days_to_ex_div": -2,
             "pe_ratio": 9.3,
-            "peg_ratio": 0.37,
+            "peg_ratio": 0.38,
             "profit_margin": 42.9,
             "rev_growth": 33.5,
             "earn_growth": 64.4,
@@ -1798,44 +1830,44 @@
             "earnings_surprise_pct": 2.0,
             "status": "ok",
             "closes_30d": [
-              24.4613,
-              24.1728,
-              24.322,
-              23.7351,
-              24.0336,
-              24.4812,
-              24.5508,
-              24.71,
-              24.99,
-              25.2,
-              25.19,
-              25.25,
-              24.73,
-              24.67,
-              25.06,
-              25.3,
-              25.49,
-              24.4,
-              24.7,
-              24.14,
-              24.05,
-              24.3,
-              24.79,
-              24.95,
-              24.98,
-              24.62,
-              24.66,
-              25.15,
-              24.87,
+              24.3334,
+              24.0465,
+              24.1949,
+              23.6111,
+              23.9079,
+              24.3532,
+              24.4225,
+              24.5808,
+              24.8594,
+              25.0683,
+              25.0583,
+              25.118,
+              24.6007,
+              24.541,
+              24.929,
+              25.1678,
+              25.3568,
+              24.2725,
+              24.5709,
+              24.0138,
+              23.9243,
+              24.173,
+              24.6604,
+              24.8196,
+              24.8494,
+              24.4913,
+              24.5311,
+              25.0185,
+              24.74,
               24.94
             ],
-            "pct_from_20d_high": -2.16,
+            "pct_from_20d_high": -1.64,
             "above_ma50": true,
             "above_ma200": true,
-            "momentum_12m_real": 0.0951
+            "momentum_12m_real": 0.0982
           },
           "pillars": {
-            "momentum": 2.7,
+            "momentum": 3.2,
             "dividend_income": 15,
             "growth": 16.0,
             "value": 16,
@@ -1843,13 +1875,13 @@
             "volume_liquidity": 10.0
           },
           "reasons": [
-            "\ud83d\udcc8 Good 90d: +10.09%",
-            "\ud83d\udcc9 Pullback entry: -2.2% from 20d high (trend intact)",
+            "\ud83d\udcc8 Good 90d: +10.67%",
+            "\ud83d\udcc9 Pullback entry: -1.6% from 20d high (trend intact)",
             "\ud83d\udcb0 Exceptional yield: 6.26%",
             "\ud83d\udcca Revenue growth: +33.5%",
             "\ud83d\udcca Earnings growth: +64.4%",
             "\ud83d\udc8e Very cheap: P/E 9.3",
-            "\ud83d\udc8e PEG < 1: 0.37 (undervalued vs growth)",
+            "\ud83d\udc8e PEG < 1: 0.38 (undervalued vs growth)",
             "\ud83d\udcc8 Volume accumulation \u2014 up-day volume dominates",
             "\u2705 Analyst consensus: buy"
           ],
@@ -1861,10 +1893,10 @@
             "hold_days": 365,
             "risk_label": "MODERATE",
             "amount": 300,
-            "action": "Suggested: $300 | Hold 365 days for income cycle | \u23f3 46d old (earnings t\u00bd=30d) \u221214pts",
+            "action": "Suggested: $300 | Hold 365 days for income cycle",
             "exit_note": "Monthly review. Reassess if fundamentals deteriorate or div cut.",
             "exp_low": 4.4,
-            "exp_high": 18.6,
+            "exp_high": 19.3,
             "exp_prob": 72,
             "options_eligible": true,
             "suggested_play": "covered_call",
@@ -1875,37 +1907,34 @@
           },
           "sector": "Energy",
           "sector_canonical": "ENERGY",
-          "ml_prob": 0.6419,
-          "ml_prob_raw": 0.641345,
-          "ml_prob_xgb": 0.641345,
+          "ml_prob": 0.6421,
+          "ml_prob_raw": 0.642415,
+          "ml_prob_xgb": 0.642415,
           "ml_prob_source": "rules_based",
           "scored_by_model_trained_at": null,
           "ml_signal": "\u2705 BUY",
           "evidence": {
-            "count": 1184,
-            "regime_count": 1032,
-            "win_rate": 48.0,
-            "regime_win_rate": 50.0,
+            "count": 1162,
+            "regime_count": 1008,
+            "win_rate": 47.8,
+            "regime_win_rate": 49.8,
             "avg_return": -0.1,
             "regime_avg_return": 0.05,
-            "median_return": 0.38,
+            "median_return": 0.33,
             "max_drawdown": -35.96,
-            "regime_match_pct": 87.2,
+            "regime_match_pct": 86.7,
             "expected_alpha": -5.66,
             "confidence": "HIGH",
             "score_band": "82-98",
-            "evidence_text": "1184 similar setups (1032 in same regime) | WR: 50.0% | Avg: +0.1% | Expected alpha: -5.7% vs SPX",
-            "rule_note": null
+            "evidence_text": "1162 similar setups (1008 in same regime) | WR: 49.8% | Avg: +0.1% | Expected alpha: -5.7% vs SPX",
+            "rule_note": "\u26a0\ufe0f  High Score Confirmation Rule: 1162 historical setups at this score level produced only 49.8% WR. ML confirmation required before BUY."
           },
-          "rs_rating": 56,
-          "rs_signal": "\ud83d\ude10 AVERAGE",
-          "rs_adj": -3,
-          "score_velocity": -0.2037037037037037,
+          "rs_rating": 60,
+          "rs_signal": "\ud83d\udcca ABOVE AVERAGE",
+          "rs_adj": 3,
+          "score_velocity": 0.025925925925925505,
           "velocity_boost": 0,
-          "decay_penalty": 14,
-          "decay_half_life": 30,
-          "signal_age_note": "\u23f3 46d old (earnings t\u00bd=30d) \u221214pts",
-          "stale_label": "DEGRADING"
+          "signal_age_note": "\ud83d\udd04 FRESH \u2014 score +6.7 pts over 7 days"
         },
         {
           "ticker": "BAM.TO",
@@ -1921,15 +1950,15 @@
             "w52_low": 58.09,
             "drawdown_high": -7.68,
             "recovery_pct": 26.18,
-            "avg_volume": 1410828,
+            "avg_volume": 1410850,
             "volatility": 1.8,
             "rsi_approx": 37.9,
             "div_yield": 3.96,
             "div_rate": 2.9,
             "ex_div_date": "Nov 30, 2026",
             "days_to_ex_div": -33,
-            "pe_ratio": 18.2,
-            "peg_ratio": 0.09,
+            "pe_ratio": 17.9,
+            "peg_ratio": 0.08,
             "profit_margin": 71.2,
             "rev_growth": 71.6,
             "earn_growth": 272.7,
@@ -1982,7 +2011,7 @@
             "pct_from_20d_high": -7.29,
             "above_ma50": true,
             "above_ma200": true,
-            "momentum_12m_real": 0.0363
+            "momentum_12m_real": 0.0195
           },
           "pillars": {
             "momentum": 2.2,
@@ -1999,7 +2028,8 @@
             "\ud83d\udcca Revenue growth: +71.6%",
             "\ud83d\udcca Earnings growth: +272.7%",
             "\ud83d\udcaa Strong ROE: 42.3%",
-            "\ud83d\udc8e PEG < 1: 0.09 (undervalued vs growth)",
+            "\u2705 Fair value: P/E 17.9",
+            "\ud83d\udc8e PEG < 1: 0.08 (undervalued vs growth)",
             "\ud83d\udcca Good liquidity",
             "\ud83d\udcc8 Volume accumulation \u2014 up-day volume dominates"
           ],
@@ -2026,9 +2056,9 @@
             "earnings_date_status": "estimated"
           },
           "sector": "INFRA",
-          "ml_prob": 0.6899,
-          "ml_prob_raw": 0.6888399999999999,
-          "ml_prob_xgb": 0.6888399999999999,
+          "ml_prob": 0.6868,
+          "ml_prob_raw": 0.68216,
+          "ml_prob_xgb": 0.68216,
           "ml_prob_source": "rules_based",
           "scored_by_model_trained_at": null,
           "ml_signal": "\u2705 BUY",
@@ -2039,27 +2069,27 @@
         },
         {
           "ticker": "COP",
-          "score": 75.2,
+          "score": 89.9,
           "data": {
             "ticker": "COP",
             "price": 139.42,
             "price_date": "2026-12-31",
             "day_chg_pct": 0.74,
-            "perf_30d": -0.06,
-            "perf_90d": 11.05,
+            "perf_30d": -0.41,
+            "perf_90d": 12.14,
             "w52_high": 154.28,
             "w52_low": 93.13,
             "drawdown_high": -9.63,
             "recovery_pct": 49.7,
-            "avg_volume": 6581115,
+            "avg_volume": 6585280,
             "volatility": 2.21,
-            "rsi_approx": 53.7,
+            "rsi_approx": 56.8,
             "div_yield": 2.67,
             "div_rate": 3.72,
             "ex_div_date": "Nov 16, 2026",
             "days_to_ex_div": -47,
-            "pe_ratio": 14.7,
-            "peg_ratio": 0.63,
+            "pe_ratio": 14.4,
+            "peg_ratio": 0.64,
             "profit_margin": 16.8,
             "rev_growth": 29.3,
             "earn_growth": 141.9,
@@ -2078,7 +2108,6 @@
             "earnings_surprise_pct": 7.3,
             "status": "ok",
             "closes_30d": [
-              139.48,
               134.4,
               134.99,
               136.12,
@@ -2107,15 +2136,16 @@
               136.24,
               137.63,
               139.56,
-              138.39
+              138.39,
+              139.42
             ],
-            "pct_from_20d_high": -1.63,
+            "pct_from_20d_high": -0.1,
             "above_ma50": true,
             "above_ma200": true,
-            "momentum_12m_real": 0.4784
+            "momentum_12m_real": 0.4894
           },
           "pillars": {
-            "momentum": 2.7,
+            "momentum": 1.8,
             "dividend_income": 15,
             "growth": 14.4,
             "value": 16,
@@ -2123,13 +2153,12 @@
             "volume_liquidity": 10.0
           },
           "reasons": [
-            "\ud83d\udcc8 Good 90d: +11.05%",
-            "\ud83d\udcc9 Pullback entry: -1.6% from 20d high (trend intact)",
+            "\ud83d\udcc8 Good 90d: +12.14%",
             "\ud83d\udcb0 Good yield: 2.67%",
             "\ud83d\udcca Revenue growth: +29.3%",
             "\ud83d\udcca Earnings growth: +141.9%",
-            "\u2705 Fair value: P/E 14.7",
-            "\ud83d\udc8e PEG < 1: 0.63 (undervalued vs growth)",
+            "\u2705 Fair value: P/E 14.4",
+            "\ud83d\udc8e PEG < 1: 0.64 (undervalued vs growth)",
             "\u2705 Analyst consensus: buy",
             "\ud83d\udcc8 Earnings beat: +7.3% vs est. (earnings_beat)"
           ],
@@ -2141,10 +2170,10 @@
             "hold_days": 365,
             "risk_label": "MODERATE",
             "amount": 300,
-            "action": "Suggested: $300 | Hold 365 days for income cycle | \u23f3 50d old (earnings t\u00bd=30d) \u221215pts",
+            "action": "Suggested: $300 | Hold 365 days for income cycle",
             "exit_note": "Monthly review. Reassess if fundamentals deteriorate or div cut.",
             "exp_low": 1.9,
-            "exp_high": 16.1,
+            "exp_high": 17.5,
             "exp_prob": 65,
             "options_eligible": true,
             "suggested_play": "covered_call",
@@ -2154,16 +2183,13 @@
             "earnings_date_status": "confirmed"
           },
           "sector": "Energy",
-          "ml_prob": 0.7204,
-          "ml_prob_raw": 0.72007,
-          "ml_prob_xgb": 0.72007,
+          "ml_prob": 0.7218,
+          "ml_prob_raw": 0.723845,
+          "ml_prob_xgb": 0.723845,
           "ml_prob_source": "rules_based",
           "scored_by_model_trained_at": null,
           "ml_signal": "\ud83d\udd25 STRONG BUY",
-          "decay_penalty": 15,
-          "decay_half_life": 30,
-          "signal_age_note": "\u23f3 50d old (earnings t\u00bd=30d) \u221215pts",
-          "stale_label": "DEGRADING"
+          "signal_age_note": "\ud83d\udd04 FRESH \u2014 score +6.2 pts over 7 days"
         }
       ],
       "swing_picks": [],
@@ -2201,55 +2227,61 @@
   },
   "conviction_picks": [],
   "fx_signals": {
-    "generated_at": "2027-01-01T01:51:18.266937",
+    "generated_at": "2027-01-01T18:49:33.393816",
     "date": "January 01, 2027",
     "pairs": {
       "EURUSD=X": {
         "pair": "EUR/USD",
         "symbol": "EURUSD=X",
-        "price": 1.054,
-        "day_chg_pct": -0.84,
+        "price": 1.0552,
+        "day_chg_pct": -0.426,
         "direction": "SHORT",
-        "conviction": 72,
-        "quality": "\ud83d\udd25 STRONG",
+        "conviction": 61,
+        "quality": "\ud83d\udcca WEAK",
         "alignment": "ALIGNED \u2705",
-        "entry": 1.054,
-        "target": 1.0402,
-        "stop": 1.06228,
+        "entry": 1.0552,
+        "target": 1.0429,
+        "stop": 1.06258,
         "rr_ratio": 1.67,
         "key_driver": "Price below MA50 < MA200 (downtrend)",
         "hold_period": "3-7 days",
         "tech": {
           "direction": "SHORT",
           "conviction": 53,
-          "rsi": 25.1,
+          "rsi": 29.3,
           "trend": "DOWNTREND",
-          "perf_20d": -2.407,
+          "perf_20d": -2.695,
           "reasons": [
             "Price below MA50 < MA200 (downtrend)",
-            "Weak 20d: -2.407%",
-            "RSI oversold: 25.1 \u2014 potential bounce"
+            "Weak 20d: -2.695%",
+            "RSI oversold: 29.3 \u2014 potential bounce"
           ]
         },
         "macro": {
           "direction": "SHORT",
-          "conviction": 90,
+          "conviction": 36.0,
           "signals": [
+            {
+              "name": "Peace Deal",
+              "direction": "LONG",
+              "confidence": 76,
+              "weight": 0.3
+            },
             {
               "name": "War Escalation",
               "direction": "SHORT",
-              "confidence": 94,
+              "confidence": 97,
               "weight": 0.5
             }
           ]
         },
         "price_context": {
-          "ma20": 1.07463,
-          "ma50": 1.09472,
-          "ma200": 1.1261,
+          "ma20": 1.07317,
+          "ma50": 1.09336,
+          "ma200": 1.12556,
           "w52_high": 1.17123,
           "w52_low": 1.05511,
-          "atr": 0.00552
+          "atr": 0.00492
         },
         "notes": "Most liquid pair. Very signal-friendly. Tight spreads.",
         "status": "ok",
@@ -2260,32 +2292,33 @@
       "JPY=X": {
         "pair": "USD/JPY",
         "symbol": "JPY=X",
-        "price": 162.75,
-        "day_chg_pct": 0.009,
+        "price": 162.55,
+        "day_chg_pct": 0.076,
         "direction": "NEUTRAL",
         "conviction": 16,
         "quality": "\ud83d\ude10 NEUTRAL",
         "alignment": "CONFLICTED \u26a0\ufe0f",
-        "entry": 162.75,
-        "target": 164.2766,
-        "stop": 161.834,
+        "entry": 162.55,
+        "target": 164.0041,
+        "stop": 161.6775,
         "rr_ratio": 1.67,
         "key_driver": "Price above MA50 > MA200 (uptrend)",
         "hold_period": "3-7 days",
         "tech": {
           "direction": "LONG",
-          "conviction": 63,
-          "rsi": 68.0,
+          "conviction": 73,
+          "rsi": 64.7,
           "trend": "UPTREND",
-          "perf_20d": 1.068,
+          "perf_20d": 1.228,
           "reasons": [
             "Price above MA50 > MA200 (uptrend)",
+            "RSI healthy: 64.7",
             "Near 52w high \u2014 breakout zone"
           ]
         },
         "macro": {
           "direction": "SHORT",
-          "conviction": 82.0,
+          "conviction": 55.0,
           "signals": [
             {
               "name": "Trump Tariff Negative",
@@ -2300,26 +2333,26 @@
               "weight": 0.5
             },
             {
-              "name": "War Escalation",
-              "direction": "SHORT",
-              "confidence": 94,
-              "weight": 0.7
+              "name": "Peace Deal",
+              "direction": "LONG",
+              "confidence": 76,
+              "weight": 0.4
             },
             {
-              "name": "Oil Price Spike",
-              "direction": "LONG",
-              "confidence": 50,
-              "weight": 0.3
+              "name": "War Escalation",
+              "direction": "SHORT",
+              "confidence": 97,
+              "weight": 0.7
             }
           ]
         },
         "price_context": {
-          "ma20": 161.5516,
-          "ma50": 159.83252,
-          "ma200": 159.38004,
+          "ma20": 161.6502,
+          "ma50": 159.92088,
+          "ma200": 159.40405,
           "w52_high": 163.979,
           "w52_low": 152.897,
-          "atr": 0.61065
+          "atr": 0.58165
         },
         "notes": "Strong macro correlation. Risk-off = JPY strengthens.",
         "status": "ok",
@@ -2330,28 +2363,28 @@
       "GBPUSD=X": {
         "pair": "GBP/USD",
         "symbol": "GBPUSD=X",
-        "price": 1.2677,
-        "day_chg_pct": -0.435,
+        "price": 1.2667,
+        "day_chg_pct": -0.266,
         "direction": "SHORT",
-        "conviction": 67,
+        "conviction": 69,
         "quality": "\ud83d\udd25 STRONG",
         "alignment": "ALIGNED \u2705",
-        "entry": 1.2677,
-        "target": 1.25205,
-        "stop": 1.27709,
+        "entry": 1.2667,
+        "target": 1.2524,
+        "stop": 1.27528,
         "rr_ratio": 1.67,
         "key_driver": "Price below MA50 < MA200 (downtrend)",
         "hold_period": "3-7 days",
         "tech": {
           "direction": "SHORT",
           "conviction": 53,
-          "rsi": 17.8,
+          "rsi": 22.3,
           "trend": "DOWNTREND",
-          "perf_20d": -2.416,
+          "perf_20d": -2.692,
           "reasons": [
             "Price below MA50 < MA200 (downtrend)",
-            "Weak 20d: -2.416%",
-            "RSI oversold: 17.8 \u2014 potential bounce"
+            "Weak 20d: -2.692%",
+            "RSI oversold: 22.3 \u2014 potential bounce"
           ]
         },
         "macro": {
@@ -2361,18 +2394,18 @@
             {
               "name": "War Escalation",
               "direction": "SHORT",
-              "confidence": 94,
+              "confidence": 97,
               "weight": 0.4
             }
           ]
         },
         "price_context": {
-          "ma20": 1.28603,
-          "ma50": 1.31004,
-          "ma200": 1.3291,
+          "ma20": 1.28428,
+          "ma50": 1.30858,
+          "ma200": 1.32863,
           "w52_high": 1.3675,
           "w52_low": 1.26627,
-          "atr": 0.00626
+          "atr": 0.00572
         },
         "notes": "High volatility. Strong news-driven moves.",
         "status": "ok",
@@ -2386,12 +2419,12 @@
         "price": 1.45,
         "day_chg_pct": 0.277,
         "direction": "LONG",
-        "conviction": 51,
+        "conviction": 54,
         "quality": "\u2705 MODERATE",
         "alignment": "TECH ONLY",
         "entry": 1.45,
-        "target": 1.46185,
-        "stop": 1.44289,
+        "target": 1.4619,
+        "stop": 1.44286,
         "rr_ratio": 1.67,
         "key_driver": "Price above MA50 > MA200 (uptrend)",
         "hold_period": "3-7 days",
@@ -2409,7 +2442,7 @@
         },
         "macro": {
           "direction": "NEUTRAL",
-          "conviction": 8.0,
+          "conviction": 9.0,
           "signals": [
             {
               "name": "Trump Tariff Negative",
@@ -2426,7 +2459,7 @@
             {
               "name": "War Escalation",
               "direction": "LONG",
-              "confidence": 94,
+              "confidence": 97,
               "weight": 0.3
             },
             {
@@ -2443,7 +2476,7 @@
           "ma200": 1.41158,
           "w52_high": 1.44811,
           "w52_low": 1.37326,
-          "atr": 0.00474
+          "atr": 0.00476
         },
         "notes": "Oil-correlated. Most relevant to Canadian investor.",
         "status": "ok",
@@ -2461,25 +2494,25 @@
         "quality": "\ud83d\ude10 NEUTRAL",
         "alignment": "CONFLICTED \u26a0\ufe0f",
         "entry": 3588.9,
-        "target": 3382.6678,
-        "stop": 3712.6393,
+        "target": 3396.525,
+        "stop": 3704.325,
         "rr_ratio": 1.67,
         "key_driver": "Price below MA50 < MA200 (downtrend)",
         "hold_period": "3-7 days",
         "tech": {
           "direction": "SHORT",
           "conviction": 63,
-          "rsi": 37.6,
+          "rsi": 38.4,
           "trend": "DOWNTREND",
-          "perf_20d": -2.462,
+          "perf_20d": -2.25,
           "reasons": [
             "Price below MA50 < MA200 (downtrend)",
-            "Weak 20d: -2.462%"
+            "Weak 20d: -2.25%"
           ]
         },
         "macro": {
           "direction": "LONG",
-          "conviction": 90,
+          "conviction": 65.0,
           "signals": [
             {
               "name": "Trump Tariff Negative",
@@ -2494,20 +2527,26 @@
               "weight": 0.8
             },
             {
+              "name": "Peace Deal",
+              "direction": "SHORT",
+              "confidence": 76,
+              "weight": 0.6
+            },
+            {
               "name": "War Escalation",
               "direction": "LONG",
-              "confidence": 94,
+              "confidence": 97,
               "weight": 0.9
             }
           ]
         },
         "price_context": {
-          "ma20": 3685.23502,
-          "ma50": 3802.556,
-          "ma200": 4091.23953,
+          "ma20": 3685.62502,
+          "ma50": 3802.712,
+          "ma200": 4091.7125,
           "w52_high": 4755.0,
           "w52_low": 3425.19995,
-          "atr": 82.49287
+          "atr": 76.95
         },
         "notes": "Safe haven. Strong in risk-off, tariff, and war scenarios.",
         "status": "ok",
@@ -2520,49 +2559,55 @@
       {
         "pair": "EUR/USD",
         "symbol": "EURUSD=X",
-        "price": 1.054,
-        "day_chg_pct": -0.84,
+        "price": 1.0552,
+        "day_chg_pct": -0.426,
         "direction": "SHORT",
-        "conviction": 72,
-        "quality": "\ud83d\udd25 STRONG",
+        "conviction": 61,
+        "quality": "\ud83d\udcca WEAK",
         "alignment": "ALIGNED \u2705",
-        "entry": 1.054,
-        "target": 1.0402,
-        "stop": 1.06228,
+        "entry": 1.0552,
+        "target": 1.0429,
+        "stop": 1.06258,
         "rr_ratio": 1.67,
         "key_driver": "Price below MA50 < MA200 (downtrend)",
         "hold_period": "3-7 days",
         "tech": {
           "direction": "SHORT",
           "conviction": 53,
-          "rsi": 25.1,
+          "rsi": 29.3,
           "trend": "DOWNTREND",
-          "perf_20d": -2.407,
+          "perf_20d": -2.695,
           "reasons": [
             "Price below MA50 < MA200 (downtrend)",
-            "Weak 20d: -2.407%",
-            "RSI oversold: 25.1 \u2014 potential bounce"
+            "Weak 20d: -2.695%",
+            "RSI oversold: 29.3 \u2014 potential bounce"
           ]
         },
         "macro": {
           "direction": "SHORT",
-          "conviction": 90,
+          "conviction": 36.0,
           "signals": [
+            {
+              "name": "Peace Deal",
+              "direction": "LONG",
+              "confidence": 76,
+              "weight": 0.3
+            },
             {
               "name": "War Escalation",
               "direction": "SHORT",
-              "confidence": 94,
+              "confidence": 97,
               "weight": 0.5
             }
           ]
         },
         "price_context": {
-          "ma20": 1.07463,
-          "ma50": 1.09472,
-          "ma200": 1.1261,
+          "ma20": 1.07317,
+          "ma50": 1.09336,
+          "ma200": 1.12556,
           "w52_high": 1.17123,
           "w52_low": 1.05511,
-          "atr": 0.00552
+          "atr": 0.00492
         },
         "notes": "Most liquid pair. Very signal-friendly. Tight spreads.",
         "status": "ok",
@@ -2573,28 +2618,28 @@
       {
         "pair": "GBP/USD",
         "symbol": "GBPUSD=X",
-        "price": 1.2677,
-        "day_chg_pct": -0.435,
+        "price": 1.2667,
+        "day_chg_pct": -0.266,
         "direction": "SHORT",
-        "conviction": 67,
+        "conviction": 69,
         "quality": "\ud83d\udd25 STRONG",
         "alignment": "ALIGNED \u2705",
-        "entry": 1.2677,
-        "target": 1.25205,
-        "stop": 1.27709,
+        "entry": 1.2667,
+        "target": 1.2524,
+        "stop": 1.27528,
         "rr_ratio": 1.67,
         "key_driver": "Price below MA50 < MA200 (downtrend)",
         "hold_period": "3-7 days",
         "tech": {
           "direction": "SHORT",
           "conviction": 53,
-          "rsi": 17.8,
+          "rsi": 22.3,
           "trend": "DOWNTREND",
-          "perf_20d": -2.416,
+          "perf_20d": -2.692,
           "reasons": [
             "Price below MA50 < MA200 (downtrend)",
-            "Weak 20d: -2.416%",
-            "RSI oversold: 17.8 \u2014 potential bounce"
+            "Weak 20d: -2.692%",
+            "RSI oversold: 22.3 \u2014 potential bounce"
           ]
         },
         "macro": {
@@ -2604,18 +2649,18 @@
             {
               "name": "War Escalation",
               "direction": "SHORT",
-              "confidence": 94,
+              "confidence": 97,
               "weight": 0.4
             }
           ]
         },
         "price_context": {
-          "ma20": 1.28603,
-          "ma50": 1.31004,
-          "ma200": 1.3291,
+          "ma20": 1.28428,
+          "ma50": 1.30858,
+          "ma200": 1.32863,
           "w52_high": 1.3675,
           "w52_low": 1.26627,
-          "atr": 0.00626
+          "atr": 0.00572
         },
         "notes": "High volatility. Strong news-driven moves.",
         "status": "ok",
@@ -2629,12 +2674,12 @@
         "price": 1.45,
         "day_chg_pct": 0.277,
         "direction": "LONG",
-        "conviction": 51,
+        "conviction": 54,
         "quality": "\u2705 MODERATE",
         "alignment": "TECH ONLY",
         "entry": 1.45,
-        "target": 1.46185,
-        "stop": 1.44289,
+        "target": 1.4619,
+        "stop": 1.44286,
         "rr_ratio": 1.67,
         "key_driver": "Price above MA50 > MA200 (uptrend)",
         "hold_period": "3-7 days",
@@ -2652,7 +2697,7 @@
         },
         "macro": {
           "direction": "NEUTRAL",
-          "conviction": 8.0,
+          "conviction": 9.0,
           "signals": [
             {
               "name": "Trump Tariff Negative",
@@ -2669,7 +2714,7 @@
             {
               "name": "War Escalation",
               "direction": "LONG",
-              "confidence": 94,
+              "confidence": 97,
               "weight": 0.3
             },
             {
@@ -2686,7 +2731,7 @@
           "ma200": 1.41158,
           "w52_high": 1.44811,
           "w52_low": 1.37326,
-          "atr": 0.00474
+          "atr": 0.00476
         },
         "notes": "Oil-correlated. Most relevant to Canadian investor.",
         "status": "ok",
@@ -2699,49 +2744,55 @@
     "top_call": {
       "pair": "EUR/USD",
       "symbol": "EURUSD=X",
-      "price": 1.054,
-      "day_chg_pct": -0.84,
+      "price": 1.0552,
+      "day_chg_pct": -0.426,
       "direction": "SHORT",
-      "conviction": 72,
-      "quality": "\ud83d\udd25 STRONG",
+      "conviction": 61,
+      "quality": "\ud83d\udcca WEAK",
       "alignment": "ALIGNED \u2705",
-      "entry": 1.054,
-      "target": 1.0402,
-      "stop": 1.06228,
+      "entry": 1.0552,
+      "target": 1.0429,
+      "stop": 1.06258,
       "rr_ratio": 1.67,
       "key_driver": "Price below MA50 < MA200 (downtrend)",
       "hold_period": "3-7 days",
       "tech": {
         "direction": "SHORT",
         "conviction": 53,
-        "rsi": 25.1,
+        "rsi": 29.3,
         "trend": "DOWNTREND",
-        "perf_20d": -2.407,
+        "perf_20d": -2.695,
         "reasons": [
           "Price below MA50 < MA200 (downtrend)",
-          "Weak 20d: -2.407%",
-          "RSI oversold: 25.1 \u2014 potential bounce"
+          "Weak 20d: -2.695%",
+          "RSI oversold: 29.3 \u2014 potential bounce"
         ]
       },
       "macro": {
         "direction": "SHORT",
-        "conviction": 90,
+        "conviction": 36.0,
         "signals": [
+          {
+            "name": "Peace Deal",
+            "direction": "LONG",
+            "confidence": 76,
+            "weight": 0.3
+          },
           {
             "name": "War Escalation",
             "direction": "SHORT",
-            "confidence": 94,
+            "confidence": 97,
             "weight": 0.5
           }
         ]
       },
       "price_context": {
-        "ma20": 1.07463,
-        "ma50": 1.09472,
-        "ma200": 1.1261,
+        "ma20": 1.07317,
+        "ma50": 1.09336,
+        "ma200": 1.12556,
         "w52_high": 1.17123,
         "w52_low": 1.05511,
-        "atr": 0.00552
+        "atr": 0.00492
       },
       "notes": "Most liquid pair. Very signal-friendly. Tight spreads.",
       "status": "ok",
@@ -2766,7 +2817,7 @@
         "ticker": "CNQ.TO",
         "weight": 0.16666666666666666,
         "weight_pct": 16.67,
-        "ml_prob": 0.715,
+        "ml_prob": 0.717,
         "vol_adj": 0.383,
         "kelly_wt": 0.0,
         "score": 100,
@@ -2780,7 +2831,7 @@
         "ticker": "SU.TO",
         "weight": 0.16666666666666666,
         "weight_pct": 16.67,
-        "ml_prob": 0.737,
+        "ml_prob": 0.739,
         "vol_adj": 0.244,
         "kelly_wt": 0.0,
         "score": 100,
@@ -2794,7 +2845,7 @@
         "ticker": "BAM.TO",
         "weight": 0.16666666666666666,
         "weight_pct": 16.67,
-        "ml_prob": 0.69,
+        "ml_prob": 0.687,
         "vol_adj": 0.286,
         "kelly_wt": 0.0,
         "score": 90.7,
@@ -2915,9 +2966,9 @@
         "ZS",
         {
           "rs_rating": 100,
-          "composite": 38.82,
-          "perf_30d": 16.87,
-          "perf_90d": 53.46,
+          "composite": 37.3,
+          "perf_30d": 16.76,
+          "perf_90d": 51.0,
           "rs_signal": "\ud83d\udd25 TOP PERFORMER"
         }
       ],
@@ -2925,16 +2976,26 @@
         "FTNT",
         {
           "rs_rating": 99,
-          "composite": 32.75,
-          "perf_30d": 48.75,
-          "perf_90d": 22.08,
+          "composite": 30.46,
+          "perf_30d": 46.85,
+          "perf_90d": 19.53,
+          "rs_signal": "\ud83d\udd25 TOP PERFORMER"
+        }
+      ],
+      [
+        "WD",
+        {
+          "rs_rating": 98,
+          "composite": 28.03,
+          "perf_30d": 11.47,
+          "perf_90d": 39.07,
           "rs_signal": "\ud83d\udd25 TOP PERFORMER"
         }
       ],
       [
         "KXS.TO",
         {
-          "rs_rating": 98,
+          "rs_rating": 97,
           "composite": 27.67,
           "perf_30d": 5.56,
           "perf_90d": 42.41,
@@ -2942,32 +3003,22 @@
         }
       ],
       [
-        "REGN",
-        {
-          "rs_rating": 97,
-          "composite": 25.92,
-          "perf_30d": 7.08,
-          "perf_90d": 38.48,
-          "rs_signal": "\ud83d\udd25 TOP PERFORMER"
-        }
-      ],
-      [
-        "WD",
+        "STN.TO",
         {
           "rs_rating": 96,
-          "composite": 25.48,
-          "perf_30d": 11.8,
-          "perf_90d": 34.6,
+          "composite": 25.71,
+          "perf_30d": 7.82,
+          "perf_90d": 37.64,
           "rs_signal": "\ud83d\udd25 TOP PERFORMER"
         }
       ],
       [
-        "IBM",
+        "REGN",
         {
           "rs_rating": 95,
-          "composite": 25.01,
-          "perf_30d": 16.45,
-          "perf_90d": 30.72,
+          "composite": 23.32,
+          "perf_30d": 5.0,
+          "perf_90d": 35.54,
           "rs_signal": "\ud83d\udd25 TOP PERFORMER"
         }
       ],
@@ -2982,12 +3033,12 @@
         }
       ],
       [
-        "ATI",
+        "IBM",
         {
           "rs_rating": 93,
-          "composite": 18.58,
-          "perf_30d": 19.64,
-          "perf_90d": 17.87,
+          "composite": 22.01,
+          "perf_30d": 13.26,
+          "perf_90d": 27.84,
           "rs_signal": "\ud83d\udd25 TOP PERFORMER"
         }
       ],
@@ -2995,19 +3046,19 @@
         "LMT",
         {
           "rs_rating": 92,
-          "composite": 16.54,
-          "perf_30d": 4.49,
-          "perf_90d": 24.57,
+          "composite": 16.51,
+          "perf_30d": 4.94,
+          "perf_90d": 24.22,
           "rs_signal": "\ud83d\udd25 TOP PERFORMER"
         }
       ],
       [
-        "X.TO",
+        "AMT",
         {
           "rs_rating": 91,
-          "composite": 15.77,
-          "perf_30d": 3.25,
-          "perf_90d": 24.11,
+          "composite": 15.8,
+          "perf_30d": 8.45,
+          "perf_90d": 20.7,
           "rs_signal": "\ud83d\udd25 TOP PERFORMER"
         }
       ]
@@ -3023,63 +3074,63 @@
       "status": "unavailable",
       "posts": 0,
       "error": "URLError: <urlopen error [Errno 111] Connection refused>; URLError: <urlopen error [Errno -5] No address associated with hostname>; HTTPError: HTTP Error 410: Gone",
-      "checked_at": "2027-01-01T01:51:14.258036"
+      "checked_at": "2027-01-01T18:49:28.648787"
     },
     {
       "handle": "juliuselum",
       "status": "unavailable",
       "posts": 0,
       "error": "URLError: <urlopen error [Errno 111] Connection refused>; URLError: <urlopen error [Errno -5] No address associated with hostname>; HTTPError: HTTP Error 410: Gone",
-      "checked_at": "2027-01-01T01:51:14.777101"
+      "checked_at": "2027-01-01T18:49:29.216416"
     },
     {
       "handle": "aleabitoreddit",
       "status": "unavailable",
       "posts": 0,
       "error": "URLError: <urlopen error [Errno 111] Connection refused>; URLError: <urlopen error [Errno -5] No address associated with hostname>; HTTPError: HTTP Error 410: Gone",
-      "checked_at": "2027-01-01T01:51:15.241494"
+      "checked_at": "2027-01-01T18:49:29.859985"
     },
     {
       "handle": "amitisinvesting",
       "status": "unavailable",
       "posts": 0,
       "error": "URLError: <urlopen error [Errno 111] Connection refused>; URLError: <urlopen error [Errno -5] No address associated with hostname>; HTTPError: HTTP Error 410: Gone",
-      "checked_at": "2027-01-01T01:51:15.762051"
+      "checked_at": "2027-01-01T18:49:30.503992"
     },
     {
       "handle": "olumidecapital",
       "status": "unavailable",
       "posts": 0,
       "error": "URLError: <urlopen error [Errno 111] Connection refused>; URLError: <urlopen error [Errno -5] No address associated with hostname>; HTTPError: HTTP Error 410: Gone",
-      "checked_at": "2027-01-01T01:51:16.262946"
+      "checked_at": "2027-01-01T18:49:31.111687"
     },
     {
       "handle": "optionsbuffett",
       "status": "unavailable",
       "posts": 0,
       "error": "URLError: <urlopen error [Errno 111] Connection refused>; URLError: <urlopen error [Errno -5] No address associated with hostname>; HTTPError: HTTP Error 410: Gone",
-      "checked_at": "2027-01-01T01:51:16.725468"
+      "checked_at": "2027-01-01T18:49:31.687877"
     },
     {
       "handle": "sjcapitalinvest",
       "status": "unavailable",
       "posts": 0,
       "error": "URLError: <urlopen error [Errno 111] Connection refused>; URLError: <urlopen error [Errno -5] No address associated with hostname>; HTTPError: HTTP Error 410: Gone",
-      "checked_at": "2027-01-01T01:51:17.186824"
+      "checked_at": "2027-01-01T18:49:32.210442"
     },
     {
       "handle": "clintoptions",
       "status": "unavailable",
       "posts": 0,
       "error": "URLError: <urlopen error [Errno 111] Connection refused>; URLError: <urlopen error [Errno -5] No address associated with hostname>; HTTPError: HTTP Error 410: Gone",
-      "checked_at": "2027-01-01T01:51:17.703686"
+      "checked_at": "2027-01-01T18:49:32.773015"
     },
     {
       "handle": "ssaasquatch",
       "status": "unavailable",
       "posts": 0,
       "error": "URLError: <urlopen error [Errno 111] Connection refused>; URLError: <urlopen error [Errno -5] No address associated with hostname>; HTTPError: HTTP Error 410: Gone",
-      "checked_at": "2027-01-01T01:51:18.218342"
+      "checked_at": "2027-01-01T18:49:33.335065"
     }
   ],
   "x_feeds_summary": {
@@ -3112,9 +3163,9 @@
     }
   ],
   "signal_accuracy": {
-    "total_signals": 18726,
+    "total_signals": 18756,
     "resolved": 18107,
-    "pending": 619,
+    "pending": 649,
     "accuracy_3d": 44.3,
     "accuracy_7d": 49.2,
     "accuracy_14d": 48.5,
@@ -3155,13 +3206,13 @@
       "date": "2026-10-27"
     },
     "model_verdict": "\u26a0\ufe0f WEAK \u2014 Close to random. Reduce position sizes.",
-    "note": "18107 signals resolved \u00b7 619 pending \u00b7 fully automatic"
+    "note": "18107 signals resolved \u00b7 649 pending \u00b7 fully automatic"
   },
   "screen_stats": {
     "fhsa_passed": 53,
-    "tfsa_growth": 52,
+    "tfsa_growth": 53,
     "tfsa_income": 31,
-    "tfsa_swing": 14,
+    "tfsa_swing": 13,
     "universe": 237,
     "screened": 237,
     "scored": 255,
@@ -3170,132 +3221,132 @@
     "lookup_only_attempted": 18,
     "lookup_only_scored": 18,
     "drop_counts": {
-      "below_floor": 6,
       "hard_filter": 39,
-      "sector_cap": 88
+      "below_floor": 11,
+      "sector_cap": 83
     }
   },
   "breadth": {
     "total_stocks": 237,
-    "above_ma50": 117,
-    "above_ma200": 147,
-    "pct_above_50": 49.4,
-    "pct_above_200": 62.0,
+    "above_ma50": 108,
+    "above_ma200": 144,
+    "pct_above_50": 45.6,
+    "pct_above_200": 60.8,
     "signal": "MODERATE",
     "note": "Moderate breadth \u2014 majority above 200MA",
     "momentum_breadth": "CONTRACTING",
     "sector_breadth": {
+      "Financial Services": {
+        "pct_above_50": 38,
+        "pct_above_200": 44,
+        "count": 34
+      },
       "Technology": {
-        "pct_above_50": 66,
+        "pct_above_50": 62,
         "pct_above_200": 75,
         "count": 32
       },
-      "Basic Materials": {
-        "pct_above_50": 12,
-        "pct_above_200": 12,
-        "count": 8
-      },
-      "Healthcare": {
-        "pct_above_50": 55,
-        "pct_above_200": 90,
-        "count": 29
-      },
-      "Industrials": {
-        "pct_above_50": 78,
-        "pct_above_200": 67,
-        "count": 18
+      "ETF": {
+        "pct_above_50": 19,
+        "pct_above_200": 47,
+        "count": 47
       },
       "Energy": {
         "pct_above_50": 67,
         "pct_above_200": 75,
         "count": 12
       },
+      "Consumer Defensive": {
+        "pct_above_50": 46,
+        "pct_above_200": 100,
+        "count": 13
+      },
+      "Industrials": {
+        "pct_above_50": 72,
+        "pct_above_200": 67,
+        "count": 18
+      },
       "Utilities": {
-        "pct_above_50": 60,
+        "pct_above_50": 40,
         "pct_above_200": 80,
         "count": 10
       },
+      "Healthcare": {
+        "pct_above_50": 52,
+        "pct_above_200": 86,
+        "count": 29
+      },
       "Consumer Cyclical": {
-        "pct_above_50": 61,
-        "pct_above_200": 61,
+        "pct_above_50": 50,
+        "pct_above_200": 50,
         "count": 18
-      },
-      "Communication Services": {
-        "pct_above_50": 67,
-        "pct_above_200": 67,
-        "count": 6
-      },
-      "ETF": {
-        "pct_above_50": 21,
-        "pct_above_200": 47,
-        "count": 47
-      },
-      "Consumer Defensive": {
-        "pct_above_50": 54,
-        "pct_above_200": 92,
-        "count": 13
       },
       "Real Estate": {
         "pct_above_50": 60,
         "pct_above_200": 20,
         "count": 10
       },
-      "Financial Services": {
-        "pct_above_50": 38,
-        "pct_above_200": 47,
-        "count": 34
+      "Basic Materials": {
+        "pct_above_50": 12,
+        "pct_above_200": 12,
+        "count": 8
+      },
+      "Communication Services": {
+        "pct_above_50": 67,
+        "pct_above_200": 67,
+        "count": 6
       }
     }
   },
   "unified_regime": "DEFENSIVE",
   "macro_regime": "RISK_OFF",
   "crypto": {
-    "generated_at": "2027-01-01T01:51:19.555939",
+    "generated_at": "2027-01-01T18:49:35.083348",
     "date": "January 01, 2027",
     "assets": {
       "BTC-USD": {
         "name": "BTC/USD",
         "full_name": "Bitcoin",
         "symbol": "BTC-USD",
-        "price": 49159.32,
-        "day_chg_pct": -1.56,
+        "price": 49007.57,
+        "day_chg_pct": -0.64,
         "direction": "SHORT",
-        "verdict": "\ud83d\udd34 BEAR \u2014 SELL/SHORT",
-        "action": "SELL / REDUCE",
-        "conviction": 72,
-        "quality": "\ud83d\udd25 STRONG",
+        "verdict": "\ud83d\udfe1 MILD BEAR \u2014 REDUCE",
+        "action": "WATCH",
+        "conviction": 64,
+        "quality": "\u2705 MODERATE",
         "alignment": "ALIGNED \u2705",
-        "entry": 49159.32,
-        "target": 42176.89,
-        "stop": 53149.28,
+        "entry": 49007.57,
+        "target": 41788.82,
+        "stop": 53132.57,
         "rr_ratio": 1.75,
         "hold_period": "14-30 days",
         "key_driver": "Below 200d MA \u2014 bearish structure",
         "sizing": {
-          "dollars": 250.0,
-          "pct": 2.5,
-          "note": "Max 2.5% \u2014 HIGH RISK"
+          "dollars": 150.0,
+          "pct": 1.5,
+          "note": "Max 1.5% \u2014 HIGH RISK"
         },
         "risk_warning": "\u26a0\ufe0f HIGH RISK \u2014 use hard stops, max 3% position size",
         "tech": {
           "direction": "SHORT",
           "conviction": 55,
-          "rsi": 64.0,
+          "rsi": 61.1,
           "trend": "DOWNTREND",
-          "perf_7d": -0.06,
-          "perf_30d": -17.55,
-          "perf_90d": -41.82,
-          "ma200": 68016.92,
-          "vol_ratio": 0.89,
+          "perf_7d": -1.7,
+          "perf_30d": -16.75,
+          "perf_90d": -42.18,
+          "ma200": 67931.33,
+          "vol_ratio": 0.91,
           "reasons": [
             "Below 200d MA \u2014 bearish structure",
-            "Weak 30d: -17.55%",
-            "RSI healthy: 64"
+            "Weak 30d: -16.75%",
+            "RSI healthy: 61"
           ]
         },
         "macro": {
           "direction": "SHORT",
-          "conviction": 85,
+          "conviction": 72,
           "signals": [
             {
               "name": "Trump Tariff Negative",
@@ -3308,9 +3359,14 @@
               "confidence": 100
             },
             {
+              "name": "Peace Deal",
+              "direction": "LONG",
+              "confidence": 76
+            },
+            {
               "name": "War Escalation",
               "direction": "SHORT",
-              "confidence": 94
+              "confidence": 97
             }
           ]
         },
@@ -3322,45 +3378,44 @@
         "name": "SOL/USD",
         "full_name": "Solana",
         "symbol": "SOL-USD",
-        "price": 59.48,
-        "day_chg_pct": -1.47,
+        "price": 60.66,
+        "day_chg_pct": 1.5,
         "direction": "SHORT",
-        "verdict": "\ud83d\udd34 BEAR \u2014 SELL/SHORT",
-        "action": "SELL / REDUCE",
-        "conviction": 72,
-        "quality": "\ud83d\udd25 STRONG",
+        "verdict": "\ud83d\udfe1 MILD BEAR \u2014 REDUCE",
+        "action": "WATCH",
+        "conviction": 60,
+        "quality": "\u2705 MODERATE",
         "alignment": "ALIGNED \u2705",
-        "entry": 59.48,
-        "target": 49.4,
-        "stop": 65.78,
+        "entry": 60.66,
+        "target": 50.26,
+        "stop": 67.16,
         "rr_ratio": 1.6,
         "hold_period": "14-30 days",
         "key_driver": "Below 200d MA \u2014 bearish structure",
         "sizing": {
-          "dollars": 250.0,
-          "pct": 2.5,
-          "note": "Max 2.5% \u2014 HIGH RISK"
+          "dollars": 150.0,
+          "pct": 1.5,
+          "note": "Max 1.5% \u2014 HIGH RISK"
         },
         "risk_warning": "\u26a0\ufe0f HIGH RISK \u2014 use hard stops, max 3% position size",
         "tech": {
           "direction": "SHORT",
-          "conviction": 55,
-          "rsi": 60.2,
+          "conviction": 45,
+          "rsi": 59.3,
           "trend": "DOWNTREND",
-          "perf_7d": -2.9,
-          "perf_30d": -17.86,
-          "perf_90d": -49.85,
-          "ma200": 84.74,
-          "vol_ratio": 0.79,
+          "perf_7d": -1.14,
+          "perf_30d": -13.89,
+          "perf_90d": -49.3,
+          "ma200": 84.68,
+          "vol_ratio": 0.82,
           "reasons": [
             "Below 200d MA \u2014 bearish structure",
-            "Weak 30d: -17.86%",
-            "RSI healthy: 60"
+            "RSI healthy: 59"
           ]
         },
         "macro": {
           "direction": "SHORT",
-          "conviction": 85,
+          "conviction": 72,
           "signals": [
             {
               "name": "Trump Tariff Negative",
@@ -3373,15 +3428,20 @@
               "confidence": 100
             },
             {
+              "name": "Peace Deal",
+              "direction": "LONG",
+              "confidence": 76
+            },
+            {
               "name": "War Escalation",
               "direction": "SHORT",
-              "confidence": 94
+              "confidence": 97
             }
           ]
         },
         "dominance": {
           "signal": "NEUTRAL",
-          "note": "BTC/SOL in sync (+0.3% spread)",
+          "note": "BTC/SOL in sync (-2.9% spread)",
           "sol_adj": 0
         },
         "notes": "High beta to BTC. Underperforms when BTC dominance rises.",
@@ -3390,7 +3450,7 @@
     },
     "dominance_signal": {
       "signal": "NEUTRAL",
-      "note": "BTC/SOL in sync (+0.3% spread)",
+      "note": "BTC/SOL in sync (-2.9% spread)",
       "sol_adj": 0
     },
     "whale_alerts": [],
@@ -3426,36 +3486,24 @@
         "price": 261.78,
         "stop": 230.37,
         "stop_pct": 12,
-        "score": 72,
-        "action": "Suggested: $300 | Core hold \u2014 review in 180 days | Analyst target: $301.21 (+15.1% upside) | \u23f3 24d old (earnings t\u00bd=30d) \u221210pts",
+        "score": 64,
+        "action": "Suggested: $200 | Core hold \u2014 review in 180 days | Analyst target: $301.21 (+15.1% upside) | \u23f3 24d old (earnings t\u00bd=30d) \u221210pts",
         "venue": "STOCK_ACCOUNT",
         "tag": "[TFSA]"
-      },
-      "swing": {
-        "dollars": 9.56,
-        "pick": "EUR/USD",
-        "category": "FX SWING",
-        "price": 1.054,
-        "stop": 1.06228,
-        "stop_pct": 10,
-        "conviction": 72,
-        "action": "SHORT EUR/USD",
-        "venue": "FX_ACCOUNT",
-        "tag": "[FX]"
       }
     },
     "skip_buckets": [
+      "swing",
       "crypto"
     ],
-    "uninvested": 39.45,
+    "uninvested": 49.01,
     "venue_map": {
       "ENB.TO": "STOCK_ACCOUNT",
-      "NXPI": "STOCK_ACCOUNT",
-      "EUR/USD": "FX_ACCOUNT"
+      "NXPI": "STOCK_ACCOUNT"
     },
-    "generated_at": "2027-01-01T01:51:32.998270",
-    "total_deployed": 60.55,
-    "summary": "DEPLOY $100.00 \u2014 RECOVERY REGIME\n  [TFSA] ENB.TO       $31.87 \u2192 stop $64.68 | Suggested: $300 | Hold 365 days for income cycle |\n  [TFSA] NXPI         $19.12 \u2192 stop $230.37 | Suggested: $300 | Core hold \u2014 review in 180 days |\n  [FX] EUR/USD      $9.56 \u2192 stop $1.06228 | SHORT EUR/USD\n  \u23f8  Skipped: crypto\n  \ud83d\udcb5 Uninvested: $39.45"
+    "generated_at": "2027-01-01T18:50:01.385758",
+    "total_deployed": 50.99,
+    "summary": "DEPLOY $100.00 \u2014 RECOVERY REGIME\n  [TFSA] ENB.TO       $31.87 \u2192 stop $64.68 | Suggested: $300 | Hold 365 days for income cycle |\n  [TFSA] NXPI         $19.12 \u2192 stop $230.37 | Suggested: $200 | Core hold \u2014 review in 180 days |\n  \u23f8  Skipped: swing, crypto\n  \ud83d\udcb5 Uninvested: $49.01"
   },
   "portfolio_scorecard": {
     "recs_made": 0,
@@ -3473,35 +3521,6 @@
   "etf_signals": {
     "scored": [
       {
-        "ticker": "XEG.TO",
-        "name": "Canadian Energy",
-        "category": "SECTOR_COMMODITY",
-        "track": "core",
-        "acct_pref": "TFSA",
-        "sector_signal": "CANADIAN_ENERGY",
-        "overlap_group": "cdn_energy",
-        "mer": 0.61,
-        "thesis": "commodity",
-        "score": 69.5,
-        "reasons": [
-          "Negative 90d: -1.2%",
-          "Above 200MA \u2705"
-        ],
-        "ret_30": 4.2,
-        "ret_90": -1.2,
-        "price": 27.98,
-        "above_ma200": true,
-        "signal_boost": 55,
-        "range_pct": 74,
-        "overextended": false,
-        "dca_recommended": true,
-        "div_yield": 2.43,
-        "div_yield_raw": 2.43,
-        "div_yield_implied": 0.66,
-        "div_flag": "NORMAL",
-        "energy_confirmed": false
-      },
-      {
         "ticker": "XLE",
         "name": "US Energy",
         "category": "SECTOR_COMMODITY",
@@ -3511,23 +3530,52 @@
         "overlap_group": "us_energy",
         "mer": 0.09,
         "thesis": "commodity",
-        "score": 67.7,
+        "score": 82.5,
         "reasons": [
           "Above 200MA \u2705"
         ],
-        "ret_30": -0.4,
-        "ret_90": 0.6,
-        "price": 62.67,
+        "ret_30": 3.0,
+        "ret_90": 2.4,
+        "price": 62.74,
         "above_ma200": true,
-        "signal_boost": 50,
+        "signal_boost": 60,
         "range_pct": 73,
         "overextended": false,
         "dca_recommended": true,
         "div_yield": 2.45,
         "div_yield_raw": 2.45,
-        "div_yield_implied": 3.45,
+        "div_yield_implied": 3.44,
         "div_flag": "NORMAL",
-        "energy_confirmed": false
+        "energy_confirmed": true
+      },
+      {
+        "ticker": "XEG.TO",
+        "name": "Canadian Energy",
+        "category": "SECTOR_COMMODITY",
+        "track": "core",
+        "acct_pref": "TFSA",
+        "sector_signal": "CANADIAN_ENERGY",
+        "overlap_group": "cdn_energy",
+        "mer": 0.61,
+        "thesis": "commodity",
+        "score": 74.5,
+        "reasons": [
+          "Negative 90d: -1.2%",
+          "Above 200MA \u2705"
+        ],
+        "ret_30": 4.2,
+        "ret_90": -1.2,
+        "price": 27.98,
+        "above_ma200": true,
+        "signal_boost": 65,
+        "range_pct": 74,
+        "overextended": false,
+        "dca_recommended": true,
+        "div_yield": 2.43,
+        "div_yield_raw": 2.43,
+        "div_yield_implied": 0.66,
+        "div_flag": "NORMAL",
+        "energy_confirmed": true
       },
       {
         "ticker": "CIBR",
@@ -3541,16 +3589,16 @@
         "thesis": "theme",
         "score": 67.7,
         "reasons": [
-          "Strong 90d: +33.4%",
-          "Strong 30d: +35.6%",
-          "Overextended: top 0% of 52wk range"
+          "Strong 90d: +32.9%",
+          "Strong 30d: +27.9%",
+          "Overextended: top 2% of 52wk range"
         ],
-        "ret_30": 35.6,
-        "ret_90": 33.4,
-        "price": 124.3,
+        "ret_30": 27.9,
+        "ret_90": 32.9,
+        "price": 122.77,
         "above_ma200": true,
         "signal_boost": 25,
-        "range_pct": 100,
+        "range_pct": 98,
         "overextended": true,
         "dca_recommended": true,
         "div_yield": null,
@@ -3571,112 +3619,22 @@
         "thesis": "theme",
         "score": 65.8,
         "reasons": [
-          "Strong 30d: +13.4%",
+          "Strong 30d: +14.1%",
           "Above 200MA \u2705",
           "DEFENSE strongly bullish"
         ],
-        "ret_30": 13.4,
-        "ret_90": 0.4,
-        "price": 66.27,
+        "ret_30": 14.1,
+        "ret_90": 0.2,
+        "price": 65.79,
         "above_ma200": true,
         "signal_boost": 20,
-        "range_pct": 49,
+        "range_pct": 47,
         "overextended": false,
         "dca_recommended": false,
         "div_yield": 0.7,
         "div_yield_raw": 0.7,
         "div_yield_implied": null,
         "div_flag": "NORMAL",
-        "energy_confirmed": null
-      },
-      {
-        "ticker": "PPA",
-        "name": "Aerospace & Defense",
-        "category": "THEMATIC",
-        "track": "thematic",
-        "acct_pref": "RRSP",
-        "sector_signal": "DEFENSE",
-        "overlap_group": "defense",
-        "mer": 0.2,
-        "thesis": "earnings",
-        "score": 62.8,
-        "reasons": [
-          "Negative 90d: -1.9%",
-          "Strong 30d: +8.1%",
-          "Above 200MA \u2705"
-        ],
-        "ret_30": 8.1,
-        "ret_90": -1.9,
-        "price": 167.02,
-        "above_ma200": true,
-        "signal_boost": 20,
-        "range_pct": 54,
-        "overextended": false,
-        "dca_recommended": false,
-        "div_yield": null,
-        "div_yield_raw": 42.0,
-        "div_yield_implied": 0.26,
-        "div_flag": "IMPLAUSIBLE",
-        "energy_confirmed": null
-      },
-      {
-        "ticker": "ITA",
-        "name": "Aerospace & Defense",
-        "category": "THEMATIC",
-        "track": "thematic",
-        "acct_pref": "RRSP",
-        "sector_signal": "DEFENSE",
-        "overlap_group": "defense",
-        "mer": 0.4,
-        "thesis": "earnings",
-        "score": 57.9,
-        "reasons": [
-          "Negative 90d: -3.6%",
-          "Above 200MA \u2705",
-          "DEFENSE strongly bullish"
-        ],
-        "ret_30": 7.7,
-        "ret_90": -3.6,
-        "price": 74.83,
-        "above_ma200": true,
-        "signal_boost": 15,
-        "range_pct": 48,
-        "overextended": false,
-        "dca_recommended": false,
-        "div_yield": null,
-        "div_yield_raw": 26.0,
-        "div_yield_implied": null,
-        "div_flag": "IMPLAUSIBLE",
-        "energy_confirmed": null
-      },
-      {
-        "ticker": "ARKG",
-        "name": "Genomics",
-        "category": "THEMATIC",
-        "track": "thematic",
-        "acct_pref": "RRSP",
-        "sector_signal": "BIOTECH",
-        "overlap_group": "genomics",
-        "mer": 0.75,
-        "thesis": "theme",
-        "score": 52.0,
-        "reasons": [
-          "Negative 90d: -7.0%",
-          "Strong 30d: +10.2%",
-          "Above 200MA \u2705"
-        ],
-        "ret_30": 10.2,
-        "ret_90": -7.0,
-        "price": 44.63,
-        "above_ma200": true,
-        "signal_boost": 20,
-        "range_pct": 62,
-        "overextended": false,
-        "dca_recommended": false,
-        "div_yield": null,
-        "div_yield_raw": null,
-        "div_yield_implied": null,
-        "div_flag": "NONE",
         "energy_confirmed": null
       },
       {
@@ -3736,6 +3694,36 @@
         "div_yield_raw": 2.91,
         "div_yield_implied": null,
         "div_flag": "NORMAL",
+        "energy_confirmed": null
+      },
+      {
+        "ticker": "PPA",
+        "name": "Aerospace & Defense",
+        "category": "THEMATIC",
+        "track": "thematic",
+        "acct_pref": "RRSP",
+        "sector_signal": "DEFENSE",
+        "overlap_group": "defense",
+        "mer": 0.2,
+        "thesis": "earnings",
+        "score": 48.4,
+        "reasons": [
+          "Negative 90d: -3.4%",
+          "Below 200MA \u26a0\ufe0f",
+          "DEFENSE strongly bullish"
+        ],
+        "ret_30": 7.0,
+        "ret_90": -3.4,
+        "price": 164.31,
+        "above_ma200": false,
+        "signal_boost": 20,
+        "range_pct": 47,
+        "overextended": false,
+        "dca_recommended": false,
+        "div_yield": null,
+        "div_yield_raw": 42.0,
+        "div_yield_implied": 0.27,
+        "div_flag": "IMPLAUSIBLE",
         "energy_confirmed": null
       },
       {
@@ -3826,32 +3814,33 @@
         "energy_confirmed": null
       },
       {
-        "ticker": "QYLD",
-        "name": "Nasdaq Covered Call",
-        "category": "CORE",
-        "track": "core",
+        "ticker": "ITA",
+        "name": "Aerospace & Defense",
+        "category": "THEMATIC",
+        "track": "thematic",
         "acct_pref": "RRSP",
-        "sector_signal": null,
-        "overlap_group": "us_cc",
-        "mer": 0.61,
-        "thesis": "income",
-        "score": 48.0,
+        "sector_signal": "DEFENSE",
+        "overlap_group": "defense",
+        "mer": 0.4,
+        "thesis": "earnings",
+        "score": 45.9,
         "reasons": [
-          "Negative 90d: -2.1%",
-          "Above 200MA \u2705"
+          "Negative 90d: -5.7%",
+          "Below 200MA \u26a0\ufe0f",
+          "DEFENSE strongly bullish"
         ],
-        "ret_30": 1.2,
-        "ret_90": -2.1,
-        "price": 16.53,
-        "above_ma200": true,
-        "signal_boost": 0,
-        "range_pct": 59,
+        "ret_30": 6.0,
+        "ret_90": -5.7,
+        "price": 73.43,
+        "above_ma200": false,
+        "signal_boost": 15,
+        "range_pct": 41,
         "overextended": false,
         "dca_recommended": false,
-        "div_yield": 6.33,
-        "div_yield_raw": 6.33,
+        "div_yield": null,
+        "div_yield_raw": 26.0,
         "div_yield_implied": null,
-        "div_flag": "NORMAL",
+        "div_flag": "IMPLAUSIBLE",
         "energy_confirmed": null
       },
       {
@@ -3866,15 +3855,15 @@
         "thesis": "bond",
         "score": 45.6,
         "reasons": [
-          "Overextended: top 12% of 52wk range",
+          "Overextended: top 11% of 52wk range",
           "Above 200MA \u2705"
         ],
         "ret_30": 0.4,
-        "ret_90": 0.4,
+        "ret_90": 0.5,
         "price": 13.76,
         "above_ma200": true,
         "signal_boost": 0,
-        "range_pct": 88,
+        "range_pct": 89,
         "overextended": true,
         "dca_recommended": true,
         "div_yield": 4.09,
@@ -3895,21 +3884,51 @@
         "thesis": "cash",
         "score": 45.6,
         "reasons": [
-          "Overextended: top 9% of 52wk range",
+          "Overextended: top 0% of 52wk range",
           "Above 200MA \u2705"
         ],
-        "ret_30": 0.1,
-        "ret_90": 0.6,
+        "ret_30": 0.3,
+        "ret_90": 0.8,
         "price": 50.01,
         "above_ma200": true,
         "signal_boost": 0,
-        "range_pct": 91,
+        "range_pct": 100,
         "overextended": true,
         "dca_recommended": true,
         "div_yield": 2.02,
         "div_yield_raw": 2.02,
         "div_yield_implied": null,
         "div_flag": "NORMAL",
+        "energy_confirmed": null
+      },
+      {
+        "ticker": "ARKG",
+        "name": "Genomics",
+        "category": "THEMATIC",
+        "track": "thematic",
+        "acct_pref": "RRSP",
+        "sector_signal": "BIOTECH",
+        "overlap_group": "genomics",
+        "mer": 0.75,
+        "thesis": "theme",
+        "score": 45.4,
+        "reasons": [
+          "Weak 90d: -11.8%",
+          "Above 200MA \u2705",
+          "BIOTECH bullish"
+        ],
+        "ret_30": 7.0,
+        "ret_90": -11.8,
+        "price": 44.15,
+        "above_ma200": true,
+        "signal_boost": 20,
+        "range_pct": 61,
+        "overextended": false,
+        "dca_recommended": false,
+        "div_yield": null,
+        "div_yield_raw": null,
+        "div_yield_implied": null,
+        "div_flag": "NONE",
         "energy_confirmed": null
       },
       {
@@ -3956,11 +3975,11 @@
           "Above 200MA \u2705"
         ],
         "ret_30": 0.1,
-        "ret_90": 0.3,
+        "ret_90": 0.4,
         "price": 13.43,
         "above_ma200": true,
         "signal_boost": 0,
-        "range_pct": 56,
+        "range_pct": 57,
         "overextended": false,
         "dca_recommended": false,
         "div_yield": 3.42,
@@ -4057,6 +4076,36 @@
         "energy_confirmed": null
       },
       {
+        "ticker": "GLD",
+        "name": "Gold",
+        "category": "SECTOR_COMMODITY",
+        "track": "core",
+        "acct_pref": "RRSP",
+        "sector_signal": "GOLD",
+        "overlap_group": "gold",
+        "mer": 0.4,
+        "thesis": "commodity",
+        "score": 42.6,
+        "reasons": [
+          "Weak 90d: -23.6%",
+          "Below 200MA \u26a0\ufe0f",
+          "GOLD strongly bullish"
+        ],
+        "ret_30": -4.2,
+        "ret_90": -23.6,
+        "price": 326.88,
+        "above_ma200": false,
+        "signal_boost": 25,
+        "range_pct": 3,
+        "overextended": false,
+        "dca_recommended": false,
+        "div_yield": null,
+        "div_yield_raw": null,
+        "div_yield_implied": null,
+        "div_flag": "NONE",
+        "energy_confirmed": null
+      },
+      {
         "ticker": "DGRO",
         "name": "US Dividend Growth",
         "category": "CORE",
@@ -4068,15 +4117,15 @@
         "thesis": "index",
         "score": 40.0,
         "reasons": [
-          "Negative 90d: -0.2%",
+          "Negative 90d: -0.8%",
           "Above 200MA \u2705"
         ],
-        "ret_30": -1.2,
-        "ret_90": -0.2,
-        "price": 78.83,
+        "ret_30": -1.0,
+        "ret_90": -0.8,
+        "price": 78.27,
         "above_ma200": true,
         "signal_boost": 0,
-        "range_pct": 78,
+        "range_pct": 74,
         "overextended": false,
         "dca_recommended": true,
         "div_yield": 1.87,
@@ -4097,16 +4146,16 @@
         "thesis": "theme",
         "score": 39.0,
         "reasons": [
-          "Strong 30d: +13.2%",
-          "Overextended: top 15% of 52wk range",
+          "Strong 30d: +10.6%",
+          "Overextended: top 18% of 52wk range",
           "Above 200MA \u2705"
         ],
-        "ret_30": 13.2,
-        "ret_90": 3.3,
-        "price": 164.16,
+        "ret_30": 10.6,
+        "ret_90": 2.3,
+        "price": 162.32,
         "above_ma200": true,
         "signal_boost": 0,
-        "range_pct": 85,
+        "range_pct": 82,
         "overextended": true,
         "dca_recommended": true,
         "div_yield": null,
@@ -4145,122 +4194,6 @@
         "energy_confirmed": null
       },
       {
-        "ticker": "SCHD",
-        "name": "US Dividend Quality",
-        "category": "CORE",
-        "track": "core",
-        "acct_pref": "RRSP",
-        "sector_signal": null,
-        "overlap_group": "us_div",
-        "mer": 0.06,
-        "thesis": "index",
-        "score": 37.6,
-        "reasons": [
-          "Overextended: top 13% of 52wk range",
-          "Above 200MA \u2705"
-        ],
-        "ret_30": -0.9,
-        "ret_90": 0.2,
-        "price": 34.71,
-        "above_ma200": true,
-        "signal_boost": 0,
-        "range_pct": 87,
-        "overextended": true,
-        "dca_recommended": true,
-        "div_yield": 2.98,
-        "div_yield_raw": 2.98,
-        "div_yield_implied": null,
-        "div_flag": "NORMAL",
-        "energy_confirmed": null
-      },
-      {
-        "ticker": "GLD",
-        "name": "Gold",
-        "category": "SECTOR_COMMODITY",
-        "track": "core",
-        "acct_pref": "RRSP",
-        "sector_signal": "GOLD",
-        "overlap_group": "gold",
-        "mer": 0.4,
-        "thesis": "commodity",
-        "score": 37.0,
-        "reasons": [
-          "Weak 90d: -24.5%",
-          "Below 200MA \u26a0\ufe0f",
-          "GOLD strongly bullish"
-        ],
-        "ret_30": -8.6,
-        "ret_90": -24.5,
-        "price": 322.23,
-        "above_ma200": false,
-        "signal_boost": 25,
-        "range_pct": 0,
-        "overextended": false,
-        "dca_recommended": false,
-        "div_yield": null,
-        "div_yield_raw": null,
-        "div_yield_implied": null,
-        "div_flag": "NONE",
-        "energy_confirmed": null
-      },
-      {
-        "ticker": "XLU",
-        "name": "US Utilities",
-        "category": "DEFENSIVE",
-        "track": "core",
-        "acct_pref": "RRSP",
-        "sector_signal": null,
-        "overlap_group": "us_util",
-        "mer": 0.13,
-        "thesis": "earnings",
-        "score": 36.0,
-        "reasons": [
-          "Below 200MA \u26a0\ufe0f"
-        ],
-        "ret_30": -0.2,
-        "ret_90": 1.0,
-        "price": 43.0,
-        "above_ma200": false,
-        "signal_boost": 0,
-        "range_pct": 55,
-        "overextended": false,
-        "dca_recommended": false,
-        "div_yield": 2.78,
-        "div_yield_raw": 2.78,
-        "div_yield_implied": 4.53,
-        "div_flag": "NORMAL",
-        "energy_confirmed": null
-      },
-      {
-        "ticker": "QQQ",
-        "name": "NASDAQ 100",
-        "category": "CORE",
-        "track": "core",
-        "acct_pref": "RRSP",
-        "sector_signal": "TECH",
-        "overlap_group": "nasdaq",
-        "mer": 0.2,
-        "thesis": "index",
-        "score": 35.2,
-        "reasons": [
-          "Negative 90d: -4.9%",
-          "Below 200MA \u26a0\ufe0f"
-        ],
-        "ret_30": 2.1,
-        "ret_90": -4.9,
-        "price": 669.63,
-        "above_ma200": false,
-        "signal_boost": 0,
-        "range_pct": 56,
-        "overextended": false,
-        "dca_recommended": false,
-        "div_yield": null,
-        "div_yield_raw": 47.0,
-        "div_yield_implied": 0.26,
-        "div_flag": "IMPLAUSIBLE",
-        "energy_confirmed": null
-      },
-      {
         "ticker": "XLF",
         "name": "US Financials",
         "category": "SECTOR_EARNINGS",
@@ -4272,20 +4205,50 @@
         "thesis": "earnings",
         "score": 35.0,
         "reasons": [
-          "Negative 90d: -4.1%",
+          "Negative 90d: -5.1%",
           "Above 200MA \u2705"
         ],
-        "ret_30": -2.5,
-        "ret_90": -4.1,
-        "price": 55.43,
+        "ret_30": -2.3,
+        "ret_90": -5.1,
+        "price": 54.9,
         "above_ma200": true,
         "signal_boost": 0,
-        "range_pct": 70,
+        "range_pct": 65,
         "overextended": false,
-        "dca_recommended": true,
+        "dca_recommended": false,
         "div_yield": 1.45,
         "div_yield_raw": 1.45,
-        "div_yield_implied": 1.05,
+        "div_yield_implied": 1.06,
+        "div_flag": "NORMAL",
+        "energy_confirmed": null
+      },
+      {
+        "ticker": "SCHD",
+        "name": "US Dividend Quality",
+        "category": "CORE",
+        "track": "core",
+        "acct_pref": "RRSP",
+        "sector_signal": null,
+        "overlap_group": "us_div",
+        "mer": 0.06,
+        "thesis": "index",
+        "score": 33.6,
+        "reasons": [
+          "Negative 90d: -0.1%",
+          "Overextended: top 15% of 52wk range",
+          "Above 200MA \u2705"
+        ],
+        "ret_30": 0.3,
+        "ret_90": -0.1,
+        "price": 34.52,
+        "above_ma200": true,
+        "signal_boost": 0,
+        "range_pct": 85,
+        "overextended": true,
+        "dca_recommended": true,
+        "div_yield": 2.98,
+        "div_yield_raw": 2.98,
+        "div_yield_implied": null,
         "div_flag": "NORMAL",
         "energy_confirmed": null
       },
@@ -4331,20 +4294,20 @@
         "thesis": "earnings",
         "score": 32.9,
         "reasons": [
-          "Overextended: top 17% of 52wk range",
+          "Overextended: top 19% of 52wk range",
           "Above 200MA \u2705"
         ],
-        "ret_30": -2.1,
-        "ret_90": 4.2,
-        "price": 180.7,
+        "ret_30": -0.4,
+        "ret_90": 3.3,
+        "price": 179.66,
         "above_ma200": true,
         "signal_boost": 0,
-        "range_pct": 83,
+        "range_pct": 81,
         "overextended": true,
         "dca_recommended": true,
         "div_yield": 1.39,
         "div_yield_raw": 1.39,
-        "div_yield_implied": 1.0,
+        "div_yield_implied": null,
         "div_flag": "NORMAL",
         "energy_confirmed": null
       },
@@ -4389,49 +4352,78 @@
         "thesis": "index",
         "score": 24.0,
         "reasons": [
-          "Negative 90d: -3.9%",
+          "Negative 90d: -5.0%",
           "Below 200MA \u26a0\ufe0f"
         ],
-        "ret_30": -0.0,
-        "ret_90": -3.9,
-        "price": 670.86,
+        "ret_30": -0.6,
+        "ret_90": -5.0,
+        "price": 665.01,
         "above_ma200": false,
         "signal_boost": 0,
-        "range_pct": 69,
+        "range_pct": 64,
         "overextended": false,
         "dca_recommended": false,
         "div_yield": 1.1,
         "div_yield_raw": 1.1,
-        "div_yield_implied": 0.81,
+        "div_yield_implied": null,
         "div_flag": "NORMAL",
         "energy_confirmed": null
       },
       {
-        "ticker": "IJR",
-        "name": "US Small Cap",
+        "ticker": "QQQ",
+        "name": "NASDAQ 100",
+        "category": "CORE",
+        "track": "core",
+        "acct_pref": "RRSP",
+        "sector_signal": "TECH",
+        "overlap_group": "nasdaq",
+        "mer": 0.2,
+        "thesis": "index",
+        "score": 24.0,
+        "reasons": [
+          "Negative 90d: -6.5%",
+          "Below 200MA \u26a0\ufe0f"
+        ],
+        "ret_30": 0.6,
+        "ret_90": -6.5,
+        "price": 662.52,
+        "above_ma200": false,
+        "signal_boost": 0,
+        "range_pct": 53,
+        "overextended": false,
+        "dca_recommended": false,
+        "div_yield": null,
+        "div_yield_raw": 47.0,
+        "div_yield_implied": 0.27,
+        "div_flag": "IMPLAUSIBLE",
+        "energy_confirmed": null
+      },
+      {
+        "ticker": "QYLD",
+        "name": "Nasdaq Covered Call",
         "category": "CORE",
         "track": "core",
         "acct_pref": "RRSP",
         "sector_signal": null,
-        "overlap_group": "us_small",
-        "mer": 0.06,
-        "thesis": "index",
+        "overlap_group": "us_cc",
+        "mer": 0.61,
+        "thesis": "income",
         "score": 24.0,
         "reasons": [
-          "Negative 90d: -9.4%",
+          "Negative 90d: -3.0%",
           "Below 200MA \u26a0\ufe0f"
         ],
-        "ret_30": -3.3,
-        "ret_90": -9.4,
-        "price": 131.66,
+        "ret_30": 0.3,
+        "ret_90": -3.0,
+        "price": 16.45,
         "above_ma200": false,
         "signal_boost": 0,
-        "range_pct": 42,
+        "range_pct": 56,
         "overextended": false,
         "dca_recommended": false,
-        "div_yield": 1.24,
-        "div_yield_raw": 1.24,
-        "div_yield_implied": 0.96,
+        "div_yield": 6.33,
+        "div_yield_raw": 6.33,
+        "div_yield_implied": null,
         "div_flag": "NORMAL",
         "energy_confirmed": null
       },
@@ -4447,20 +4439,20 @@
         "thesis": "bond",
         "score": 24.0,
         "reasons": [
-          "Negative 90d: -2.2%",
+          "Negative 90d: -4.9%",
           "Below 200MA \u26a0\ufe0f"
         ],
-        "ret_30": 0.3,
-        "ret_90": -2.2,
-        "price": 79.17,
+        "ret_30": -2.2,
+        "ret_90": -4.9,
+        "price": 77.79,
         "above_ma200": false,
         "signal_boost": 0,
-        "range_pct": 28,
+        "range_pct": 15,
         "overextended": false,
         "dca_recommended": false,
         "div_yield": 4.8,
         "div_yield_raw": 4.8,
-        "div_yield_implied": 2.72,
+        "div_yield_implied": 2.77,
         "div_flag": "NORMAL",
         "energy_confirmed": null
       },
@@ -4505,20 +4497,49 @@
         "thesis": "bond",
         "score": 24.0,
         "reasons": [
-          "Negative 90d: -0.6%",
+          "Negative 90d: -1.9%",
           "Below 200MA \u26a0\ufe0f"
         ],
-        "ret_30": 0.7,
-        "ret_90": -0.6,
-        "price": 95.21,
+        "ret_30": -0.4,
+        "ret_90": -1.9,
+        "price": 94.44,
         "above_ma200": false,
         "signal_boost": 0,
-        "range_pct": 46,
+        "range_pct": 29,
         "overextended": false,
         "dca_recommended": false,
         "div_yield": 4.14,
         "div_yield_raw": 4.14,
-        "div_yield_implied": 2.6,
+        "div_yield_implied": null,
+        "div_flag": "NORMAL",
+        "energy_confirmed": null
+      },
+      {
+        "ticker": "XLU",
+        "name": "US Utilities",
+        "category": "DEFENSIVE",
+        "track": "core",
+        "acct_pref": "RRSP",
+        "sector_signal": null,
+        "overlap_group": "us_util",
+        "mer": 0.13,
+        "thesis": "earnings",
+        "score": 24.0,
+        "reasons": [
+          "Negative 90d: -0.1%",
+          "Below 200MA \u26a0\ufe0f"
+        ],
+        "ret_30": -1.3,
+        "ret_90": -0.1,
+        "price": 42.62,
+        "above_ma200": false,
+        "signal_boost": 0,
+        "range_pct": 50,
+        "overextended": false,
+        "dca_recommended": false,
+        "div_yield": 2.78,
+        "div_yield_raw": 2.78,
+        "div_yield_implied": 4.58,
         "div_flag": "NORMAL",
         "energy_confirmed": null
       },
@@ -4581,31 +4602,31 @@
         "energy_confirmed": null
       },
       {
-        "ticker": "XLK",
-        "name": "US Technology",
-        "category": "SECTOR_EARNINGS",
+        "ticker": "DBC",
+        "name": "Broad Commodities",
+        "category": "SECTOR_COMMODITY",
         "track": "core",
         "acct_pref": "RRSP",
-        "sector_signal": "TECH",
-        "overlap_group": "us_tech",
-        "mer": 0.13,
-        "thesis": "earnings",
+        "sector_signal": null,
+        "overlap_group": "broad_cmdty",
+        "mer": 0.85,
+        "thesis": "commodity",
         "score": 21.0,
         "reasons": [
-          "Negative 90d: -8.0%",
+          "Negative 90d: -7.4%",
           "Below 200MA \u26a0\ufe0f"
         ],
-        "ret_30": 1.4,
-        "ret_90": -8.0,
-        "price": 165.25,
+        "ret_30": -4.5,
+        "ret_90": -7.4,
+        "price": 28.19,
         "above_ma200": false,
         "signal_boost": 0,
-        "range_pct": 51,
+        "range_pct": 50,
         "overextended": false,
         "dca_recommended": false,
-        "div_yield": 0.52,
-        "div_yield_raw": 0.52,
-        "div_yield_implied": 0.67,
+        "div_yield": 2.53,
+        "div_yield_raw": 2.53,
+        "div_yield_implied": null,
         "div_flag": "NORMAL",
         "energy_confirmed": null
       },
@@ -4621,20 +4642,20 @@
         "thesis": "index",
         "score": 21.0,
         "reasons": [
-          "Negative 90d: -7.3%",
+          "Negative 90d: -8.4%",
           "Below 200MA \u26a0\ufe0f"
         ],
-        "ret_30": -1.2,
-        "ret_90": -7.3,
-        "price": 99.51,
+        "ret_30": -0.6,
+        "ret_90": -8.4,
+        "price": 99.09,
         "above_ma200": false,
         "signal_boost": 0,
-        "range_pct": 48,
+        "range_pct": 45,
         "overextended": false,
         "dca_recommended": false,
         "div_yield": 3.35,
         "div_yield_raw": 3.35,
-        "div_yield_implied": 1.77,
+        "div_yield_implied": 1.78,
         "div_flag": "NORMAL",
         "energy_confirmed": null
       },
@@ -4650,20 +4671,49 @@
         "thesis": "index",
         "score": 18.4,
         "reasons": [
-          "Weak 90d: -13.2%",
+          "Weak 90d: -14.0%",
           "Below 200MA \u26a0\ufe0f"
         ],
-        "ret_30": -4.3,
-        "ret_90": -13.2,
-        "price": 51.96,
+        "ret_30": -3.1,
+        "ret_90": -14.0,
+        "price": 52.07,
         "above_ma200": false,
         "signal_boost": 0,
-        "range_pct": 13,
+        "range_pct": 14,
         "overextended": false,
         "dca_recommended": false,
         "div_yield": 2.21,
         "div_yield_raw": 2.21,
-        "div_yield_implied": 2.16,
+        "div_yield_implied": 2.15,
+        "div_flag": "NORMAL",
+        "energy_confirmed": null
+      },
+      {
+        "ticker": "IJR",
+        "name": "US Small Cap",
+        "category": "CORE",
+        "track": "core",
+        "acct_pref": "RRSP",
+        "sector_signal": null,
+        "overlap_group": "us_small",
+        "mer": 0.06,
+        "thesis": "index",
+        "score": 18.4,
+        "reasons": [
+          "Weak 90d: -10.3%",
+          "Below 200MA \u26a0\ufe0f"
+        ],
+        "ret_30": -4.9,
+        "ret_90": -10.3,
+        "price": 130.41,
+        "above_ma200": false,
+        "signal_boost": 0,
+        "range_pct": 38,
+        "overextended": false,
+        "dca_recommended": false,
+        "div_yield": 1.24,
+        "div_yield_raw": 1.24,
+        "div_yield_implied": 0.97,
         "div_flag": "NORMAL",
         "energy_confirmed": null
       },
@@ -4679,12 +4729,12 @@
         "thesis": "theme",
         "score": 16.2,
         "reasons": [
-          "Weak 90d: -12.4%",
+          "Weak 90d: -13.9%",
           "Below 200MA \u26a0\ufe0f"
         ],
-        "ret_30": 4.0,
-        "ret_90": -12.4,
-        "price": 30.89,
+        "ret_30": 3.9,
+        "ret_90": -13.9,
+        "price": 30.86,
         "above_ma200": false,
         "signal_boost": 0,
         "range_pct": 25,
@@ -4697,30 +4747,30 @@
         "energy_confirmed": null
       },
       {
-        "ticker": "QTUM",
-        "name": "Quantum Computing",
-        "category": "THEMATIC",
-        "track": "thematic",
+        "ticker": "XLK",
+        "name": "US Technology",
+        "category": "SECTOR_EARNINGS",
+        "track": "core",
         "acct_pref": "RRSP",
         "sector_signal": "TECH",
-        "overlap_group": "quantum",
-        "mer": 0.76,
-        "thesis": "theme",
-        "score": 16.2,
+        "overlap_group": "us_tech",
+        "mer": 0.13,
+        "thesis": "earnings",
+        "score": 16.1,
         "reasons": [
-          "Weak 90d: -13.8%",
+          "Weak 90d: -10.1%",
           "Below 200MA \u26a0\ufe0f"
         ],
-        "ret_30": 3.1,
-        "ret_90": -13.8,
-        "price": 126.0,
+        "ret_30": -0.3,
+        "ret_90": -10.1,
+        "price": 162.99,
         "above_ma200": false,
         "signal_boost": 0,
-        "range_pct": 37,
+        "range_pct": 48,
         "overextended": false,
         "dca_recommended": false,
-        "div_yield": 1.13,
-        "div_yield_raw": 1.13,
+        "div_yield": 0.52,
+        "div_yield_raw": 0.52,
         "div_yield_implied": null,
         "div_flag": "NORMAL",
         "energy_confirmed": null
@@ -4737,12 +4787,12 @@
         "thesis": "index",
         "score": 16.1,
         "reasons": [
-          "Weak 90d: -13.5%",
+          "Weak 90d: -14.9%",
           "Below 200MA \u26a0\ufe0f"
         ],
-        "ret_30": -1.9,
-        "ret_90": -13.5,
-        "price": 56.37,
+        "ret_30": -1.2,
+        "ret_90": -14.9,
+        "price": 56.42,
         "above_ma200": false,
         "signal_boost": 0,
         "range_pct": 19,
@@ -4750,7 +4800,36 @@
         "dca_recommended": false,
         "div_yield": 1.86,
         "div_yield_raw": 1.86,
-        "div_yield_implied": 1.35,
+        "div_yield_implied": null,
+        "div_flag": "NORMAL",
+        "energy_confirmed": null
+      },
+      {
+        "ticker": "QTUM",
+        "name": "Quantum Computing",
+        "category": "THEMATIC",
+        "track": "thematic",
+        "acct_pref": "RRSP",
+        "sector_signal": "TECH",
+        "overlap_group": "quantum",
+        "mer": 0.76,
+        "thesis": "theme",
+        "score": 13.8,
+        "reasons": [
+          "Weak 90d: -16.0%",
+          "Below 200MA \u26a0\ufe0f"
+        ],
+        "ret_30": 1.4,
+        "ret_90": -16.0,
+        "price": 124.41,
+        "above_ma200": false,
+        "signal_boost": 0,
+        "range_pct": 35,
+        "overextended": false,
+        "dca_recommended": false,
+        "div_yield": 1.13,
+        "div_yield_raw": 1.13,
+        "div_yield_implied": null,
         "div_flag": "NORMAL",
         "energy_confirmed": null
       },
@@ -4764,52 +4843,23 @@
         "overlap_group": "semis",
         "mer": 0.35,
         "thesis": "earnings",
-        "score": 13.8,
+        "score": 9.0,
         "reasons": [
-          "Weak 90d: -19.8%",
+          "Weak 90d: -22.2%",
           "Below 200MA \u26a0\ufe0f"
         ],
-        "ret_30": -4.7,
-        "ret_90": -19.8,
-        "price": 437.14,
+        "ret_30": -5.9,
+        "ret_90": -22.2,
+        "price": 431.04,
         "above_ma200": false,
         "signal_boost": 0,
-        "range_pct": 25,
+        "range_pct": 23,
         "overextended": false,
         "dca_recommended": false,
         "div_yield": null,
         "div_yield_raw": 25.0,
         "div_yield_implied": null,
         "div_flag": "IMPLAUSIBLE",
-        "energy_confirmed": null
-      },
-      {
-        "ticker": "DBC",
-        "name": "Broad Commodities",
-        "category": "SECTOR_COMMODITY",
-        "track": "core",
-        "acct_pref": "RRSP",
-        "sector_signal": null,
-        "overlap_group": "broad_cmdty",
-        "mer": 0.85,
-        "thesis": "commodity",
-        "score": 10.5,
-        "reasons": [
-          "Weak 90d: -11.1%",
-          "Below 200MA \u26a0\ufe0f"
-        ],
-        "ret_30": -8.9,
-        "ret_90": -11.1,
-        "price": 27.51,
-        "above_ma200": false,
-        "signal_boost": 0,
-        "range_pct": 44,
-        "overextended": false,
-        "dca_recommended": false,
-        "div_yield": 2.53,
-        "div_yield_raw": 2.53,
-        "div_yield_implied": 2.7,
-        "div_flag": "NORMAL",
         "energy_confirmed": null
       },
       {
@@ -4824,12 +4874,12 @@
         "thesis": "theme",
         "score": 9.0,
         "reasons": [
-          "Weak 90d: -30.6%",
+          "Weak 90d: -33.1%",
           "Below 200MA \u26a0\ufe0f"
         ],
-        "ret_30": -7.7,
-        "ret_90": -30.6,
-        "price": 43.25,
+        "ret_30": -8.2,
+        "ret_90": -33.1,
+        "price": 43.12,
         "above_ma200": false,
         "signal_boost": 0,
         "range_pct": 7,
@@ -4853,23 +4903,23 @@
         "overlap_group": "us_energy",
         "mer": 0.09,
         "thesis": "commodity",
-        "score": 67.7,
+        "score": 82.5,
         "reasons": [
           "Above 200MA \u2705"
         ],
-        "ret_30": -0.4,
-        "ret_90": 0.6,
-        "price": 62.67,
+        "ret_30": 3.0,
+        "ret_90": 2.4,
+        "price": 62.74,
         "above_ma200": true,
-        "signal_boost": 50,
+        "signal_boost": 60,
         "range_pct": 73,
         "overextended": false,
         "dca_recommended": true,
         "div_yield": 2.45,
         "div_yield_raw": 2.45,
-        "div_yield_implied": 3.45,
+        "div_yield_implied": 3.44,
         "div_flag": "NORMAL",
-        "energy_confirmed": false,
+        "energy_confirmed": true,
         "preferred": true
       },
       {
@@ -4884,16 +4934,16 @@
         "thesis": "theme",
         "score": 67.7,
         "reasons": [
-          "Strong 90d: +33.4%",
-          "Strong 30d: +35.6%",
-          "Overextended: top 0% of 52wk range"
+          "Strong 90d: +32.9%",
+          "Strong 30d: +27.9%",
+          "Overextended: top 2% of 52wk range"
         ],
-        "ret_30": 35.6,
-        "ret_90": 33.4,
-        "price": 124.3,
+        "ret_30": 27.9,
+        "ret_90": 32.9,
+        "price": 122.77,
         "above_ma200": true,
         "signal_boost": 25,
-        "range_pct": 100,
+        "range_pct": 98,
         "overextended": true,
         "dca_recommended": true,
         "div_yield": null,
@@ -4915,16 +4965,16 @@
         "thesis": "theme",
         "score": 65.8,
         "reasons": [
-          "Strong 30d: +13.4%",
+          "Strong 30d: +14.1%",
           "Above 200MA \u2705",
           "DEFENSE strongly bullish"
         ],
-        "ret_30": 13.4,
-        "ret_90": 0.4,
-        "price": 66.27,
+        "ret_30": 14.1,
+        "ret_90": 0.2,
+        "price": 65.79,
         "above_ma200": true,
         "signal_boost": 20,
-        "range_pct": 49,
+        "range_pct": 47,
         "overextended": false,
         "dca_recommended": false,
         "div_yield": 0.7,
@@ -4944,18 +4994,18 @@
         "overlap_group": "genomics",
         "mer": 0.75,
         "thesis": "theme",
-        "score": 52.0,
+        "score": 45.4,
         "reasons": [
-          "Negative 90d: -7.0%",
-          "Strong 30d: +10.2%",
-          "Above 200MA \u2705"
+          "Weak 90d: -11.8%",
+          "Above 200MA \u2705",
+          "BIOTECH bullish"
         ],
-        "ret_30": 10.2,
-        "ret_90": -7.0,
-        "price": 44.63,
+        "ret_30": 7.0,
+        "ret_90": -11.8,
+        "price": 44.15,
         "above_ma200": true,
         "signal_boost": 20,
-        "range_pct": 62,
+        "range_pct": 61,
         "overextended": false,
         "dca_recommended": false,
         "div_yield": null,
@@ -4966,32 +5016,33 @@
         "preferred": true
       },
       {
-        "ticker": "QYLD",
-        "name": "Nasdaq Covered Call",
-        "category": "CORE",
+        "ticker": "GLD",
+        "name": "Gold",
+        "category": "SECTOR_COMMODITY",
         "track": "core",
         "acct_pref": "RRSP",
-        "sector_signal": null,
-        "overlap_group": "us_cc",
-        "mer": 0.61,
-        "thesis": "income",
-        "score": 48.0,
+        "sector_signal": "GOLD",
+        "overlap_group": "gold",
+        "mer": 0.4,
+        "thesis": "commodity",
+        "score": 42.6,
         "reasons": [
-          "Negative 90d: -2.1%",
-          "Above 200MA \u2705"
+          "Weak 90d: -23.6%",
+          "Below 200MA \u26a0\ufe0f",
+          "GOLD strongly bullish"
         ],
-        "ret_30": 1.2,
-        "ret_90": -2.1,
-        "price": 16.53,
-        "above_ma200": true,
-        "signal_boost": 0,
-        "range_pct": 59,
+        "ret_30": -4.2,
+        "ret_90": -23.6,
+        "price": 326.88,
+        "above_ma200": false,
+        "signal_boost": 25,
+        "range_pct": 3,
         "overextended": false,
         "dca_recommended": false,
-        "div_yield": 6.33,
-        "div_yield_raw": 6.33,
+        "div_yield": null,
+        "div_yield_raw": null,
         "div_yield_implied": null,
-        "div_flag": "NORMAL",
+        "div_flag": "NONE",
         "energy_confirmed": null,
         "preferred": true
       }
@@ -5007,7 +5058,7 @@
         "overlap_group": "cdn_energy",
         "mer": 0.61,
         "thesis": "commodity",
-        "score": 69.5,
+        "score": 74.5,
         "reasons": [
           "Negative 90d: -1.2%",
           "Above 200MA \u2705"
@@ -5016,7 +5067,7 @@
         "ret_90": -1.2,
         "price": 27.98,
         "above_ma200": true,
-        "signal_boost": 55,
+        "signal_boost": 65,
         "range_pct": 74,
         "overextended": false,
         "dca_recommended": true,
@@ -5024,7 +5075,7 @@
         "div_yield_raw": 2.43,
         "div_yield_implied": 0.66,
         "div_flag": "NORMAL",
-        "energy_confirmed": false,
+        "energy_confirmed": true,
         "preferred": true
       },
       {
@@ -5283,15 +5334,15 @@
         "thesis": "cash",
         "score": 45.6,
         "reasons": [
-          "Overextended: top 9% of 52wk range",
+          "Overextended: top 0% of 52wk range",
           "Above 200MA \u2705"
         ],
-        "ret_30": 0.1,
-        "ret_90": 0.6,
+        "ret_30": 0.3,
+        "ret_90": 0.8,
         "price": 50.01,
         "above_ma200": true,
         "signal_boost": 0,
-        "range_pct": 91,
+        "range_pct": 100,
         "overextended": true,
         "dca_recommended": true,
         "div_yield": 2.02,
@@ -5310,7 +5361,7 @@
     },
     "regime": "DEFENSIVE",
     "etf_count": 47,
-    "energy_confirmed": false
+    "energy_confirmed": true
   },
   "options_signals": {},
   "market_pcr": {
@@ -5336,7 +5387,7 @@
   },
   "risk_report": {
     "stress_test": {
-      "run_at": "2027-01-01T01:51:21.210338",
+      "run_at": "2027-01-01T18:49:36.768009",
       "scenarios": {
         "double_costs": {
           "name": "Double Transaction Costs",
@@ -5359,38 +5410,38 @@
           "normal_count": 10,
           "survived": 9,
           "survival_pct": 90.0,
-          "avg_score_change": 2.6,
+          "avg_score_change": 2.7,
           "verdict": "\u2705 ROBUST",
-          "note": "Avg score change: \u00b12.6 pts with 10% noise"
+          "note": "Avg score change: \u00b12.7 pts with 10% noise"
         },
         "remove_top5": {
           "name": "Remove Top 5 Stocks",
-          "normal_avg": 82.1,
-          "stressed_avg": 68.7,
-          "score_drop": 13.4,
+          "normal_avg": 83.9,
+          "stressed_avg": 69.1,
+          "score_drop": 14.8,
           "removed": [
-            "BAM.TO",
-            "CNQ.TO",
-            "TRP.TO",
+            "PEY.TO",
             "SU.TO",
+            "TRP.TO",
+            "CNQ.TO",
             "ENB.TO"
           ],
           "verdict": "\u274c CONCENTRATED",
-          "note": "Score drops 13.4 pts without top 5 \u2014 system depth check"
+          "note": "Score drops 14.8 pts without top 5 \u2014 system depth check"
         },
         "momentum_decay": {
           "name": "Momentum Factor -30%",
           "normal_count": 10,
           "survived": 10,
           "survival_pct": 100.0,
-          "avg_score_drop": 1.5,
+          "avg_score_drop": 1.6,
           "verdict": "\u2705 ROBUST",
-          "note": "If momentum stops working: avg score drops 1.5 pts"
+          "note": "If momentum stops working: avg score drops 1.6 pts"
         }
       },
       "summary": {
         "normal_picks": 10,
-        "normal_avg_score": 82.1,
+        "normal_avg_score": 83.9,
         "scenarios_robust": 4,
         "scenarios_fragile": 0,
         "scenarios_broken": 1,
@@ -5402,14 +5453,14 @@
       "date": "January 01, 2027",
       "robustness_score": 65,
       "rolling_sharpe": {
-        "sharpe": -0.087,
-        "avg_ret_pct": -0.05,
-        "std_ret_pct": 4.29,
-        "picks_used": 820,
+        "sharpe": -0.109,
+        "avg_ret_pct": -0.06,
+        "std_ret_pct": 4.27,
+        "picks_used": 828,
         "date_from": "2026-10-05",
-        "date_to": "2026-12-31",
+        "date_to": "2027-01-01",
         "source": "resolved_returns",
-        "note": "Sharpe from 820 resolved picks (2026-10-05 \u2192 2026-12-31) \u00b7 90d window \u00b7 weekly horizon \u00b7 capped at 4.0"
+        "note": "Sharpe from 828 resolved picks (2026-10-05 \u2192 2027-01-01) \u00b7 90d window \u00b7 weekly horizon \u00b7 capped at 4.0"
       },
       "benchmark": {
         "ret_7d": -0.72,
@@ -5420,8 +5471,8 @@
         "sharpe": -0.78,
         "symbol": "^GSPC"
       },
-      "alpha": 0.693,
-      "sharpe_diff": 0.693,
+      "alpha": 0.671,
+      "sharpe_diff": 0.671,
       "alpha_basis": "our rolling Sharpe minus SPX Sharpe (not return alpha)",
       "neg_alpha_days": 0,
       "momentum_health": {
@@ -5434,7 +5485,7 @@
       "alerts": [
         {
           "level": "\u26a0\ufe0f WARNING",
-          "message": "Rolling Sharpe -0.09 below 0.3 minimum threshold. Reduce position sizes until Sharpe recovers."
+          "message": "Rolling Sharpe -0.11 below 0.3 minimum threshold. Reduce position sizes until Sharpe recovers."
         }
       ],
       "survivorship_note": "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSURVIVORSHIP BIAS DISCLOSURE\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nThis system screens from a CURRENT watchlist. Stocks that\nexist today survived \u2014 stocks that failed, got delisted,\nor went bankrupt between 2008\u20132026 are INVISIBLE to the\nbacktest.\n\nEstimated impact on historical performance:\n  \u2022 Studies show survivorship bias inflates backtest\n    returns by 1\u20133% annually on average\n  \u2022 In crisis periods (2008, 2020), the inflation is\n    higher because most failures happen during crashes\n  \u2022 Your estimated 13\u201321% annual return range should\n    be mentally discounted by ~1.5\u20132% for this bias\n\nWhat this system does to partially mitigate it:\n  \u2022 Walk-forward validation (no full-history optimization)\n  \u2022 Conservative XGBoost (shallow trees, regularized)\n  \u2022 Bootstrap data based on known factor relationships\n    not cherry-picked winning stocks\n\nWhat you should do:\n  \u2022 After 90 days of live data, compare live Sharpe\n    to backtested Sharpe. Live < backtested = normal.\n  \u2022 If live Sharpe < 0.3, investigate factor decay.\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
@@ -5457,7 +5508,7 @@
       "ticker": "CNQ.TO",
       "weight": 0.16666666666666666,
       "weight_pct": 16.67,
-      "ml_prob": 0.715,
+      "ml_prob": 0.717,
       "vol_adj": 0.383,
       "kelly_wt": 0.0,
       "score": 100,
@@ -5488,7 +5539,7 @@
       "ticker": "SU.TO",
       "weight": 0.16666666666666666,
       "weight_pct": 16.67,
-      "ml_prob": 0.737,
+      "ml_prob": 0.739,
       "vol_adj": 0.244,
       "kelly_wt": 0.0,
       "score": 100,
@@ -5519,7 +5570,7 @@
       "ticker": "BAM.TO",
       "weight": 0.16666666666666666,
       "weight_pct": 16.67,
-      "ml_prob": 0.69,
+      "ml_prob": 0.687,
       "vol_adj": 0.286,
       "kelly_wt": 0.0,
       "score": 90.7,
@@ -5530,29 +5581,29 @@
       "category": "DIVIDEND GROWTH",
       "dollar_amt": 625.0,
       "evidence": {
-        "count": 1158,
+        "count": 1161,
         "regime_count": 1009,
-        "win_rate": 47.8,
+        "win_rate": 47.6,
         "regime_win_rate": 49.9,
-        "avg_return": -0.09,
+        "avg_return": -0.1,
         "regime_avg_return": 0.06,
-        "median_return": 0.33,
+        "median_return": 0.32,
         "max_drawdown": -35.96,
-        "regime_match_pct": 87.1,
+        "regime_match_pct": 86.9,
         "expected_alpha": -5.65,
         "confidence": "HIGH",
         "score_band": "83-99",
-        "evidence_text": "1158 similar setups (1009 in same regime) | WR: 49.9% | Avg: +0.1% | Expected alpha: -5.7% vs SPX",
-        "rule_note": "\u26a0\ufe0f  High Score Confirmation Rule: 1158 historical setups at this score level produced only 49.9% WR. ML confirmation required before BUY."
+        "evidence_text": "1161 similar setups (1009 in same regime) | WR: 49.9% | Avg: +0.1% | Expected alpha: -5.7% vs SPX",
+        "rule_note": "\u26a0\ufe0f  High Score Confirmation Rule: 1161 historical setups at this score level produced only 49.9% WR. ML confirmation required before BUY."
       }
     }
   ],
   "evidence_summary": {
     "90-100": {
-      "count": 1589,
+      "count": 1591,
       "win_rate": 42.6,
       "avg_return": -0.36,
-      "median_return": -0.08,
+      "median_return": -0.09,
       "worst_return": -38.42,
       "best_return": 32.56,
       "rule_status": "ACTIVE",
@@ -5561,10 +5612,10 @@
       "evidence_since": "June 2026"
     },
     "75-89": {
-      "count": 976,
-      "win_rate": 49.5,
-      "avg_return": -0.01,
-      "median_return": 0.47,
+      "count": 980,
+      "win_rate": 49.3,
+      "avg_return": -0.02,
+      "median_return": 0.46,
       "worst_return": -35.96,
       "best_return": 43.68,
       "rule_status": "ACTIVE",
@@ -5585,10 +5636,10 @@
       "evidence_since": "June 2026"
     },
     "below-60": {
-      "count": 494,
-      "win_rate": 44.3,
-      "avg_return": 0.24,
-      "median_return": 0.01,
+      "count": 496,
+      "win_rate": 44.2,
+      "avg_return": 0.23,
+      "median_return": -0.01,
       "worst_return": -25.27,
       "best_return": 37.16,
       "rule_status": "ACTIVE",
@@ -5612,13 +5663,13 @@
       "CONSUMER"
     ],
     "materials_75_block": true,
-    "ml_gate_threshold_pct": 66.5,
+    "ml_gate_threshold_pct": 67.3,
     "ml_gate_status": "ACTIVE",
-    "ml_gate_threshold": 0.6654,
-    "ml_gate_spread": 0.1517,
-    "ml_gate_p10": 0.5857,
-    "ml_gate_p50": 0.6654,
-    "ml_gate_p90": 0.7374,
+    "ml_gate_threshold": 0.6734,
+    "ml_gate_spread": 0.1299,
+    "ml_gate_p10": 0.6089,
+    "ml_gate_p50": 0.6734,
+    "ml_gate_p90": 0.7388,
     "ml_gate_n": 10,
     "long_cooldowns": {
       "F": "2027-01-01",
@@ -5873,11 +5924,17 @@
       "MPWR": [
         "Loss-streak cooldown until 2027-01-01"
       ],
+      "AQN.TO": [
+        "Cooldown active (3d)"
+      ],
       "BBIO": [
         "Cooldown active (7d)"
       ],
       "NXPI": [
         "Cooldown active (7d)"
+      ],
+      "THC": [
+        "Cooldown active (3d)"
       ]
     },
     "lookup_warnings_basis": "warnings only; standalone lookup score is not the pipeline score"
@@ -6010,10 +6067,6 @@
       }
     },
     "by_category": {
-      "GROWTH CORE": {
-        "win_rate": 48.7,
-        "count": 452
-      },
       "INCOME": {
         "win_rate": 63.4,
         "count": 41
@@ -6022,21 +6075,25 @@
         "win_rate": 45.5,
         "count": 848
       },
-      "DIVIDEND GROWTH": {
-        "win_rate": 38.7,
-        "count": 62
-      },
       "INCOME + GROWTH": {
         "win_rate": 45.3,
         "count": 139
+      },
+      "FHSA Conservative Growth": {
+        "win_rate": 47.0,
+        "count": 1788
+      },
+      "DIVIDEND GROWTH": {
+        "win_rate": 38.7,
+        "count": 62
       },
       "SWING": {
         "win_rate": 35.0,
         "count": 569
       },
-      "FHSA Conservative Growth": {
-        "win_rate": 47.0,
-        "count": 1788
+      "GROWTH CORE": {
+        "win_rate": 48.7,
+        "count": 452
       }
     },
     "recent_10": [
@@ -6288,13 +6345,13 @@
       "avg_return": -0.3,
       "expectancy": -0.29,
       "profit_factor": 0.82,
-      "spx_return": -5.57,
+      "spx_return": -6.38,
       "benchmark_start_date": "2026-08-17",
-      "benchmark_end_date": "2026-12-30",
+      "benchmark_end_date": "2026-12-31",
       "benchmark_start_px": 772.6699829101562,
-      "benchmark_end_px": 729.6099853515625,
+      "benchmark_end_px": 723.4099731445312,
       "benchmark_basis": "SPY close on/after OOS start to latest close",
-      "active_return": 5.27,
+      "active_return": 6.08,
       "active_return_basis": "not like-for-like: average per-pick return minus cumulative SPY return",
       "tiers": {
         "90-100": {
@@ -6513,35 +6570,35 @@
     "primary": null,
     "backup": null,
     "fx_play": {
-      "pair": "EUR/USD",
+      "pair": "GBP/USD",
       "direction": "SHORT",
-      "conviction": 72,
-      "entry": 1.054,
-      "target": 1.0402,
-      "stop": 1.06228
+      "conviction": 69,
+      "entry": 1.2667,
+      "target": 1.2524,
+      "stop": 1.27528
     }
   },
   "content": {
     "date": "January 01, 2027",
-    "generated_at": "2027-01-01T01:51:35.170786",
+    "generated_at": "2027-01-01T18:50:02.248510",
     "handle": "@adejuwon_t",
-    "tweet": "\ud83d\udea8 6 risk signals active.\n\nTrump Tariff Negative + Middle East Tension \u2014 flagged HIGH.\n\nCanadian Energy benefiting. Tsx Exporters taking heat.\n\nKnow what you own.\n\nNFA | Educational only \ud83c\udde8\ud83c\udde6",
+    "tweet": "\ud83d\udea8 7 risk signals active.\n\nTrump Tariff Negative + Middle East Tension \u2014 flagged HIGH.\n\nCanadian Energy benefiting. Tsx Exporters taking heat.\n\nKnow what you own.\n\nNFA | Educational only \ud83c\udde8\ud83c\udde6",
     "tweet_hashtags": "#investing #TSX #macro",
     "tweet_chars": 188,
     "tweet_situation": "risk_off_macro",
     "thread": [
-      "1/ \ud83d\udd34 RISK-OFF market today.\n\nBefore you do anything \u2014 read this. \ud83e\uddf5\n\n148 articles. 237 stocks. 6 signals.",
+      "1/ \ud83d\udd34 RISK-OFF market today.\n\nBefore you do anything \u2014 read this. \ud83e\uddf5\n\n150 articles. 237 stocks. 7 signals.",
       "2/ \ud83d\udea8 MACRO REGIME: RISK_OFF\n\nMultiple risk signals in today's macro news\n\nKey signals: Trump Tariff Negative + Middle East Tension",
       "3/ No high-conviction picks today.\n\nScreened 237 stocks.\nNothing clearing all filters.\n\nStaying patient. That's a valid position.",
-      "4/ FX & GOLD\n\n\ud83d\udd34 EUR/USD: SHORT (72% conviction)\nDriver: Price below MA50 < MA200 (downtrend)\n\ud83d\udd34 GBP/USD: SHORT (67%)\n\nSignals ALIGNED \u2705\nNFA \u2014 manual execution only.",
+      "4/ FX & GOLD\n\n\ud83d\udd34 GBP/USD: SHORT (69% conviction)\nDriver: Price below MA50 < MA200 (downtrend)\n\ud83d\udd34 EUR/USD: SHORT (61%)\n\nSignals ALIGNED \u2705\nNFA \u2014 manual execution only.",
       "5/ WATCH THIS WEEK\n\n\u2022 \ud83d\udcb0 TD.TO Ex-Dividend\n\u2022 \ud83d\udcb0 ENB.TO Ex-Dividend\n\nCalendar drives prices.\nKnow the dates before they happen.",
       "6/ Daily analysis done.\n\nNot financial advice \u2014 sharing the process.\nBuild your own view from the data.\n\nNFA | Educational only \ud83c\udde8\ud83c\udde6"
     ],
     "thread_count": 6,
     "weekly_recap": null,
     "copy_paste": {
-      "tweet_full": "\ud83d\udea8 6 risk signals active.\n\nTrump Tariff Negative + Middle East Tension \u2014 flagged HIGH.\n\nCanadian Energy benefiting. Tsx Exporters taking heat.\n\nKnow what you own.\n\nNFA | Educational only \ud83c\udde8\ud83c\udde6\n\n#investing #TSX #macro",
-      "thread_1": "1/ \ud83d\udd34 RISK-OFF market today.\n\nBefore you do anything \u2014 read this. \ud83e\uddf5\n\n148 articles. 237 stocks. 6 signals."
+      "tweet_full": "\ud83d\udea8 7 risk signals active.\n\nTrump Tariff Negative + Middle East Tension \u2014 flagged HIGH.\n\nCanadian Energy benefiting. Tsx Exporters taking heat.\n\nKnow what you own.\n\nNFA | Educational only \ud83c\udde8\ud83c\udde6\n\n#investing #TSX #macro",
+      "thread_1": "1/ \ud83d\udd34 RISK-OFF market today.\n\nBefore you do anything \u2014 read this. \ud83e\uddf5\n\n150 articles. 237 stocks. 7 signals."
     }
   },
   "plain_english_digest": {
@@ -6565,7 +6622,7 @@
     },
     "news_mood": "RISK_OFF",
     "unified_regime": "DEFENSIVE",
-    "articles_read": 148,
+    "articles_read": 150,
     "framing": "Education only -- not financial advice."
   },
   "ngx": {
@@ -6599,12 +6656,12 @@
           "close": 6258.2,
           "prev_close": 6258.2,
           "change_pct": 0.0,
-          "volume": 4263,
-          "ma50": 6279.1,
-          "ma200": 4737.65,
+          "volume": 35792,
+          "ma50": 6278.26,
+          "ma200": 4757.59,
           "above_ma50": false,
           "above_ma200": true,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
@@ -6639,12 +6696,12 @@
           "close": 1309.7,
           "prev_close": 1309.7,
           "change_pct": 0.0,
-          "volume": 684677,
-          "ma50": 1252.9,
-          "ma200": 1049.68,
+          "volume": 1177625,
+          "ma50": 1257.76,
+          "ma200": 1052.83,
           "above_ma50": true,
           "above_ma200": true,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
@@ -6655,17 +6712,140 @@
         "phase_days": 236
       },
       {
+        "ticker": "STANBIC.LG",
+        "name": "STANBIC",
+        "tier": 2,
+        "score": 50.6,
+        "sector": "banking",
+        "reasons": [
+          "\ud83d\udcc8 Above 200MA (long-term bull)",
+          "\ud83d\udcc8 Above 50MA (momentum)",
+          "\ud83d\udcca Day +3.8%"
+        ],
+        "flags": [
+          "FX stress (USD strength): -4.3pts",
+          "RISK_OFF: -7.8pts",
+          "Banks exposed to FX liquidity squeeze"
+        ],
+        "action": "WATCH",
+        "size_label": "WATCH \u2014 tracking (score <75)",
+        "actionable": false,
+        "persistence": "\u2014",
+        "ngn_context": {},
+        "price_data": {
+          "close": 165.0,
+          "prev_close": 159.0,
+          "change_pct": 3.77,
+          "volume": 6214929,
+          "ma50": 162.3,
+          "ma200": 156.76,
+          "above_ma50": true,
+          "above_ma200": true,
+          "price_date": "2026-12-31",
+          "source": "tradelines"
+        },
+        "price_reasons": [
+          "\ud83d\udcc8 Above 200MA (long-term bull)",
+          "\ud83d\udcc8 Above 50MA (momentum)",
+          "\ud83d\udcca Day +3.8%"
+        ],
+        "phase": "FULL",
+        "phase_days": 236
+      },
+      {
+        "ticker": "FCMB.LG",
+        "name": "FCMB",
+        "tier": 2,
+        "score": 50.6,
+        "sector": "banking",
+        "reasons": [
+          "\ud83d\udcc8 Above 200MA (long-term bull)",
+          "\ud83d\udcc8 Above 50MA (momentum)",
+          "\ud83d\udcca Day +7.2%"
+        ],
+        "flags": [
+          "FX stress (USD strength): -4.3pts",
+          "RISK_OFF: -7.8pts",
+          "Banks exposed to FX liquidity squeeze"
+        ],
+        "action": "WATCH",
+        "size_label": "WATCH \u2014 tracking (score <75)",
+        "actionable": false,
+        "persistence": "\u2014",
+        "ngn_context": {},
+        "price_data": {
+          "close": 13.45,
+          "prev_close": 12.55,
+          "change_pct": 7.17,
+          "volume": 54505189,
+          "ma50": 11.71,
+          "ma200": 11.67,
+          "above_ma50": true,
+          "above_ma200": true,
+          "price_date": "2026-12-31",
+          "source": "tradelines"
+        },
+        "price_reasons": [
+          "\ud83d\udcc8 Above 200MA (long-term bull)",
+          "\ud83d\udcc8 Above 50MA (momentum)",
+          "\ud83d\udcca Day +7.2%"
+        ],
+        "phase": "FULL",
+        "phase_days": 236
+      },
+      {
+        "ticker": "FIRSTHOLDCO.LG",
+        "name": "FIRSTHOLDCO",
+        "tier": 1,
+        "score": 49.2,
+        "sector": "banking",
+        "reasons": [
+          "Tier 1 quality premium: +5pts",
+          "\ud83d\udcc8 Above 200MA (long-term bull)",
+          "\ud83d\udcc9 Below 50MA",
+          "\ud83d\udcca Day +6.8%"
+        ],
+        "flags": [
+          "FX stress (USD strength): -4.3pts",
+          "RISK_OFF: -7.8pts",
+          "Banks exposed to FX liquidity squeeze"
+        ],
+        "action": "WATCH",
+        "size_label": "WATCH \u2014 tracking (score <75)",
+        "actionable": false,
+        "persistence": "\u2014",
+        "ngn_context": {},
+        "price_data": {
+          "close": 108.0,
+          "prev_close": 101.1,
+          "change_pct": 6.82,
+          "volume": 11576251,
+          "ma50": 115.61,
+          "ma200": 93.61,
+          "above_ma50": false,
+          "above_ma200": true,
+          "price_date": "2026-12-31",
+          "source": "tradelines"
+        },
+        "price_reasons": [
+          "\ud83d\udcc8 Above 200MA (long-term bull)",
+          "\ud83d\udcc9 Below 50MA",
+          "\ud83d\udcca Day +6.8%"
+        ],
+        "phase": "FULL",
+        "phase_days": 236
+      },
+      {
         "ticker": "MTNN.LG",
         "name": "MTNN",
         "tier": 1,
-        "score": 49.3,
+        "score": 47.7,
         "sector": "telecom",
         "reasons": [
           "Tier 1 quality premium: +5pts",
           "Defensive / USD-earning sector",
           "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day +3.9%"
+          "\ud83d\udcc9 Below 50MA"
         ],
         "flags": [
           "FX stress (USD strength): -2.6pts",
@@ -6677,102 +6857,20 @@
         "persistence": "\u2014",
         "ngn_context": {},
         "price_data": {
-          "close": 775.0,
-          "prev_close": 746.0,
-          "change_pct": 3.89,
-          "volume": 20779453,
-          "ma50": 810.64,
-          "ma200": 801.69,
+          "close": 779.0,
+          "prev_close": 780.0,
+          "change_pct": -0.13,
+          "volume": 2397214,
+          "ma50": 809.42,
+          "ma200": 802.49,
           "above_ma50": false,
           "above_ma200": false,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
           "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day +3.9%"
-        ],
-        "phase": "FULL",
-        "phase_days": 236
-      },
-      {
-        "ticker": "UCAP.LG",
-        "name": "UCAP",
-        "tier": 2,
-        "score": 48.6,
-        "sector": "financial",
-        "reasons": [
-          "\ud83d\udcc8 Above 200MA (long-term bull)",
-          "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day +4.7%"
-        ],
-        "flags": [
-          "FX stress (USD strength): -3.9pts",
-          "RISK_OFF: -7.2pts"
-        ],
-        "action": "WATCH",
-        "size_label": "WATCH \u2014 tracking (score <75)",
-        "actionable": false,
-        "persistence": "\u2014",
-        "ngn_context": {},
-        "price_data": {
-          "close": 17.75,
-          "prev_close": 16.95,
-          "change_pct": 4.72,
-          "volume": 9757227,
-          "ma50": 16.55,
-          "ma200": 17.64,
-          "above_ma50": true,
-          "above_ma200": true,
-          "price_date": "2026-12-30",
-          "source": "tradelines"
-        },
-        "price_reasons": [
-          "\ud83d\udcc8 Above 200MA (long-term bull)",
-          "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day +4.7%"
-        ],
-        "phase": "FULL",
-        "phase_days": 236
-      },
-      {
-        "ticker": "FCMB.LG",
-        "name": "FCMB",
-        "tier": 2,
-        "score": 47.4,
-        "sector": "banking",
-        "reasons": [
-          "\ud83d\udcc8 Above 200MA (long-term bull)",
-          "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day -2.0%"
-        ],
-        "flags": [
-          "FX stress (USD strength): -4.3pts",
-          "RISK_OFF: -7.8pts",
-          "Banks exposed to FX liquidity squeeze"
-        ],
-        "action": "WATCH",
-        "size_label": "WATCH \u2014 tracking (score <75)",
-        "actionable": false,
-        "persistence": "\u2014",
-        "ngn_context": {},
-        "price_data": {
-          "close": 12.1,
-          "prev_close": 12.35,
-          "change_pct": -2.02,
-          "volume": 24705664,
-          "ma50": 11.66,
-          "ma200": 11.66,
-          "above_ma50": true,
-          "above_ma200": true,
-          "price_date": "2026-12-30",
-          "source": "tradelines"
-        },
-        "price_reasons": [
-          "\ud83d\udcc8 Above 200MA (long-term bull)",
-          "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day -2.0%"
+          "\ud83d\udcc9 Below 50MA"
         ],
         "phase": "FULL",
         "phase_days": 236
@@ -6781,15 +6879,15 @@
         "ticker": "UNILEVER.LG",
         "name": "UNILEVER",
         "tier": 2,
-        "score": 46.7,
+        "score": 46.8,
         "sector": "consumer",
         "reasons": [
           "\ud83d\udcc8 Above 200MA (long-term bull)",
           "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day +5.3%"
+          "\ud83d\udcca Day +8.0%"
         ],
         "flags": [
-          "FX stress (USD strength): -4.8pts",
+          "FX stress (USD strength): -4.7pts",
           "RISK_OFF: -6.6pts"
         ],
         "action": "WATCH",
@@ -6798,36 +6896,36 @@
         "persistence": "\u2014",
         "ngn_context": {},
         "price_data": {
-          "close": 130.9,
-          "prev_close": 124.3,
-          "change_pct": 5.31,
-          "volume": 3992976,
-          "ma50": 109.02,
-          "ma200": 118.3,
+          "close": 146.9,
+          "prev_close": 136.0,
+          "change_pct": 8.01,
+          "volume": 1176585,
+          "ma50": 109.89,
+          "ma200": 118.64,
           "above_ma50": true,
           "above_ma200": true,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
           "\ud83d\udcc8 Above 200MA (long-term bull)",
           "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day +5.3%"
+          "\ud83d\udcca Day +8.0%"
         ],
         "phase": "FULL",
         "phase_days": 236
       },
       {
-        "ticker": "FIRSTHOLDCO.LG",
-        "name": "FIRSTHOLDCO",
+        "ticker": "UBA.LG",
+        "name": "UBA",
         "tier": 1,
         "score": 46.0,
         "sector": "banking",
         "reasons": [
           "Tier 1 quality premium: +5pts",
-          "\ud83d\udcc8 Above 200MA (long-term bull)",
-          "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day -1.9%"
+          "\ud83d\udcc9 Below 200MA (long-term bear)",
+          "\ud83d\udcc8 Above 50MA (momentum)",
+          "\ud83d\udcca Day +2.6%"
         ],
         "flags": [
           "FX stress (USD strength): -4.3pts",
@@ -6840,21 +6938,21 @@
         "persistence": "\u2014",
         "ngn_context": {},
         "price_data": {
-          "close": 101.0,
-          "prev_close": 103.0,
-          "change_pct": -1.94,
-          "volume": 18129003,
-          "ma50": 116.45,
-          "ma200": 93.3,
-          "above_ma50": false,
-          "above_ma200": true,
-          "price_date": "2026-12-30",
+          "close": 42.05,
+          "prev_close": 41.0,
+          "change_pct": 2.56,
+          "volume": 214049711,
+          "ma50": 40.17,
+          "ma200": 43.81,
+          "above_ma50": true,
+          "above_ma200": false,
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
-          "\ud83d\udcc8 Above 200MA (long-term bull)",
-          "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day -1.9%"
+          "\ud83d\udcc9 Below 200MA (long-term bear)",
+          "\ud83d\udcc8 Above 50MA (momentum)",
+          "\ud83d\udcca Day +2.6%"
         ],
         "phase": "FULL",
         "phase_days": 236
@@ -6886,12 +6984,12 @@
           "close": 6258.2,
           "prev_close": 6258.2,
           "change_pct": 0.0,
-          "volume": 4263,
-          "ma50": 6279.1,
-          "ma200": 4737.65,
+          "volume": 35792,
+          "ma50": 6278.26,
+          "ma200": 4757.59,
           "above_ma50": false,
           "above_ma200": true,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
@@ -6910,10 +7008,10 @@
         "reasons": [
           "\ud83d\udcc8 Above 200MA (long-term bull)",
           "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day +3.8%"
+          "\ud83d\udcca Day +9.9%"
         ],
         "flags": [
-          "Brent headwind: -6.0pts",
+          "Brent headwind: -6.1pts",
           "RISK_OFF: -5.4pts"
         ],
         "action": "WAIT",
@@ -6922,21 +7020,21 @@
         "persistence": "\u2014",
         "ngn_context": {},
         "price_data": {
-          "close": 53.95,
-          "prev_close": 52.0,
-          "change_pct": 3.75,
-          "volume": 60947819,
-          "ma50": 39.0,
-          "ma200": 41.62,
+          "close": 61.5,
+          "prev_close": 55.95,
+          "change_pct": 9.92,
+          "volume": 95183163,
+          "ma50": 39.53,
+          "ma200": 41.73,
           "above_ma50": true,
           "above_ma200": true,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
           "\ud83d\udcc8 Above 200MA (long-term bull)",
           "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day +3.8%"
+          "\ud83d\udcca Day +9.9%"
         ]
       },
       {
@@ -6951,7 +7049,7 @@
           "\ud83d\udcc9 Below 50MA"
         ],
         "flags": [
-          "Brent headwind: -6.0pts",
+          "Brent headwind: -6.1pts",
           "RISK_OFF: -5.4pts"
         ],
         "action": "WAIT",
@@ -6963,12 +7061,12 @@
           "close": 15918.6,
           "prev_close": 15918.6,
           "change_pct": 0.0,
-          "volume": 46152,
-          "ma50": 16066.34,
-          "ma200": 12369.78,
+          "volume": 31218,
+          "ma50": 16064.71,
+          "ma200": 12412.52,
           "above_ma50": false,
           "above_ma200": true,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
@@ -7001,12 +7099,12 @@
           "close": 1309.7,
           "prev_close": 1309.7,
           "change_pct": 0.0,
-          "volume": 684677,
-          "ma50": 1252.9,
-          "ma200": 1049.68,
+          "volume": 1177625,
+          "ma50": 1257.76,
+          "ma200": 1052.83,
           "above_ma50": true,
           "above_ma200": true,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
@@ -7017,17 +7115,140 @@
         "phase_days": 236
       },
       {
+        "ticker": "STANBIC.LG",
+        "name": "STANBIC",
+        "tier": 2,
+        "score": 50.6,
+        "sector": "banking",
+        "reasons": [
+          "\ud83d\udcc8 Above 200MA (long-term bull)",
+          "\ud83d\udcc8 Above 50MA (momentum)",
+          "\ud83d\udcca Day +3.8%"
+        ],
+        "flags": [
+          "FX stress (USD strength): -4.3pts",
+          "RISK_OFF: -7.8pts",
+          "Banks exposed to FX liquidity squeeze"
+        ],
+        "action": "WATCH",
+        "size_label": "WATCH \u2014 tracking (score <75)",
+        "actionable": false,
+        "persistence": "\u2014",
+        "ngn_context": {},
+        "price_data": {
+          "close": 165.0,
+          "prev_close": 159.0,
+          "change_pct": 3.77,
+          "volume": 6214929,
+          "ma50": 162.3,
+          "ma200": 156.76,
+          "above_ma50": true,
+          "above_ma200": true,
+          "price_date": "2026-12-31",
+          "source": "tradelines"
+        },
+        "price_reasons": [
+          "\ud83d\udcc8 Above 200MA (long-term bull)",
+          "\ud83d\udcc8 Above 50MA (momentum)",
+          "\ud83d\udcca Day +3.8%"
+        ],
+        "phase": "FULL",
+        "phase_days": 236
+      },
+      {
+        "ticker": "FCMB.LG",
+        "name": "FCMB",
+        "tier": 2,
+        "score": 50.6,
+        "sector": "banking",
+        "reasons": [
+          "\ud83d\udcc8 Above 200MA (long-term bull)",
+          "\ud83d\udcc8 Above 50MA (momentum)",
+          "\ud83d\udcca Day +7.2%"
+        ],
+        "flags": [
+          "FX stress (USD strength): -4.3pts",
+          "RISK_OFF: -7.8pts",
+          "Banks exposed to FX liquidity squeeze"
+        ],
+        "action": "WATCH",
+        "size_label": "WATCH \u2014 tracking (score <75)",
+        "actionable": false,
+        "persistence": "\u2014",
+        "ngn_context": {},
+        "price_data": {
+          "close": 13.45,
+          "prev_close": 12.55,
+          "change_pct": 7.17,
+          "volume": 54505189,
+          "ma50": 11.71,
+          "ma200": 11.67,
+          "above_ma50": true,
+          "above_ma200": true,
+          "price_date": "2026-12-31",
+          "source": "tradelines"
+        },
+        "price_reasons": [
+          "\ud83d\udcc8 Above 200MA (long-term bull)",
+          "\ud83d\udcc8 Above 50MA (momentum)",
+          "\ud83d\udcca Day +7.2%"
+        ],
+        "phase": "FULL",
+        "phase_days": 236
+      },
+      {
+        "ticker": "FIRSTHOLDCO.LG",
+        "name": "FIRSTHOLDCO",
+        "tier": 1,
+        "score": 49.2,
+        "sector": "banking",
+        "reasons": [
+          "Tier 1 quality premium: +5pts",
+          "\ud83d\udcc8 Above 200MA (long-term bull)",
+          "\ud83d\udcc9 Below 50MA",
+          "\ud83d\udcca Day +6.8%"
+        ],
+        "flags": [
+          "FX stress (USD strength): -4.3pts",
+          "RISK_OFF: -7.8pts",
+          "Banks exposed to FX liquidity squeeze"
+        ],
+        "action": "WATCH",
+        "size_label": "WATCH \u2014 tracking (score <75)",
+        "actionable": false,
+        "persistence": "\u2014",
+        "ngn_context": {},
+        "price_data": {
+          "close": 108.0,
+          "prev_close": 101.1,
+          "change_pct": 6.82,
+          "volume": 11576251,
+          "ma50": 115.61,
+          "ma200": 93.61,
+          "above_ma50": false,
+          "above_ma200": true,
+          "price_date": "2026-12-31",
+          "source": "tradelines"
+        },
+        "price_reasons": [
+          "\ud83d\udcc8 Above 200MA (long-term bull)",
+          "\ud83d\udcc9 Below 50MA",
+          "\ud83d\udcca Day +6.8%"
+        ],
+        "phase": "FULL",
+        "phase_days": 236
+      },
+      {
         "ticker": "MTNN.LG",
         "name": "MTNN",
         "tier": 1,
-        "score": 49.3,
+        "score": 47.7,
         "sector": "telecom",
         "reasons": [
           "Tier 1 quality premium: +5pts",
           "Defensive / USD-earning sector",
           "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day +3.9%"
+          "\ud83d\udcc9 Below 50MA"
         ],
         "flags": [
           "FX stress (USD strength): -2.6pts",
@@ -7039,102 +7260,20 @@
         "persistence": "\u2014",
         "ngn_context": {},
         "price_data": {
-          "close": 775.0,
-          "prev_close": 746.0,
-          "change_pct": 3.89,
-          "volume": 20779453,
-          "ma50": 810.64,
-          "ma200": 801.69,
+          "close": 779.0,
+          "prev_close": 780.0,
+          "change_pct": -0.13,
+          "volume": 2397214,
+          "ma50": 809.42,
+          "ma200": 802.49,
           "above_ma50": false,
           "above_ma200": false,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
           "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day +3.9%"
-        ],
-        "phase": "FULL",
-        "phase_days": 236
-      },
-      {
-        "ticker": "UCAP.LG",
-        "name": "UCAP",
-        "tier": 2,
-        "score": 48.6,
-        "sector": "financial",
-        "reasons": [
-          "\ud83d\udcc8 Above 200MA (long-term bull)",
-          "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day +4.7%"
-        ],
-        "flags": [
-          "FX stress (USD strength): -3.9pts",
-          "RISK_OFF: -7.2pts"
-        ],
-        "action": "WATCH",
-        "size_label": "WATCH \u2014 tracking (score <75)",
-        "actionable": false,
-        "persistence": "\u2014",
-        "ngn_context": {},
-        "price_data": {
-          "close": 17.75,
-          "prev_close": 16.95,
-          "change_pct": 4.72,
-          "volume": 9757227,
-          "ma50": 16.55,
-          "ma200": 17.64,
-          "above_ma50": true,
-          "above_ma200": true,
-          "price_date": "2026-12-30",
-          "source": "tradelines"
-        },
-        "price_reasons": [
-          "\ud83d\udcc8 Above 200MA (long-term bull)",
-          "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day +4.7%"
-        ],
-        "phase": "FULL",
-        "phase_days": 236
-      },
-      {
-        "ticker": "FCMB.LG",
-        "name": "FCMB",
-        "tier": 2,
-        "score": 47.4,
-        "sector": "banking",
-        "reasons": [
-          "\ud83d\udcc8 Above 200MA (long-term bull)",
-          "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day -2.0%"
-        ],
-        "flags": [
-          "FX stress (USD strength): -4.3pts",
-          "RISK_OFF: -7.8pts",
-          "Banks exposed to FX liquidity squeeze"
-        ],
-        "action": "WATCH",
-        "size_label": "WATCH \u2014 tracking (score <75)",
-        "actionable": false,
-        "persistence": "\u2014",
-        "ngn_context": {},
-        "price_data": {
-          "close": 12.1,
-          "prev_close": 12.35,
-          "change_pct": -2.02,
-          "volume": 24705664,
-          "ma50": 11.66,
-          "ma200": 11.66,
-          "above_ma50": true,
-          "above_ma200": true,
-          "price_date": "2026-12-30",
-          "source": "tradelines"
-        },
-        "price_reasons": [
-          "\ud83d\udcc8 Above 200MA (long-term bull)",
-          "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day -2.0%"
+          "\ud83d\udcc9 Below 50MA"
         ],
         "phase": "FULL",
         "phase_days": 236
@@ -7143,15 +7282,15 @@
         "ticker": "UNILEVER.LG",
         "name": "UNILEVER",
         "tier": 2,
-        "score": 46.7,
+        "score": 46.8,
         "sector": "consumer",
         "reasons": [
           "\ud83d\udcc8 Above 200MA (long-term bull)",
           "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day +5.3%"
+          "\ud83d\udcca Day +8.0%"
         ],
         "flags": [
-          "FX stress (USD strength): -4.8pts",
+          "FX stress (USD strength): -4.7pts",
           "RISK_OFF: -6.6pts"
         ],
         "action": "WATCH",
@@ -7160,36 +7299,36 @@
         "persistence": "\u2014",
         "ngn_context": {},
         "price_data": {
-          "close": 130.9,
-          "prev_close": 124.3,
-          "change_pct": 5.31,
-          "volume": 3992976,
-          "ma50": 109.02,
-          "ma200": 118.3,
+          "close": 146.9,
+          "prev_close": 136.0,
+          "change_pct": 8.01,
+          "volume": 1176585,
+          "ma50": 109.89,
+          "ma200": 118.64,
           "above_ma50": true,
           "above_ma200": true,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
           "\ud83d\udcc8 Above 200MA (long-term bull)",
           "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day +5.3%"
+          "\ud83d\udcca Day +8.0%"
         ],
         "phase": "FULL",
         "phase_days": 236
       },
       {
-        "ticker": "FIRSTHOLDCO.LG",
-        "name": "FIRSTHOLDCO",
+        "ticker": "UBA.LG",
+        "name": "UBA",
         "tier": 1,
         "score": 46.0,
         "sector": "banking",
         "reasons": [
           "Tier 1 quality premium: +5pts",
-          "\ud83d\udcc8 Above 200MA (long-term bull)",
-          "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day -1.9%"
+          "\ud83d\udcc9 Below 200MA (long-term bear)",
+          "\ud83d\udcc8 Above 50MA (momentum)",
+          "\ud83d\udcca Day +2.6%"
         ],
         "flags": [
           "FX stress (USD strength): -4.3pts",
@@ -7202,21 +7341,21 @@
         "persistence": "\u2014",
         "ngn_context": {},
         "price_data": {
-          "close": 101.0,
-          "prev_close": 103.0,
-          "change_pct": -1.94,
-          "volume": 18129003,
-          "ma50": 116.45,
-          "ma200": 93.3,
-          "above_ma50": false,
-          "above_ma200": true,
-          "price_date": "2026-12-30",
+          "close": 42.05,
+          "prev_close": 41.0,
+          "change_pct": 2.56,
+          "volume": 214049711,
+          "ma50": 40.17,
+          "ma200": 43.81,
+          "above_ma50": true,
+          "above_ma200": false,
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
-          "\ud83d\udcc8 Above 200MA (long-term bull)",
-          "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day -1.9%"
+          "\ud83d\udcc9 Below 200MA (long-term bear)",
+          "\ud83d\udcc8 Above 50MA (momentum)",
+          "\ud83d\udcca Day +2.6%"
         ],
         "phase": "FULL",
         "phase_days": 236
@@ -7225,39 +7364,39 @@
         "ticker": "LIVESTOCK.LG",
         "name": "LIVESTOCK",
         "tier": 2,
-        "score": 44.4,
+        "score": 46.0,
         "sector": "agriculture",
         "reasons": [
           "\ud83d\udcc8 Above 200MA (long-term bull)",
-          "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day -6.9%"
+          "\ud83d\udcc9 Below 50MA"
         ],
         "flags": [
-          "FX stress (USD strength): -2.2pts",
+          "FX stress (USD strength): -2.1pts",
           "RISK_OFF: -4.2pts"
         ],
-        "action": "WAIT",
-        "size_label": "WAIT \u2014 score below 45",
+        "action": "WATCH",
+        "size_label": "WATCH \u2014 tracking (score <75)",
         "actionable": false,
         "persistence": "\u2014",
         "ngn_context": {},
         "price_data": {
           "close": 9.4,
-          "prev_close": 10.1,
-          "change_pct": -6.93,
-          "volume": 1479233,
-          "ma50": 12.96,
-          "ma200": 9.22,
+          "prev_close": 9.4,
+          "change_pct": 0.0,
+          "volume": 475620,
+          "ma50": 12.97,
+          "ma200": 9.23,
           "above_ma50": false,
           "above_ma200": true,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
           "\ud83d\udcc8 Above 200MA (long-term bull)",
-          "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day -6.9%"
-        ]
+          "\ud83d\udcc9 Below 50MA"
+        ],
+        "phase": "FULL",
+        "phase_days": 236
       },
       {
         "ticker": "HBMNG.LG",
@@ -7267,7 +7406,7 @@
         "sector": "industrial",
         "reasons": [
           "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day +6.3%"
+          "\ud83d\udcca Day +5.4%"
         ],
         "flags": [
           "Brent headwind: -3.8pts",
@@ -7280,31 +7419,71 @@
         "persistence": "\u2014",
         "ngn_context": {},
         "price_data": {
-          "close": 343.0,
-          "prev_close": 322.6,
-          "change_pct": 6.32,
-          "volume": 2202117,
-          "ma50": 340.66,
+          "close": 363.7,
+          "prev_close": 345.0,
+          "change_pct": 5.42,
+          "volume": 1492603,
+          "ma50": 340.83,
           "ma200": null,
           "above_ma50": true,
           "above_ma200": null,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
           "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day +6.3%"
+          "\ud83d\udcca Day +5.4%"
         ]
       },
       {
-        "ticker": "STANBIC.LG",
-        "name": "STANBIC",
+        "ticker": "CWG.LG",
+        "name": "CWG",
         "tier": 2,
-        "score": 42.6,
+        "score": 42.0,
+        "sector": "technology",
+        "reasons": [
+          "\ud83d\udcc9 Below 200MA (long-term bear)",
+          "\ud83d\udcc8 Above 50MA (momentum)",
+          "\ud83d\udcca Day +4.4%"
+        ],
+        "flags": [
+          "FX stress (USD strength): -3.4pts",
+          "RISK_OFF: -4.8pts"
+        ],
+        "action": "WAIT",
+        "size_label": "WAIT \u2014 score below 45",
+        "actionable": false,
+        "persistence": "\u2014",
+        "ngn_context": {},
+        "price_data": {
+          "close": 20.05,
+          "prev_close": 19.2,
+          "change_pct": 4.43,
+          "volume": 868055,
+          "ma50": 18.52,
+          "ma200": 20.44,
+          "above_ma50": true,
+          "above_ma200": false,
+          "price_date": "2026-12-31",
+          "source": "tradelines"
+        },
+        "price_reasons": [
+          "\ud83d\udcc9 Below 200MA (long-term bear)",
+          "\ud83d\udcc8 Above 50MA (momentum)",
+          "\ud83d\udcca Day +4.4%"
+        ]
+      },
+      {
+        "ticker": "GTCO.LG",
+        "name": "GTCO",
+        "tier": 1,
+        "score": 39.6,
         "sector": "banking",
         "reasons": [
-          "\ud83d\udcc8 Above 200MA (long-term bull)",
-          "\ud83d\udcc9 Below 50MA"
+          "Tier 1 quality premium: +5pts",
+          "\ud83d\udcc9 Below 200MA (long-term bear)",
+          "\ud83d\udcc9 Below 50MA",
+          "\ud83d\udcca Day +1.0%"
         ],
         "flags": [
           "FX stress (USD strength): -4.3pts",
@@ -7317,36 +7496,39 @@
         "persistence": "\u2014",
         "ngn_context": {},
         "price_data": {
-          "close": 159.0,
-          "prev_close": 159.0,
-          "change_pct": 0.0,
-          "volume": 564941,
-          "ma50": 162.26,
-          "ma200": 156.52,
+          "close": 115.0,
+          "prev_close": 113.9,
+          "change_pct": 0.97,
+          "volume": 16063082,
+          "ma50": 118.09,
+          "ma200": 125.89,
           "above_ma50": false,
-          "above_ma200": true,
-          "price_date": "2026-12-30",
+          "above_ma200": false,
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
-          "\ud83d\udcc8 Above 200MA (long-term bull)",
-          "\ud83d\udcc9 Below 50MA"
+          "\ud83d\udcc9 Below 200MA (long-term bear)",
+          "\ud83d\udcc9 Below 50MA",
+          "\ud83d\udcca Day +1.0%"
         ]
       },
       {
-        "ticker": "CWG.LG",
-        "name": "CWG",
-        "tier": 2,
-        "score": 42.0,
-        "sector": "technology",
+        "ticker": "ZENITHBANK.LG",
+        "name": "ZENITHBANK",
+        "tier": 1,
+        "score": 39.6,
+        "sector": "banking",
         "reasons": [
+          "Tier 1 quality premium: +5pts",
           "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day +3.8%"
+          "\ud83d\udcc9 Below 50MA",
+          "\ud83d\udcca Day +2.8%"
         ],
         "flags": [
-          "FX stress (USD strength): -3.5pts",
-          "RISK_OFF: -4.8pts"
+          "FX stress (USD strength): -4.3pts",
+          "RISK_OFF: -7.8pts",
+          "Banks exposed to FX liquidity squeeze"
         ],
         "action": "WAIT",
         "size_label": "WAIT \u2014 score below 45",
@@ -7354,33 +7536,32 @@
         "persistence": "\u2014",
         "ngn_context": {},
         "price_data": {
-          "close": 19.2,
-          "prev_close": 18.5,
-          "change_pct": 3.78,
-          "volume": 1447219,
-          "ma50": 18.53,
-          "ma200": 20.47,
-          "above_ma50": true,
+          "close": 111.0,
+          "prev_close": 108.0,
+          "change_pct": 2.78,
+          "volume": 25733419,
+          "ma50": 114.83,
+          "ma200": 116.1,
+          "above_ma50": false,
           "above_ma200": false,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
           "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day +3.8%"
+          "\ud83d\udcc9 Below 50MA",
+          "\ud83d\udcca Day +2.8%"
         ]
       },
       {
         "ticker": "TRANSCORP.LG",
         "name": "TRANSCORP",
         "tier": 2,
-        "score": 40.5,
+        "score": 39.0,
         "sector": "conglomerate",
         "reasons": [
           "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day +7.9%"
+          "\ud83d\udcc8 Above 50MA (momentum)"
         ],
         "flags": [
           "FX stress (USD strength): -2.8pts",
@@ -7393,100 +7574,19 @@
         "ngn_context": {},
         "price_data": {
           "close": 33.4,
-          "prev_close": 30.95,
-          "change_pct": 7.92,
-          "volume": 328837563,
-          "ma50": 32.53,
-          "ma200": 40.81,
+          "prev_close": 33.4,
+          "change_pct": 0.0,
+          "volume": 1437348,
+          "ma50": 32.46,
+          "ma200": 40.74,
           "above_ma50": true,
           "above_ma200": false,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
           "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day +7.9%"
-        ]
-      },
-      {
-        "ticker": "ACCESSCORP.LG",
-        "name": "ACCESSCORP",
-        "tier": 1,
-        "score": 39.6,
-        "sector": "banking",
-        "reasons": [
-          "Tier 1 quality premium: +5pts",
-          "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day +1.6%"
-        ],
-        "flags": [
-          "FX stress (USD strength): -4.3pts",
-          "RISK_OFF: -7.8pts",
-          "Banks exposed to FX liquidity squeeze"
-        ],
-        "action": "WAIT",
-        "size_label": "WAIT \u2014 score below 45",
-        "actionable": false,
-        "persistence": "\u2014",
-        "ngn_context": {},
-        "price_data": {
-          "close": 24.8,
-          "prev_close": 24.4,
-          "change_pct": 1.64,
-          "volume": 22622063,
-          "ma50": 26.65,
-          "ma200": 26.35,
-          "above_ma50": false,
-          "above_ma200": false,
-          "price_date": "2026-12-30",
-          "source": "tradelines"
-        },
-        "price_reasons": [
-          "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day +1.6%"
-        ]
-      },
-      {
-        "ticker": "UBA.LG",
-        "name": "UBA",
-        "tier": 1,
-        "score": 39.6,
-        "sector": "banking",
-        "reasons": [
-          "Tier 1 quality premium: +5pts",
-          "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day +3.8%"
-        ],
-        "flags": [
-          "FX stress (USD strength): -4.3pts",
-          "RISK_OFF: -7.8pts",
-          "Banks exposed to FX liquidity squeeze"
-        ],
-        "action": "WAIT",
-        "size_label": "WAIT \u2014 score below 45",
-        "actionable": false,
-        "persistence": "\u2014",
-        "ngn_context": {},
-        "price_data": {
-          "close": 38.5,
-          "prev_close": 37.1,
-          "change_pct": 3.77,
-          "volume": 168023182,
-          "ma50": 40.23,
-          "ma200": 43.82,
-          "above_ma50": false,
-          "above_ma200": false,
-          "price_date": "2026-12-30",
-          "source": "tradelines"
-        },
-        "price_reasons": [
-          "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day +3.8%"
+          "\ud83d\udcc8 Above 50MA (momentum)"
         ]
       },
       {
@@ -7500,7 +7600,7 @@
           "\ud83d\udcc9 Below 50MA"
         ],
         "flags": [
-          "Brent headwind: -6.0pts",
+          "Brent headwind: -6.1pts",
           "RISK_OFF: -5.4pts"
         ],
         "action": "WAIT",
@@ -7512,12 +7612,12 @@
           "close": 518.4,
           "prev_close": 518.4,
           "change_pct": 0.0,
-          "volume": 30530,
+          "volume": 9682,
           "ma50": 518.4,
-          "ma200": 601.7,
+          "ma200": 601.09,
           "above_ma50": false,
           "above_ma200": false,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
@@ -7529,12 +7629,11 @@
         "ticker": "NAHCO.LG",
         "name": "NAHCO",
         "tier": 2,
-        "score": 38.8,
+        "score": 37.2,
         "sector": "transport",
         "reasons": [
           "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day +8.2%"
+          "\ud83d\udcc8 Above 50MA (momentum)"
         ],
         "flags": [
           "Brent headwind: -3.4pts",
@@ -7548,101 +7647,24 @@
         "ngn_context": {},
         "price_data": {
           "close": 139.8,
-          "prev_close": 129.2,
-          "change_pct": 8.2,
-          "volume": 3604562,
-          "ma50": 138.93,
-          "ma200": 162.77,
+          "prev_close": 139.8,
+          "change_pct": 0.0,
+          "volume": 663200,
+          "ma50": 138.73,
+          "ma200": 162.79,
           "above_ma50": true,
           "above_ma200": false,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
           "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day +8.2%"
+          "\ud83d\udcc8 Above 50MA (momentum)"
         ]
       },
       {
-        "ticker": "ZENITHBANK.LG",
-        "name": "ZENITHBANK",
-        "tier": 1,
-        "score": 38.0,
-        "sector": "banking",
-        "reasons": [
-          "Tier 1 quality premium: +5pts",
-          "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc9 Below 50MA"
-        ],
-        "flags": [
-          "FX stress (USD strength): -4.3pts",
-          "RISK_OFF: -7.8pts",
-          "Banks exposed to FX liquidity squeeze"
-        ],
-        "action": "WAIT",
-        "size_label": "WAIT \u2014 score below 45",
-        "actionable": false,
-        "persistence": "\u2014",
-        "ngn_context": {},
-        "price_data": {
-          "close": 106.8,
-          "prev_close": 107.7,
-          "change_pct": -0.84,
-          "volume": 22760259,
-          "ma50": 115.3,
-          "ma200": 115.91,
-          "above_ma50": false,
-          "above_ma200": false,
-          "price_date": "2026-12-30",
-          "source": "tradelines"
-        },
-        "price_reasons": [
-          "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc9 Below 50MA"
-        ]
-      },
-      {
-        "ticker": "DANGSUGAR.LG",
-        "name": "DANGSUGAR",
-        "tier": 2,
-        "score": 37.1,
-        "sector": "consumer",
-        "reasons": [
-          "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day +0.5%"
-        ],
-        "flags": [
-          "FX stress (USD strength): -4.8pts",
-          "RISK_OFF: -6.6pts"
-        ],
-        "action": "WAIT",
-        "size_label": "WAIT \u2014 score below 45",
-        "actionable": false,
-        "persistence": "\u2014",
-        "ngn_context": {},
-        "price_data": {
-          "close": 68.5,
-          "prev_close": 68.15,
-          "change_pct": 0.51,
-          "volume": 5169342,
-          "ma50": 67.22,
-          "ma200": 72.38,
-          "above_ma50": true,
-          "above_ma200": false,
-          "price_date": "2026-12-30",
-          "source": "tradelines"
-        },
-        "price_reasons": [
-          "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc8 Above 50MA (momentum)",
-          "\ud83d\udcca Day +0.5%"
-        ]
-      },
-      {
-        "ticker": "GTCO.LG",
-        "name": "GTCO",
+        "ticker": "ACCESSCORP.LG",
+        "name": "ACCESSCORP",
         "tier": 1,
         "score": 36.4,
         "sector": "banking",
@@ -7650,7 +7672,7 @@
           "Tier 1 quality premium: +5pts",
           "\ud83d\udcc9 Below 200MA (long-term bear)",
           "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day -1.4%"
+          "\ud83d\udcca Day -2.2%"
         ],
         "flags": [
           "FX stress (USD strength): -4.3pts",
@@ -7663,21 +7685,21 @@
         "persistence": "\u2014",
         "ngn_context": {},
         "price_data": {
-          "close": 113.9,
-          "prev_close": 115.5,
-          "change_pct": -1.39,
-          "volume": 18480664,
-          "ma50": 118.45,
-          "ma200": 125.81,
+          "close": 24.75,
+          "prev_close": 25.3,
+          "change_pct": -2.17,
+          "volume": 72164451,
+          "ma50": 26.54,
+          "ma200": 26.36,
           "above_ma50": false,
           "above_ma200": false,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
           "\ud83d\udcc9 Below 200MA (long-term bear)",
           "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day -1.4%"
+          "\ud83d\udcca Day -2.2%"
         ]
       },
       {
@@ -7691,7 +7713,7 @@
           "\ud83d\udcc9 Below 50MA"
         ],
         "flags": [
-          "FX stress (USD strength): -2.2pts",
+          "FX stress (USD strength): -2.1pts",
           "RISK_OFF: -4.2pts"
         ],
         "action": "WAIT",
@@ -7703,12 +7725,12 @@
           "close": 1620.7,
           "prev_close": 1620.7,
           "change_pct": 0.0,
-          "volume": 184788,
-          "ma50": 1791.74,
-          "ma200": 2061.3,
+          "volume": 15463,
+          "ma50": 1783.25,
+          "ma200": 2060.95,
           "above_ma50": false,
           "above_ma200": false,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
@@ -7717,17 +7739,92 @@
         ]
       },
       {
+        "ticker": "UCAP.LG",
+        "name": "UCAP",
+        "tier": 2,
+        "score": 35.8,
+        "sector": "financial",
+        "reasons": [
+          "\ud83d\udcc9 Below 200MA (long-term bear)",
+          "\ud83d\udcc8 Above 50MA (momentum)",
+          "\ud83d\udcca Day -5.3%"
+        ],
+        "flags": [
+          "FX stress (USD strength): -3.9pts",
+          "RISK_OFF: -7.2pts"
+        ],
+        "action": "WAIT",
+        "size_label": "WAIT \u2014 score below 45",
+        "actionable": false,
+        "persistence": "\u2014",
+        "ngn_context": {},
+        "price_data": {
+          "close": 17.0,
+          "prev_close": 17.95,
+          "change_pct": -5.29,
+          "volume": 9892300,
+          "ma50": 16.55,
+          "ma200": 17.63,
+          "above_ma50": true,
+          "above_ma200": false,
+          "price_date": "2026-12-31",
+          "source": "tradelines"
+        },
+        "price_reasons": [
+          "\ud83d\udcc9 Below 200MA (long-term bear)",
+          "\ud83d\udcc8 Above 50MA (momentum)",
+          "\ud83d\udcca Day -5.3%"
+        ]
+      },
+      {
+        "ticker": "DANGSUGAR.LG",
+        "name": "DANGSUGAR",
+        "tier": 2,
+        "score": 35.6,
+        "sector": "consumer",
+        "reasons": [
+          "\ud83d\udcc9 Below 200MA (long-term bear)",
+          "\ud83d\udcc8 Above 50MA (momentum)"
+        ],
+        "flags": [
+          "FX stress (USD strength): -4.7pts",
+          "RISK_OFF: -6.6pts"
+        ],
+        "action": "WAIT",
+        "size_label": "WAIT \u2014 score below 45",
+        "actionable": false,
+        "persistence": "\u2014",
+        "ngn_context": {},
+        "price_data": {
+          "close": 68.2,
+          "prev_close": 68.2,
+          "change_pct": 0.0,
+          "volume": 1230428,
+          "ma50": 67.22,
+          "ma200": 72.38,
+          "above_ma50": true,
+          "above_ma200": false,
+          "price_date": "2026-12-31",
+          "source": "tradelines"
+        },
+        "price_reasons": [
+          "\ud83d\udcc9 Below 200MA (long-term bear)",
+          "\ud83d\udcc8 Above 50MA (momentum)"
+        ]
+      },
+      {
         "ticker": "OKOMUOIL.LG",
         "name": "OKOMUOIL",
         "tier": 2,
-        "score": 36.4,
+        "score": 34.8,
         "sector": "agriculture",
         "reasons": [
           "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc9 Below 50MA"
+          "\ud83d\udcc9 Below 50MA",
+          "\ud83d\udcca Day -10.0%"
         ],
         "flags": [
-          "FX stress (USD strength): -2.2pts",
+          "FX stress (USD strength): -2.1pts",
           "RISK_OFF: -4.2pts"
         ],
         "action": "WAIT",
@@ -7736,20 +7833,21 @@
         "persistence": "\u2014",
         "ngn_context": {},
         "price_data": {
-          "close": 1023.4,
+          "close": 921.1,
           "prev_close": 1023.4,
-          "change_pct": 0.0,
-          "volume": 147961,
-          "ma50": 1171.75,
-          "ma200": 1457.19,
+          "change_pct": -10.0,
+          "volume": 132576,
+          "ma50": 1164.65,
+          "ma200": 1455.76,
           "above_ma50": false,
           "above_ma200": false,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
           "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc9 Below 50MA"
+          "\ud83d\udcc9 Below 50MA",
+          "\ud83d\udcca Day -10.0%"
         ]
       },
       {
@@ -7773,15 +7871,15 @@
         "persistence": "\u2014",
         "ngn_context": {},
         "price_data": {
-          "close": 20.0,
-          "prev_close": 19.9,
-          "change_pct": 0.5,
-          "volume": 26684937,
-          "ma50": 21.88,
-          "ma200": 20.68,
+          "close": 20.1,
+          "prev_close": 20.1,
+          "change_pct": 0.0,
+          "volume": 21041422,
+          "ma50": 21.81,
+          "ma200": 20.69,
           "above_ma50": false,
           "above_ma200": false,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
@@ -7793,12 +7891,11 @@
         "ticker": "BUACEMENT.LG",
         "name": "BUACEMENT",
         "tier": 2,
-        "score": 32.8,
+        "score": 31.2,
         "sector": "industrial",
         "reasons": [
           "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day +7.4%"
+          "\ud83d\udcc9 Below 50MA"
         ],
         "flags": [
           "Brent headwind: -3.8pts",
@@ -7812,35 +7909,34 @@
         "ngn_context": {},
         "price_data": {
           "close": 290.0,
-          "prev_close": 270.0,
-          "change_pct": 7.41,
-          "volume": 840022,
-          "ma50": 293.68,
-          "ma200": 314.04,
+          "prev_close": 290.0,
+          "change_pct": 0.0,
+          "volume": 123707,
+          "ma50": 293.54,
+          "ma200": 314.57,
           "above_ma50": false,
           "above_ma200": false,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
           "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day +7.4%"
+          "\ud83d\udcc9 Below 50MA"
         ]
       },
       {
         "ticker": "NB.LG",
         "name": "NB",
         "tier": 2,
-        "score": 30.7,
+        "score": 30.8,
         "sector": "consumer",
         "reasons": [
           "\ud83d\udcc9 Below 200MA (long-term bear)",
           "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day +0.6%"
+          "\ud83d\udcca Day +0.7%"
         ],
         "flags": [
-          "FX stress (USD strength): -4.8pts",
+          "FX stress (USD strength): -4.7pts",
           "RISK_OFF: -6.6pts"
         ],
         "action": "WAIT",
@@ -7849,59 +7945,21 @@
         "persistence": "\u2014",
         "ngn_context": {},
         "price_data": {
-          "close": 66.5,
-          "prev_close": 66.1,
-          "change_pct": 0.61,
-          "volume": 9440035,
-          "ma50": 71.64,
-          "ma200": 75.55,
+          "close": 68.0,
+          "prev_close": 67.5,
+          "change_pct": 0.74,
+          "volume": 17329383,
+          "ma50": 71.51,
+          "ma200": 75.49,
           "above_ma50": false,
           "above_ma200": false,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
           "\ud83d\udcc9 Below 200MA (long-term bear)",
           "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day +0.6%"
-        ]
-      },
-      {
-        "ticker": "NASCON.LG",
-        "name": "NASCON",
-        "tier": 2,
-        "score": 30.7,
-        "sector": "consumer",
-        "reasons": [
-          "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day +0.6%"
-        ],
-        "flags": [
-          "FX stress (USD strength): -4.8pts",
-          "RISK_OFF: -6.6pts"
-        ],
-        "action": "WAIT",
-        "size_label": "WAIT \u2014 score below 45",
-        "actionable": false,
-        "persistence": "\u2014",
-        "ngn_context": {},
-        "price_data": {
-          "close": 159.0,
-          "prev_close": 158.0,
-          "change_pct": 0.63,
-          "volume": 1774117,
-          "ma50": 171.56,
-          "ma200": 181.62,
-          "above_ma50": false,
-          "above_ma200": false,
-          "price_date": "2026-12-30",
-          "source": "tradelines"
-        },
-        "price_reasons": [
-          "\ud83d\udcc9 Below 200MA (long-term bear)",
-          "\ud83d\udcc9 Below 50MA",
-          "\ud83d\udcca Day +0.6%"
+          "\ud83d\udcca Day +0.7%"
         ]
       },
       {
@@ -7915,8 +7973,8 @@
           "\ud83d\udcc9 Below 50MA"
         ],
         "flags": [
-          "Brent headwind: -4.1pts",
-          "FX stress (USD strength): -3.3pts",
+          "Brent headwind: -4.2pts",
+          "FX stress (USD strength): -3.2pts",
           "RISK_OFF: -6.0pts"
         ],
         "action": "WAIT",
@@ -7928,12 +7986,12 @@
           "close": 825.7,
           "prev_close": 825.7,
           "change_pct": 0.0,
-          "volume": 2097,
+          "volume": 1825,
           "ma50": 825.7,
-          "ma200": 958.48,
+          "ma200": 956.9,
           "above_ma50": false,
           "above_ma200": false,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
@@ -7945,14 +8003,14 @@
         "ticker": "NESTLE.LG",
         "name": "NESTLE",
         "tier": 2,
-        "score": 29.1,
+        "score": 29.2,
         "sector": "consumer",
         "reasons": [
           "\ud83d\udcc9 Below 200MA (long-term bear)",
           "\ud83d\udcc9 Below 50MA"
         ],
         "flags": [
-          "FX stress (USD strength): -4.8pts",
+          "FX stress (USD strength): -4.7pts",
           "RISK_OFF: -6.6pts"
         ],
         "action": "WAIT",
@@ -7964,12 +8022,48 @@
           "close": 2650.0,
           "prev_close": 2650.0,
           "change_pct": 0.0,
-          "volume": 44195,
-          "ma50": 2687.0,
-          "ma200": 2946.63,
+          "volume": 3460,
+          "ma50": 2682.0,
+          "ma200": 2948.88,
           "above_ma50": false,
           "above_ma200": false,
-          "price_date": "2026-12-30",
+          "price_date": "2026-12-31",
+          "source": "tradelines"
+        },
+        "price_reasons": [
+          "\ud83d\udcc9 Below 200MA (long-term bear)",
+          "\ud83d\udcc9 Below 50MA"
+        ]
+      },
+      {
+        "ticker": "NASCON.LG",
+        "name": "NASCON",
+        "tier": 2,
+        "score": 29.2,
+        "sector": "consumer",
+        "reasons": [
+          "\ud83d\udcc9 Below 200MA (long-term bear)",
+          "\ud83d\udcc9 Below 50MA"
+        ],
+        "flags": [
+          "FX stress (USD strength): -4.7pts",
+          "RISK_OFF: -6.6pts"
+        ],
+        "action": "WAIT",
+        "size_label": "WAIT \u2014 score below 45",
+        "actionable": false,
+        "persistence": "\u2014",
+        "ngn_context": {},
+        "price_data": {
+          "close": 159.0,
+          "prev_close": 159.0,
+          "change_pct": 0.0,
+          "volume": 129493,
+          "ma50": 170.97,
+          "ma200": 181.79,
+          "above_ma50": false,
+          "above_ma200": false,
+          "price_date": "2026-12-31",
           "source": "tradelines"
         },
         "price_reasons": [
@@ -7981,21 +8075,21 @@
     "basket_regime": "WEAK",
     "brent_trend": "DOWN",
     "macro_regime": "RISK_OFF",
-    "macro_score": -4.7,
-    "fx_stress": 3.62,
+    "macro_score": -4.74,
+    "fx_stress": 3.58,
     "macro_gate": "RISK_OFF",
     "macro_components": {
       "oil": {
-        "chg_20d": -5.32,
-        "contribution": -2.66
+        "chg_20d": -5.24,
+        "contribution": -2.62
       },
       "dxy": {
-        "chg_20d": 2.49,
-        "contribution": -1.0
+        "chg_20d": 2.48,
+        "contribution": -0.99
       },
       "spy": {
-        "chg_20d": -0.96,
-        "contribution": -0.24
+        "chg_20d": -1.77,
+        "contribution": -0.44
       },
       "vix": {
         "level": 17.69,
@@ -8003,13 +8097,13 @@
         "contribution": 0
       },
       "eem": {
-        "chg_20d": -5.39,
-        "contribution": -0.81
+        "chg_20d": -4.58,
+        "contribution": -0.69
       }
     },
     "feeds_ok": 5,
     "feeds_failed": 0,
-    "timestamp": "2027-01-01T01:51:40.380482",
+    "timestamp": "2027-01-01T18:50:09.139340",
     "data_mode": "PRICE",
     "note": "Full signal mode \u2014 price-blended."
   }

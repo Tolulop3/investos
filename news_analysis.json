@@ -1,10 +1,10 @@
 {
-  "timestamp": "2027-01-01T01:48:58.072522",
+  "timestamp": "2027-01-01T18:47:10.975949",
   "date": "January 01, 2027",
-  "articles_fetched": 148,
+  "articles_fetched": 150,
   "feeds_online": 12,
   "feeds_total": 12,
-  "signals_detected": 6,
+  "signals_detected": 7,
   "active_signals": {
     "trump_tariff_negative": {
       "confidence": 100,
@@ -14,8 +14,12 @@
       "confidence": 100,
       "note": "Middle East tension = Canadian energy stocks benefit (ENB, CNQ, SU)"
     },
+    "peace_deal": {
+      "confidence": 76,
+      "note": "Peace = risk-on. Growth and consumer stocks benefit."
+    },
     "war_escalation": {
-      "confidence": 94,
+      "confidence": 97,
       "note": "War = risk-off. Boost gold, defense, energy. Reduce growth exposure."
     },
     "health_outbreak": {
@@ -27,7 +31,7 @@
       "note": "Oil spike = TSX energy stocks surge (ENB, CNQ, SU, CVE)"
     },
     "russia_ukraine": {
-      "confidence": 75,
+      "confidence": 62,
       "note": "Russia/Ukraine ongoing \u2014 defense and gold remain supported"
     }
   },
@@ -108,9 +112,9 @@
       ]
     },
     "OIL": {
-      "bullish_score": 388,
+      "bullish_score": 394,
       "bearish_score": 0,
-      "net_score": 388,
+      "net_score": 394,
       "sentiment": "BULLISH",
       "signals": [
         {
@@ -121,14 +125,14 @@
         {
           "name": "war_escalation",
           "direction": "bullish",
-          "confidence": 94
+          "confidence": 97
         }
       ]
     },
     "DEFENSE": {
-      "bullish_score": 500.0,
-      "bearish_score": 0,
-      "net_score": 500.0,
+      "bullish_score": 487.0,
+      "bearish_score": 114.0,
+      "net_score": 373.0,
       "sentiment": "BULLISH",
       "signals": [
         {
@@ -137,21 +141,26 @@
           "confidence": 100
         },
         {
+          "name": "peace_deal",
+          "direction": "bearish",
+          "confidence": 76
+        },
+        {
           "name": "war_escalation",
           "direction": "bullish",
-          "confidence": 94
+          "confidence": 97
         },
         {
           "name": "russia_ukraine",
           "direction": "bullish",
-          "confidence": 75
+          "confidence": 62
         }
       ]
     },
     "GOLD": {
-      "bullish_score": 500.0,
-      "bearish_score": 0,
-      "net_score": 500.0,
+      "bullish_score": 487.0,
+      "bearish_score": 114.0,
+      "net_score": 373.0,
       "sentiment": "BULLISH",
       "signals": [
         {
@@ -160,14 +169,19 @@
           "confidence": 100
         },
         {
+          "name": "peace_deal",
+          "direction": "bearish",
+          "confidence": 76
+        },
+        {
           "name": "war_escalation",
           "direction": "bullish",
-          "confidence": 94
+          "confidence": 97
         },
         {
           "name": "russia_ukraine",
           "direction": "bullish",
-          "confidence": 75
+          "confidence": 62
         }
       ]
     },
@@ -207,29 +221,21 @@
         }
       ]
     },
-    "CYBERSECURITY": {
-      "bullish_score": 188,
-      "bearish_score": 0,
-      "net_score": 188,
-      "sentiment": "BULLISH",
-      "signals": [
-        {
-          "name": "war_escalation",
-          "direction": "bullish",
-          "confidence": 94
-        }
-      ]
-    },
     "TRAVEL": {
-      "bullish_score": 0,
-      "bearish_score": 388,
-      "net_score": -388,
+      "bullish_score": 114.0,
+      "bearish_score": 394,
+      "net_score": -280.0,
       "sentiment": "BEARISH",
       "signals": [
         {
+          "name": "peace_deal",
+          "direction": "bullish",
+          "confidence": 76
+        },
+        {
           "name": "war_escalation",
           "direction": "bearish",
-          "confidence": 94
+          "confidence": 97
         },
         {
           "name": "health_outbreak",
@@ -238,29 +244,78 @@
         }
       ]
     },
-    "CONSUMER_DISCRETIONARY": {
-      "bullish_score": 0,
-      "bearish_score": 188,
-      "net_score": -188,
-      "sentiment": "BEARISH",
+    "CONSUMER": {
+      "bullish_score": 114.0,
+      "bearish_score": 100,
+      "net_score": 14.0,
+      "sentiment": "NEUTRAL",
       "signals": [
         {
-          "name": "war_escalation",
+          "name": "peace_deal",
+          "direction": "bullish",
+          "confidence": 76
+        },
+        {
+          "name": "oil_price_spike",
           "direction": "bearish",
-          "confidence": 94
+          "confidence": 50
         }
       ]
     },
     "EMERGING_MARKETS": {
+      "bullish_score": 114.0,
+      "bearish_score": 194,
+      "net_score": -80.0,
+      "sentiment": "BEARISH",
+      "signals": [
+        {
+          "name": "peace_deal",
+          "direction": "bullish",
+          "confidence": 76
+        },
+        {
+          "name": "war_escalation",
+          "direction": "bearish",
+          "confidence": 97
+        }
+      ]
+    },
+    "INDUSTRIALS": {
+      "bullish_score": 114.0,
+      "bearish_score": 0,
+      "net_score": 114.0,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "peace_deal",
+          "direction": "bullish",
+          "confidence": 76
+        }
+      ]
+    },
+    "CYBERSECURITY": {
+      "bullish_score": 194,
+      "bearish_score": 0,
+      "net_score": 194,
+      "sentiment": "BULLISH",
+      "signals": [
+        {
+          "name": "war_escalation",
+          "direction": "bullish",
+          "confidence": 97
+        }
+      ]
+    },
+    "CONSUMER_DISCRETIONARY": {
       "bullish_score": 0,
-      "bearish_score": 188,
-      "net_score": -188,
+      "bearish_score": 194,
+      "net_score": -194,
       "sentiment": "BEARISH",
       "signals": [
         {
           "name": "war_escalation",
           "direction": "bearish",
-          "confidence": 94
+          "confidence": 97
         }
       ]
     },
@@ -394,19 +449,6 @@
         }
       ]
     },
-    "CONSUMER": {
-      "bullish_score": 0,
-      "bearish_score": 100,
-      "net_score": -100,
-      "sentiment": "BEARISH",
-      "signals": [
-        {
-          "name": "oil_price_spike",
-          "direction": "bearish",
-          "confidence": 50
-        }
-      ]
-    },
     "TRANSPORT": {
       "bullish_score": 0,
       "bearish_score": 100,
@@ -421,54 +463,54 @@
       ]
     },
     "EUROPEAN_ENERGY": {
-      "bullish_score": 112.0,
+      "bullish_score": 93.0,
       "bearish_score": 0,
-      "net_score": 112.0,
+      "net_score": 93.0,
       "sentiment": "BULLISH",
       "signals": [
         {
           "name": "russia_ukraine",
           "direction": "bullish",
-          "confidence": 75
+          "confidence": 62
         }
       ]
     },
     "AGRICULTURE": {
-      "bullish_score": 112.0,
+      "bullish_score": 93.0,
       "bearish_score": 0,
-      "net_score": 112.0,
+      "net_score": 93.0,
       "sentiment": "BULLISH",
       "signals": [
         {
           "name": "russia_ukraine",
           "direction": "bullish",
-          "confidence": 75
+          "confidence": 62
         }
       ]
     },
     "EUROPEAN_STOCKS": {
       "bullish_score": 0,
-      "bearish_score": 112.0,
-      "net_score": -112.0,
+      "bearish_score": 93.0,
+      "net_score": -93.0,
       "sentiment": "BEARISH",
       "signals": [
         {
           "name": "russia_ukraine",
           "direction": "bearish",
-          "confidence": 75
+          "confidence": 62
         }
       ]
     },
     "NATURAL_GAS": {
       "bullish_score": 0,
-      "bearish_score": 112.0,
-      "net_score": -112.0,
+      "bearish_score": 93.0,
+      "net_score": -93.0,
       "sentiment": "BEARISH",
       "signals": [
         {
           "name": "russia_ukraine",
           "direction": "bearish",
-          "confidence": 75
+          "confidence": 62
         }
       ]
     }
@@ -919,7 +961,7 @@
   },
   "weight_adjustments": {
     "safety_weight": 10,
-    "momentum_weight": -3,
+    "momentum_weight": 1,
     "growth_weight": -3,
     "dividend_weight": 3,
     "value_weight": 0,
@@ -936,7 +978,7 @@
         "note": "Tariffs hurt Canadian exporters and US cross-border freight carriers \u2014 reduce exposure",
         "articles": [
           "Trump hikes Canada auto tariffs to 35%",
-          "Copper prices jump the most since July 2025 after Trump\u2019s 15% tariff"
+          "Will the Iran war end in 2027? Why experts see a prolonged standoff"
         ]
       },
       {
@@ -946,8 +988,8 @@
         "bars": "\u2588\u2588\u2588\u2588\u2588",
         "note": "Middle East tension = Canadian energy stocks benefit (ENB, CNQ, SU)",
         "articles": [
-          "Houthis deploy mines at oil chokepoint in southern Red Sea, Saudi military says",
-          "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes"
+          "Will the Iran war end in 2027? Why experts see a prolonged standoff",
+          "Houthis deploy mines at oil chokepoint in southern Red Sea, Saudi military says"
         ]
       },
       {
@@ -964,32 +1006,32 @@
       {
         "signal": "War Escalation",
         "magnitude": "HIGH",
-        "confidence": 94,
+        "confidence": 97,
         "bars": "\u2588\u2588\u2588\u2588",
         "note": "War = risk-off. Boost gold, defense, energy. Reduce growth exposure.",
         "articles": [
-          "She spent 30 years rewilding Patagonia. Can Kris Tompkins save her legacy from a big tech invasion?",
-          "Europe\u2019s New Russia Sanctions Reveal a Deeper Security Fear"
+          "Iran plans regional meeting as fears rise of new US military strikes",
+          "She spent 30 years rewilding Patagonia. Can Kris Tompkins save her legacy from a big tech invasion?"
+        ]
+      },
+      {
+        "signal": "Peace Deal",
+        "magnitude": "MODERATE",
+        "confidence": 76,
+        "bars": "\u2588\u2588\u2588",
+        "note": "Peace = risk-on. Growth and consumer stocks benefit.",
+        "articles": [
+          "Will the Iran war end in 2027? Why experts see a prolonged standoff"
         ]
       },
       {
         "signal": "Russia Ukraine",
         "magnitude": "MODERATE",
-        "confidence": 75,
+        "confidence": 62,
         "bars": "\u2588\u2588\u2588",
         "note": "Russia/Ukraine ongoing \u2014 defense and gold remain supported",
         "articles": [
           "Europe\u2019s New Russia Sanctions Reveal a Deeper Security Fear"
-        ]
-      },
-      {
-        "signal": "Oil Price Spike",
-        "magnitude": "HIGH",
-        "confidence": 50,
-        "bars": "\u2588\u2588",
-        "note": "Oil spike = TSX energy stocks surge (ENB, CNQ, SU, CVE)",
-        "articles": [
-          "Central Asia Courts Global Investors as Its Energy Crisis Deepens"
         ]
       }
     ],
