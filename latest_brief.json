@@ -1,28 +1,28 @@
 {
   "date": "January 01, 2027",
-  "generated_at": "2027-01-01T18:47:10.975837",
-  "run_duration_sec": 170.7,
+  "generated_at": "2027-01-01T21:52:06.978056",
+  "run_duration_sec": 133.6,
   "macro": {
     "regime": "RISK_OFF",
     "regime_note": "Multiple risk signals in today's macro news",
     "signals_detected": 7,
     "articles_read": 150,
     "active_signals": {
-      "trump_tariff_negative": {
-        "confidence": 100,
-        "note": "Tariffs hurt Canadian exporters and US cross-border freight carriers \u2014 reduce exposure"
+      "war_escalation": {
+        "confidence": 98,
+        "note": "War = risk-off. Boost gold, defense, energy. Reduce growth exposure."
       },
       "middle_east_tension": {
         "confidence": 100,
         "note": "Middle East tension = Canadian energy stocks benefit (ENB, CNQ, SU)"
       },
+      "trump_tariff_negative": {
+        "confidence": 100,
+        "note": "Tariffs hurt Canadian exporters and US cross-border freight carriers \u2014 reduce exposure"
+      },
       "peace_deal": {
         "confidence": 76,
         "note": "Peace = risk-on. Growth and consumer stocks benefit."
-      },
-      "war_escalation": {
-        "confidence": 97,
-        "note": "War = risk-off. Boost gold, defense, energy. Reduce growth exposure."
       },
       "health_outbreak": {
         "confidence": 100,
@@ -33,34 +33,149 @@
         "note": "Oil spike = TSX energy stocks surge (ENB, CNQ, SU, CVE)"
       },
       "russia_ukraine": {
-        "confidence": 62,
+        "confidence": 56,
         "note": "Russia/Ukraine ongoing \u2014 defense and gold remain supported"
       }
     },
     "sector_sentiment": {
-      "TSX_EXPORTERS": {
-        "bullish_score": 0,
-        "bearish_score": 200,
-        "net_score": -200,
+      "DEFENSE": {
+        "bullish_score": 480.0,
+        "bearish_score": 114.0,
+        "net_score": 366.0,
+        "sentiment": "BULLISH",
+        "signals": [
+          {
+            "name": "war_escalation",
+            "direction": "bullish",
+            "confidence": 98
+          },
+          {
+            "name": "middle_east_tension",
+            "direction": "bullish",
+            "confidence": 100
+          },
+          {
+            "name": "peace_deal",
+            "direction": "bearish",
+            "confidence": 76
+          },
+          {
+            "name": "russia_ukraine",
+            "direction": "bullish",
+            "confidence": 56
+          }
+        ]
+      },
+      "GOLD": {
+        "bullish_score": 480.0,
+        "bearish_score": 114.0,
+        "net_score": 366.0,
+        "sentiment": "BULLISH",
+        "signals": [
+          {
+            "name": "war_escalation",
+            "direction": "bullish",
+            "confidence": 98
+          },
+          {
+            "name": "middle_east_tension",
+            "direction": "bullish",
+            "confidence": 100
+          },
+          {
+            "name": "peace_deal",
+            "direction": "bearish",
+            "confidence": 76
+          },
+          {
+            "name": "russia_ukraine",
+            "direction": "bullish",
+            "confidence": 56
+          }
+        ]
+      },
+      "OIL": {
+        "bullish_score": 396,
+        "bearish_score": 0,
+        "net_score": 396,
+        "sentiment": "BULLISH",
+        "signals": [
+          {
+            "name": "war_escalation",
+            "direction": "bullish",
+            "confidence": 98
+          },
+          {
+            "name": "middle_east_tension",
+            "direction": "bullish",
+            "confidence": 100
+          }
+        ]
+      },
+      "CYBERSECURITY": {
+        "bullish_score": 196,
+        "bearish_score": 0,
+        "net_score": 196,
+        "sentiment": "BULLISH",
+        "signals": [
+          {
+            "name": "war_escalation",
+            "direction": "bullish",
+            "confidence": 98
+          }
+        ]
+      },
+      "TRAVEL": {
+        "bullish_score": 114.0,
+        "bearish_score": 396,
+        "net_score": -282.0,
         "sentiment": "BEARISH",
         "signals": [
           {
-            "name": "trump_tariff_negative",
+            "name": "war_escalation",
+            "direction": "bearish",
+            "confidence": 98
+          },
+          {
+            "name": "peace_deal",
+            "direction": "bullish",
+            "confidence": 76
+          },
+          {
+            "name": "health_outbreak",
             "direction": "bearish",
             "confidence": 100
           }
         ]
       },
-      "TRADE_SENSITIVE_US": {
+      "CONSUMER_DISCRETIONARY": {
         "bullish_score": 0,
-        "bearish_score": 200,
-        "net_score": -200,
+        "bearish_score": 196,
+        "net_score": -196,
         "sentiment": "BEARISH",
         "signals": [
           {
-            "name": "trump_tariff_negative",
+            "name": "war_escalation",
             "direction": "bearish",
-            "confidence": 100
+            "confidence": 98
+          }
+        ]
+      },
+      "EMERGING_MARKETS": {
+        "bullish_score": 114.0,
+        "bearish_score": 196,
+        "net_score": -82.0,
+        "sentiment": "BEARISH",
+        "signals": [
+          {
+            "name": "war_escalation",
+            "direction": "bearish",
+            "confidence": 98
+          },
+          {
+            "name": "peace_deal",
+            "direction": "bullish",
+            "confidence": 76
           }
         ]
       },
@@ -71,119 +186,19 @@
         "sentiment": "BULLISH",
         "signals": [
           {
-            "name": "trump_tariff_negative",
-            "direction": "bearish",
+            "name": "middle_east_tension",
+            "direction": "bullish",
             "confidence": 100
           },
           {
-            "name": "middle_east_tension",
-            "direction": "bullish",
+            "name": "trump_tariff_negative",
+            "direction": "bearish",
             "confidence": 100
           },
           {
             "name": "oil_price_spike",
             "direction": "bullish",
             "confidence": 50
-          }
-        ]
-      },
-      "CANADIAN_MATERIALS": {
-        "bullish_score": 0,
-        "bearish_score": 200,
-        "net_score": -200,
-        "sentiment": "BEARISH",
-        "signals": [
-          {
-            "name": "trump_tariff_negative",
-            "direction": "bearish",
-            "confidence": 100
-          }
-        ]
-      },
-      "AUTOS": {
-        "bullish_score": 0,
-        "bearish_score": 200,
-        "net_score": -200,
-        "sentiment": "BEARISH",
-        "signals": [
-          {
-            "name": "trump_tariff_negative",
-            "direction": "bearish",
-            "confidence": 100
-          }
-        ]
-      },
-      "OIL": {
-        "bullish_score": 394,
-        "bearish_score": 0,
-        "net_score": 394,
-        "sentiment": "BULLISH",
-        "signals": [
-          {
-            "name": "middle_east_tension",
-            "direction": "bullish",
-            "confidence": 100
-          },
-          {
-            "name": "war_escalation",
-            "direction": "bullish",
-            "confidence": 97
-          }
-        ]
-      },
-      "DEFENSE": {
-        "bullish_score": 487.0,
-        "bearish_score": 114.0,
-        "net_score": 373.0,
-        "sentiment": "BULLISH",
-        "signals": [
-          {
-            "name": "middle_east_tension",
-            "direction": "bullish",
-            "confidence": 100
-          },
-          {
-            "name": "peace_deal",
-            "direction": "bearish",
-            "confidence": 76
-          },
-          {
-            "name": "war_escalation",
-            "direction": "bullish",
-            "confidence": 97
-          },
-          {
-            "name": "russia_ukraine",
-            "direction": "bullish",
-            "confidence": 62
-          }
-        ]
-      },
-      "GOLD": {
-        "bullish_score": 487.0,
-        "bearish_score": 114.0,
-        "net_score": 373.0,
-        "sentiment": "BULLISH",
-        "signals": [
-          {
-            "name": "middle_east_tension",
-            "direction": "bullish",
-            "confidence": 100
-          },
-          {
-            "name": "peace_deal",
-            "direction": "bearish",
-            "confidence": 76
-          },
-          {
-            "name": "war_escalation",
-            "direction": "bullish",
-            "confidence": 97
-          },
-          {
-            "name": "russia_ukraine",
-            "direction": "bullish",
-            "confidence": 62
           }
         ]
       },
@@ -223,24 +238,53 @@
           }
         ]
       },
-      "TRAVEL": {
-        "bullish_score": 114.0,
-        "bearish_score": 394,
-        "net_score": -280.0,
+      "TSX_EXPORTERS": {
+        "bullish_score": 0,
+        "bearish_score": 200,
+        "net_score": -200,
         "sentiment": "BEARISH",
         "signals": [
           {
-            "name": "peace_deal",
-            "direction": "bullish",
-            "confidence": 76
-          },
-          {
-            "name": "war_escalation",
+            "name": "trump_tariff_negative",
             "direction": "bearish",
-            "confidence": 97
-          },
+            "confidence": 100
+          }
+        ]
+      },
+      "TRADE_SENSITIVE_US": {
+        "bullish_score": 0,
+        "bearish_score": 200,
+        "net_score": -200,
+        "sentiment": "BEARISH",
+        "signals": [
           {
-            "name": "health_outbreak",
+            "name": "trump_tariff_negative",
+            "direction": "bearish",
+            "confidence": 100
+          }
+        ]
+      },
+      "CANADIAN_MATERIALS": {
+        "bullish_score": 0,
+        "bearish_score": 200,
+        "net_score": -200,
+        "sentiment": "BEARISH",
+        "signals": [
+          {
+            "name": "trump_tariff_negative",
+            "direction": "bearish",
+            "confidence": 100
+          }
+        ]
+      },
+      "AUTOS": {
+        "bullish_score": 0,
+        "bearish_score": 200,
+        "net_score": -200,
+        "sentiment": "BEARISH",
+        "signals": [
+          {
+            "name": "trump_tariff_negative",
             "direction": "bearish",
             "confidence": 100
           }
@@ -264,24 +308,6 @@
           }
         ]
       },
-      "EMERGING_MARKETS": {
-        "bullish_score": 114.0,
-        "bearish_score": 194,
-        "net_score": -80.0,
-        "sentiment": "BEARISH",
-        "signals": [
-          {
-            "name": "peace_deal",
-            "direction": "bullish",
-            "confidence": 76
-          },
-          {
-            "name": "war_escalation",
-            "direction": "bearish",
-            "confidence": 97
-          }
-        ]
-      },
       "INDUSTRIALS": {
         "bullish_score": 114.0,
         "bearish_score": 0,
@@ -292,32 +318,6 @@
             "name": "peace_deal",
             "direction": "bullish",
             "confidence": 76
-          }
-        ]
-      },
-      "CYBERSECURITY": {
-        "bullish_score": 194,
-        "bearish_score": 0,
-        "net_score": 194,
-        "sentiment": "BULLISH",
-        "signals": [
-          {
-            "name": "war_escalation",
-            "direction": "bullish",
-            "confidence": 97
-          }
-        ]
-      },
-      "CONSUMER_DISCRETIONARY": {
-        "bullish_score": 0,
-        "bearish_score": 194,
-        "net_score": -194,
-        "sentiment": "BEARISH",
-        "signals": [
-          {
-            "name": "war_escalation",
-            "direction": "bearish",
-            "confidence": 97
           }
         ]
       },
@@ -465,60 +465,71 @@
         ]
       },
       "EUROPEAN_ENERGY": {
-        "bullish_score": 93.0,
+        "bullish_score": 84.0,
         "bearish_score": 0,
-        "net_score": 93.0,
+        "net_score": 84.0,
         "sentiment": "BULLISH",
         "signals": [
           {
             "name": "russia_ukraine",
             "direction": "bullish",
-            "confidence": 62
+            "confidence": 56
           }
         ]
       },
       "AGRICULTURE": {
-        "bullish_score": 93.0,
+        "bullish_score": 84.0,
         "bearish_score": 0,
-        "net_score": 93.0,
+        "net_score": 84.0,
         "sentiment": "BULLISH",
         "signals": [
           {
             "name": "russia_ukraine",
             "direction": "bullish",
-            "confidence": 62
+            "confidence": 56
           }
         ]
       },
       "EUROPEAN_STOCKS": {
         "bullish_score": 0,
-        "bearish_score": 93.0,
-        "net_score": -93.0,
+        "bearish_score": 84.0,
+        "net_score": -84.0,
         "sentiment": "BEARISH",
         "signals": [
           {
             "name": "russia_ukraine",
             "direction": "bearish",
-            "confidence": 62
+            "confidence": 56
           }
         ]
       },
       "NATURAL_GAS": {
         "bullish_score": 0,
-        "bearish_score": 93.0,
-        "net_score": -93.0,
+        "bearish_score": 84.0,
+        "net_score": -84.0,
         "sentiment": "BEARISH",
         "signals": [
           {
             "name": "russia_ukraine",
             "direction": "bearish",
-            "confidence": 62
+            "confidence": 56
           }
         ]
       }
     },
     "headline_summary": {
       "active_signals": [
+        {
+          "signal": "Middle East Tension",
+          "magnitude": "HIGH",
+          "confidence": 100,
+          "bars": "\u2588\u2588\u2588\u2588\u2588",
+          "note": "Middle East tension = Canadian energy stocks benefit (ENB, CNQ, SU)",
+          "articles": [
+            "UK withdraws embassy staff from Iran as Trump weighs major military strikes",
+            "Will the Iran war end in 2027? Why experts see a prolonged standoff"
+          ]
+        },
         {
           "signal": "Trump Tariff Negative",
           "magnitude": "HIGH",
@@ -528,17 +539,6 @@
           "articles": [
             "Trump hikes Canada auto tariffs to 35%",
             "Will the Iran war end in 2027? Why experts see a prolonged standoff"
-          ]
-        },
-        {
-          "signal": "Middle East Tension",
-          "magnitude": "HIGH",
-          "confidence": 100,
-          "bars": "\u2588\u2588\u2588\u2588\u2588",
-          "note": "Middle East tension = Canadian energy stocks benefit (ENB, CNQ, SU)",
-          "articles": [
-            "Will the Iran war end in 2027? Why experts see a prolonged standoff",
-            "Houthis deploy mines at oil chokepoint in southern Red Sea, Saudi military says"
           ]
         },
         {
@@ -555,12 +555,12 @@
         {
           "signal": "War Escalation",
           "magnitude": "HIGH",
-          "confidence": 97,
+          "confidence": 98,
           "bars": "\u2588\u2588\u2588\u2588",
           "note": "War = risk-off. Boost gold, defense, energy. Reduce growth exposure.",
           "articles": [
-            "Iran plans regional meeting as fears rise of new US military strikes",
-            "She spent 30 years rewilding Patagonia. Can Kris Tompkins save her legacy from a big tech invasion?"
+            "UK withdraws embassy staff from Iran as Trump weighs major military strikes",
+            "UK withdraws diplomats from Iran as fears rise of new US military strikes"
           ]
         },
         {
@@ -576,8 +576,8 @@
         {
           "signal": "Russia Ukraine",
           "magnitude": "MODERATE",
-          "confidence": 62,
-          "bars": "\u2588\u2588\u2588",
+          "confidence": 56,
+          "bars": "\u2588\u2588",
           "note": "Russia/Ukraine ongoing \u2014 defense and gold remain supported",
           "articles": [
             "Europe\u2019s New Russia Sanctions Reveal a Deeper Security Fear"
@@ -824,7 +824,7 @@
             "\ud83d\udcc8 OIL_PRODUCERS (BULLISH)"
           ],
           "sector_canonical": "ENERGY",
-          "ml_prob": 0.7388,
+          "ml_prob": 0.7396,
           "ml_prob_raw": 0.74088,
           "ml_prob_xgb": 0.74088,
           "ml_prob_source": "rules_based",
@@ -984,7 +984,7 @@
             "\ud83d\udcc8 OIL_PRODUCERS (BULLISH)"
           ],
           "sector_canonical": "ENERGY",
-          "ml_prob": 0.7166,
+          "ml_prob": 0.7176,
           "ml_prob_raw": 0.7190449999999999,
           "ml_prob_xgb": 0.7190449999999999,
           "ml_prob_source": "rules_based",
@@ -1135,7 +1135,7 @@
           },
           "sector": "INFRA",
           "sector_canonical": "INFRA",
-          "ml_prob": 0.6868,
+          "ml_prob": 0.6849,
           "ml_prob_raw": 0.68216,
           "ml_prob_xgb": 0.68216,
           "ml_prob_source": "rules_based",
@@ -1286,7 +1286,7 @@
             "earnings_date_status": "confirmed"
           },
           "sector": "Energy",
-          "ml_prob": 0.6421,
+          "ml_prob": 0.6422,
           "ml_prob_raw": 0.642415,
           "ml_prob_xgb": 0.642415,
           "ml_prob_source": "rules_based",
@@ -1411,7 +1411,7 @@
           },
           "sector": "Energy",
           "sector_canonical": "ENERGY",
-          "ml_prob": 0.7218,
+          "ml_prob": 0.7226,
           "ml_prob_raw": 0.723845,
           "ml_prob_xgb": 0.723845,
           "ml_prob_source": "rules_based",
@@ -1645,7 +1645,7 @@
             "\ud83d\udcc8 CANADIAN_ENERGY (BULLISH)",
             "\ud83d\udcc8 OIL_PRODUCERS (BULLISH)"
           ],
-          "ml_prob": 0.7388,
+          "ml_prob": 0.7396,
           "ml_prob_raw": 0.74088,
           "ml_prob_xgb": 0.74088,
           "ml_prob_source": "rules_based",
@@ -1779,7 +1779,7 @@
             "\ud83d\udcc8 CANADIAN_ENERGY (BULLISH)",
             "\ud83d\udcc8 OIL_PRODUCERS (BULLISH)"
           ],
-          "ml_prob": 0.7166,
+          "ml_prob": 0.7176,
           "ml_prob_raw": 0.7190449999999999,
           "ml_prob_xgb": 0.7190449999999999,
           "ml_prob_source": "rules_based",
@@ -1907,7 +1907,7 @@
           },
           "sector": "Energy",
           "sector_canonical": "ENERGY",
-          "ml_prob": 0.6421,
+          "ml_prob": 0.6422,
           "ml_prob_raw": 0.642415,
           "ml_prob_xgb": 0.642415,
           "ml_prob_source": "rules_based",
@@ -2056,7 +2056,7 @@
             "earnings_date_status": "estimated"
           },
           "sector": "INFRA",
-          "ml_prob": 0.6868,
+          "ml_prob": 0.6849,
           "ml_prob_raw": 0.68216,
           "ml_prob_xgb": 0.68216,
           "ml_prob_source": "rules_based",
@@ -2183,7 +2183,7 @@
             "earnings_date_status": "confirmed"
           },
           "sector": "Energy",
-          "ml_prob": 0.7218,
+          "ml_prob": 0.7226,
           "ml_prob_raw": 0.723845,
           "ml_prob_xgb": 0.723845,
           "ml_prob_source": "rules_based",
@@ -2227,7 +2227,7 @@
   },
   "conviction_picks": [],
   "fx_signals": {
-    "generated_at": "2027-01-01T18:49:33.393816",
+    "generated_at": "2027-01-01T21:54:02.018524",
     "date": "January 01, 2027",
     "pairs": {
       "EURUSD=X": {
@@ -2236,7 +2236,7 @@
         "price": 1.0552,
         "day_chg_pct": -0.426,
         "direction": "SHORT",
-        "conviction": 61,
+        "conviction": 54,
         "quality": "\ud83d\udcca WEAK",
         "alignment": "ALIGNED \u2705",
         "entry": 1.0552,
@@ -2262,16 +2262,16 @@
           "conviction": 36.0,
           "signals": [
             {
+              "name": "War Escalation",
+              "direction": "SHORT",
+              "confidence": 98,
+              "weight": 0.5
+            },
+            {
               "name": "Peace Deal",
               "direction": "LONG",
               "confidence": 76,
               "weight": 0.3
-            },
-            {
-              "name": "War Escalation",
-              "direction": "SHORT",
-              "confidence": 97,
-              "weight": 0.5
             }
           ]
         },
@@ -2321,10 +2321,10 @@
           "conviction": 55.0,
           "signals": [
             {
-              "name": "Trump Tariff Negative",
+              "name": "War Escalation",
               "direction": "SHORT",
-              "confidence": 100,
-              "weight": 0.4
+              "confidence": 98,
+              "weight": 0.7
             },
             {
               "name": "Middle East Tension",
@@ -2333,16 +2333,16 @@
               "weight": 0.5
             },
             {
+              "name": "Trump Tariff Negative",
+              "direction": "SHORT",
+              "confidence": 100,
+              "weight": 0.4
+            },
+            {
               "name": "Peace Deal",
               "direction": "LONG",
               "confidence": 76,
               "weight": 0.4
-            },
-            {
-              "name": "War Escalation",
-              "direction": "SHORT",
-              "confidence": 97,
-              "weight": 0.7
             }
           ]
         },
@@ -2366,7 +2366,7 @@
         "price": 1.2667,
         "day_chg_pct": -0.266,
         "direction": "SHORT",
-        "conviction": 69,
+        "conviction": 71,
         "quality": "\ud83d\udd25 STRONG",
         "alignment": "ALIGNED \u2705",
         "entry": 1.2667,
@@ -2394,7 +2394,7 @@
             {
               "name": "War Escalation",
               "direction": "SHORT",
-              "confidence": 97,
+              "confidence": 98,
               "weight": 0.4
             }
           ]
@@ -2419,7 +2419,7 @@
         "price": 1.45,
         "day_chg_pct": 0.277,
         "direction": "LONG",
-        "conviction": 54,
+        "conviction": 56,
         "quality": "\u2705 MODERATE",
         "alignment": "TECH ONLY",
         "entry": 1.45,
@@ -2445,10 +2445,10 @@
           "conviction": 9.0,
           "signals": [
             {
-              "name": "Trump Tariff Negative",
+              "name": "War Escalation",
               "direction": "LONG",
-              "confidence": 100,
-              "weight": 0.6
+              "confidence": 98,
+              "weight": 0.3
             },
             {
               "name": "Middle East Tension",
@@ -2457,10 +2457,10 @@
               "weight": 0.4
             },
             {
-              "name": "War Escalation",
+              "name": "Trump Tariff Negative",
               "direction": "LONG",
-              "confidence": 97,
-              "weight": 0.3
+              "confidence": 100,
+              "weight": 0.6
             },
             {
               "name": "Oil Price Spike",
@@ -2515,10 +2515,10 @@
           "conviction": 65.0,
           "signals": [
             {
-              "name": "Trump Tariff Negative",
+              "name": "War Escalation",
               "direction": "LONG",
-              "confidence": 100,
-              "weight": 0.5
+              "confidence": 98,
+              "weight": 0.9
             },
             {
               "name": "Middle East Tension",
@@ -2527,16 +2527,16 @@
               "weight": 0.8
             },
             {
+              "name": "Trump Tariff Negative",
+              "direction": "LONG",
+              "confidence": 100,
+              "weight": 0.5
+            },
+            {
               "name": "Peace Deal",
               "direction": "SHORT",
               "confidence": 76,
               "weight": 0.6
-            },
-            {
-              "name": "War Escalation",
-              "direction": "LONG",
-              "confidence": 97,
-              "weight": 0.9
             }
           ]
         },
@@ -2562,7 +2562,7 @@
         "price": 1.0552,
         "day_chg_pct": -0.426,
         "direction": "SHORT",
-        "conviction": 61,
+        "conviction": 54,
         "quality": "\ud83d\udcca WEAK",
         "alignment": "ALIGNED \u2705",
         "entry": 1.0552,
@@ -2588,16 +2588,16 @@
           "conviction": 36.0,
           "signals": [
             {
+              "name": "War Escalation",
+              "direction": "SHORT",
+              "confidence": 98,
+              "weight": 0.5
+            },
+            {
               "name": "Peace Deal",
               "direction": "LONG",
               "confidence": 76,
               "weight": 0.3
-            },
-            {
-              "name": "War Escalation",
-              "direction": "SHORT",
-              "confidence": 97,
-              "weight": 0.5
             }
           ]
         },
@@ -2621,7 +2621,7 @@
         "price": 1.2667,
         "day_chg_pct": -0.266,
         "direction": "SHORT",
-        "conviction": 69,
+        "conviction": 71,
         "quality": "\ud83d\udd25 STRONG",
         "alignment": "ALIGNED \u2705",
         "entry": 1.2667,
@@ -2649,7 +2649,7 @@
             {
               "name": "War Escalation",
               "direction": "SHORT",
-              "confidence": 97,
+              "confidence": 98,
               "weight": 0.4
             }
           ]
@@ -2674,7 +2674,7 @@
         "price": 1.45,
         "day_chg_pct": 0.277,
         "direction": "LONG",
-        "conviction": 54,
+        "conviction": 56,
         "quality": "\u2705 MODERATE",
         "alignment": "TECH ONLY",
         "entry": 1.45,
@@ -2700,10 +2700,10 @@
           "conviction": 9.0,
           "signals": [
             {
-              "name": "Trump Tariff Negative",
+              "name": "War Escalation",
               "direction": "LONG",
-              "confidence": 100,
-              "weight": 0.6
+              "confidence": 98,
+              "weight": 0.3
             },
             {
               "name": "Middle East Tension",
@@ -2712,10 +2712,10 @@
               "weight": 0.4
             },
             {
-              "name": "War Escalation",
+              "name": "Trump Tariff Negative",
               "direction": "LONG",
-              "confidence": 97,
-              "weight": 0.3
+              "confidence": 100,
+              "weight": 0.6
             },
             {
               "name": "Oil Price Spike",
@@ -2747,7 +2747,7 @@
       "price": 1.0552,
       "day_chg_pct": -0.426,
       "direction": "SHORT",
-      "conviction": 61,
+      "conviction": 54,
       "quality": "\ud83d\udcca WEAK",
       "alignment": "ALIGNED \u2705",
       "entry": 1.0552,
@@ -2773,16 +2773,16 @@
         "conviction": 36.0,
         "signals": [
           {
+            "name": "War Escalation",
+            "direction": "SHORT",
+            "confidence": 98,
+            "weight": 0.5
+          },
+          {
             "name": "Peace Deal",
             "direction": "LONG",
             "confidence": 76,
             "weight": 0.3
-          },
-          {
-            "name": "War Escalation",
-            "direction": "SHORT",
-            "confidence": 97,
-            "weight": 0.5
           }
         ]
       },
@@ -2817,7 +2817,7 @@
         "ticker": "CNQ.TO",
         "weight": 0.16666666666666666,
         "weight_pct": 16.67,
-        "ml_prob": 0.717,
+        "ml_prob": 0.718,
         "vol_adj": 0.383,
         "kelly_wt": 0.0,
         "score": 100,
@@ -2831,7 +2831,7 @@
         "ticker": "SU.TO",
         "weight": 0.16666666666666666,
         "weight_pct": 16.67,
-        "ml_prob": 0.739,
+        "ml_prob": 0.74,
         "vol_adj": 0.244,
         "kelly_wt": 0.0,
         "score": 100,
@@ -2845,7 +2845,7 @@
         "ticker": "BAM.TO",
         "weight": 0.16666666666666666,
         "weight_pct": 16.67,
-        "ml_prob": 0.687,
+        "ml_prob": 0.685,
         "vol_adj": 0.286,
         "kelly_wt": 0.0,
         "score": 90.7,
@@ -3074,63 +3074,63 @@
       "status": "unavailable",
       "posts": 0,
       "error": "URLError: <urlopen error [Errno 111] Connection refused>; URLError: <urlopen error [Errno -5] No address associated with hostname>; HTTPError: HTTP Error 410: Gone",
-      "checked_at": "2027-01-01T18:49:28.648787"
+      "checked_at": "2027-01-01T21:53:58.357321"
     },
     {
       "handle": "juliuselum",
       "status": "unavailable",
       "posts": 0,
       "error": "URLError: <urlopen error [Errno 111] Connection refused>; URLError: <urlopen error [Errno -5] No address associated with hostname>; HTTPError: HTTP Error 410: Gone",
-      "checked_at": "2027-01-01T18:49:29.216416"
+      "checked_at": "2027-01-01T21:53:58.940666"
     },
     {
       "handle": "aleabitoreddit",
       "status": "unavailable",
       "posts": 0,
       "error": "URLError: <urlopen error [Errno 111] Connection refused>; URLError: <urlopen error [Errno -5] No address associated with hostname>; HTTPError: HTTP Error 410: Gone",
-      "checked_at": "2027-01-01T18:49:29.859985"
+      "checked_at": "2027-01-01T21:53:59.340936"
     },
     {
       "handle": "amitisinvesting",
       "status": "unavailable",
       "posts": 0,
       "error": "URLError: <urlopen error [Errno 111] Connection refused>; URLError: <urlopen error [Errno -5] No address associated with hostname>; HTTPError: HTTP Error 410: Gone",
-      "checked_at": "2027-01-01T18:49:30.503992"
+      "checked_at": "2027-01-01T21:53:59.834803"
     },
     {
       "handle": "olumidecapital",
       "status": "unavailable",
       "posts": 0,
       "error": "URLError: <urlopen error [Errno 111] Connection refused>; URLError: <urlopen error [Errno -5] No address associated with hostname>; HTTPError: HTTP Error 410: Gone",
-      "checked_at": "2027-01-01T18:49:31.111687"
+      "checked_at": "2027-01-01T21:54:00.284515"
     },
     {
       "handle": "optionsbuffett",
       "status": "unavailable",
       "posts": 0,
       "error": "URLError: <urlopen error [Errno 111] Connection refused>; URLError: <urlopen error [Errno -5] No address associated with hostname>; HTTPError: HTTP Error 410: Gone",
-      "checked_at": "2027-01-01T18:49:31.687877"
+      "checked_at": "2027-01-01T21:54:00.724527"
     },
     {
       "handle": "sjcapitalinvest",
       "status": "unavailable",
       "posts": 0,
       "error": "URLError: <urlopen error [Errno 111] Connection refused>; URLError: <urlopen error [Errno -5] No address associated with hostname>; HTTPError: HTTP Error 410: Gone",
-      "checked_at": "2027-01-01T18:49:32.210442"
+      "checked_at": "2027-01-01T21:54:01.099917"
     },
     {
       "handle": "clintoptions",
       "status": "unavailable",
       "posts": 0,
       "error": "URLError: <urlopen error [Errno 111] Connection refused>; URLError: <urlopen error [Errno -5] No address associated with hostname>; HTTPError: HTTP Error 410: Gone",
-      "checked_at": "2027-01-01T18:49:32.773015"
+      "checked_at": "2027-01-01T21:54:01.575392"
     },
     {
       "handle": "ssaasquatch",
       "status": "unavailable",
       "posts": 0,
       "error": "URLError: <urlopen error [Errno 111] Connection refused>; URLError: <urlopen error [Errno -5] No address associated with hostname>; HTTPError: HTTP Error 410: Gone",
-      "checked_at": "2027-01-01T18:49:33.335065"
+      "checked_at": "2027-01-01T21:54:01.954842"
     }
   ],
   "x_feeds_summary": {
@@ -3163,9 +3163,9 @@
     }
   ],
   "signal_accuracy": {
-    "total_signals": 18756,
+    "total_signals": 18786,
     "resolved": 18107,
-    "pending": 649,
+    "pending": 679,
     "accuracy_3d": 44.3,
     "accuracy_7d": 49.2,
     "accuracy_14d": 48.5,
@@ -3206,7 +3206,7 @@
       "date": "2026-10-27"
     },
     "model_verdict": "\u26a0\ufe0f WEAK \u2014 Close to random. Reduce position sizes.",
-    "note": "18107 signals resolved \u00b7 649 pending \u00b7 fully automatic"
+    "note": "18107 signals resolved \u00b7 679 pending \u00b7 fully automatic"
   },
   "screen_stats": {
     "fhsa_passed": 53,
@@ -3241,84 +3241,84 @@
         "pct_above_200": 44,
         "count": 34
       },
-      "Technology": {
-        "pct_above_50": 62,
-        "pct_above_200": 75,
-        "count": 32
-      },
-      "ETF": {
-        "pct_above_50": 19,
-        "pct_above_200": 47,
-        "count": 47
-      },
-      "Energy": {
-        "pct_above_50": 67,
-        "pct_above_200": 75,
-        "count": 12
-      },
-      "Consumer Defensive": {
-        "pct_above_50": 46,
-        "pct_above_200": 100,
-        "count": 13
-      },
-      "Industrials": {
-        "pct_above_50": 72,
-        "pct_above_200": 67,
-        "count": 18
+      "Healthcare": {
+        "pct_above_50": 52,
+        "pct_above_200": 86,
+        "count": 29
       },
       "Utilities": {
         "pct_above_50": 40,
         "pct_above_200": 80,
         "count": 10
       },
-      "Healthcare": {
-        "pct_above_50": 52,
-        "pct_above_200": 86,
-        "count": 29
-      },
-      "Consumer Cyclical": {
-        "pct_above_50": 50,
-        "pct_above_200": 50,
-        "count": 18
-      },
       "Real Estate": {
         "pct_above_50": 60,
         "pct_above_200": 20,
         "count": 10
+      },
+      "Consumer Defensive": {
+        "pct_above_50": 46,
+        "pct_above_200": 100,
+        "count": 13
       },
       "Basic Materials": {
         "pct_above_50": 12,
         "pct_above_200": 12,
         "count": 8
       },
+      "ETF": {
+        "pct_above_50": 19,
+        "pct_above_200": 47,
+        "count": 47
+      },
+      "Technology": {
+        "pct_above_50": 62,
+        "pct_above_200": 75,
+        "count": 32
+      },
       "Communication Services": {
         "pct_above_50": 67,
         "pct_above_200": 67,
         "count": 6
+      },
+      "Consumer Cyclical": {
+        "pct_above_50": 50,
+        "pct_above_200": 50,
+        "count": 18
+      },
+      "Energy": {
+        "pct_above_50": 67,
+        "pct_above_200": 75,
+        "count": 12
+      },
+      "Industrials": {
+        "pct_above_50": 72,
+        "pct_above_200": 67,
+        "count": 18
       }
     }
   },
   "unified_regime": "DEFENSIVE",
   "macro_regime": "RISK_OFF",
   "crypto": {
-    "generated_at": "2027-01-01T18:49:35.083348",
+    "generated_at": "2027-01-01T21:54:03.389068",
     "date": "January 01, 2027",
     "assets": {
       "BTC-USD": {
         "name": "BTC/USD",
         "full_name": "Bitcoin",
         "symbol": "BTC-USD",
-        "price": 49007.57,
-        "day_chg_pct": -0.64,
+        "price": 47688.89,
+        "day_chg_pct": -3.31,
         "direction": "SHORT",
         "verdict": "\ud83d\udfe1 MILD BEAR \u2014 REDUCE",
         "action": "WATCH",
         "conviction": 64,
         "quality": "\u2705 MODERATE",
         "alignment": "ALIGNED \u2705",
-        "entry": 49007.57,
-        "target": 41788.82,
-        "stop": 53132.57,
+        "entry": 47688.89,
+        "target": 40188.39,
+        "stop": 51974.89,
         "rr_ratio": 1.75,
         "hold_period": "14-30 days",
         "key_driver": "Below 200d MA \u2014 bearish structure",
@@ -3331,17 +3331,17 @@
         "tech": {
           "direction": "SHORT",
           "conviction": 55,
-          "rsi": 61.1,
+          "rsi": 56.1,
           "trend": "DOWNTREND",
-          "perf_7d": -1.7,
-          "perf_30d": -16.75,
-          "perf_90d": -42.18,
-          "ma200": 67931.33,
+          "perf_7d": -4.35,
+          "perf_30d": -18.99,
+          "perf_90d": -43.74,
+          "ma200": 67924.73,
           "vol_ratio": 0.91,
           "reasons": [
             "Below 200d MA \u2014 bearish structure",
-            "Weak 30d: -16.75%",
-            "RSI healthy: 61"
+            "Weak 30d: -18.99%",
+            "RSI healthy: 56"
           ]
         },
         "macro": {
@@ -3349,9 +3349,9 @@
           "conviction": 72,
           "signals": [
             {
-              "name": "Trump Tariff Negative",
+              "name": "War Escalation",
               "direction": "SHORT",
-              "confidence": 100
+              "confidence": 98
             },
             {
               "name": "Middle East Tension",
@@ -3359,14 +3359,14 @@
               "confidence": 100
             },
             {
+              "name": "Trump Tariff Negative",
+              "direction": "SHORT",
+              "confidence": 100
+            },
+            {
               "name": "Peace Deal",
               "direction": "LONG",
               "confidence": 76
-            },
-            {
-              "name": "War Escalation",
-              "direction": "SHORT",
-              "confidence": 97
             }
           ]
         },
@@ -3378,17 +3378,17 @@
         "name": "SOL/USD",
         "full_name": "Solana",
         "symbol": "SOL-USD",
-        "price": 60.66,
-        "day_chg_pct": 1.5,
+        "price": 59.23,
+        "day_chg_pct": -0.89,
         "direction": "SHORT",
         "verdict": "\ud83d\udfe1 MILD BEAR \u2014 REDUCE",
         "action": "WATCH",
-        "conviction": 60,
+        "conviction": 64,
         "quality": "\u2705 MODERATE",
         "alignment": "ALIGNED \u2705",
-        "entry": 60.66,
-        "target": 50.26,
-        "stop": 67.16,
+        "entry": 59.23,
+        "target": 48.71,
+        "stop": 65.8,
         "rr_ratio": 1.6,
         "hold_period": "14-30 days",
         "key_driver": "Below 200d MA \u2014 bearish structure",
@@ -3400,17 +3400,18 @@
         "risk_warning": "\u26a0\ufe0f HIGH RISK \u2014 use hard stops, max 3% position size",
         "tech": {
           "direction": "SHORT",
-          "conviction": 45,
-          "rsi": 59.3,
+          "conviction": 55,
+          "rsi": 54.9,
           "trend": "DOWNTREND",
-          "perf_7d": -1.14,
-          "perf_30d": -13.89,
-          "perf_90d": -49.3,
-          "ma200": 84.68,
-          "vol_ratio": 0.82,
+          "perf_7d": -3.47,
+          "perf_30d": -15.92,
+          "perf_90d": -50.5,
+          "ma200": 84.67,
+          "vol_ratio": 0.83,
           "reasons": [
             "Below 200d MA \u2014 bearish structure",
-            "RSI healthy: 59"
+            "Weak 30d: -15.92%",
+            "RSI healthy: 55"
           ]
         },
         "macro": {
@@ -3418,9 +3419,9 @@
           "conviction": 72,
           "signals": [
             {
-              "name": "Trump Tariff Negative",
+              "name": "War Escalation",
               "direction": "SHORT",
-              "confidence": 100
+              "confidence": 98
             },
             {
               "name": "Middle East Tension",
@@ -3428,20 +3429,20 @@
               "confidence": 100
             },
             {
+              "name": "Trump Tariff Negative",
+              "direction": "SHORT",
+              "confidence": 100
+            },
+            {
               "name": "Peace Deal",
               "direction": "LONG",
               "confidence": 76
-            },
-            {
-              "name": "War Escalation",
-              "direction": "SHORT",
-              "confidence": 97
             }
           ]
         },
         "dominance": {
           "signal": "NEUTRAL",
-          "note": "BTC/SOL in sync (-2.9% spread)",
+          "note": "BTC/SOL in sync (-3.1% spread)",
           "sol_adj": 0
         },
         "notes": "High beta to BTC. Underperforms when BTC dominance rises.",
@@ -3450,7 +3451,7 @@
     },
     "dominance_signal": {
       "signal": "NEUTRAL",
-      "note": "BTC/SOL in sync (-2.9% spread)",
+      "note": "BTC/SOL in sync (-3.1% spread)",
       "sol_adj": 0
     },
     "whale_alerts": [],
@@ -3501,7 +3502,7 @@
       "ENB.TO": "STOCK_ACCOUNT",
       "NXPI": "STOCK_ACCOUNT"
     },
-    "generated_at": "2027-01-01T18:50:01.385758",
+    "generated_at": "2027-01-01T21:54:20.346709",
     "total_deployed": 50.99,
     "summary": "DEPLOY $100.00 \u2014 RECOVERY REGIME\n  [TFSA] ENB.TO       $31.87 \u2192 stop $64.68 | Suggested: $300 | Hold 365 days for income cycle |\n  [TFSA] NXPI         $19.12 \u2192 stop $230.37 | Suggested: $200 | Core hold \u2014 review in 180 days |\n  \u23f8  Skipped: swing, crypto\n  \ud83d\udcb5 Uninvested: $49.01"
   },
@@ -5387,7 +5388,7 @@
   },
   "risk_report": {
     "stress_test": {
-      "run_at": "2027-01-01T18:49:36.768009",
+      "run_at": "2027-01-01T21:54:04.650119",
       "scenarios": {
         "double_costs": {
           "name": "Double Transaction Costs",
@@ -5416,18 +5417,18 @@
         },
         "remove_top5": {
           "name": "Remove Top 5 Stocks",
-          "normal_avg": 83.9,
-          "stressed_avg": 69.1,
-          "score_drop": 14.8,
+          "normal_avg": 83.8,
+          "stressed_avg": 68.9,
+          "score_drop": 14.9,
           "removed": [
-            "PEY.TO",
-            "SU.TO",
-            "TRP.TO",
             "CNQ.TO",
-            "ENB.TO"
+            "ENB.TO",
+            "PEY.TO",
+            "TRP.TO",
+            "SU.TO"
           ],
           "verdict": "\u274c CONCENTRATED",
-          "note": "Score drops 14.8 pts without top 5 \u2014 system depth check"
+          "note": "Score drops 14.9 pts without top 5 \u2014 system depth check"
         },
         "momentum_decay": {
           "name": "Momentum Factor -30%",
@@ -5441,7 +5442,7 @@
       },
       "summary": {
         "normal_picks": 10,
-        "normal_avg_score": 83.9,
+        "normal_avg_score": 83.8,
         "scenarios_robust": 4,
         "scenarios_fragile": 0,
         "scenarios_broken": 1,
@@ -5508,7 +5509,7 @@
       "ticker": "CNQ.TO",
       "weight": 0.16666666666666666,
       "weight_pct": 16.67,
-      "ml_prob": 0.717,
+      "ml_prob": 0.718,
       "vol_adj": 0.383,
       "kelly_wt": 0.0,
       "score": 100,
@@ -5539,7 +5540,7 @@
       "ticker": "SU.TO",
       "weight": 0.16666666666666666,
       "weight_pct": 16.67,
-      "ml_prob": 0.739,
+      "ml_prob": 0.74,
       "vol_adj": 0.244,
       "kelly_wt": 0.0,
       "score": 100,
@@ -5570,7 +5571,7 @@
       "ticker": "BAM.TO",
       "weight": 0.16666666666666666,
       "weight_pct": 16.67,
-      "ml_prob": 0.687,
+      "ml_prob": 0.685,
       "vol_adj": 0.286,
       "kelly_wt": 0.0,
       "score": 90.7,
@@ -5663,13 +5664,13 @@
       "CONSUMER"
     ],
     "materials_75_block": true,
-    "ml_gate_threshold_pct": 67.3,
+    "ml_gate_threshold_pct": 67.1,
     "ml_gate_status": "ACTIVE",
-    "ml_gate_threshold": 0.6734,
-    "ml_gate_spread": 0.1299,
-    "ml_gate_p10": 0.6089,
-    "ml_gate_p50": 0.6734,
-    "ml_gate_p90": 0.7388,
+    "ml_gate_threshold": 0.671,
+    "ml_gate_spread": 0.1316,
+    "ml_gate_p10": 0.608,
+    "ml_gate_p50": 0.671,
+    "ml_gate_p90": 0.7396,
     "ml_gate_n": 10,
     "long_cooldowns": {
       "F": "2027-01-01",
@@ -6067,21 +6068,25 @@
       }
     },
     "by_category": {
-      "INCOME": {
-        "win_rate": 63.4,
-        "count": 41
-      },
       "WATCH": {
         "win_rate": 45.5,
         "count": 848
+      },
+      "FHSA Conservative Growth": {
+        "win_rate": 47.0,
+        "count": 1788
+      },
+      "GROWTH CORE": {
+        "win_rate": 48.7,
+        "count": 452
       },
       "INCOME + GROWTH": {
         "win_rate": 45.3,
         "count": 139
       },
-      "FHSA Conservative Growth": {
-        "win_rate": 47.0,
-        "count": 1788
+      "INCOME": {
+        "win_rate": 63.4,
+        "count": 41
       },
       "DIVIDEND GROWTH": {
         "win_rate": 38.7,
@@ -6090,10 +6095,6 @@
       "SWING": {
         "win_rate": 35.0,
         "count": 569
-      },
-      "GROWTH CORE": {
-        "win_rate": 48.7,
-        "count": 452
       }
     },
     "recent_10": [
@@ -6572,7 +6573,7 @@
     "fx_play": {
       "pair": "GBP/USD",
       "direction": "SHORT",
-      "conviction": 69,
+      "conviction": 71,
       "entry": 1.2667,
       "target": 1.2524,
       "stop": 1.27528
@@ -6580,30 +6581,30 @@
   },
   "content": {
     "date": "January 01, 2027",
-    "generated_at": "2027-01-01T18:50:02.248510",
+    "generated_at": "2027-01-01T21:54:21.301043",
     "handle": "@adejuwon_t",
-    "tweet": "\ud83d\udea8 7 risk signals active.\n\nTrump Tariff Negative + Middle East Tension \u2014 flagged HIGH.\n\nCanadian Energy benefiting. Tsx Exporters taking heat.\n\nKnow what you own.\n\nNFA | Educational only \ud83c\udde8\ud83c\udde6",
+    "tweet": "\ud83d\udea8 7 risk signals active.\n\nWar Escalation + Middle East Tension \u2014 flagged HIGH.\n\nDefense benefiting. Travel taking heat.\n\nKnow what you own.\n\nNFA | Educational only \ud83c\udde8\ud83c\udde6",
     "tweet_hashtags": "#investing #TSX #macro",
-    "tweet_chars": 188,
+    "tweet_chars": 166,
     "tweet_situation": "risk_off_macro",
     "thread": [
       "1/ \ud83d\udd34 RISK-OFF market today.\n\nBefore you do anything \u2014 read this. \ud83e\uddf5\n\n150 articles. 237 stocks. 7 signals.",
-      "2/ \ud83d\udea8 MACRO REGIME: RISK_OFF\n\nMultiple risk signals in today's macro news\n\nKey signals: Trump Tariff Negative + Middle East Tension",
+      "2/ \ud83d\udea8 MACRO REGIME: RISK_OFF\n\nMultiple risk signals in today's macro news\n\nKey signals: War Escalation + Middle East Tension",
       "3/ No high-conviction picks today.\n\nScreened 237 stocks.\nNothing clearing all filters.\n\nStaying patient. That's a valid position.",
-      "4/ FX & GOLD\n\n\ud83d\udd34 GBP/USD: SHORT (69% conviction)\nDriver: Price below MA50 < MA200 (downtrend)\n\ud83d\udd34 EUR/USD: SHORT (61%)\n\nSignals ALIGNED \u2705\nNFA \u2014 manual execution only.",
+      "4/ FX & GOLD\n\n\ud83d\udd34 GBP/USD: SHORT (71% conviction)\nDriver: Price below MA50 < MA200 (downtrend)\n\ud83d\udfe2 USD/CAD: LONG (56%)\n\nSignals ALIGNED \u2705\nNFA \u2014 manual execution only.",
       "5/ WATCH THIS WEEK\n\n\u2022 \ud83d\udcb0 TD.TO Ex-Dividend\n\u2022 \ud83d\udcb0 ENB.TO Ex-Dividend\n\nCalendar drives prices.\nKnow the dates before they happen.",
       "6/ Daily analysis done.\n\nNot financial advice \u2014 sharing the process.\nBuild your own view from the data.\n\nNFA | Educational only \ud83c\udde8\ud83c\udde6"
     ],
     "thread_count": 6,
     "weekly_recap": null,
     "copy_paste": {
-      "tweet_full": "\ud83d\udea8 7 risk signals active.\n\nTrump Tariff Negative + Middle East Tension \u2014 flagged HIGH.\n\nCanadian Energy benefiting. Tsx Exporters taking heat.\n\nKnow what you own.\n\nNFA | Educational only \ud83c\udde8\ud83c\udde6\n\n#investing #TSX #macro",
+      "tweet_full": "\ud83d\udea8 7 risk signals active.\n\nWar Escalation + Middle East Tension \u2014 flagged HIGH.\n\nDefense benefiting. Travel taking heat.\n\nKnow what you own.\n\nNFA | Educational only \ud83c\udde8\ud83c\udde6\n\n#investing #TSX #macro",
       "thread_1": "1/ \ud83d\udd34 RISK-OFF market today.\n\nBefore you do anything \u2014 read this. \ud83e\uddf5\n\n150 articles. 237 stocks. 7 signals."
     }
   },
   "plain_english_digest": {
     "date": "January 01, 2027",
-    "paragraph": "The S&P 500 -- the index that tracks 500 large U.S. companies -- closed at 7,827, about 5.7% above its long-term trend line. Above that line is what people mean by a bull market: prices rising over months, not just days. Today's news flow leans cautious -- more focused on avoiding losses than on chasing gains. The loudest themes in the headlines: Trump Tariff Negative, Middle East Tension, Health Outbreak.",
+    "paragraph": "The S&P 500 -- the index that tracks 500 large U.S. companies -- closed at 7,827, about 5.7% above its long-term trend line. Above that line is what people mean by a bull market: prices rising over months, not just days. Today's news flow leans cautious -- more focused on avoiding losses than on chasing gains. The loudest themes in the headlines: Middle East Tension, Trump Tariff Negative, Health Outbreak.",
     "what_it_means": [
       "A bull trend describes the recent past. It is not a forecast, and it has never once meant 'prices only go up from here.'",
       "When the news turns defensive, prices often move on fear and relief instead of on how businesses are actually doing. That kind of noise is normal -- it is most of what daily market news is.",
@@ -6611,8 +6612,8 @@
       "This digest is market vocabulary in plain English, for learning only -- never a tip on what to buy or sell."
     ],
     "themes": [
-      "Trump Tariff Negative",
       "Middle East Tension",
+      "Trump Tariff Negative",
       "Health Outbreak"
     ],
     "trend": {
@@ -8103,7 +8104,7 @@
     },
     "feeds_ok": 5,
     "feeds_failed": 0,
-    "timestamp": "2027-01-01T18:50:09.139340",
+    "timestamp": "2027-01-01T21:54:26.907643",
     "data_mode": "PRICE",
     "note": "Full signal mode \u2014 price-blended."
   }
